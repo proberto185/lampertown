@@ -1023,6 +1023,18 @@ details.mirs.lbs summary::before{transform:none;border-radius:50%;background:#8a
 .fpnav button{all:unset;cursor:pointer;font-family:var(--town);font-weight:700;font-size:clamp(15px,1cqw,19px);color:#7a4a1f;padding:2px 6px;border-radius:6px}
 .fpnav button:hover,.fpnav button:focus-visible{background:#f4e2bd}
 .fpnav span{font-size:12.5px;color:#6b4e2c;font-weight:700}
+
+.fpmean,.fplives,.fpq{margin:.7em 0;padding:.6em .8em;border-radius:10px;background:rgba(255,251,240,.75);border:1px solid #dcc597}
+.fpmean b,.fplives > b,.fpq b{display:block;font-family:var(--town);font-size:clamp(16px,1.05cqw,20px);color:#7a4a1f;margin-bottom:2px}
+.fpmean p,.fpq p{margin:.15em 0;font-size:clamp(14px,.85cqw,16px);line-height:1.5;color:#2e1f0e}
+.fpmean .fpflesh{font-size:clamp(12.5px,.75cqw,14px);color:#6b4e2c}
+.fpq{background:linear-gradient(#fff6e2,#f7e6c2);border-color:#d9b77a}
+.fpq p{font-family:var(--town);font-style:italic;font-size:clamp(17px,1.1cqw,21px)}
+.fplives div{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.fplife{display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 3px;border-radius:999px;background:#fffaf0;border:1px solid #dcc597;color:#2e1f0e;text-decoration:none;font-weight:700;font-size:13.5px}
+.fplife:hover{border-color:#a9661a}
+.fplife span{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#f6d89a,#b9773f);font-family:var(--town);font-size:15px;color:#2a1a0a}
+.fplife small{font-size:11px;color:#8a6a40;font-weight:800}
 </style>
 </head>
 <body>
@@ -2599,6 +2611,19 @@ new MutationObserver(() => { $('#card').scrollTop = 0; }).observe($('#card'), {c
   let openF = null;
   const fv = {love:'Love suffereth long, and is kind; charity envieth not.', joy:'The joy of the LORD is your strength.', peace:'Peace I leave with you, my peace I give unto you.', longsuffering:'The Lord is not slack concerning his promise… but is longsuffering to us-ward.', gentleness:'Thy gentleness hath made me great.', goodness:'Surely goodness and mercy shall follow me all the days of my life.', faith:'Now faith is the substance of things hoped for, the evidence of things not seen.', meekness:'Blessed are the meek: for they shall inherit the earth.', temperance:'Every man that striveth for the mastery is temperate in all things.'};
   const fr = {love:'1 Corinthians 13:4', joy:'Nehemiah 8:10', peace:'John 14:27', longsuffering:'2 Peter 3:9', gentleness:'Psalm 18:35', goodness:'Psalm 23:6', faith:'Hebrews 11:1', meekness:'Matthew 5:5', temperance:'1 Corinthians 9:25'};
+  // what each fruit means in plain words, the work of the flesh it pushes out (Galatians 5:19-21), and a question for the family table
+  const FX = {
+    love: ['Caring for others the way God cares for you, even when it costs you something.', 'hatred', 'Who could you show love to this week who can\u2019t pay you back?'],
+    joy: ['A gladness in God that stays, even when things are hard.', 'envyings', 'being unhappy when someone else is blessed', 'What is something God has done that still makes you glad?'],
+    peace: ['A quiet trust in God that calms your heart and helps you make peace with others.', 'strife', 'Is there someone you need to make peace with?'],
+    longsuffering: ['Being patient for a long time, and not giving up on people.', 'wrath', 'When is it hardest for you to wait, and how could you wait well?'],
+    gentleness: ['Being kind and tender, especially with people who are hurting.', 'variance', 'quarrelling', 'How can you be gentle with someone who is having a hard day?'],
+    goodness: ['Doing what is right and good for others, even when no one is watching.', 'seditions', 'stirring up trouble', 'What good thing could you do this week without being asked?'],
+    faith: ['Trusting God and taking Him at His word.', 'idolatry', 'trusting something other than God', 'What is one promise of God you can hold on to this week?'],
+    meekness: ['Strength under God\u2019s control: humble, teachable and not pushy.', 'emulations', 'always wanting to be first', 'When is it hard to let someone else go first?'],
+    temperance: ['Self-control: saying yes to what is good and no to what is too much.', 'drunkenness and revellings', 'when wanting more takes control', 'What is one thing you could practise self-control with this week?']
+  };
+  const fxOf = id => { const a = FX[id] || []; return a.length === 4 ? {mean: a[0], flesh: a[1], gloss: a[2], q: a[3]} : {mean: a[0], flesh: a[1], gloss: '', q: a[2]}; };
   function fruitHTML(id) {
     const f = fById[id], list = S.filter(s => s.themes.includes(id)).sort((a, b) => a.y - b.y);
     const items = list.map(s => `<li><img src="art/${s.art || 'village'}.webp" alt=""><div><b>${esc(s.title)}</b><small>${esc(s.place || '')}${s.ref ? ' · ' + esc(s.ref) : ''}</small>
@@ -2608,6 +2633,13 @@ new MutationObserver(() => { $('#card').scrollTop = 0; }).observe($('#card'), {c
       <div class="fpnav"><button type="button" data-fgo="${pv.id}" aria-label="Previous fruit">‹ ${esc(pv.name)}</button><span>${fi + 1} of ${F.length}</span><button type="button" data-fgo="${nx.id}" aria-label="Next fruit">${esc(nx.name)} ›</button></div>
       <h3>${esc(f.name)}</h3><p class="fpv">&ldquo;${fv[id] || ''}&rdquo; <cite>${fr[id] || ''}</cite></p>
       <p class="fpn">${list.length ? list.length + (list.length === 1 ? ' story' : ' stories') + ' where this fruit is lived out' : 'This fruit is still growing: no stories are tagged with it yet.'}</p>
+      ${(() => { const x = fxOf(id); if (!x.mean) return '';
+        const cnt = {}; list.forEach(s => (s.people || []).forEach(pid => { cnt[pid] = (cnt[pid] || 0) + 1; }));
+        const top = Object.keys(cnt).filter(pid => lvById[pid]).sort((a, b) => cnt[b] - cnt[a]).slice(0, 8);
+        return `<div class="fpmean"><b>What it means</b><p>${esc(x.mean)}</p>
+          <p class="fpflesh">It pushes out <em>${esc(x.flesh)}</em>${x.gloss ? ` (${esc(x.gloss)})` : ''}, one of the works of the flesh in Galatians 5:19&ndash;21.</p></div>
+          ${top.length ? `<div class="fplives"><b>Lives that bore this fruit</b><div>${top.map(pid => `<a href="${pById[pid] ? '#life-' + pid : '#person-' + pid}" class="fplife"><span>${esc(lvById[pid].name[0])}</span>${esc(lvById[pid].name)}<small>${cnt[pid]}</small></a>`).join('')}</div></div>` : ''}
+          <div class="fpq"><b>For the family table</b><p>${esc(x.q)}</p></div>`; })()}
       ${list.length ? `<a class="ltbtn" href="#fruit-${id}">See them all on the map ›</a>` : ''}</div><ol class="fplist">${items}</ol>`;
   }
   window.openFruit = function (id) {
