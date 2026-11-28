@@ -845,10 +845,9 @@ body.door-land .map .zoomtools{right:clamp(26px,2.8vw,48px);top:clamp(26px,2.8vw
 
 /* welcome copy: clear of the olive leaves, on a soft sunset mist */
 .hcopy{left:clamp(16px,9vw,220px);isolation:isolate}
-.hcopy::before{content:"";position:absolute;left:-18%;right:-16%;top:-26%;bottom:-24%;z-index:-1;pointer-events:none;
-  background:radial-gradient(ellipse closest-side at 50% 50%,rgba(255,240,222,.84) 0%,rgba(255,238,216,.66) 55%,rgba(255,236,212,.25) 82%,rgba(255,236,212,0) 100%)}
-.hcopy .ttl-sub{text-shadow:0 0 4px rgba(255,242,224,1),0 0 12px rgba(255,238,215,.95),0 0 22px rgba(255,234,206,.8);color:#2e1d0b}
-@media(max-width:900px){.hcopy{left:16px}.hcopy::before{left:-6%;right:-6%}}
+.hcopy::before{content:none}
+.hcopy .ttl-sub{color:#fff4dc;font-weight:600;text-shadow:0 1px 2px rgba(30,16,4,.95),0 0 8px rgba(30,16,4,.85),0 0 18px rgba(30,16,4,.6)}
+@media(max-width:900px){.hcopy{left:16px}}
 
 /* ===== parchment theme for the inner pages (Nov 28) ===== */
 body{background:#efe2c6}
