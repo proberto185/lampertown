@@ -997,6 +997,16 @@ dialog.ltdlg.letter{max-width:min(800px,94vw);padding:34px 40px 26px;background:
 @media(max-width:600px){.tour section{grid-template-columns:1fr}.tour img{width:100%;height:120px}.abtabs{margin-right:34px}.abtabs button{font-size:17px;padding:6px 10px 8px}.ltmenu{left:-10px;right:auto;transform:none}.ltmenu::before{left:36px;margin-left:0}}
 
 .ltnav{overflow:visible}
+
+/* gift box: QR for computers, button for phones */
+.givebox{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.qrcard{display:flex;flex-direction:column;align-items:center;gap:6px;background:#fff;border:1px solid #d8c299;border-radius:12px;padding:10px 10px 8px;box-shadow:0 4px 12px rgba(40,22,6,.15)}
+.qrcard img{width:170px;height:170px;display:block}
+.qrcard span{font-size:12.5px;color:#6b4e2c}
+.giveside{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.givefine{margin-top:16px;padding:12px 14px;border:1px dashed #c9a86c;border-radius:10px;background:rgba(255,251,240,.7);font-size:13.5px;line-height:1.5;color:#4a3519}
+.givefine p{margin:0 0 6px}.givefine p:last-child{margin:0}
+@media(max-width:600px){.givebox{flex-direction:column-reverse;align-items:flex-start}.qrcard img{width:140px;height:140px}}
 </style>
 </head>
 <body>
@@ -2796,15 +2806,21 @@ requestAnimationFrame(() => { openDrawer(drawerOpen); tlD.build(); route(true); 
   <h2 id="dlgGiveT">Support Lampertown</h2>
   <p>Lampertown is free for everyone. If it has helped you, your family or your class, a gift helps keep the lamps lit: new stories, new artwork and the cost of keeping the site online.</p>
   <p class="dlgbtns" id="giveBtns"></p>
+  <div class="givefine">
+    <p><b>About your gift.</b> Gifts are sent to Phillip Roberto through Venmo and are used only to support Lampertown: new artwork, new stories and the cost of keeping the site online. Lampertown is a family ministry project, not a registered nonprofit organization, so gifts are <b>not tax-deductible</b>.</p>
+    <p>Giving is completely voluntary. A gift does not buy any product, service or special access, and everything on Lampertown stays free for everyone either way. Venmo handles the payment under its own terms; Lampertown never sees or stores your payment details.</p>
+  </div>
   <p class="dlgsmall">Thank you for walking the path with us.</p>
 </dialog>
 <script>
 (function () {
   // Venmo username for gifts (without the @). Leave empty until it is set.
-  var VENMO = '';
+  var VENMO = 'Phillip-Roberto-1';
   var gb = document.getElementById('giveBtns');
   gb.innerHTML = VENMO
-    ? '<a class="ltbtn venmo" href="https://venmo.com/u/' + encodeURIComponent(VENMO) + '" target="_blank" rel="noopener">Give with Venmo &rsaquo;</a><span class="dlgsmall">@' + VENMO + '</span>'
+    ? '<span class="givebox"><span class="qrcard"><img src="town/shared/venmo_qr.png" alt="Venmo QR code for @' + VENMO + '"><span>Scan with your phone&rsquo;s camera</span></span>'
+      + '<span class="giveside"><a class="ltbtn venmo" href="https://venmo.com/u/' + encodeURIComponent(VENMO) + '" target="_blank" rel="noopener">Give with Venmo &rsaquo;</a>'
+      + '<span class="dlgsmall">Venmo: <b>@' + VENMO + '</b><br>Please add &ldquo;Lampertown&rdquo; in the note.</span></span></span>'
     : '<span class="dlgsoon">Giving through Venmo is being set up. Please check back soon.</span>';
   function tab(name) { var d = document.getElementById('dlg-about');
     d.querySelectorAll('.abtabs [data-tab]').forEach(function (b) { b.setAttribute('aria-selected', b.dataset.tab === name); });
