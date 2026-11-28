@@ -923,6 +923,74 @@ footer #stats{display:none}
 .fglow.keep{opacity:1!important}
 @media(max-width:900px){.fp-stage{display:none!important}.fp-list:not([hidden]){display:block}}
 
+
+/* ---------- the Vine through time ---------- */
+.vt{position:relative;background:#2a1a0e}
+.vtscroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
+.vt .tst{min-width:1100px}
+body.vine-on #vgst,body.vine-on #vFruitList,body.vine-on #fpList,body.vine-on #vCardsList{display:none!important}
+.vtphone{display:none;margin:0;padding:8px 14px;text-align:center;font-family:var(--town);font-style:italic;font-size:17px;color:#f3e4c2;background:#3a2716}
+@media(max-width:1100px){.vtphone{display:block}}
+.vtglow{opacity:0;mix-blend-mode:screen}
+#vtst.lit .vtglow.tg{animation:vtGlow 3.4s ease-in-out both}
+#vtst.lit .vtglow.bl,#vtst.lit .vtglow.br{animation:vtGlow 3.4s ease-in-out .7s both}
+@keyframes vtGlow{0%{opacity:0}35%{opacity:.95}65%{opacity:.85}100%{opacity:0}}
+.vt .vttitle{left:11.25%;top:2.2%;max-width:33%;z-index:5}
+.vttitle .crumb a{color:inherit}
+.vttitle .ttl{font-size:clamp(26px,3.3cqw,64px);margin-top:.18em}
+.vtsub{margin-top:.35em;font-family:var(--town);font-weight:600;font-size:clamp(14px,1.12cqw,22px);line-height:1.25;color:#3a2610;text-shadow:0 0 12px #fff6e4,0 0 5px #fff6e4,0 0 2px #fff6e4}
+#vtEras{position:absolute;inset:0;pointer-events:none;z-index:2}
+.vtera{position:absolute;transform:translateX(-50%);white-space:nowrap;text-align:center;background:rgba(253,246,230,.88);border:1px solid rgba(176,132,70,.55);border-radius:999px;padding:.12cqw .7cqw .16cqw;box-shadow:0 .15cqw .5cqw rgba(70,40,10,.18)}
+.vtera b{display:block;font-family:var(--town);font-weight:700;font-size:clamp(11px,.82cqw,16px);color:#3a2610;line-height:1.05}
+.vtera small{display:block;font-size:clamp(9px,.58cqw,12px);color:#7a5a30;line-height:1.1}
+.vtera.jesus{background:rgba(255,236,190,.95);border-color:#d9a24a;box-shadow:0 0 1cqw rgba(255,210,120,.65)}
+.vtline{position:absolute;background:linear-gradient(90deg,#4d2f15,#7a5228 50%,#4d2f15);border-radius:.2cqw;z-index:3;pointer-events:none}
+.vtstem{position:absolute;z-index:4;pointer-events:none}
+.vg-g{all:unset;position:absolute;z-index:4;cursor:pointer;transition:opacity .35s,filter .35s}
+.vg-g img{position:relative;display:block;width:100%;height:100%;transition:transform .18s,filter .18s;filter:drop-shadow(0 .08cqw .12cqw rgba(30,10,30,.45))}
+.vg-g .vglow{position:absolute;left:-55%;top:-45%;width:210%;height:190%;background:var(--fc,#ffd76a);-webkit-mask:url(town/vine/grape_glow.png) center/contain no-repeat;mask:url(town/vine/grape_glow.png) center/contain no-repeat;opacity:0;transition:opacity .35s;pointer-events:none}
+.vg-g:hover,.vg-g:focus-visible{z-index:7}
+.vg-g:hover img,.vg-g:focus-visible img{transform:scale(1.35);filter:brightness(1.15) drop-shadow(0 0 .4cqw rgba(255,230,160,.95))}
+.vg-g.sel{z-index:7}.vg-g.sel img{transform:scale(1.45);filter:brightness(1.2) drop-shadow(0 0 .5cqw #ffe08a)}
+#vtst.picking .vg-g{opacity:.28;filter:saturate(.45)}
+#vtst.picking .vg-g.on{opacity:1;filter:none}
+#vtst.picking .vg-g.on .vglow{opacity:.95}
+.vttrunk{all:unset;position:absolute;cursor:pointer;z-index:3;border-radius:40%}
+.vttrunk:focus-visible{outline:3px solid #ffd76a}
+.vtbasket{all:unset;position:absolute;cursor:pointer;z-index:4}
+.vtbasket img{width:100%;height:100%;display:block;transition:transform .2s,filter .2s}
+.vtbasket:hover img,.vtbasket:focus-visible img{transform:translateY(-2%);filter:drop-shadow(0 0 .8cqw rgba(255,220,140,.9))}
+.vtbasket span{position:absolute;left:50%;bottom:-8%;transform:translateX(-50%);white-space:nowrap;font-family:var(--town);font-weight:700;font-size:clamp(12px,.85cqw,17px);color:#3a2610;background:rgba(253,246,230,.92);border:1px solid #c9a86c;border-radius:999px;padding:.1cqw .8cqw}
+.vtbasket span b{margin-left:.4em;color:#8a4f12}
+.vtfruits{position:absolute;left:3%;right:3%;top:84.5%;display:flex;justify-content:center;gap:.7cqw;z-index:5}
+.vtf{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;width:8.6cqw;padding:.35cqw .2cqw .4cqw;border-radius:.8cqw;background:rgba(253,246,230,.86);border:1px solid rgba(176,132,70,.6);box-shadow:0 .2cqw .6cqw rgba(60,30,5,.25);transition:transform .15s,box-shadow .15s,background .15s}
+.vtf img{width:4.4cqw;height:4.4cqw;margin-top:-1.6cqw;filter:drop-shadow(0 .15cqw .3cqw rgba(60,30,5,.35))}
+.vtf b{font-family:var(--town);font-weight:700;font-size:clamp(12px,1cqw,19px);color:#3a2610;line-height:1.1}
+.vtf small{font-size:clamp(9px,.62cqw,12px);color:#7a5a30}
+.vtf:hover,.vtf:focus-visible{transform:translateY(-.25cqw);box-shadow:0 0 0 2px var(--fc),0 .4cqw 1cqw rgba(60,30,5,.3)}
+.vtf[aria-pressed="true"]{background:#fffaf0;box-shadow:0 0 0 3px var(--fc),0 0 1.4cqw var(--fc);transform:translateY(-.35cqw)}
+.vtbanner{position:absolute;left:55%;top:2.6%;width:34%;z-index:6;display:grid;grid-template-columns:auto 1fr;gap:1cqw;align-items:start;padding:.9cqw 1.2cqw 1cqw;border-radius:.9cqw;background:linear-gradient(rgba(253,247,233,.96),rgba(243,229,198,.96));border:1px solid #c7a467;border-top:.35cqw solid var(--fc);box-shadow:0 .4cqw 1.2cqw rgba(50,25,5,.3);color:#3a2814}
+.vtbanner[hidden]{display:none}
+.vtbanner>img{width:6cqw;height:6cqw}
+.vtbanner h3{margin:0;font-family:var(--town);font-weight:700;font-size:clamp(22px,2.1cqw,40px);line-height:1}
+.vbn{margin:.25em 0 0;font-size:clamp(12px,.82cqw,15px);color:#6b4e2c;font-weight:600}
+.vbm{margin:.35em 0 0;font-family:var(--town);font-size:clamp(14px,1.05cqw,20px);line-height:1.25}
+.vbb{margin:.55em 0 0;display:flex;gap:1cqw;align-items:center;flex-wrap:wrap}
+.vtmap{font-size:clamp(12px,.82cqw,15px);font-weight:700;color:#7a4a1f}
+.vtcard{position:absolute;z-index:9;width:clamp(250px,22cqw,380px);padding:14px 16px 14px;border-radius:12px;background:linear-gradient(#fdf7e9,#f2e3c3);border:1px solid #c7a467;box-shadow:0 10px 30px rgba(40,20,5,.4);color:#2e1f0e}
+.vtcard h4{margin:.15em 1.2em .15em 0;font-family:var(--town);font-weight:700;font-size:clamp(20px,1.5cqw,28px);line-height:1.05}
+.vtx{all:unset;cursor:pointer;position:absolute;right:10px;top:6px;font-size:24px;line-height:1;color:#7a4a1f}
+.vce{font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:#8a5a22}
+.vcp{font-size:13.5px;color:#6b4e2c}
+.vcv{font-family:var(--town);font-style:italic;font-size:17px;line-height:1.3;margin:.5em 0}
+.vcr{font-style:normal;font-size:13px;color:#7a5a30;white-space:nowrap}
+.vcp2{font-size:15px;line-height:1.4;margin:.5em 0 0}
+.vcf{display:flex;flex-wrap:wrap;gap:6px;margin:.4em 0 .2em}
+.vtchip{all:unset;cursor:pointer;font-size:12.5px;font-weight:700;padding:2px 9px;border-radius:999px;background:#fffaf0;border:1px solid var(--fc);box-shadow:inset 0 -2px 0 var(--fc);color:#3a2610}
+.vtchip:hover{background:var(--fc);color:#fff}
+.vcb{display:flex;gap:8px;flex-wrap:wrap;margin-top:.6em}
+dialog.ltdlg.fruitdlg{max-width:min(760px,94vw)}
+.fruitdlg .fplist{margin-top:1em}
 /* top bar: site links and the gift button */
 .ltnav button{all:unset;cursor:pointer;position:relative;color:#eadfc6;font-family:var(--town);font-weight:600;font-size:clamp(16px,1.35vw,21px);padding:6px clamp(10px,1.4vw,24px);white-space:nowrap}
 .ltnav button:hover,.ltnav button:focus-visible{color:var(--gold2)}
@@ -1216,6 +1284,28 @@ details.mirs.lbs summary::before{transform:none;border-radius:50%;background:#8a
         <div class="vcards" id="vCards"></div>
         <div class="fpanel fp-stage" id="fpStage" hidden></div>
       </div>
+
+    <div class="vt bleed" id="vt" hidden>
+     <div class="vtscroll" id="vtScroll">
+      <div class="tst" id="vtst">
+        <img class="L" src="town/vine/background.webp" alt="A great twisting grapevine growing up from a stone planter and along a wooden beam, at sunset over the hills" style="left:0;top:0;width:100%;height:100%">
+        <img class="L vtglow tg" src="town/vine/trunk_glow.webp" alt="" style="left:41.562%;top:32.833%;width:14.219%;height:44.111%">
+        <img class="L vtglow bl" src="town/vine/branch_glow_left.webp" alt="" style="left:0%;top:25.944%;width:51.531%;height:20.944%">
+        <img class="L vtglow br" src="town/vine/branch_glow_right.webp" alt="" style="left:47.188%;top:24.111%;width:52.812%;height:21.611%">
+        <div id="vtEras" aria-hidden="true"></div>
+        <button type="button" class="vttrunk" id="vtTrunk" style="left:45.938%;top:55.556%;width:8.438%;height:18.333%" aria-label="The trunk: I am the vine, ye are the branches (John 15:5)"></button>
+        <div id="vtGrapes"></div>
+        <div class="room-title vttitle"><div class="crumb chip-crumb"><a href="#home">Home</a><i>&rsaquo;</i><a href="#garden">Discover a truth</a><i>&rsaquo;</i>The Vine</div>
+          <h2 class="ttl ttl-glow">The Vine through time</h2>
+          <div class="vtsub">Every grape is a story, hung where it happened in time. Tap one to open it.</div></div>
+        <div class="vtbanner" id="vtBanner" hidden></div>
+        <button type="button" class="vtbasket" id="vtBasket" style="left:66.250%;top:56.389%;width:11.875%;height:18.472%"><img src="town/vine/basket.webp" alt=""><span>Your basket<b id="vtBasketN"></b></span></button>
+        <div class="vtfruits" id="vtFruits" aria-label="Choose a fruit of the Spirit"></div>
+        <div class="vtcard" id="vtCard" hidden role="dialog" aria-live="polite"></div>
+      </div>
+     </div>
+     <p class="vtphone">Swipe sideways to walk along the vine.</p>
+    </div>
       <div class="vfruits" id="vFruitList" aria-label="The fruit of the Spirit"></div>
       <div class="fpanel fp-list" id="fpList" hidden></div>
       <div class="vcards vlist" id="vCardsList"></div>
@@ -1694,6 +1784,7 @@ function journal() { const n = S.filter(s => seen.has(s.id)).length; $('#jCount'
 
 // ---------- doors ----------
 function showDoor(d, keep) {
+  try { VINE.hide(); } catch (e) {}
   document.querySelectorAll('.door').forEach(b => b.setAttribute('aria-selected', b.dataset.door === d));
   ['land', 'people', 'stories', 'garden'].forEach(k => { $('#v-' + k).hidden = k !== d; document.body.classList.toggle('door-' + k, k === d); });
   document.body.classList.toggle('scene-door', d === 'stories' || d === 'garden');
@@ -2661,6 +2752,7 @@ new MutationObserver(() => { $('#card').scrollTop = 0; }).observe($('#card'), {c
           <div class="fpq"><b>For the family table</b><p>${esc(x.q)}</p></div>`; })()}
       ${list.length ? `<a class="ltbtn" href="#fruit-${id}">See them all on the map ›</a>` : ''}</div><ol class="fplist">${items}</ol>`;
   }
+  window.fruitHTML = fruitHTML; window.fxOf = fxOf;
   window.openFruit = function (id) {
     openF = id; const html = fruitHTML(id), i = F.findIndex(f => f.id === id);
     ['#fpStage', '#fpList'].forEach(sel => { const el = $(sel); el.innerHTML = html; el.hidden = false; el.scrollTop = 0;
@@ -2681,9 +2773,7 @@ new MutationObserver(() => { $('#card').scrollTop = 0; }).observe($('#card'), {c
     <div class="vcard"><img src="town/garden/card_tabernacle.webp" alt=""><div><em>Planned</em><b>The Tabernacle</b><span>Walk from the gate to the Holy of Holies.</span></div></div>`;
   $('#vCards').innerHTML = cards; $('#vCardsList').innerHTML = cards;
   let tour = 0;
-  document.querySelectorAll('[data-vine]').forEach(b => b.onclick = () => {
-    clearInterval(tour); openFruit(F[0].id);
-  });
+  document.querySelectorAll('[data-vine]').forEach(b => b.onclick = () => { clearInterval(tour); location.hash = '#vine'; });
 })();
 
 // ---------- Step inside a story: the Story Gallery ----------
@@ -2762,6 +2852,149 @@ const FRONT = (() => {
   };
 })();
 
+// ---------- the Vine through time (John 15:5) ----------
+// Every story hangs as one grape, placed by when it happened: Creation on the far left,
+// Christ at the trunk, Revelation on the far right. Coordinates are on the 3200 x 1800 painting.
+const VINE = (() => {
+  const W = 3200, H = 1800, P = (v, t) => (v / t * 100).toFixed(3) + '%';
+  const LEFT = [[0, 480], [200, 548], [400, 590], [600, 545], [800, 610], [1000, 595], [1200, 548], [1400, 605], [1600, 780]];
+  const RIGHT = [[1600, 780], [1800, 620], [2000, 553], [2200, 590], [2400, 615], [2600, 535], [2800, 590], [3000, 560], [3200, 480]];
+  const ALL = LEFT.concat(RIGHT.slice(1));
+  const branchY = x => { for (let i = 1; i < ALL.length; i++) if (x <= ALL[i][0]) { const [x0, y0] = ALL[i - 1], [x1, y1] = ALL[i]; return y0 + (y1 - y0) * (x - x0) / (x1 - x0); } return 480; };
+  const FCOL = {love:'#e8465c', joy:'#f5b52e', peace:'#6fc0ee', longsuffering:'#9a7be0', gentleness:'#f49cc8', goodness:'#62c46a', faith:'#ffd45a', meekness:'#5fd6c4', temperance:'#f2863a'};
+  const yr = y => y < 0 ? `c. ${Math.round(-y)} BC` : `AD ${Math.max(1, Math.round(y))}`;
+  const eraOf = s => s.era || (CH.find(c => s.y <= c.y1) || CH[CH.length - 1]).era;
+  let built = false, fruit = null, openGrape = null;
+  const st = () => $('#vtst');
+
+  function layout() {
+    const groups = [
+      {list: S.filter(s => !['jesus', 'church'].includes(eraOf(s))), a: 250, b: 1395},
+      {list: S.filter(s => eraOf(s) === 'jesus'), a: 1420, b: 1785},
+      {list: S.filter(s => eraOf(s) === 'church'), a: 1810, b: 2960}];
+    const clusters = [];
+    groups.forEach(g => {
+      const list = g.list.slice().sort((p, q) => p.y - q.y), n = list.length; if (!n) return;
+      let k = Math.max(1, Math.floor((g.b - g.a) / 46)); let m = Math.max(5, Math.ceil(n / k)); k = Math.ceil(n / m);
+      for (let i = 0; i < k; i++) {
+        const items = list.slice(i * m, (i + 1) * m); if (!items.length) continue;
+        clusters.push({x: g.a + (i + 0.5) * (g.b - g.a) / k, items, deep: i % 2 === 1});
+      }
+    });
+    return clusters;
+  }
+  function rowsFor(m) {
+    const t = m >= 12 ? [4, 4, 3, 2, 1, 1, 1, 1] : m >= 8 ? [3, 3, 2, 1, 1, 1] : [2, 2, 1, 1, 1, 1];
+    const r = []; let left = m; for (const w of t) { if (left <= 0) break; r.push(Math.min(w, left)); left -= w; } while (left > 0) { r.push(1); left--; } return r;
+  }
+  function build() {
+    if (built) return; built = true;
+    const clusters = layout(), GW = 27, GH = 34, DX = 21, DY = 24;
+    let html = '', eraSpan = {};
+    clusters.forEach((c, ci) => {
+      const by = branchY(c.x), stemLen = c.deep ? (by > 700 ? 175 : 235) : (by > 700 ? 55 : 95), top = by + stemLen;
+      html += `<i class="vtline" style="left:${P(c.x - 3, W)};top:${P(by - 6, H)};width:${P(6, W)};height:${P(stemLen - 18, H)}"></i>`;
+      html += `<img class="vtstem" src="town/vine/stem.webp" alt="" style="left:${P(c.x - 18, W)};top:${P(top - 40, H)};width:${P(36, W)};height:${P(47, H)}">`;
+      const rows = rowsFor(c.items.length); let k = 0;
+      rows.forEach((w, r) => {
+        for (let j = 0; j < w; j++) {
+          const s = c.items[k++], gx = c.x + (j - (w - 1) / 2) * DX + (r % 2 ? 2 : -2), gy = top + r * DY;
+          const fr = (s.themes || []).filter(f => FCOL[f]);
+          html += `<button class="vg-g" data-id="${s.id}" data-f="${fr.join(' ')}" style="left:${P(gx - GW / 2, W)};top:${P(gy, H)};width:${P(GW, W)};height:${P(GH, H)}" aria-label="${esc(s.title)}, ${yr(s.y)}"><span class="vglow"></span><img src="town/vine/${(k + ci) % 3 ? 'grape' : 'grape_b'}.webp" alt=""></button>`;
+        }
+      });
+      c.items.forEach(s => { const e = eraOf(s); const sp = eraSpan[e] || (eraSpan[e] = [c.x, c.x]); sp[0] = Math.min(sp[0], c.x); sp[1] = Math.max(sp[1], c.x); });
+    });
+    $('#vtGrapes').innerHTML = html;
+    // era names in the sky above the beam, two rows so neighbours never collide
+    let tags = ''; const lastRight = [-1e9, -1e9, -1e9], ROWY = [402, 452, 502];
+    E.forEach(e => { const sp = eraSpan[e.key]; if (!sp) return; const cx = Math.max(150, (sp[0] + sp[1]) / 2), w = e.name.length * 13 + 50;
+      let row = lastRight.findIndex(r => cx - w / 2 > r + 10); if (row < 0) row = lastRight.indexOf(Math.min(...lastRight)); lastRight[row] = cx + w / 2;
+      tags += `<span class="vtera${e.key === 'jesus' ? ' jesus' : ''}" title="${esc(e.when)}" style="left:${P(cx, W)};top:${P(ROWY[row], H)}"><b>${esc(e.name)}</b></span>`; });
+    $('#vtEras').innerHTML = tags;
+    $('#vtFruits').innerHTML = F.map(f => { const n = S.filter(s => s.themes.includes(f.id)).length;
+      return `<button type="button" class="vtf" data-f="${f.id}" aria-pressed="false" style="--fc:${FCOL[f.id]}"><img src="town/vine/fruit_${f.id}.webp" alt=""><b>${esc(f.name)}</b><small>${n} grapes</small></button>`; }).join('');
+    $('#vtFruits').querySelectorAll('.vtf').forEach(b => b.onclick = () => pick(fruit === b.dataset.f ? null : b.dataset.f));
+    $('#vtGrapes').addEventListener('click', e => { const g = e.target.closest('.vg-g'); if (g) card(g); });
+    $('#vtst').addEventListener('click', e => { if (!e.target.closest('.vg-g, .vtcard, .vtf, .vtbanner, .vtbasket, .vttrunk')) closeCard(); });
+    $('#vtTrunk').onclick = () => { glowAll(); trunkCard(); };
+    $('#vtBasket').onclick = () => basketCard();
+  }
+  function glowAll() {
+    if (reduceMotion()) return; const s = st();
+    s.classList.remove('lit'); void s.offsetWidth; s.classList.add('lit');
+  }
+  function pick(id) {
+    fruit = id; closeCard();
+    const s = st(); s.classList.toggle('picking', !!id); if (id) s.style.setProperty('--fc', FCOL[id]);
+    s.querySelectorAll('.vg-g').forEach(g => g.classList.toggle('on', !!id && g.dataset.f.split(' ').includes(id)));
+    s.querySelectorAll('.vtf').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === id));
+    const bn = $('#vtBanner');
+    if (!id) { bn.hidden = true; history.replaceState(null, '', '#vine'); return; }
+    const f = fById[id], n = s.querySelectorAll('.vg-g.on').length, x = window.fxOf ? window.fxOf(id) : {};
+    const firstY = S.filter(t => t.themes.includes(id)).reduce((m, t) => Math.min(m, t.y), 1e9), lastY = S.filter(t => t.themes.includes(id)).reduce((m, t) => Math.max(m, t.y), -1e9);
+    bn.innerHTML = `<img src="town/vine/fruit_${id}.webp" alt=""><div><h3>${esc(f.name)}</h3><p class="vbn">${n} grapes, from ${yr(firstY)} to ${yr(lastY)}</p>${x.mean ? `<p class="vbm">${esc(x.mean)}</p>` : ''}
+      <p class="vbb"><button type="button" class="ltbtn sm" id="vtRead">Read about ${esc(f.name)} ›</button><a class="vtmap" href="#fruit-${id}">See them on the map</a></p></div>`;
+    bn.hidden = false; $('#vtRead').onclick = () => openFruitDialog(id);
+    history.replaceState(null, '', '#vine-' + id);
+  }
+  function place(el, gx, gy) {
+    const s = st().getBoundingClientRect(), k = s.width / W;
+    let left = gx * k + 18, top = gy * k - 40, w = el.offsetWidth, h = el.offsetHeight;
+    if (left + w > s.width - 8) left = gx * k - w - 18;
+    top = Math.max(8, Math.min(top, s.height - h - 8));
+    el.style.left = left + 'px'; el.style.top = top + 'px';
+  }
+  function card(g) {
+    const s = byId[g.dataset.id]; if (!s) return;
+    st().querySelectorAll('.vg-g.sel').forEach(x => x.classList.remove('sel')); g.classList.add('sel'); openGrape = s.id;
+    const era = (E.find(e => e.key === eraOf(s)) || {}).name || '';
+    const fr = (s.themes || []).filter(f => FCOL[f]).map(f => `<button type="button" class="vtchip" data-f="${f}" style="--fc:${FCOL[f]}">${esc(fById[f].name)}</button>`).join('');
+    const c = $('#vtCard');
+    c.innerHTML = `<button class="vtx" type="button" aria-label="Close">&times;</button><div class="vce">${esc(era)} · ${yr(s.y)}</div><h4>${esc(s.title)}</h4>
+      <div class="vcp">${esc(s.place || '')}${s.ref ? ' · ' + esc(s.ref) : ''}</div>${s.verse ? `<p class="vcv">&ldquo;${esc(s.verse)}&rdquo;</p>` : ''}
+      ${fr ? `<div class="vcf">${fr}</div>` : ''}<div class="vcb"><a class="ltbtn sm" href="#story-${s.id}">See it on the map ›</a>${s.built ? `<a class="ltbtn sm ghost" href="${L[s.link]}${s.hash || ''}" target="_blank" rel="noopener">Enter ›</a>` : ''}${libLink(s, 'ltbtn sm ghost')}</div>`;
+    c.hidden = false;
+    const r = g.getBoundingClientRect(), sr = st().getBoundingClientRect(), k = sr.width / W;
+    place(c, (r.left + r.width / 2 - sr.left) / k, (r.top - sr.top) / k);
+    c.querySelector('.vtx').onclick = closeCard;
+    c.querySelectorAll('.vtchip').forEach(b => b.onclick = () => pick(b.dataset.f));
+    if (!seen.has(s.id)) { seen.add(s.id); saveSeen(); journal(); basket(); }
+  }
+  function trunkCard() {
+    const c = $('#vtCard'); closeCard();
+    c.innerHTML = `<button class="vtx" type="button" aria-label="Close">&times;</button><div class="vce">The true vine</div><h4>&ldquo;I am the vine, ye are the branches.&rdquo;</h4>
+      <p class="vcv">&ldquo;He that abideth in me, and I in him, the same bringeth forth much fruit: for without me ye can do nothing.&rdquo; <span class="vcr">John 15:5</span></p>
+      <p class="vcp2">The trunk is Christ. Every story on this vine grows from Him: the promises of the Old Testament reach toward Him on the left, and the church grows out from Him on the right.</p>`;
+    c.hidden = false; place(c, 1640, 820); c.querySelector('.vtx').onclick = closeCard;
+  }
+  function basketLevel() { const n = S.filter(s => seen.has(s.id)).length, f = n / S.length; return {n, i: n === 0 ? 0 : f < 0.25 ? 1 : f < 0.5 ? 2 : f < 0.75 ? 3 : 4}; }
+  function basket() { const b = basketLevel(); $('#vtBasket img').src = 'town/vine/' + (b.i ? 'basket_fill_' + b.i : 'basket') + '.webp'; $('#vtBasket').setAttribute('aria-label', `Your basket: ${b.n} of ${S.length} stories gathered`); $('#vtBasketN').textContent = `${b.n} of ${S.length}`; }
+  function basketCard() {
+    const b = basketLevel(), c = $('#vtCard'); closeCard();
+    c.innerHTML = `<button class="vtx" type="button" aria-label="Close">&times;</button><div class="vce">Your basket</div><h4>${b.n} of ${S.length} grapes gathered</h4>
+      <p class="vcp2">Every story you open, on the vine or on the map, drops a grape into your basket. Fill it by exploring the whole Bible, one story at a time.</p><p class="vcp2"><small>Your basket is kept on this device only.</small></p>`;
+    c.hidden = false; place(c, 1940, 1040); c.querySelector('.vtx').onclick = closeCard;
+  }
+  function closeCard() { const c = $('#vtCard'); if (c) c.hidden = true; st().querySelectorAll('.vg-g.sel').forEach(x => x.classList.remove('sel')); openGrape = null; }
+  function openFruitDialog(id) {
+    const d = $('#dlg-fruit'); if (!d || typeof window.fruitHTML !== 'function') { location.hash = '#garden'; return; }
+    const draw = fid => { d.querySelector('.fdbody').innerHTML = window.fruitHTML(fid); const cl = d.querySelector('.fpclose'); if (cl) { cl.textContent = '‹ Back to the vine'; cl.onclick = () => d.close(); }
+      d.querySelectorAll('[data-fgo]').forEach(b => b.onclick = () => { draw(b.dataset.fgo); pick(b.dataset.fgo); d.scrollTop = 0; });
+      d.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', () => d.close())); };
+    if (!d.dataset.wired) { d.dataset.wired = 1; d.addEventListener('click', e => { if (e.target === d) d.close(); }); }
+    draw(id); if (!d.open) d.showModal(); d.scrollTop = 0;
+  }
+  function show(f) {
+    build(); document.body.classList.add('vine-on'); $('#vt').hidden = false;
+    document.title = 'The Vine · Lampertown'; basket(); closeCard();
+    pick(f && fById[f] ? f : null); glowAll();
+    requestAnimationFrame(() => { const sc = $('#vtScroll'); if (sc) sc.scrollLeft = 0; });
+  }
+  function hide() { document.body.classList.remove('vine-on'); const v = $('#vt'); if (v) v.hidden = true; closeCard(); }
+  return {show, hide};
+})();
+
 // ---------- hash routing ----------
 let hashLock = false;
 function setHash(h) { try { hashLock = true; history.replaceState(null, '', '#' + h); } catch (e) {} setTimeout(() => hashLock = false, 0); }
@@ -2772,6 +3005,7 @@ function route(instant) {
   showDoor('land', true);
   if (h === 'stories') { setChapter(chIdx, {instant: true}); showDoor('stories'); return; }
   if (h === 'time') { setChapter(chIdx, {instant: true}); requestAnimationFrame(() => { if (target) { vb = fitBox(target); draw(); } }); return; }
+  if (h === 'vine' || h.startsWith('vine-')) { setChapter(chIdx, {instant: true}); showDoor('garden', true); VINE.show(h.slice(5)); return; }
   if (h === 'people' || h === 'garden') { setChapter(chIdx, {instant: true}); showDoor(h); return; }
   if (h.startsWith('tree-') && FAM[h.slice(5)]) { setChapter(chIdx, {instant: true}); openTree(h.slice(5)); return; }
   if (h === 'line' || h === 'women' || h === 'trees') { setChapter(chIdx, {instant: true}); showDoor('people', true); openColl(h); return; }
@@ -2891,6 +3125,7 @@ requestAnimationFrame(() => { openDrawer(drawerOpen); tlD.build(); route(true); 
   </form>
   <div class="ideathanks" id="ideaThanks" hidden><h3>Thank you!</h3><p>Your message is on its way. If it needs a reply, someone from our family will write back to you.</p><p class="dlgbtns"><button type="button" class="ltbtn ghost" id="ideaAgain">Send another idea</button></p></div>
 </dialog>
+<dialog class="ltdlg fruitdlg" id="dlg-fruit" aria-label="Fruit of the Spirit"><button class="dlgx" type="button" aria-label="Close">&times;</button><div class="fdbody"></div></dialog>
 <dialog class="ltdlg" id="dlg-give" aria-labelledby="dlgGiveT">
   <button class="dlgx" type="button" aria-label="Close">&times;</button>
   <img class="dlgemb" src="town/shared/emblem_small.webp" alt="">
