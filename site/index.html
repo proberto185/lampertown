@@ -1006,6 +1006,18 @@ dialog.ltdlg.letter{max-width:min(800px,94vw);padding:34px 40px 26px;background:
 .givefine{margin-top:16px;padding:12px 14px;border:1px dashed #c9a86c;border-radius:10px;background:rgba(255,251,240,.7);font-size:13.5px;line-height:1.5;color:#4a3519}
 .givefine p{margin:0 0 6px}.givefine p:last-child{margin:0}
 @media(max-width:600px){.givebox{flex-direction:column-reverse;align-items:flex-start}.qrcard img{width:140px;height:140px}}
+
+.cardbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.cardbtns:empty{display:none}
+a.enter.lib{background:#fbf4e4;color:#7a4a1f;border:1px solid #c79a5a}
+a.enter.lib:hover{background:#f4e7cc}
+
+/* Library stories on the map: small book-coloured dots that gather into numbered bubbles */
+.pin.mir.lbs .dot{border-radius:50%;transform:none;background:#8a4f22;box-shadow:0 0 0 2px rgba(255,244,224,.85),0 0 6px 1px rgba(120,70,20,.4)}
+.pin.mir.lbs.sel .dot{background:#c98a1e}
+.dots .lbdot{background:#8a4f22!important;border-radius:50%}
+.dots .lbn{font-style:normal;font-size:11px;font-weight:800;color:#7a4a1f;margin-left:2px}
+details.mirs.lbs summary::before{transform:none;border-radius:50%;background:#8a4f22}
 </style>
 </head>
 <body>
@@ -1187,6 +1199,7 @@ dialog.ltdlg.letter{max-width:min(800px,94vw);padding:34px 40px 26px;background:
 <script src="timeline.js"></script>
 <script src="family.js"></script>
 <script src="sites.js"></script>
+<script src="library_stories.js"></script>
 <script>
 (() => {
 const E = window.ERAS, S = window.STORIES, PP = window.PEOPLE, F = window.FRUIT, L = window.LINKS, CH = window.CHAPTERS;
@@ -1268,6 +1281,7 @@ const LABELS = [
 
 
 // ---------- time helpers ----------
+const libLink = (s, cls = 'enter lib') => s.lib && L.library ? `<a class="${cls}" href="${L.library}#book-${s.lib.b}-${s.lib.j}" target="_blank" rel="noopener">Open in the Library ›</a>` : '';
 const chOf = y => { for (let i = 0; i < CH.length; i++) if (y <= CH[i].y1) return i; return CH.length - 1; };
 const eraOfCh = i => E.find(e => e.key === CH[i].era);
 const fy = y => y < 0 ? Math.round(-y) + ' BC' : 'AD ' + Math.round(y);
@@ -1419,9 +1433,9 @@ function buildPins() {
   const box = $('#pins'); box.innerHTML = ''; pinEls = [];
   const list = visible(), seenAt = {};
   list.forEach((s, i) => {
-    const k = s.lon.toFixed(2) + ',' + s.lat.toFixed(2); const n = s.mir ? 1 : (seenAt[k] = (seenAt[k] || 0) + 1);
+    const k = s.lon.toFixed(2) + ',' + s.lat.toFixed(2); const n = (s.mir || s.lbs) ? 1 : (seenAt[k] = (seenAt[k] || 0) + 1);
     const b = document.createElement('button');
-    b.className = 'pin' + (s.mir ? ' mir' : s.built ? ' built' : '') + (seen.has(s.id) ? ' seen' : '');
+    b.className = 'pin' + (s.mir ? ' mir' : s.lbs ? ' mir lbs' : s.built ? ' built' : '') + (seen.has(s.id) ? ' seen' : '');
     b.dataset.id = s.id; b.dataset.off = (n - 1) * 26;
     b.setAttribute('aria-label', s.title + ', ' + s.place + (s.built ? ' (open now)' : ''));
     const num = mode && mode.type === 'person' ? (i + 1) + '. ' : '';
@@ -1459,7 +1473,7 @@ function draw() {
   pinEls.forEach(p => { p.classList.remove('cl', 'hid', 'ring'); p.title = ''; if (!p.classList.contains('mir') || p.dataset.id === sel) return;
     const st = byId[p.dataset.id].site, g = st ? groups.find(g => g.site === st) : groups.find(g => !g.site && Math.hypot(g.cx - p._x, g.cy - p._y) < (vb.w <= 66 ? 26 : 46)); if (g) { g.push(p); g.cx = g.reduce((t, q) => t + q._x, 0) / g.length; g.cy = g.reduce((t, q) => t + q._y, 0) / g.length; } else { const n = [p]; n.cx = p._x; n.cy = p._y; n.site = st; groups.push(n); } });
   groups.forEach(g => { if (g.length < 2) return;
-    g[0]._members = g.map(p => p.dataset.id); g[0].classList.add('cl'); g[0].querySelector('.cnt').textContent = g.site ? g.site + ' · ' + g.length : g.length; g[0].title = g.length + ' miracles here. Tap to zoom in'; g[0].style.left = g.cx + 'px'; g[0].style.top = g.cy + 'px'; g[0]._x = g.cx; g[0]._y = g.cy; g.slice(1).forEach(p => p.classList.add('hid')); });
+    g[0]._members = g.map(p => p.dataset.id); g[0].classList.add('cl'); g[0].querySelector('.cnt').textContent = g.site ? g.site + ' · ' + g.length : g.length; g[0].title = g.length + (g.every(q => byId[q.dataset.id].mir) ? ' miracles' : ' stories') + ' here. Tap to see them'; g[0].style.left = g.cx + 'px'; g[0].style.top = g.cy + 'px'; g[0]._x = g.cx; g[0]._y = g.cy; g.slice(1).forEach(p => p.classList.add('hid')); });
   const placed = [];
   [...pinEls].filter(p => !p.classList.contains('hid') && !p.classList.contains('cl') && !p.classList.contains('ring')).sort((a, b) => a._y - b._y).forEach(p => {
     let ty = p._y; placed.forEach(q => { if (Math.abs(q.x - p._x) < 150 && ty - q.y < 24) ty = q.y + 24; });
@@ -1495,7 +1509,7 @@ const sin = $('#sin');
   CH.forEach((c, i) => {
     const n = storiesIn(i), built = n.filter(s => s.built).length;
     const b = document.createElement('button'); b.className = 'sch'; b.style.gridColumn = i + 1; b.style.gridRow = 2;
-    b.innerHTML = `<small>${i + 1}</small><b>${esc(c.name)}</b><span class="dots">${n.filter(s => !s.mir).map(s => `<i class="${s.built ? 'bt' : ''}"></i>`).join('')}${n.some(s => s.mir) ? `<i class="bt" title="${n.filter(s => s.mir).length} miracles" style="border-radius:2px;transform:rotate(45deg);background:#fbe3a6"></i>` : ''}${n.length ? '' : '<em>no places yet</em>'}</span>`;
+    b.innerHTML = `<small>${i + 1}</small><b>${esc(c.name)}</b><span class="dots">${n.filter(s => !s.mir && !s.lbs).map(s => `<i class="${s.built ? 'bt' : ''}"></i>`).join('')}${n.some(s => s.lbs) ? `<i class="lbdot" title="${n.filter(s => s.lbs).length} stories from the Library"></i><em class="lbn">${n.filter(s => s.lbs).length}</em>` : ''}${n.some(s => s.mir) ? `<i class="bt" title="${n.filter(s => s.mir).length} miracles" style="border-radius:2px;transform:rotate(45deg);background:#fbe3a6"></i>` : ''}${n.length ? '' : '<em>no places yet</em>'}</span>`;
     b.title = chYears(c); b.setAttribute('aria-label', `${c.name}, ${chYears(c)}, ${n.length} places`);
     b.addEventListener('click', () => setChapter(i)); sin.appendChild(b);
   });
@@ -1544,7 +1558,7 @@ const card = $('#card');
 function clusterCard(ids) {
   const list = ids.map(id => byId[id]).sort((a, b) => a.y - b.y);
   card.innerHTML = `<button class="back" data-back>‹ Back</button>
-    <div class="eyebrow">Miracles in one place</div><h2>${list[0].site ? esc(list[0].site) + ': ' : ''}${list.length} miracles</h2>
+    <div class="eyebrow">${list.every(s => s.mir) ? 'Miracles' : 'Stories'} in one place</div><h2>${list[0].site ? esc(list[0].site) + ': ' : list.every(s => s.mir) ? '' : esc(list[0].place.split(',')[0].split(' (')[0]) + ': '}${list.length} ${list.every(s => s.mir) ? 'miracles' : 'stories'}</h2>
     <p>${list[0].site ? `Jesus made ${esc(list[0].site)} His home base by the lake (Matthew 4:13). Scripture doesn't say exactly where in town each of these happened, so they share one marker. Choose one to open it.` : 'These happened close together. Choose one to open it, or zoom in to separate them.'}</p>
     <div class="list">${list.map(s => storyRow(s)).join('')}</div>`;
   wireCard();
@@ -1571,7 +1585,7 @@ function chapterCard() {
   const c = CH[chIdx], e = eraOfCh(chIdx), list = storiesIn(chIdx), ppl = inChapter(chIdx);
   card.innerHTML = `<div class="eyebrow">${esc(eraLabel(c.era, chIdx))} · ${esc(chYears(c))}</div><h2>${esc(c.name)}</h2><p>${esc(c.intro || e.intro)}</p>
     <div class="label">Places in this chapter</div>
-    ${list.length ? `<div class="list">${list.filter(s => !s.mir).map(s => storyRow(s)).join('')}${list.some(s => s.mir) ? `<details class="mirs"><summary>${list.filter(s => s.mir).length} miracles in this chapter</summary><div class="list">${list.filter(s => s.mir).map(s => storyRow(s)).join('')}</div></details>` : ''}</div>` : `<div class="planned">No places built for this chapter yet. Its people are in the lifelines below.</div>`}
+    ${list.length ? `<div class="list">${list.filter(s => !s.mir && !s.lbs).map(s => storyRow(s)).join('')}${list.some(s => s.lbs) ? `<details class="mirs lbs" open><summary>${list.filter(s => s.lbs).length} stories from the Library</summary><div class="list">${list.filter(s => s.lbs).map(s => storyRow(s)).join('')}</div></details>` : ''}${list.some(s => s.mir) ? `<details class="mirs"><summary>${list.filter(s => s.mir).length} miracles in this chapter</summary><div class="list">${list.filter(s => s.mir).map(s => storyRow(s)).join('')}</div></details>` : ''}</div>` : `<div class="planned">No places built for this chapter yet. Its people are in the lifelines below.</div>`}
     <div class="label">People in this chapter</div>${chipList(ppl, 12)}`;
   wireCard();
 }
@@ -1607,7 +1621,7 @@ function openStory(id) {
     <div class="label">Alive at this time</div>${chipList(aliveAt(s.y), 10)}
     ${ppl ? `<div class="label">Follow a life</div><div class="chips">${ppl}</div>` : ''}
     ${fr ? `<div class="label">Fruit shown</div><div class="chips">${fr}</div>` : ''}
-    ${s.built ? `<a class="enter" href="${L[s.link]}${s.hash || ''}" target="_blank" rel="noopener">${esc(s.cta)} ›</a>` : `<div class="planned">This place is on the path but not built yet. It is planned as a future piece.</div>`}`;
+    <div class="btnrow cardbtns">${s.built ? `<a class="enter" href="${L[s.link]}${s.hash || ''}" target="_blank" rel="noopener">${esc(s.cta)} ›</a>` : ''}${libLink(s)}</div>${!s.built && !s.lib ? `<div class="planned">This place is on the path but not built yet. It is planned as a future piece.</div>` : ''}`;
   wireCard(); draw();
   if (tlD) { const ys = aliveAt(s.y).map(p => p.id); tlD.showYear(s.y, ys); }
   if (matchMedia('(max-width: 900px)').matches) card.scrollIntoView({behavior: 'smooth', block: 'nearest'});
@@ -2527,7 +2541,7 @@ function openJourney(id) {
     <ol class="jsteps">${stops.map((s, i) => `<li class="jstep${s.built ? ' built' : ''}"><span class="jnum">${i + 1}</span><div class="jbody">${s.art ? `<div class="jart"><img src="art/${s.art}.webp" alt="" loading="lazy"></div>` : ''}
       <div class="eyebrow">${esc(CH[chOf(s.y)].name)} · ${esc(fy(s.y))} · ${esc(s.place)}</div><h3>${esc(s.title)}</h3><p>${esc(s.sum)}</p>
       <div class="kjv">“${esc(s.verse)}”<cite>${esc(s.ref)} (KJV)</cite></div>
-      <div class="btnrow"><button class="btn2 ghost" data-onmap="${s.id}">See this place on the map</button>${s.built ? `<a class="enter" href="${L[s.link]}${s.hash || ''}" target="_blank" rel="noopener">${esc(s.cta)} ›</a>` : ''}</div></div></li>`).join('')}</ol>
+      <div class="btnrow"><button class="btn2 ghost" data-onmap="${s.id}">See this place on the map</button>${s.built ? `<a class="enter" href="${L[s.link]}${s.hash || ''}" target="_blank" rel="noopener">${esc(s.cta)} ›</a>` : ''}${libLink(s)}</div></div></li>`).join('')}</ol>
     ${ovs.length ? `<div class="label" style="margin-top:16px">Alive at the same time · ${ovs.length}</div><div class="ovlist" style="margin-top:6px">${ovs.slice(0, 30).map(q => `<button data-ov="${q.id}">${esc(q.name)}</button>`).join('')}</div>` : ''}`;
   $('#jBack').onclick = () => { j.hidden = true; $('#livesGrid').hidden = false; setHash('lives'); };
   $('#jMap').onclick = () => setMode('person', id);
@@ -2583,7 +2597,7 @@ new MutationObserver(() => { $('#card').scrollTop = 0; }).observe($('#card'), {c
   function fruitHTML(id) {
     const f = fById[id], list = S.filter(s => s.themes.includes(id)).sort((a, b) => a.y - b.y);
     const items = list.map(s => `<li><img src="art/${s.art || 'village'}.webp" alt=""><div><b>${esc(s.title)}</b><small>${esc(s.place || '')}${s.ref ? ' · ' + esc(s.ref) : ''}</small>
-      <span class="fpbtns">${s.built ? `<a class="ltbtn sm" href="${L[s.link]}${s.hash || ''}" target="_blank" rel="noopener">Enter ›</a>` : ''}<a class="fpmap" href="#story-${s.id}">See it on the map</a></span></div></li>`).join('');
+      <span class="fpbtns">${s.built ? `<a class="ltbtn sm" href="${L[s.link]}${s.hash || ''}" target="_blank" rel="noopener">Enter ›</a>` : ''}${libLink(s, 'ltbtn sm ghost')}<a class="fpmap" href="#story-${s.id}">See it on the map</a></span></div></li>`).join('');
     return `<div class="fphead"><button class="fpclose" type="button" aria-label="Back to the garden">‹ Back to the garden</button>
       <h3>${esc(f.name)}</h3><p class="fpv">&ldquo;${fv[id] || ''}&rdquo; <cite>${fr[id] || ''}</cite></p>
       <p class="fpn">${list.length ? list.length + (list.length === 1 ? ' story' : ' stories') + ' where this fruit is lived out' : 'This fruit is still growing: no stories are tagged with it yet.'}</p>
