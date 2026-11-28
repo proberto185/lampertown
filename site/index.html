@@ -967,12 +967,42 @@ dialog.ltdlg.letter{max-width:min(800px,94vw);padding:34px 40px 26px;background:
 .letter .sig span{display:block;font-size:1.45em;font-weight:600;color:#5a3312;margin-top:2px}
 .letter .waysh{clear:both;font-family:var(--town);font-size:22px;margin:16px 0 4px;color:#5a3a16;border-top:1px solid #d8c299;padding-top:14px}
 @media(max-width:600px){dialog.ltdlg.letter{padding:24px 20px 18px}.letter .keepsake{float:none;width:62%;margin:6px auto 14px;display:block}}
+
+/* About: one menu, two pages (About Us / About Lampertown) */
+.ltabout{position:relative;display:inline-flex}
+.ltabout .ltaboutbtn i{font-style:normal;font-size:.7em;margin-left:4px;opacity:.8}
+.ltmenu{display:none;position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);z-index:80;min-width:250px;background:linear-gradient(#fdf7e9,#f2e3c3);border:1px solid #c7a467;border-radius:12px;box-shadow:0 14px 36px rgba(10,14,30,.45);padding:6px}
+.ltmenu::before{content:"";position:absolute;top:-7px;left:50%;margin-left:-7px;width:12px;height:12px;background:#fdf7e9;border-left:1px solid #c7a467;border-top:1px solid #c7a467;transform:rotate(45deg)}
+.ltabout.open .ltmenu{display:block}
+.ltnav .ltmenu button{display:block;width:100%;box-sizing:border-box;padding:9px 14px;border-radius:8px;color:#2e1f0e;text-align:left}
+.ltnav .ltmenu button::before{display:none}
+.ltnav .ltmenu button:hover,.ltnav .ltmenu button:focus-visible{background:#f4e2bd;color:#2e1f0e}
+.ltmenu b{display:block;font-family:var(--town);font-size:20px;font-weight:700}
+.ltmenu small{display:block;font-family:Nunito,system-ui,sans-serif;font-size:13px;font-weight:600;color:#6b4e2c}
+.abtabs{display:flex;gap:6px;margin:-6px 40px 16px 0;border-bottom:1px solid #d8c299}
+.abtabs button{all:unset;cursor:pointer;font-family:var(--town);font-weight:700;font-size:19px;color:#7a5a30;padding:6px 14px 8px;border-radius:10px 10px 0 0;border:1px solid transparent;border-bottom:none;margin-bottom:-1px}
+.abtabs button[aria-selected="true"]{background:#fffaf0;color:#2e1f0e;border-color:#d8c299}
+.abtabs button:hover{color:#2e1f0e}
+.ltbtn.ghost{background:transparent;color:#7a4a1f!important;border:1px solid #c79a5a;box-shadow:none}
+.tour{display:grid;gap:12px;margin:6px 0 10px}
+.tour section{display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:start;background:rgba(255,251,240,.8);border:1px solid #dcc597;border-radius:12px;padding:12px}
+.tour img{width:120px;height:90px;object-fit:cover;border-radius:8px;box-shadow:0 2px 6px rgba(40,22,6,.25)}
+.tour h3{font-family:var(--town);font-size:23px;margin:0 0 2px;color:#2e1f0e}
+.tour p{margin:0 0 6px;font-size:15.5px;line-height:1.5;color:#3a2814}
+.tour .try{font-size:14.5px;margin:0}
+.tour .try b{color:#7a4a1f}
+.tour .try a{color:#7a4a1f;font-weight:700}
+.goodtoknow{margin:6px 0 4px;padding-left:20px;font-size:15.5px;line-height:1.55}
+.goodtoknow li{margin-bottom:4px}
+@media(max-width:600px){.tour section{grid-template-columns:1fr}.tour img{width:100%;height:120px}.abtabs{margin-right:34px}.abtabs button{font-size:17px;padding:6px 10px 8px}.ltmenu{left:-10px;right:auto;transform:none}.ltmenu::before{left:36px;margin-left:0}}
+
+.ltnav{overflow:visible}
 </style>
 </head>
 <body>
 <header class="ltbar" id="ltbar">
   <a class="ltbrand" href="#home" title="Lampertown: back to the village square"><img src="town/shared/emblem_small.webp" alt=""><span>Lampertown</span></a>
-  <nav class="ltnav" aria-label="Site"><a href="#home" data-door="home">Home</a><button type="button" data-dlg="about">About Lampertown</button><button type="button" class="ltgive" data-dlg="give"><span aria-hidden="true">&#9829;</span> Support<i class="lglong"> Lampertown</i></button></nav>
+  <nav class="ltnav" aria-label="Site"><a href="#home" data-door="home">Home</a><span class="ltabout"><button type="button" class="ltaboutbtn" aria-haspopup="true" aria-expanded="false">About <i aria-hidden="true">&#9662;</i></button><span class="ltmenu" role="menu"><button type="button" role="menuitem" data-dlg="about" data-tab="us"><b>About Us</b><small>The Roberto family</small></button><button type="button" role="menuitem" data-dlg="about" data-tab="town"><b>About Lampertown</b><small>How to explore the village</small></button></span></span><button type="button" class="ltgive" data-dlg="give"><span aria-hidden="true">&#9829;</span> Support<i class="lglong"> Lampertown</i></button></nav>
   <div class="journal" title="Places you have opened are stamped in your journal on this device">
     <span class="seal" id="jCount">0</span>
     <span>Your lantern journal<small id="jText">0 of 0 places discovered</small></span>
@@ -2657,7 +2687,7 @@ let hashLock = false;
 function setHash(h) { try { hashLock = true; history.replaceState(null, '', '#' + h); } catch (e) {} setTimeout(() => hashLock = false, 0); }
 function route(instant) {
   const h = (location.hash || '').slice(1);
-  if (h === '' || h === 'home' || h === 'about' || h === 'support' || h === 'give') { setChapter(chIdx, {instant: true}); showDoor('land', true); setTimeout(() => { try { hashLock = true; history.replaceState(null, '', h ? '#home' : location.pathname + location.search); } catch (e) {} setTimeout(() => hashLock = false, 0); }, 0); FRONT.show(); return; }
+  if (h === '' || h === 'home' || h === 'about' || h === 'about-us' || h === 'about-lampertown' || h === 'support' || h === 'give') { setChapter(chIdx, {instant: true}); showDoor('land', true); setTimeout(() => { try { hashLock = true; history.replaceState(null, '', h ? '#home' : location.pathname + location.search); } catch (e) {} setTimeout(() => hashLock = false, 0); }, 0); FRONT.show(); return; }
   FRONT.hide();
   showDoor('land', true);
   if (h === 'stories') { setChapter(chIdx, {instant: true}); showDoor('stories'); return; }
@@ -2717,10 +2747,12 @@ requestAnimationFrame(() => { openDrawer(drawerOpen); tlD.build(); route(true); 
 </script>
 
 <!-- ===== About and Support (opened from the top bar) ===== -->
-<dialog class="ltdlg letter" id="dlg-about" aria-labelledby="dlgAboutT">
+<dialog class="ltdlg letter" id="dlg-about" aria-label="About">
   <button class="dlgx" type="button" aria-label="Close">&times;</button>
+  <div class="abtabs" role="tablist"><button type="button" role="tab" data-tab="us" aria-selected="true">About Us</button><button type="button" role="tab" data-tab="town" aria-selected="false">About Lampertown</button></div>
+  <div class="abpane" data-pane="us">
   <figure class="keepsake"><span class="tack" aria-hidden="true"></span><img src="town/shared/family.webp" alt="Phillip and Dawn Roberto sitting together on a stone bench outdoors"><figcaption>Phillip &amp; Dawn</figcaption></figure>
-  <p class="lteyebrow">About Lampertown</p>
+  <p class="lteyebrow">About Us</p>
   <h2 id="dlgAboutT">A note from our family</h2>
   <p class="dlgv">&ldquo;Thy word is a lamp unto my feet, and a light unto my path.&rdquo; <cite>Psalm 119:105</cite></p>
   <div class="letterbody">
@@ -2728,15 +2760,35 @@ requestAnimationFrame(() => { openDrawer(drawerOpen); tlD.build(); route(true); 
     <p>Then I shared it with my kids, and they loved it. That&rsquo;s when I realized it was meant for more than my own study. Lampertown lives somewhere between VeggieTales and a theology class: simple enough for a child to wander through, and deep enough that a grown-up keeps finding something new. Our family&rsquo;s prayer is that every lamp in this little village helps you see God&rsquo;s Word a little more clearly, and that it lights your path the way it has lit ours.</p>
     <p class="sig">With love,<span>Phillip &amp; Dawn Roberto</span></p>
   </div>
-  <h3 class="waysh">Find your way in</h3>
-  <ul class="dlgways">
-    <li><a href="#people" data-close><b>Meet the people</b><span>The Courtyard of Lives: family trees, whole lives and the women of faith.</span></a></li>
-    <li><a href="#stories" data-close><b>Step inside a story</b><span>The Story Gallery: interactive scenes you can walk into.</span></a></li>
-    <li><a href="#garden" data-close><b>Discover a truth</b><span>The Vine Study Garden and the Library of all 66 books.</span></a></li>
-    <li><a href="#time" data-close><b>Walk through time</b><span>The Biblical Map Room: the places and journeys of Scripture.</span></a></li>
+  
+  <p class="dlgbtns"><button type="button" class="ltbtn" data-dlg="give">&#9829; Support Lampertown &rsaquo;</button><button type="button" class="ltbtn ghost" data-tab-go="town">How to explore Lampertown &rsaquo;</button></p>
+  </div>
+  <div class="abpane" data-pane="town" hidden>
+  <p class="lteyebrow">About Lampertown</p>
+  <h2 id="abTownT">How to explore the village</h2>
+  <p class="dlgv">&ldquo;Thy word is a lamp unto my feet, and a light unto my path.&rdquo; <cite>Psalm 119:105</cite></p>
+  <div class="letterbody">
+    <p>Lampertown is a little village where every lamp lights up a different part of the Bible. There is no right place to start. Pick a building that catches your eye, follow the glowing path, and see where it leads. Everything connects: a story leads to a place on the map, the map leads to the people who lived there, and the people lead to the truths they lived out.</p>
+  </div>
+  <div class="tour">
+    <section><img src="town/home/card_people.webp" alt=""><div><h3>Meet the people</h3><p>In the Courtyard of Lives you can open one great family tree from Adam to Jesus, follow a person&rsquo;s whole life step by step, and meet the women of faith.</p>
+      <p class="try"><b>Try:</b> <a href="#line" data-close>Light Jesus&rsquo; line from Adam</a> &middot; <a href="#life-abraham" data-close>Follow Abraham from Ur to Canaan</a> &middot; <a href="#tree-ruth" data-close>See where Ruth fits in David&rsquo;s family</a></p></div></section>
+    <section><img src="town/home/card_story.webp" alt=""><div><h3>Step inside a story</h3><p>In the Story Gallery each archway opens a scene you can walk into: tap, drag and watch the story unfold, then see where it happened.</p>
+      <p class="try"><b>Try:</b> <a href="exodus/index.html#s-red-sea" target="_blank" rel="noopener">Part the Red Sea yourself</a> &middot; <a href="parable-village/index.html" target="_blank" rel="noopener">Find the parables hidden in a Galilee village</a> &middot; <a href="passion-week/index.html" target="_blank" rel="noopener">Walk Passion Week hour by hour</a></p></div></section>
+    <section><img src="town/home/card_truth.webp" alt=""><div><h3>Discover a truth</h3><p>In the Vine Study Garden, tap a fruit of the Spirit to see every story where it is lived out. Next door, the Library holds all 66 books of the Bible: take one off the shelf to see its main stories.</p>
+      <p class="try"><b>Try:</b> <a href="#garden" data-close>Pick a fruit on the vine</a> &middot; <a href="library/index.html" target="_blank" rel="noopener">Open the Library shelf</a></p></div></section>
+    <section><img src="town/home/card_time.webp" alt=""><div><h3>Walk through time</h3><p>In the Biblical Map Room, slide through 23 chapters from Creation to the early church. Places light up as you go, and you can see who was alive at the same time.</p>
+      <p class="try"><b>Try:</b> <a href="#ch-exodus" data-close>See who was alive during the Exodus</a> &middot; <a href="#person-paul" data-close>Trace Paul&rsquo;s journeys on the map</a></p></div></section>
+  </div>
+  <h3 class="waysh">Good to know</h3>
+  <ul class="goodtoknow">
+    <li><b>Your lantern journal</b> keeps track of the places you have opened, right on your own device.</li>
+    <li>Lampertown works on computers, tablets and phones, and looks great on a TV for a family or a class.</li>
+    <li>Everything is free, and new stories are added as they are finished. Scripture is quoted from the King James Version.</li>
   </ul>
-  <p class="dlgsmall">Lampertown is free to use, and new stories are added as they are finished. Scripture is quoted from the King James Version.</p>
-  <p class="dlgbtns"><button type="button" class="ltbtn" data-dlg="give">&#9829; Support Lampertown &rsaquo;</button></p>
+  <p class="dlgbtns"><button type="button" class="ltbtn" data-tab-go="us">Meet the family behind it &rsaquo;</button></p>
+
+  </div>
 </dialog>
 <dialog class="ltdlg" id="dlg-give" aria-labelledby="dlgGiveT">
   <button class="dlgx" type="button" aria-label="Close">&times;</button>
@@ -2754,15 +2806,24 @@ requestAnimationFrame(() => { openDrawer(drawerOpen); tlD.build(); route(true); 
   gb.innerHTML = VENMO
     ? '<a class="ltbtn venmo" href="https://venmo.com/u/' + encodeURIComponent(VENMO) + '" target="_blank" rel="noopener">Give with Venmo &rsaquo;</a><span class="dlgsmall">@' + VENMO + '</span>'
     : '<span class="dlgsoon">Giving through Venmo is being set up. Please check back soon.</span>';
-  function open(id) { document.querySelectorAll('dialog.ltdlg[open]').forEach(function (d) { d.close(); }); var d = document.getElementById('dlg-' + id); if (d && d.showModal) d.showModal(); }
-  document.querySelectorAll('[data-dlg]').forEach(function (b) { b.addEventListener('click', function () { open(b.dataset.dlg); }); });
+  function tab(name) { var d = document.getElementById('dlg-about');
+    d.querySelectorAll('.abtabs [data-tab]').forEach(function (b) { b.setAttribute('aria-selected', b.dataset.tab === name); });
+    d.querySelectorAll('.abpane').forEach(function (p) { p.hidden = p.dataset.pane !== name; }); d.scrollTop = 0; }
+  function open(id, t) { closeMenu(); document.querySelectorAll('dialog.ltdlg[open]').forEach(function (d) { d.close(); }); var d = document.getElementById('dlg-' + id); if (id === 'about') tab(t || 'us'); if (d && d.showModal) d.showModal(); }
+  var ab = document.querySelector('.ltabout'), abb = ab && ab.querySelector('.ltaboutbtn');
+  function closeMenu() { if (ab) { ab.classList.remove('open'); abb.setAttribute('aria-expanded', 'false'); } }
+  if (abb) { abb.addEventListener('click', function (e) { e.stopPropagation(); var o = !ab.classList.contains('open'); ab.classList.toggle('open', o); abb.setAttribute('aria-expanded', o); });
+    document.addEventListener('click', function (e) { if (!ab.contains(e.target)) closeMenu(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); }); }
+  document.querySelectorAll('.abtabs [data-tab], [data-tab-go]').forEach(function (b) { b.addEventListener('click', function () { tab(b.dataset.tab || b.dataset.tabGo); }); });
+  document.querySelectorAll('[data-dlg]').forEach(function (b) { b.addEventListener('click', function () { open(b.dataset.dlg, b.dataset.tab); }); });
   document.querySelectorAll('dialog.ltdlg').forEach(function (d) {
     d.querySelector('.dlgx').onclick = function () { d.close(); };
     d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
     d.querySelectorAll('[data-close]').forEach(function (a) { a.addEventListener('click', function () { d.close(); }); });
   });
   // deep links: lampertown.com/#about and #support open the panels
-  function fromHash() { var h = location.hash; if (h === '#about') open('about'); else if (h === '#support' || h === '#give') open('give'); }
+  function fromHash() { var h = location.hash; if (h === '#about' || h === '#about-us') open('about', 'us'); else if (h === '#about-lampertown') open('about', 'town'); else if (h === '#support' || h === '#give') open('give'); }
   fromHash(); window.addEventListener('hashchange', fromHash);
 })();
 </script>
