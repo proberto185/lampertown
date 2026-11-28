@@ -1043,6 +1043,9 @@ dialog.ltdlg.fruitdlg{max-width:min(760px,94vw)}
 .arwb{width:7.4cqw}.arwb img{width:5.4cqw;height:5.4cqw}.arwb b{font-size:clamp(12px,1.05cqw,19px)}
 .arbar.w.ask .arwb img{animation:arIcon 2.2s ease-in-out infinite;border-radius:50%}
 .arwb.no{animation:arNo .45s}
+.arwhint{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);margin:0 0 .6cqw;white-space:nowrap;font-family:var(--town);font-weight:700;font-size:clamp(15px,1.25cqw,22px);color:#5a2c08;background:#fff4d6;border:1px solid #e0b860;border-radius:999px;padding:.2em 1em;box-shadow:0 4px 14px rgba(40,20,5,.35)}
+.arwhint.pop{animation:arPop .35s ease-out}
+@keyframes arPop{0%{transform:translateX(-50%) scale(.85);opacity:0}100%{transform:translateX(-50%) scale(1);opacity:1}}
 @keyframes arNo{20%{transform:translateX(-6%)}40%{transform:translateX(6%)}60%{transform:translateX(-4%)}80%{transform:translateX(3%)}}
 .arcard{position:absolute;z-index:8;right:1.4cqw;top:1.4cqw;width:33cqw;max-height:41%;overflow:auto;box-sizing:border-box;padding:14px 18px;border-radius:12px;background:linear-gradient(rgba(253,247,233,.97),rgba(243,229,198,.97));border:1px solid #c7a467;box-shadow:0 10px 30px rgba(40,20,5,.35);color:#2e1f0e;font-size:clamp(14px,1cqw,17px);line-height:1.4}
 .arcard.w{width:50cqw;max-height:31%}
@@ -1081,6 +1084,7 @@ dialog.ltdlg.fruitdlg{max-width:min(760px,94vw)}
 @media(prefers-reduced-motion:reduce){.arhit.next,.arib.next img,#arAst.done .arglow,.ardart.hover,#arAst.ready .arstair span{animation:none}}
 @media(max-width:760px){
   .arcard,.arcard.w,.arbar,.arbar.w{position:static;width:auto;max-height:none;transform:none}
+  .arbar.w{position:relative}.arwhint{white-space:normal;width:max-content;max-width:92vw;text-align:center;font-size:14px}
   .arcard{border-radius:0;border-left:0;border-right:0;box-shadow:none}
   .arbar,.arbar.w{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;padding:8px 6px;background:#3a2716}
   .arib,.arwb{width:46px}.arib img,.arwb img{width:40px;height:40px}.arib b,.arwb b{font-size:11px}
@@ -3201,7 +3205,7 @@ const ARMOR = (() => {
         <div class="room-title artitle w"><div class="crumb chip-crumb"><a href="#home">Home</a><i>&rsaquo;</i><a href="#garden">Discover a truth</a><i>&rsaquo;</i><a href="#armor">The Armor</a><i>&rsaquo;</i>The Wall</div>
           <h2 class="ttl">The Wall</h2><div class="arsub">“…that ye may be able to withstand in the evil day, and having done all, to stand.” <span>Ephesians 6:13</span></div></div>
       </div>
-      <div class="arbar w" id="arWBar">${ORDER.map(id => iconBtn(id, 'arwb')).join('')}${iconBtn('prayer', 'arwb')}</div>
+      <div class="arbar w" id="arWBar"><p class="arwhint" id="arWHint" hidden></p>${ORDER.map(id => iconBtn(id, 'arwb')).join('')}${iconBtn('prayer', 'arwb')}</div>
       <div class="arcard w" id="arWCard" aria-live="polite"></div>
      </div>`;
     $('#ar').querySelectorAll('.arhit').forEach(b => b.onclick = () => wear(b.dataset.p));
@@ -3304,13 +3308,13 @@ const ARMOR = (() => {
       <p class="arbtns"><button type="button" class="ltbtn sm" id="arGo">Stand firm ›</button>${ready ? '' : '<a class="arlink" href="#armor">Put the armor on first</a>'}</p>`);
     $('#arGo').onclick = () => nextDart();
   }
-  function hideDart() { const wb = $('#arWBar'); if (wb) wb.classList.remove('ask'); if (dartAnim) dartAnim.cancel(); dartAnim = null; const d = $('#arDart'); if (d) { d.hidden = true; d.classList.remove('out'); } }
+  function hideDart() { const wb = $('#arWBar'); if (wb) wb.classList.remove('ask'); const wh = $('#arWHint'); if (wh) wh.hidden = true; if (dartAnim) dartAnim.cancel(); dartAnim = null; const d = $('#arDart'); if (d) { d.hidden = true; d.classList.remove('out'); } }
   function dartAt(x, y) { return {left: P(x, W), top: P(y - 55, H)}; }
   function nextDart() {
     di++; if (di >= DARTS.length) return finish();
     const t = DARTS[di], d = $('#arDart');
     $('#arWBar').querySelectorAll('.arwb').forEach(b => b.classList.remove('no'));
-    $('#arWBar').classList.add('ask');
+    $('#arWBar').classList.add('ask'); $('#arWHint').hidden = true;
     d.querySelector('img').src = `${A}dart.webp`; d.classList.remove('out'); $('#arLie').textContent = `“${t.lie}”`; d.hidden = false;
     wcard(`<div class="ark">Dart ${di + 1} of ${DARTS.length}</div><h3>“${esc(t.lie)}”</h3><p>Which piece of armor stops this lie? Tap it below.</p><p class="arhint" hidden></p>`);
     const wr = $('#arW').getBoundingClientRect(); if (wr.bottom > innerHeight || wr.top < 0) $('#arW').scrollIntoView({block: 'end', behavior: reduceMotion() ? 'auto' : 'smooth'});
@@ -3326,13 +3330,14 @@ const ARMOR = (() => {
     if (id !== t.p) {
       btn.classList.remove('no'); void btn.offsetWidth; btn.classList.add('no');
       const h = $('#arWCard .arhint'); if (h) { h.hidden = false; h.textContent = `Not quite. ${t.hint}`; }
+      const wh = $('#arWHint'); wh.hidden = false; wh.textContent = `Not quite. ${t.hint}`; wh.classList.remove('pop'); void wh.offsetWidth; wh.classList.add('pop');
       return;
     }
     const d = $('#arDart'), rm = reduceMotion(); d.classList.remove('hover');
     const cs = getComputedStyle(d), cur = {left: cs.left, top: cs.top}, hit = dartAt(1215, 990);
     if (dartAnim) dartAnim.cancel();
     const land = () => {
-      $('#arWBar').classList.remove('ask'); Object.assign(d.style, hit); d.classList.add('out'); d.querySelector('img').src = `${A}dart_out.webp`;
+      $('#arWBar').classList.remove('ask'); $('#arWHint').hidden = true; Object.assign(d.style, hit); d.classList.add('out'); d.querySelector('img').src = `${A}dart_out.webp`;
       const f = $('#arFlash'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go');
       gathered.push(t); const me = di; later(() => { if (!rm && di === me) d.hidden = true; }, rm ? 0 : 900);
       const p = PC[t.p];
