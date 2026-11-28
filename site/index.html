@@ -1035,12 +1035,31 @@ details.mirs.lbs summary::before{transform:none;border-radius:50%;background:#8a
 .fplife:hover{border-color:#a9661a}
 .fplife span{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#f6d89a,#b9773f);font-family:var(--town);font-size:15px;color:#2a1a0a}
 .fplife small{font-size:11px;color:#8a6a40;font-weight:800}
+
+/* Share an idea */
+.ltnav .ltidea span{font-size:.9em;margin-right:2px}
+.ideaform{display:grid;gap:10px;margin-top:6px}
+.ideakinds{display:flex;flex-wrap:wrap;gap:6px}
+.ideakinds label{cursor:pointer}
+.ideakinds input{position:absolute;opacity:0;pointer-events:none}
+.ideakinds span{display:inline-block;padding:6px 12px;border-radius:999px;border:1px solid #d8c299;background:#fffaf0;font-size:14px;font-weight:700;color:#5a3a16}
+.ideakinds input:checked + span{background:#7a4a1f;border-color:#7a4a1f;color:#fbefd5}
+.ideakinds input:focus-visible + span{outline:2px solid #a9661a;outline-offset:2px}
+.ifld{display:grid;gap:4px}
+.ifld > span{font-family:var(--town);font-weight:700;font-size:18px;color:#3a2814}
+.ifld small{font-family:Nunito,system-ui,sans-serif;font-weight:600;font-size:13px;color:#6b4e2c}
+.ifld input,.ifld textarea{font:16px Nunito,system-ui,sans-serif;color:#2e1f0e;background:#fffdf7;border:1px solid #cdb184;border-radius:10px;padding:9px 12px;resize:vertical}
+.ifld input:focus,.ifld textarea:focus{outline:2px solid #c98a1e;outline-offset:1px;border-color:#a9661a}
+.hp{position:absolute;left:-9999px;width:1px;height:1px}
+.ideastat{font-size:14px;font-weight:700;color:#5a3a16}.ideastat.err{color:#a3261e}
+.ideathanks h3{font-family:var(--town);font-size:28px;margin:8px 0 4px}
+@media(max-width:720px){.ltnav .ltidea{font-size:0!important;padding:6px 10px}.ltnav .ltidea span{font-size:18px}}
 </style>
 </head>
 <body>
 <header class="ltbar" id="ltbar">
   <a class="ltbrand" href="#home" title="Lampertown: back to the village square"><img src="town/shared/emblem_small.webp" alt=""><span>Lampertown</span></a>
-  <nav class="ltnav" aria-label="Site"><a href="#home" data-door="home">Home</a><span class="ltabout"><button type="button" class="ltaboutbtn" aria-haspopup="true" aria-expanded="false">About <i aria-hidden="true">&#9662;</i></button><span class="ltmenu" role="menu"><button type="button" role="menuitem" data-dlg="about" data-tab="us"><b>About Us</b><small>The Roberto family</small></button><button type="button" role="menuitem" data-dlg="about" data-tab="town"><b>About Lampertown</b><small>How to explore the village</small></button></span></span><button type="button" class="ltgive" data-dlg="give"><span aria-hidden="true">&#9829;</span> Support<i class="lglong"> Lampertown</i></button></nav>
+  <nav class="ltnav" aria-label="Site"><a href="#home" data-door="home">Home</a><span class="ltabout"><button type="button" class="ltaboutbtn" aria-haspopup="true" aria-expanded="false">About <i aria-hidden="true">&#9662;</i></button><span class="ltmenu" role="menu"><button type="button" role="menuitem" data-dlg="about" data-tab="us"><b>About Us</b><small>The Roberto family</small></button><button type="button" role="menuitem" data-dlg="about" data-tab="town"><b>About Lampertown</b><small>How to explore the village</small></button></span></span><button type="button" data-dlg="idea" class="ltidea"><span aria-hidden="true">&#9993;</span> Share an idea</button><button type="button" class="ltgive" data-dlg="give"><span aria-hidden="true">&#9829;</span> Support<i class="lglong"> Lampertown</i></button></nav>
   <div class="journal" title="Places you have opened are stamped in your journal on this device">
     <span class="seal" id="jCount">0</span>
     <span>Your lantern journal<small id="jText">0 of 0 places discovered</small></span>
@@ -2748,7 +2767,7 @@ let hashLock = false;
 function setHash(h) { try { hashLock = true; history.replaceState(null, '', '#' + h); } catch (e) {} setTimeout(() => hashLock = false, 0); }
 function route(instant) {
   const h = (location.hash || '').slice(1);
-  if (h === '' || h === 'home' || h === 'about' || h === 'about-us' || h === 'about-lampertown' || h === 'support' || h === 'give') { setChapter(chIdx, {instant: true}); showDoor('land', true); setTimeout(() => { try { hashLock = true; history.replaceState(null, '', h ? '#home' : location.pathname + location.search); } catch (e) {} setTimeout(() => hashLock = false, 0); }, 0); FRONT.show(); return; }
+  if (h === '' || h === 'home' || h === 'about' || h === 'about-us' || h === 'about-lampertown' || h === 'support' || h === 'give' || h === 'contact' || h === 'ideas') { setChapter(chIdx, {instant: true}); showDoor('land', true); setTimeout(() => { try { hashLock = true; history.replaceState(null, '', h ? '#home' : location.pathname + location.search); } catch (e) {} setTimeout(() => hashLock = false, 0); }, 0); FRONT.show(); return; }
   FRONT.hide();
   showDoor('land', true);
   if (h === 'stories') { setChapter(chIdx, {instant: true}); showDoor('stories'); return; }
@@ -2822,7 +2841,7 @@ requestAnimationFrame(() => { openDrawer(drawerOpen); tlD.build(); route(true); 
     <p class="sig">With love,<span>Phillip &amp; Dawn Roberto</span></p>
   </div>
   
-  <p class="dlgbtns"><button type="button" class="ltbtn" data-dlg="give">&#9829; Support Lampertown &rsaquo;</button><button type="button" class="ltbtn ghost" data-tab-go="town">How to explore Lampertown &rsaquo;</button></p>
+  <p class="dlgbtns"><button type="button" class="ltbtn" data-dlg="give">&#9829; Support Lampertown &rsaquo;</button><button type="button" class="ltbtn ghost" data-tab-go="town">How to explore Lampertown &rsaquo;</button><button type="button" class="ltbtn ghost" data-dlg="idea">&#9993; Share an idea</button></p>
   </div>
   <div class="abpane" data-pane="town" hidden>
   <p class="lteyebrow">About Lampertown</p>
@@ -2850,6 +2869,27 @@ requestAnimationFrame(() => { openDrawer(drawerOpen); tlD.build(); route(true); 
   <p class="dlgbtns"><button type="button" class="ltbtn" data-tab-go="us">Meet the family behind it &rsaquo;</button></p>
 
   </div>
+</dialog>
+<dialog class="ltdlg" id="dlg-idea" aria-labelledby="dlgIdeaT">
+  <button class="dlgx" type="button" aria-label="Close">&times;</button>
+  <img class="dlgemb" src="town/shared/emblem_small.webp" alt="">
+  <h2 id="dlgIdeaT">Help us light more lamps</h2>
+  <p>Lampertown is still growing, and we would truly love to hear from you. Is there a story you wish were here, a person you&rsquo;d like to follow, something that confused you, or something that didn&rsquo;t work? Every idea is read, and many of them become the next thing we build.</p>
+  <form class="ideaform" id="ideaForm" novalidate>
+    <div class="ideakinds" role="radiogroup" aria-label="What is it about?">
+      <label><input type="radio" name="kind" value="An idea to add" checked><span>&#128161; An idea to add</span></label>
+      <label><input type="radio" name="kind" value="A way to make it better"><span>&#10024; Make it better</span></label>
+      <label><input type="radio" name="kind" value="Something isn't working"><span>&#128295; Something isn&rsquo;t working</span></label>
+      <label><input type="radio" name="kind" value="Just saying hello"><span>&#128075; Just saying hello</span></label>
+    </div>
+    <label class="ifld"><span>Your name</span><input name="name" autocomplete="name" required maxlength="80"></label>
+    <label class="ifld"><span>Your email <small>(so we can write back)</small></span><input name="email" type="email" autocomplete="email" required maxlength="120"></label>
+    <label class="ifld"><span>Your idea or message</span><textarea name="message" rows="4" required maxlength="3000" placeholder="I wish Lampertown had&hellip;"></textarea></label>
+    <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p class="dlgbtns"><button type="submit" class="ltbtn">Send it &rsaquo;</button><span class="ideastat" id="ideaStat" role="status"></span></p>
+    <p class="dlgsmall">We only use your email to reply to you. It is never shared or added to a mailing list.</p>
+  </form>
+  <div class="ideathanks" id="ideaThanks" hidden><h3>Thank you!</h3><p>Your message is on its way. If it needs a reply, someone from our family will write back to you.</p><p class="dlgbtns"><button type="button" class="ltbtn ghost" id="ideaAgain">Send another idea</button></p></div>
 </dialog>
 <dialog class="ltdlg" id="dlg-give" aria-labelledby="dlgGiveT">
   <button class="dlgx" type="button" aria-label="Close">&times;</button>
@@ -2890,8 +2930,32 @@ requestAnimationFrame(() => { openDrawer(drawerOpen); tlD.build(); route(true); 
     d.querySelectorAll('[data-close]').forEach(function (a) { a.addEventListener('click', function () { d.close(); }); });
   });
   // deep links: lampertown.com/#about and #support open the panels
-  function fromHash() { var h = location.hash; if (h === '#about' || h === '#about-us') open('about', 'us'); else if (h === '#about-lampertown') open('about', 'town'); else if (h === '#support' || h === '#give') open('give'); }
+  function fromHash() { var h = location.hash; if (h === '#about' || h === '#about-us') open('about', 'us'); else if (h === '#about-lampertown') open('about', 'town'); else if (h === '#support' || h === '#give') open('give'); else if (h === '#contact' || h === '#ideas') open('idea'); }
   fromHash(); window.addEventListener('hashchange', fromHash);
+})();
+</script>
+
+<script>
+(function () {
+  // Messages are delivered by Web3Forms (web3forms.com) to Lampertown's inbox. Paste the access key here.
+  var IDEA_KEY = '';
+  var f = document.getElementById('ideaForm'), st = document.getElementById('ideaStat'), th = document.getElementById('ideaThanks');
+  if (!f) return;
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var d = new FormData(f);
+    if (d.get('botcheck')) return;
+    var name = (d.get('name') || '').trim(), email = (d.get('email') || '').trim(), msg = (d.get('message') || '').trim();
+    if (!name || !msg || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { st.textContent = 'Please add your name, a valid email and a message.'; st.className = 'ideastat err'; return; }
+    if (!IDEA_KEY) { st.textContent = 'Our message box is almost ready. Please try again in a day or two.'; st.className = 'ideastat err'; return; }
+    st.textContent = 'Sending\u2026'; st.className = 'ideastat';
+    fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({ access_key: IDEA_KEY, subject: 'Lampertown: ' + d.get('kind') + ' from ' + name, from_name: 'Lampertown.com', name: name, email: email, topic: d.get('kind'), message: msg, page: location.href }) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { if (!j.success) throw 0; f.hidden = true; th.hidden = false; f.reset(); st.textContent = ''; })
+      .catch(function () { st.textContent = 'Sorry, that didn\u2019t send. Please try again in a moment.'; st.className = 'ideastat err'; });
+  });
+  document.getElementById('ideaAgain').onclick = function () { th.hidden = true; f.hidden = false; };
 })();
 </script>
 </body>
