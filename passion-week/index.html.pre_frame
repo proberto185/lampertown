@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Passion Week Journey</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Lamplight on a Jerusalem night: indigo chrome, limestone text, gold accent. One visual world, single theme. */
+  --night:#161824; --panel:#1f2232; --panel2:#282c40; --line:#383d55; --text:#ede6d3; --muted:#a8a4b6; --gold:#e6b65c; --olive:#9aab6a;
+  --display:'Marcellus','Palatino Linotype',Georgia,serif;
+  --body:'Alegreya Sans','Gill Sans','Trebuchet MS',sans-serif;
+  --verse:'Alegreya',Georgia,serif;
+  --gM:#e3824f; --gMk:#4fb6a8; --gL:#b68ce2; --gJ:#6ea2f0;
+  --tMiracle:#e6b65c; --tTeaching:#6ea2f0; --tEncounter:#e07f8f; --tProphecy:#b68ce2; --tParable:#8fbf6a;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:var(--night);color:var(--text);font:16px/1.45 var(--body);overflow:hidden}
+button{font:inherit;color:inherit}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+#app{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr)}
+#timeline,header,main{min-width:0}
+
+/* header */
+header{display:flex;align-items:center;gap:14px 20px;padding:10px 16px;background:linear-gradient(#1c1f2f,#161824);border-bottom:1px solid var(--line);flex-wrap:wrap;position:relative;z-index:5}
+.brand small{display:block;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.brand h1{font:400 1.4rem/1.1 var(--display);margin:0;text-wrap:balance}
+.clock{flex:1;text-align:center;min-width:220px}
+.clock .day{font:1.2rem/1.2 var(--display)}
+.clock .hour{font-size:.88rem;color:var(--muted)}
+.tools{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.tbtn{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.86rem;cursor:pointer;display:inline-flex;gap:6px;align-items:center;transition:background .2s,border-color .2s}
+.tbtn:hover{border-color:var(--gold)}
+.tbtn[aria-pressed="true"]{background:var(--gold);color:#1b1407;border-color:var(--gold)}
+.tbtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* popovers */
+.pop{position:absolute;top:100%;right:16px;margin-top:6px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;width:min(360px,calc(100vw - 32px));box-shadow:0 18px 40px rgba(0,0,0,.45);display:none;z-index:20}
+.pop.open{display:block}
+.pop h3{font:1rem var(--display);margin:0 0 8px;color:var(--gold)}
+.pop p{margin:6px 0;font-size:.88rem;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chip{border:1px solid var(--line);background:var(--panel2);border-radius:999px;padding:3px 10px;font-size:.82rem;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chip .dot{width:9px;height:9px;border-radius:50%}
+.chip[aria-pressed="false"]{opacity:.45}
+select{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:inherit;width:100%}
+.layer-row{display:flex;align-items:center;gap:8px;font-size:.88rem;padding:3px 0}
+.layer-row input{accent-color:var(--gold)}
+.layer-row code{font-size:.75rem;color:var(--muted);margin-left:auto}
+
+/* main */
+main{display:grid;grid-template-columns:minmax(0,1fr) 410px;min-height:0}
+#viewport{position:relative;overflow:hidden;background:#0c0e17;touch-action:none;cursor:grab;user-select:none}
+#viewport.walk{cursor:crosshair}
+#sky{position:absolute;inset:0;width:100%;height:100%;display:block}
+#plane{position:absolute;inset:0;transform-origin:50% 72%;transition:transform 1.1s cubic-bezier(.3,.7,.2,1)}
+.tilt #plane{transform:perspective(1100px) rotateX(32deg) scale(1.75) translateY(4%)}
+#map{width:100%;height:100%;display:block}
+.shake #plane{animation:shake .45s linear 5}
+@keyframes shake{0%,100%{translate:0 0}25%{translate:-6px 3px}50%{translate:5px -4px}75%{translate:-3px -2px}}
+.legend{position:absolute;left:12px;bottom:12px;background:rgba(22,24,36,.82);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:.78rem;color:var(--muted);display:flex;flex-direction:column;gap:3px;pointer-events:none;backdrop-filter:blur(4px)}
+.legend span{display:flex;align-items:center;gap:7px}
+.legend svg{width:16px;height:16px}
+.walkhint{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:rgba(22,24,36,.88);border:1px solid var(--gold);border-radius:999px;padding:6px 14px;font-size:.86rem;display:none;pointer-events:none}
+.walk .walkhint{display:block}
+#disc{position:absolute;top:12px;left:12px;width:min(400px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;background:rgba(31,34,50,.96);border:1px solid var(--gold);border-radius:12px;padding:12px 14px;display:none;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+#disc.open{display:block;animation:rise .35s ease-out}
+#disc .dimg{display:block;width:calc(100% + 28px);margin:-12px -14px 10px;aspect-ratio:2/1;object-fit:cover;border-radius:11px 11px 0 0;background:#14121c}
+#disc h3{font:1.15rem var(--display);margin:0 0 4px;color:var(--gold)}
+#disc p{margin:4px 0;font-size:.9rem}
+#disc .x{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;background:rgba(20,18,28,.75);border:0;cursor:pointer;font-size:1.2rem;color:#f2ead6;z-index:1}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* map svg classes */
+.lbl{font-family:var(--display);fill:#2c2416;paint-order:stroke;stroke:rgba(240,232,205,.75);stroke-width:3px;stroke-linejoin:round;pointer-events:none;letter-spacing:.04em}
+.lbl.big{letter-spacing:.32em}
+.lbl.it{font-family:var(--verse);font-style:italic}
+.elev{display:none}
+.tilt .elev{display:inline}
+.flow{animation:flow 2.4s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-36}}
+.ripple{animation:ripple 3s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes ripple{from{transform:scale(.3);opacity:.8}to{transform:scale(1.4);opacity:0}}
+.mk{cursor:pointer}
+.mk .base{fill:#1f2232;stroke:var(--gold);stroke-width:2.2}
+.mk .ico{fill:none;stroke:var(--gold);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.mk.visited .base{fill:var(--gold)}
+.mk.visited .ico{stroke:#1f2232}
+.mk .ring{fill:none;stroke:var(--gold);stroke-width:1.6;stroke-dasharray:3 3;opacity:.85}
+.mk .pulse{fill:none;stroke:var(--gold);stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center}
+.mk.active .pulse{animation:pulse 1.8s ease-out infinite}
+@keyframes pulse{from{transform:scale(1);opacity:.9}to{transform:scale(2.4);opacity:0}}
+.mk.dim{opacity:.2}
+.mk.follow .base{stroke:#fff;stroke-width:3.4}
+.mk .cnt{font:700 9px var(--body);fill:#1b1407}
+.mk .cntbg{fill:var(--gold)}
+.mk text.mlabel{font-family:var(--display);font-size:12px;fill:#fff;paint-order:stroke;stroke:rgba(20,20,30,.85);stroke-width:3px;opacity:0;transition:opacity .2s}
+.mk:hover text.mlabel,.mk:focus-visible text.mlabel{opacity:1}
+.risen .mk .base{filter:url(#goldGlow)}
+.disc{cursor:pointer}
+.disc .sp{fill:#fff6d8;animation:twinkle 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.disc.found .sp{fill:var(--gold)}
+@keyframes twinkle{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+.foot{fill:rgba(52,30,14,.72)}
+.npc{filter:brightness(.68) contrast(1.25) saturate(1.15) drop-shadow(0 0 .5px rgba(30,18,8,.9))}
+.foot.gold,.risen .foot{fill:#ffd36a}
+.foot.hid{display:none}
+
+/* card */
+#card{background:var(--panel);border-left:1px solid var(--line);overflow:auto;min-height:0}
+.scene-wrap{position:relative;background:#000;border-bottom:1px solid var(--line)}
+#scene{display:block;width:100%;aspect-ratio:2/1;cursor:pointer;touch-action:none}
+#sceneHint{position:absolute;left:10px;bottom:8px;font-size:.78rem;background:rgba(10,10,18,.7);padding:3px 9px;border-radius:999px;color:#f1e9d4;pointer-events:none}
+.card-body{padding:14px 18px 20px;display:flex;flex-direction:column;gap:10px}
+.where{display:flex;align-items:center;gap:6px;font-size:.9rem;color:var(--gold);margin-top:-4px}
+.where svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2}
+.where small{color:var(--muted);font-size:.8rem}
+#placeTag{position:absolute;top:14px;left:50%;transform:translate(-50%,-8px);background:rgba(22,24,36,.86);border:1px solid var(--gold);border-radius:999px;padding:6px 16px;font:1rem var(--display);color:#f6e7c3;opacity:0;transition:opacity .5s,transform .5s;pointer-events:none;white-space:nowrap;backdrop-filter:blur(4px)}
+#placeTag.on{opacity:1;transform:translate(-50%,0)}
+.walk #placeTag{display:none}
+.when{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+#cTitle{font:400 1.6rem/1.15 var(--display);margin:0;text-wrap:balance}
+.badges{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.gb{display:inline-grid;place-items:center;min-width:26px;height:22px;padding:0 6px;border-radius:6px;font-size:.72rem;font-weight:700;color:#14121c}
+.gb.off{background:transparent!important;border:1px dashed var(--line);color:#5d6078}
+.tb{font-size:.74rem;border-radius:999px;padding:2px 9px;border:1px solid}
+.refs{margin:0;font-size:.85rem;color:var(--muted)}
+.story{margin:0;max-width:65ch}
+.verse{margin:0;padding:12px 14px;border-left:3px solid var(--gold);background:var(--panel2);border-radius:0 10px 10px 0}
+.verse p{margin:0 0 6px;font:italic 1.05rem/1.45 var(--verse)}
+.verse footer,.echo footer{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.8rem;color:var(--muted)}
+.read{background:none;border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:.78rem;cursor:pointer}
+.read:hover{border-color:var(--gold)}
+.echo{padding:10px 12px;border:1px dashed #6b5c86;border-radius:10px}
+.echo h4,.site h4,.people h4,.parables h4{margin:0 0 4px;font:.74rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--gProph, #b68ce2)}
+.echo p{margin:0 0 4px;font:italic .98rem/1.4 var(--verse)}
+.echo .note{font:normal .86rem var(--body);color:var(--muted)}
+.site{font-size:.88rem;color:var(--muted);display:flex;gap:8px}
+.site h4{color:var(--muted)}
+.people h4{color:var(--muted)}
+.pchips{display:flex;gap:6px;flex-wrap:wrap}
+.pchip{font-size:.8rem;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:2px 9px}
+.parables h4{color:var(--tParable)}
+.pbtn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:linear-gradient(90deg,rgba(143,191,106,.16),transparent);border:1px solid rgba(143,191,106,.45);border-radius:10px;padding:8px 10px;margin-top:6px;cursor:pointer}
+.pbtn:hover{border-color:var(--tParable)}
+.pbtn small{display:block;color:var(--muted);font-size:.78rem}
+.cnav{display:flex;gap:8px;margin-top:4px}
+.cnav button{flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px;cursor:pointer}
+.cnav button.primary{background:var(--gold);color:#1b1407;border-color:var(--gold);font-weight:700}
+
+/* timeline */
+#timeline{background:linear-gradient(#191b29,#13151f);border-top:1px solid var(--line);padding:8px 16px 10px;display:flex;flex-direction:column;gap:8px}
+.row1{display:flex;align-items:center;gap:10px}
+.ctrl{background:var(--panel);border:1px solid var(--line);border-radius:10px;height:38px;min-width:38px;padding:0 12px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.ctrl.play{background:var(--gold);color:#1b1407;border-color:var(--gold);font-weight:700;min-width:92px}
+.ctrl svg{width:16px;height:16px;fill:currentColor}
+.track{position:relative;flex:1;height:52px}
+.days{position:absolute;left:9px;right:9px;top:0;height:16px}
+.days span{position:absolute;transform:translateX(-50%);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.days span.cur{color:var(--gold)}
+.days i{position:absolute;top:2px;bottom:-30px;border-left:1px solid #2c3046}
+.ticks{position:absolute;left:9px;right:9px;top:22px;height:20px}
+.tick{position:absolute;transform:translateX(-50%);width:10px;height:20px;padding:0;background:none;border:0;cursor:pointer}
+.tick::after{content:"";position:absolute;left:3px;top:6px;width:4px;height:8px;border-radius:2px;background:#555a78}
+.tick.visited::after{background:var(--gold)}
+.tick.cur::after{background:#fff;height:12px;top:4px}
+.tick.dim{opacity:.25}
+#slider{position:absolute;left:0;right:0;top:20px;width:100%;margin:0;height:24px;background:transparent;-webkit-appearance:none;appearance:none;pointer-events:none}
+#slider::-webkit-slider-runnable-track{height:2px;background:#3a3f58}
+#slider::-moz-range-track{height:2px;background:#3a3f58}
+#slider::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:radial-gradient(#fff7da,var(--gold));border:2px solid #fff;margin-top:-8px;pointer-events:auto;cursor:grab;box-shadow:0 0 12px rgba(230,182,92,.8)}
+#slider::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--gold);border:2px solid #fff;pointer-events:auto;cursor:grab}
+.scroll{display:flex;flex-direction:column;gap:4px}
+.scroll-head{display:flex;justify-content:space-between;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.scroll-head b{color:var(--gold);font-weight:500}
+.stamps{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 6px;background:linear-gradient(90deg,#2b2519,#3a3122 15%,#3a3122 85%,#2b2519);border-radius:8px;scrollbar-width:thin}
+.stamp{flex:0 0 auto;width:52px;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;cursor:pointer;padding:2px}
+.stamp .s{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1.5px dashed rgba(230,182,92,.35);background:rgba(0,0,0,.2);overflow:hidden}
+.stamp .s img{width:36px;height:36px;object-fit:contain;filter:grayscale(1) brightness(.7);opacity:.4}
+.stamp.got .s img{filter:none;opacity:1}
+.stamp svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.stamp small{font-size:.62rem;line-height:1.1;color:rgba(237,230,211,.4);text-align:center;height:2.2em;overflow:hidden}
+.stamp.got .s{background:radial-gradient(#fbe8bd,#d9a548);border:1.5px solid #f8e3ae;animation:stampin .45s ease-out}
+.stamp.got small{color:var(--text)}
+.stamp.cur .s{box-shadow:0 0 0 2px #fff}
+@keyframes stampin{from{transform:scale(1.6) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
+
+/* parable overlay */
+#parable{position:fixed;inset:0;background:rgba(8,9,15,.6);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+#parable.open{display:flex}
+.pcard{width:min(560px,100%);max-height:100%;overflow:auto;background:#1e2a1f;border:1px solid var(--tParable);border-radius:16px;box-shadow:0 30px 60px rgba(0,0,0,.5);animation:slidein .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes slidein{from{transform:translateX(60px) scale(.96);opacity:0}to{transform:none;opacity:1}}
+.pcard img{display:block;width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:16px 16px 0 0;background:#14121c}
+.pcard .pb{padding:14px 18px 18px;display:flex;flex-direction:column;gap:8px}
+.pcard small{color:var(--tParable);letter-spacing:.14em;text-transform:uppercase;font-size:.72rem}
+.pcard h2{margin:0;font:400 1.5rem var(--display)}
+.pcard p{margin:0}
+.pcard .note{font-size:.84rem;color:var(--muted)}
+.pcard .close{align-self:flex-end;background:var(--tParable);color:#122012;border:0;border-radius:999px;padding:6px 16px;font-weight:700;cursor:pointer}
+
+@media (max-width:920px){
+  main{grid-template-columns:1fr;grid-template-rows:minmax(300px,1fr) auto;overflow:auto}
+  #card{border-left:0;border-top:1px solid var(--line);max-height:48vh}
+  .clock{order:3;flex-basis:100%}
+  .legend{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .shake #plane{animation:none}
+  .disc .sp,.mk.active .pulse,.flow,.ripple{animation:none}
+  #plane{transition:none}
+}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+  <div class="brand"><small><a id="l2pCompass" href="https://claude.ai/artifact/9nZywQ4qswtkxrmqyDQnMB#story-passion-week" style="color:inherit;text-decoration:none;border-bottom:1px solid currentColor" aria-label="Back to the Lampertown map">‹ Lampertown</a> · Life of Jesus · Pilot</small><h1>Passion Week</h1></div>
+  <div class="clock" aria-live="polite"><div class="day" id="clkDay">Saturday</div><div class="hour" id="clkHour">Evening</div></div>
+  <div class="tools">
+    <button class="tbtn" id="bWalk" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M8 3c2 0 3 2 3 4s-1 4-3 4-2-2-2-4 0-4 2-4zM15 11c2 0 3 2 3 4s-1 4-3 4-2-2-2-4 0-4 2-4z"/></svg>Walk the road</button>
+    <button class="tbtn" id="bOver" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 4h6M4 4v6M20 4h-6M20 4v6M4 20h6M4 20v-6M20 20h-6M20 20v-6"/></svg>Whole map</button>
+  </div>
+</header>
+
+<main>
+  <div id="viewport">
+    <canvas id="sky" hidden></canvas>
+    <div id="plane"><svg id="map" viewBox="0 0 2000 1200" preserveAspectRatio="xMidYMid slice" aria-label="Map of Jerusalem and the Mount of Olives during Passion Week"></svg></div>
+    <div id="placeTag"></div>
+    <div class="walkhint">Drag Jesus along the road to walk the journey yourself</div>
+    <div id="disc" role="dialog"><img class="dimg" id="discImg" alt=""><button class="x" id="discX" aria-label="Close">×</button><h3 id="discT"></h3><div id="discB"></div></div>
+    <div class="legend">
+      <span><svg viewBox="0 0 16 16"><ellipse cx="5" cy="9" rx="2" ry="3.4" fill="#6b4a2c"/><ellipse cx="11" cy="6" rx="2" ry="3.4" fill="#6b4a2c"/></svg>Fresh footprints follow Jesus as he walks</span>
+      <span><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="none" stroke="#e6b65c" stroke-dasharray="2 2"/></svg>Dashed ring: traditional site, exact spot uncertain</span>
+      <span><svg viewBox="0 0 16 16"><path d="M8 1l1.6 5.4L15 8l-5.4 1.6L8 15l-1.6-5.4L1 8l5.4-1.6z" fill="#fff6d8"/></svg>Sparkle: a hidden detail to discover</span>
+    </div>
+  </div>
+
+  <aside id="card" aria-live="polite">
+    <div class="scene-wrap"><canvas id="scene" aria-label="Animated scene"></canvas><div id="sceneHint"></div></div>
+    <div class="card-body">
+      <div class="when" id="cWhen"></div>
+      <h2 id="cTitle"></h2>
+      <div class="where" id="cWhere"></div>
+      <div class="badges" id="cBadges"></div>
+      <p class="refs" id="cRefs"></p>
+      <p class="story" id="cStory"></p>
+      <blockquote class="verse"><p id="cVerse"></p><footer><span id="cVref"></span><button class="read" id="readV">Read aloud</button></footer></blockquote>
+      <div id="cEcho"></div>
+      <div id="cParables" class="parables"></div>
+      <div id="cPeople" class="people"></div>
+      <div id="cSite"></div>
+      <div class="cnav"><button id="cPrev">Previous</button><button id="cNext" class="primary">Next moment</button></div>
+    </div>
+  </aside>
+</main>
+
+<footer id="timeline">
+  <div class="row1">
+    <button class="ctrl" id="tPrev" aria-label="Previous moment"><svg viewBox="0 0 24 24"><path d="M15 5l-8 7 8 7z"/></svg></button>
+    <button class="ctrl play" id="tPlay"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg><span>Play</span></button>
+    <button class="ctrl" id="tNext" aria-label="Next moment"><svg viewBox="0 0 24 24"><path d="M9 5l8 7-8 7z"/></svg></button>
+    <div class="track">
+      <div class="days" id="days"></div>
+      <div class="ticks" id="ticks"></div>
+      <input type="range" id="slider" min="0" max="28" step="0.001" value="0" aria-label="Move through Passion Week">
+    </div>
+  </div>
+  <div class="scroll">
+    <div class="scroll-head"><span>Journey scroll</span><span id="collected"></span></div>
+    <div class="stamps" id="stamps"></div>
+  </div>
+</footer>
+</div>
+
+<div id="parable" role="dialog" aria-modal="true" aria-labelledby="pTitle">
+  <div class="pcard">
+    <img id="pImg" alt="">
+    <div class="pb">
+      <small id="pRef"></small>
+      <h2 id="pTitle"></h2>
+      <p id="pSum"></p>
+      <blockquote class="verse"><p id="pVerse"></p><footer><span id="pVref"></span><button class="read" id="readP">Read aloud</button></footer></blockquote>
+      <p class="note" id="pvNote"><a id="pvLink" href="https://claude.ai/artifact/46xVNBKc3vyxxd3mHMrQYU" style="color:inherit;font-weight:700">Open this parable in Parable Village ›</a></p>
+      <button class="close" id="pClose">Back to the journey</button>
+    </div>
+  </div>
+</div>
+
+<script>
+'use strict';
+/* =========================================================
+   DATA
+   ========================================================= */
+const BOUNDS={"01/background":null,"01/jar_broken":[900,730,959,785],"01/jar_whole":[900,690,949,785],"01/jesus":[980,347,1310,730],"01/mary":[590,494,980,734],"02/background":null,"02/colt":[681,300,969,725],"02/tie_post_rope":[480,611,630,730],"02/two_disciples":[100,349,549,730],"03/background":null,"03/cloaks":[630,640,969,780],"03/crowd_palms":[90,301,610,734],"03/jesus_on_donkey":[625,170,1115,729],"04/background":null,"04/jesus_from_behind":[1108,165,1322,735],"04/roman_siege_ring":[180,264,1010,550],"05/background":null,"05/jesus":[700,350,840,735],"05/the_twelve":[960,346,1530,735],"06/background":null,"06/jesus_reaching":[894,225,1166,740],"06/leafy_fig_tree":[10,60,900,745],"07/background":null,"07/coins":[400,529,850,650],"07/dove_cage":[1160,489,1370,720],"07/doves":[990,137,1480,390],"07/table_1_tipped":[151,480,519,740],"07/table_1_upright":[140,510,500,720],"07/table_2_tipped":[594,460,976,730],"07/table_2_upright":[600,480,960,690],"07/table_3_tipped":[1064,480,1446,750],"07/table_3_upright":[1060,540,1420,750],"08/background_after_color":null,"08/background_before_gray":null,"08/blind_man_hunched":[672,300,897,735],"08/children":[1040,364,1470,739],"08/healed_man":[650,318,950,735],"09/background_monday_leafy":null,"09/background_tuesday_withered":null,"09/peter":[1000,310,1310,740],"10/background":null,"10/jesus":[590,270,759,735],"10/listeners":[80,296,530,734],"10/temple_leaders":[930,265,1450,735],"11/background":null,"11/coin_back":[520,122,1080,680],"11/coin_front":[521,122,1080,680],"12/background":null,"12/coins":[880,319,914,335],"12/rich_man":[204,180,455,735],"12/widow":[650,252,920,735],"13/background":null,"13/fallen_stones":[448,560,942,760],"13/glowing_clouds":[411,30,1210,306],"14/background":null,"14/judas":[357,240,663,735],"14/priests":[800,183,1499,735],"14/silver_coin":[655,401,685,430],"15/background":null,"15/basin":[690,604,900,715],"15/disciples":[880,351,1510,735],"15/jesus_kneeling":[350,434,710,740],"15/towel":[600,570,710,720],"16/background":null,"16/bread_broken":[678,405,822,485],"16/bread_whole":[676,405,824,485],"16/cup":[890,427,935,485],"16/judas_leaving":[1290,331,1550,735],"17/background":null,"17/jesus_praying":[330,295,700,740],"17/three_sleeping_disciples":[880,444,1500,745],"18/background":null,"18/malchus":[550,210,899,744],"18/peter_sword":[43,190,466,745],"18/torch_bearers":[1093,150,1576,610],"19/background":null,"19/fire":[647,501,893,730],"19/peter":[256,190,513,735],"19/rooster":[1360,490,1520,680],"19/servant_girl":[1040,261,1320,735],"20/background":null,"20/crowd":[1050,388,1530,735],"20/pilate":[430,230,790,735],"20/wash_basin":[800,520,1000,730],"21/background":null,"21/jesus_beam":[480,303,950,739],"21/mourning_women":[90,327,440,739],"21/simon":[835,300,1255,739],"22/background":null,"22/soldiers_casting_lots":[160,430,680,750],"22/watchers":[1080,309,1500,745],"23/background":null,"23/centurion":[1212,210,1428,740],"23/veil_torn":[350,139,1050,744],"23/veil_whole":[407,70,993,745],"24/background":null,"24/joseph":[371,190,609,740],"24/nicodemus":[113,210,326,739],"24/stone":[131,62,718,710],"24/women":[1230,366,1540,745],"25/background":null,"25/seal_cord":[770,275,1320,580],"25/stone_closed":[756,62,1343,710],"25/two_guards":[293,200,687,744],"26/angel":[1190,420,1490,740],"26/background_before_dawn":null,"26/background_sunrise":null,"26/guard":[209,590,511,790],"26/stone":[756,62,1343,710],"27/background":null,"27/mary_turned":[539,230,740,740],"27/mary_weeping":[545,230,736,740],"27/risen_jesus":[1010,160,1320,740],"28/background_road_sunset":null,"28/background_supper_room":null,"28/bread":[737,400,863,470],"28/three_walkers":[509,200,1131,740],"29/background":null,"29/disciples":[120,264,900,745],"29/risen_jesus":[1082,256,1338,740]};
+const DAYS=['Saturday','Palm Sunday','Monday','Tuesday','Wednesday','Thursday','Good Friday','Saturday','Easter Sunday'];
+const DAYSHORT=['Sat','Sun','Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const GOS={M:{n:'Matthew',c:'var(--gM)'},Mk:{n:'Mark',c:'var(--gMk)'},L:{n:'Luke',c:'var(--gL)'},J:{n:'John',c:'var(--gJ)'}};
+const TYPES={miracle:{n:'Miracle',c:'var(--tMiracle)'},teaching:{n:'Teaching',c:'var(--tTeaching)'},encounter:{n:'Encounter',c:'var(--tEncounter)'},prophecy:{n:'Prophecy fulfilled',c:'var(--tProphecy)'},parable:{n:'Parables',c:'var(--tParable)'}};
+const PEOPLE=['Peter','John','Judas','Mary Magdalene','Pilate'];
+
+const PL={bethany:[1810,762],bethphage:[1600,468],descent:[1505,545],weep:[1330,636],temple:[905,440],templeS:[985,522],treasury:[960,492],porch:[1045,455],fig:[1690,690],caiaphas:[360,850],upper:[235,790],gethsemane:[1262,708],antonia:[781,318],gennath:[612,336],golgotha:[537,284],tomb:[378,318],garden:[428,336],emmaus:[30,600],summit:[1440,520]};
+const SITE={
+ upper:'Traditional site on Mount Zion. The exact house is unknown.',
+ caiaphas:'Traditional site (St. Peter in Gallicantu). The location of the high priest’s house is debated.',
+ antonia:'Debated: the Antonia Fortress (where the traditional Via Dolorosa begins) or Herod’s palace on the west side of the city.',
+ golgotha:'Two candidate sites: the Church of the Holy Sepulchre (ancient tradition) and the Garden Tomb north of the city (a 19th-century proposal).',
+ tomb:'Two candidate sites: the Church of the Holy Sepulchre and the Garden Tomb.',
+ garden:'The garden beside the tomb (John 19:41).',
+ gethsemane:'The traditional garden still has very old olive trees. “Gethsemane” means “oil press.”',
+ emmaus:'Several villages are candidates. Luke says it was about sixty furlongs, roughly seven miles, from Jerusalem.',
+ weep:'Traditional site: the Dominus Flevit chapel (“the Lord wept”).',
+ fig:'The tree stood beside the road from Bethany. Its exact spot is unknown.',
+ bethphage:'A village on the Mount of Olives near Bethany. Its exact location is uncertain.'
+};
+const PLACESUB={gethsemane:'Across the brook Kidron, at the foot of the Mount of Olives (John 18:1)'};
+const UNCERTAIN=new Set(['upper','caiaphas','antonia','golgotha','tomb','emmaus','weep','fig','bethphage','garden']);
+const PLACENAME={bethany:'Bethany',bethphage:'Bethphage',descent:'Descent of the Mount of Olives',weep:'Overlook of the city',temple:'The Temple',templeS:'Temple courts',treasury:'Temple treasury',porch:'Solomon’s Porch',fig:'The fig tree',caiaphas:'House of the high priest',upper:'The upper room',gethsemane:'Garden of Gethsemane',antonia:'The Praetorium',gennath:'Toward the city gate',golgotha:'Golgotha',tomb:'The tomb',garden:'The garden',emmaus:'Emmaus',summit:'Mount of Olives'};
+
+const EV=[
+{id:'anoint',day:0,h:19,place:'bethany',zoom:760,title:'Anointed at Bethany',refs:'John 12:1–8; Matthew 26:6–13; Mark 14:3–9',g:['M','Mk','J'],types:['encounter'],people:['Judas'],others:['Mary of Bethany','Martha','Lazarus'],crowd:12,amb:'home',scene:'anoint',icon:'jar',
+ verse:{r:'John 12:3',t:'Then took Mary a pound of ointment of spikenard, very costly, and anointed the feet of Jesus, and wiped his feet with her hair: and the house was filled with the odour of the ointment.'},
+ story:'Six days before Passover, Jesus has supper with friends in Bethany: Lazarus, whom he raised from the dead, Martha, who serves, and Mary. Mary pours a pound of costly perfume on his feet and wipes them with her hair. Judas complains about the waste, but Jesus says she has kept it for the day of his burial.'},
+{id:'colt',day:1,h:9,place:'bethphage',via:[[1650,520],[1560,430]],zoom:760,title:'The Colt at Bethphage',refs:'Mark 11:1–7; Matthew 21:1–7; Luke 19:29–35; John 12:14',g:['M','Mk','L','J'],types:['encounter','prophecy'],people:[],crowd:12,amb:'hill',scene:'colt',icon:'donkey',
+ verse:{r:'Mark 11:2',t:'Go your way into the village over against you: and as soon as ye be entered into it, ye shall find a colt tied, whereon never man sat; loose him, and bring him.'},
+ story:'Near Bethphage on the Mount of Olives, Jesus sends two disciples ahead into a village. They find a young donkey tied up, just as he said. When its owners ask what they are doing, they answer that the Lord needs it.',
+ echo:{r:'Zechariah 9:9',t:'Behold, thy King cometh unto thee: he is just, and having salvation; lowly, and riding upon an ass, and upon a colt the foal of an ass.',n:'Written about five hundred years earlier.'}},
+{id:'hosanna',day:1,h:11,place:'descent',via:[[1400,350],[1330,385]],zoom:820,title:'Hosanna!',refs:'Matthew 21:8–11; Mark 11:8–10; Luke 19:36–40; John 12:12–15',g:['M','Mk','L','J'],types:['prophecy'],people:[],crowd:40,amb:'crowd',scene:'hosanna',icon:'palm',
+ verse:{r:'Matthew 21:9',t:'Hosanna to the son of David: Blessed is he that cometh in the name of the Lord; Hosanna in the highest.'},
+ story:'Crowds of Passover pilgrims spread their cloaks and palm branches on the road as Jesus rides down the Mount of Olives. They shout words from Psalm 118 and welcome him as the Son of David. When the Pharisees tell him to quiet them, he says that if they kept silent, the stones would cry out.',
+ echo:{r:'Psalm 118:26',t:'Blessed be he that cometh in the name of the LORD.',n:'Pilgrims sang this psalm on the way up to the feasts.'}},
+{id:'weep',day:1,h:12.2,place:'weep',zoom:760,title:'Jesus Weeps over the City',refs:'Luke 19:41–44',g:['L'],types:['teaching','prophecy'],people:[],crowd:30,amb:'hill',scene:'weep',icon:'tear',
+ verse:{r:'Luke 19:41–42',t:'And when he was come near, he beheld the city, and wept over it, saying, If thou hadst known, even thou, at least in this thy day, the things which belong unto thy peace! but now they are hid from thine eyes.'},
+ story:'In the middle of the celebration, Jesus looks across the Kidron Valley at Jerusalem and weeps. He grieves that the city does not recognize the peace God is offering, and he foretells that enemies will one day surround it. Roman armies destroyed the city and its Temple in AD 70.',
+ echo:{r:'Psalm 122:6',t:'Pray for the peace of Jerusalem: they shall prosper that love thee.',n:'The name Jerusalem has long been linked with the Hebrew word for peace, shalom.'}},
+{id:'look',day:1,h:17.6,place:'temple',via:[[1150,485],[1060,475]],zoom:640,title:'A Look Around the Temple',refs:'Mark 11:11',g:['Mk'],types:['encounter','prophecy'],people:[],crowd:12,amb:'temple',scene:'look',icon:'temple',
+ verse:{r:'Mark 11:11',t:'And Jesus entered into Jerusalem, and into the temple: and when he had looked round about upon all things, and now the eventide was come, he went out unto Bethany with the twelve.'},
+ story:'Jesus enters the Temple courts and looks carefully at everything. It is late, so he says nothing yet and walks back to Bethany with the Twelve. Tomorrow he will return.',
+ echo:{r:'Malachi 3:1',t:'And the Lord, whom ye seek, shall suddenly come to his temple.',n:''}},
+{id:'figcurse',day:2,h:7,place:'fig',zoom:760,title:'The Leafy Fig Tree',refs:'Mark 11:12–14; Matthew 21:18–19',g:['M','Mk'],types:['miracle','teaching'],people:[],crowd:12,amb:'hill',scene:'figcurse',icon:'fig',
+ verse:{r:'Mark 11:13–14',t:'He found nothing but leaves; for the time of figs was not yet. And Jesus answered and said unto it, No man eat fruit of thee hereafter for ever.'},
+ story:'On the way back into the city, Jesus is hungry. He sees a fig tree in full leaf, which usually meant early fruit, but it has none. He speaks against it. It becomes a picture of a nation that looks fruitful but bears no fruit for God.',
+ echo:{r:'Jeremiah 8:13',t:'There shall be no grapes on the vine, nor figs on the fig tree, and the leaf shall fade.',n:'The prophets often pictured Israel as a vine or a fig tree.'}},
+{id:'cleanse',day:2,h:10,place:'temple',via:[[1480,345],[1330,390],[1250,445],[1150,485],[1060,475]],zoom:640,title:'Overturning the Tables',refs:'Mark 11:15–18; Matthew 21:12–13; Luke 19:45–46',g:['M','Mk','L'],types:['teaching','prophecy'],people:[],crowd:30,amb:'temple',scene:'cleanse',icon:'table',
+ verse:{r:'Mark 11:17',t:'Is it not written, My house shall be called of all nations the house of prayer? but ye have made it a den of thieves.'},
+ story:'Jesus drives out the people buying and selling in the Temple courts. He overturns the money changers’ tables and the seats of those selling doves. The Court of the Gentiles, the one place where people from every nation could come to pray, had become a noisy market.',
+ echo:{r:'Isaiah 56:7',t:'For mine house shall be called an house of prayer for all people.',n:''}},
+{id:'heal',day:2,h:12,place:'templeS',zoom:640,title:'The Blind and the Lame Healed',refs:'Matthew 21:14–16',g:['M'],types:['miracle'],people:[],crowd:30,amb:'temple',scene:'heal',icon:'eye',
+ verse:{r:'Matthew 21:14',t:'And the blind and the lame came to him in the temple; and he healed them.'},
+ story:'With the tables cleared away, the blind and the lame come to Jesus in the Temple, and he heals them. Children start shouting “Hosanna to the Son of David!” When the chief priests object, Jesus answers them with a psalm about praise from the mouths of children.',
+ echo:{r:'Psalm 8:2',t:'Out of the mouth of babes and sucklings hast thou ordained strength.',n:''}},
+{id:'withered',day:3,h:7,place:'fig',via:[[1060,475],[1150,485],[1330,390],[1600,500],[1720,600],[1640,500]],zoom:760,title:'The Withered Fig Tree',refs:'Mark 11:20–25; Matthew 21:20–22',g:['M','Mk'],types:['miracle','teaching'],people:['Peter'],crowd:12,amb:'hill',scene:'withered',icon:'fig',
+ verse:{r:'Mark 11:20, 22',t:'And in the morning, as they passed by, they saw the fig tree dried up from the roots. And Jesus answering saith unto them, Have faith in God.'},
+ story:'The next morning the disciples pass the same tree and see that it has dried up from the roots. Peter points it out, and Jesus turns it into a lesson about faith, prayer and forgiving others.'},
+{id:'authority',day:3,h:10,place:'porch',via:[[1480,345],[1330,390],[1250,445],[1150,485],[1060,475]],zoom:640,title:'By What Authority?',refs:'Matthew 21:23–22:14; Mark 11:27–12:12; Luke 20:1–19',g:['M','Mk','L'],types:['teaching','parable'],people:[],crowd:30,amb:'temple',scene:'authority',icon:'scroll',parables:['twosons','tenants','wedding'],
+ verse:{r:'Matthew 21:42',t:'The stone which the builders rejected, the same is become the head of the corner.'},
+ story:'Temple leaders demand to know who gave Jesus the right to do these things. He answers with a question about John the Baptist. Then he tells three parables, about two sons, some tenants and a wedding feast. Each one is about people who said yes to God but did not follow through.',
+ echo:{r:'Psalm 118:22',t:'The stone which the builders refused is become the head stone of the corner.',n:'The same psalm the crowds sang on Sunday.'}},
+{id:'caesar',day:3,h:12,place:'porch',zoom:640,title:'Render unto Caesar',refs:'Matthew 22:15–22; Mark 12:13–17; Luke 20:20–26',g:['M','Mk','L'],types:['teaching'],people:[],crowd:30,amb:'temple',scene:'coin',icon:'coin',
+ verse:{r:'Mark 12:17',t:'Render to Caesar the things that are Caesar’s, and to God the things that are God’s.'},
+ story:'Opponents try to trap Jesus: should they pay taxes to Caesar or not? He asks for a coin and asks whose image is on it. Caesar’s image is on the coin, so give it to Caesar. God’s image is on people, so give yourselves to God.',
+ echo:{r:'Genesis 1:27',t:'So God created man in his own image.',n:''}},
+{id:'widow',day:3,h:14,place:'treasury',zoom:620,title:'The Widow’s Two Mites',refs:'Mark 12:41–44; Luke 21:1–4',g:['Mk','L'],types:['encounter','teaching'],people:[],crowd:20,amb:'temple',scene:'widow',icon:'coins',
+ verse:{r:'Mark 12:43–44',t:'This poor widow hath cast more in, than all they which have cast into the treasury: for all they did cast in of their abundance; but she of her want did cast in all that she had, even all her living.'},
+ story:'Jesus sits near the Temple treasury and watches people put in their money. Many rich people give large amounts. A poor widow drops in two tiny copper coins, and Jesus says she has given more than all of them, because she gave everything she had.'},
+{id:'olivet',day:3,h:17,place:'summit',via:[[1060,475],[1150,485],[1250,440]],zoom:900,title:'Teaching on the Mount of Olives',refs:'Matthew 24–25; Mark 13; Luke 21',g:['M','Mk','L'],types:['teaching','parable','prophecy'],people:['Peter','John'],crowd:4,amb:'hill',scene:'olivet',icon:'cloud',parables:['virgins','talents','sheepgoats'],
+ verse:{r:'Matthew 24:35',t:'Heaven and earth shall pass away, but my words shall not pass away.'},
+ story:'As they leave, the disciples admire the Temple’s huge stones. Jesus says not one will be left on another. Sitting on the Mount of Olives across from the Temple, he tells Peter, James, John and Andrew about the end of the age and urges them to watch and be ready. His parables here include the ten virgins, the talents, and the sheep and the goats.',
+ echo:{r:'Daniel 7:13',t:'I saw in the night visions, and, behold, one like the Son of man came with the clouds of heaven.',n:''}},
+{id:'silver',day:4,h:12,place:'bethany',pinPlace:'caiaphas',via:[[1450,420],[1720,600]],zoom:2000,title:'Thirty Pieces of Silver',refs:'Matthew 26:14–16; Mark 14:10–11; Luke 22:3–6',g:['M','Mk','L'],types:['encounter','prophecy'],people:['Judas'],crowd:11,amb:'home',scene:'silver',icon:'coins',
+ verse:{r:'Matthew 26:15',t:'What will ye give me, and I will deliver him unto you? And they covenanted with him for thirty pieces of silver.'},
+ story:'The Gospels record no public teaching on this day, and Jesus seems to have stayed in Bethany. Meanwhile, in the city, Judas Iscariot goes to the chief priests and agrees to hand Jesus over for thirty pieces of silver. From then on he watches for his chance.',
+ echo:{r:'Zechariah 11:12',t:'So they weighed for my price thirty pieces of silver.',n:'Thirty pieces of silver was the price of a slave in the law of Moses (Exodus 21:32).'}},
+{id:'feet',day:5,h:19,place:'upper',via:[[1720,600],[1450,420],[1330,390],[1150,485],[1060,560],[960,700],[800,780]],zoom:640,title:'Washing the Disciples’ Feet',refs:'John 13:1–17',g:['J'],types:['teaching'],people:['Peter','John','Judas'],crowd:12,amb:'home',scene:'feet',icon:'basin',
+ verse:{r:'John 13:14',t:'If I then, your Lord and Master, have washed your feet; ye also ought to wash one another’s feet.'},
+ story:'In an upper room, Jesus gets up from supper, wraps a towel around his waist, and washes his disciples’ feet. It was the job of the lowest servant. Peter protests at first. Jesus tells them to serve one another the same way.',
+ echo:{r:'Isaiah 42:1',t:'Behold my servant, whom I uphold; mine elect, in whom my soul delighteth.',n:''}},
+{id:'supper',day:5,h:20.5,place:'upper',zoom:640,title:'The Last Supper',refs:'Matthew 26:17–30; Mark 14:12–26; Luke 22:7–23; John 13:21–30',g:['M','Mk','L','J'],types:['teaching','prophecy'],people:['Peter','John','Judas'],crowd:11,amb:'home',scene:'supper',icon:'cup',
+ verse:{r:'Luke 22:19–20',t:'This is my body which is given for you: this do in remembrance of me. This cup is the new testament in my blood, which is shed for you.'},
+ story:'At the Passover meal Jesus takes bread, gives thanks, breaks it, and says it is his body, given for them. Then he gives them the cup of the new covenant in his blood. He tells them one of them will betray him, and Judas goes out into the night.',
+ echo:{r:'Exodus 12:13',t:'When I see the blood, I will pass over you.',n:'Passover remembered the lamb whose blood saved Israel on the night they left Egypt.'}},
+{id:'geth',day:5,h:23,place:'gethsemane',via:[[640,900],[780,960],[900,960],[1000,820],[1075,620]],zoom:760,title:'The Garden of Gethsemane',refs:'Matthew 26:36–46; Mark 14:32–42; Luke 22:39–46; John 18:1',g:['M','Mk','L','J'],types:['encounter'],people:['Peter','John'],crowd:3,amb:'night',scene:'geth',icon:'moon',
+ verse:{r:'Matthew 26:39',t:'O my Father, if it be possible, let this cup pass from me: nevertheless not as I will, but as thou wilt.'},
+ story:'After singing a hymn, they cross the Kidron Valley to a garden of olive trees. Jesus takes Peter, James and John further in and asks them to stay awake, then goes on alone to pray. Three times he comes back and finds them sleeping. Passover always fell at the full moon, so the garden would have been bright with moonlight.',
+ echo:{r:'2 Samuel 15:30',t:'And David went up by the ascent of mount Olivet, and wept as he went up.',n:'A thousand years earlier King David climbed this same hill weeping, betrayed by a trusted friend.'}},
+{id:'arrest',day:6,h:1,place:'gethsemane',zoom:760,title:'Arrested in Gethsemane',refs:'Matthew 26:47–56; Mark 14:43–52; Luke 22:47–53; John 18:2–12',g:['M','Mk','L','J'],types:['miracle','prophecy'],people:['Peter','Judas'],crowd:0,amb:'night',scene:'arrest',icon:'torch',
+ verse:{r:'Luke 22:51',t:'And Jesus answered and said, Suffer ye thus far. And he touched his ear, and healed him.'},
+ story:'In the garden of Gethsemane, Judas arrives with a crowd carrying torches, clubs and swords, and greets Jesus with a kiss. Peter draws a sword and cuts off the ear of Malchus, the high priest’s servant. Jesus tells him to put it away and heals the man’s ear. Then all the disciples run away.',
+ echo:{r:'Zechariah 13:7',t:'Smite the shepherd, and the sheep shall be scattered.',n:'Jesus quoted this verse on the walk to the garden (Mark 14:27).'}},
+{id:'denial',day:6,h:3.6,place:'caiaphas',via:[[1075,620],[1000,860],[880,950],[780,920]],zoom:640,title:'Peter’s Denial',refs:'Matthew 26:57–75; Mark 14:53–72; Luke 22:54–62; John 18:13–27',g:['M','Mk','L','J'],types:['encounter'],people:['Peter'],crowd:0,amb:'fire',scene:'denial',icon:'rooster',
+ verse:{r:'Luke 22:61–62',t:'And the Lord turned, and looked upon Peter. And Peter remembered the word of the Lord, how he had said unto him, Before the cock crow, thou shalt deny me thrice. And Peter went out, and wept bitterly.'},
+ story:'Jesus is taken to the house of the high priest and questioned through the night. Out in the courtyard, Peter warms himself by a fire. Three times someone says he was with Jesus, and three times Peter denies it. Then the rooster crows, Jesus turns and looks at Peter, and Peter goes out and weeps bitterly.'},
+{id:'pilate',day:6,h:6.4,place:'antonia',via:[[760,760],[800,600],[850,430]],zoom:640,title:'Before Pilate',refs:'Matthew 27:1–26; Mark 15:1–15; Luke 23:1–25; John 18:28–19:16',g:['M','Mk','L','J'],types:['encounter','prophecy'],people:['Pilate'],crowd:0,amb:'crowd',scene:'pilate',icon:'bowl',
+ verse:{r:'Mark 15:15',t:'And so Pilate, willing to content the people, released Barabbas unto them, and delivered Jesus, when he had scourged him, to be crucified.'},
+ story:'At daybreak the council sends Jesus to Pontius Pilate, the Roman governor. Pilate finds no fault in him and sends him to Herod Antipas, who mocks him and sends him back. The crowd asks for a prisoner named Barabbas to be released instead. Pilate washes his hands, has Jesus flogged, and hands him over to be crucified.',
+ echo:{r:'Isaiah 53:5',t:'But he was wounded for our transgressions, he was bruised for our iniquities: the chastisement of our peace was upon him; and with his stripes we are healed.',n:''}},
+{id:'via',day:6,h:8.6,place:'gennath',via:[[850,390],[770,392],[700,400]],zoom:640,title:'The Road to Golgotha',refs:'Luke 23:26–32; Matthew 27:32; Mark 15:21; John 19:17',g:['M','Mk','L','J'],types:['encounter','prophecy'],people:[],crowd:1,amb:'crowd',scene:'via',icon:'beam',
+ verse:{r:'Luke 23:26',t:'They laid hold upon one Simon, a Cyrenian, coming out of the country, and on him they laid the cross, that he might bear it after Jesus.'},
+ story:'Jesus carries his cross toward the place of execution until the soldiers force a man from Cyrene named Simon, who was coming in from the countryside, to carry it for him. A crowd of women follows, mourning, and Jesus turns to speak to them.',
+ echo:{r:'Isaiah 53:7',t:'He is brought as a lamb to the slaughter, and as a sheep before her shearers is dumb, so he openeth not his mouth.',n:''}},
+{id:'cross',day:6,h:9.3,place:'golgotha',via:[[620,360]],zoom:600,title:'Crucified at Golgotha',refs:'Matthew 27:33–44; Mark 15:22–32; Luke 23:33–43; John 19:17–27',g:['M','Mk','L','J'],types:['prophecy'],people:['John','Mary Magdalene'],crowd:3,amb:'wind',scene:'cross',icon:'cross',
+ verse:{r:'Luke 23:34',t:'Then said Jesus, Father, forgive them; for they know not what they do. And they parted his raiment, and cast lots.'},
+ story:'At the place called the Skull, just outside the city wall, Jesus is crucified between two criminals. He prays for the people crucifying him, promises paradise to one of the criminals, and gives his mother into the care of John. Soldiers gamble for his clothes.',
+ echo:{r:'Psalm 22:18',t:'They part my garments among them, and cast lots upon my vesture.',n:''}},
+{id:'death',day:6,h:14.8,place:'golgotha',zoom:600,title:'“It Is Finished”',refs:'Matthew 27:45–56; Mark 15:33–41; Luke 23:44–49; John 19:28–30',g:['M','Mk','L','J'],types:['prophecy','miracle'],people:['John','Mary Magdalene'],crowd:3,amb:'storm',scene:'death',icon:'veil',
+ verse:{r:'John 19:30',t:'When Jesus therefore had received the vinegar, he said, It is finished: and he bowed his head, and gave up the ghost.'},
+ story:'From noon until three in the afternoon, darkness covers the land. Jesus cries out the opening words of Psalm 22, then says “It is finished” and gives up his spirit. The earth shakes, the Temple curtain tears from top to bottom, and the Roman centurion says, “Truly this man was the Son of God.”',
+ echo:{r:'Psalm 22:1',t:'My God, my God, why hast thou forsaken me?',n:'Psalm 22 begins in despair and ends in praise.'}},
+{id:'burial',day:6,h:17.6,place:'tomb',zoom:560,title:'Laid in the Tomb',refs:'Matthew 27:57–61; Mark 15:42–47; Luke 23:50–56; John 19:38–42',g:['M','Mk','L','J'],types:['prophecy'],people:['Mary Magdalene','Pilate'],crowd:2,amb:'wind',scene:'burial',icon:'stone',
+ verse:{r:'Matthew 27:59–60',t:'And when Joseph had taken the body, he wrapped it in a clean linen cloth, and laid it in his own new tomb, which he had hewn out in the rock: and he rolled a great stone to the door of the sepulchre, and departed.'},
+ story:'Before the Sabbath begins at sunset, Joseph of Arimathea, a rich member of the council, asks Pilate for the body. With Nicodemus he wraps it in linen with spices and lays it in his own new tomb in a garden nearby. A great stone is rolled across the door, and Mary Magdalene watches where he is laid.',
+ echo:{r:'Isaiah 53:9',t:'And he made his grave with the wicked, and with the rich in his death.',n:''}},
+{id:'sealed',day:7,h:11,place:'tomb',zoom:560,title:'The Sabbath of Silence',refs:'Matthew 27:62–66; Luke 23:56',g:['M','L'],types:['encounter'],people:['Pilate'],crowd:0,amb:'silence',scene:'sealed',icon:'seal',
+ verse:{r:'Matthew 27:66',t:'So they went, and made the sepulchre sure, sealing the stone, and setting a watch.'},
+ story:'On the Sabbath the women rest, as the law commands. The chief priests remember that Jesus said he would rise after three days, so Pilate lets them seal the stone and post guards. The city keeps the feast while the tomb is silent.'},
+{id:'risen',day:8,h:5.6,place:'tomb',zoom:560,title:'He Is Risen!',refs:'Matthew 28:1–10; Mark 16:1–8; Luke 24:1–12; John 20:1–10',g:['M','Mk','L','J'],types:['miracle','prophecy'],people:['Mary Magdalene','Peter','John'],crowd:0,amb:'dawn',scene:'risen',icon:'sun',
+ verse:{r:'Matthew 28:6',t:'He is not here: for he is risen, as he said. Come, see the place where the Lord lay.'},
+ story:'Very early on the first day of the week, the women come with spices and find the stone rolled away. An angel tells them he is not here, for he is risen. Peter and John run to the tomb and find only the linen cloths lying there. Roll the stone away yourself in the scene above.',
+ echo:{r:'Psalm 16:10',t:'For thou wilt not leave my soul in hell; neither wilt thou suffer thine Holy One to see corruption.',n:'Peter preached on this verse fifty days later (Acts 2:27).'}},
+{id:'mary',day:8,h:6.6,place:'garden',zoom:560,title:'“Mary!”',refs:'John 20:11–18',g:['J'],types:['encounter'],people:['Mary Magdalene'],crowd:1,amb:'dawn',scene:'mary',icon:'flower',
+ verse:{r:'John 20:16',t:'Jesus saith unto her, Mary. She turned herself, and saith unto him, Rabboni; which is to say, Master.'},
+ story:'Mary Magdalene stays by the tomb, weeping. A man she thinks is the gardener asks why she is crying. Then he says her name, and she knows him at once. She is the first to see the risen Jesus and the first sent to tell the others.'},
+{id:'emmaus',day:8,h:16,place:'emmaus',via:[[520,420],[470,520],[300,525],[160,522]],zoom:1500,title:'The Road to Emmaus',refs:'Luke 24:13–35',g:['L'],types:['teaching','prophecy'],people:[],crowd:2,amb:'hill',scene:'emmaus',icon:'bread',
+ verse:{r:'Luke 24:32',t:'Did not our heart burn within us, while he talked with us by the way, and while he opened to us the scriptures?'},
+ story:'That afternoon two disciples walk to Emmaus, about seven miles from Jerusalem. A stranger joins them and explains everything Moses and the prophets wrote about the Messiah. At supper he breaks the bread, they recognize Jesus, and he vanishes. They hurry back to Jerusalem that same night.',
+ echo:{r:'Deuteronomy 18:15',t:'The LORD thy God will raise up unto thee a Prophet from the midst of thee, of thy brethren, like unto me; unto him ye shall hearken.',n:'One of the Scriptures “concerning himself” they may have talked about on the road.'}},
+{id:'evening',day:8,h:20.5,place:'upper',via:[[160,522],[300,525],[480,560],[540,700]],zoom:700,title:'“Peace Be unto You”',refs:'Luke 24:36–49; John 20:19–23',g:['L','J'],types:['encounter','miracle'],people:['Peter','John'],crowd:10,amb:'home',scene:'evening',icon:'door',
+ verse:{r:'John 20:19',t:'Then the same day at evening, being the first day of the week, when the doors were shut where the disciples were assembled for fear of the Jews, came Jesus and stood in the midst, and saith unto them, Peace be unto you.'},
+ story:'That evening the disciples are behind locked doors, and the two from Emmaus have just arrived with their news. Suddenly Jesus stands among them and says, “Peace be unto you.” He shows them his hands and side, eats a piece of fish, and opens their minds to understand the Scriptures. Thomas is not there; he will see Jesus a week later.'}
+];
+const RD_E=[[990,540],[1050,590],[1100,625],[1186,671],[1286,650],[1371,629],[1457,614],[1514,543],[1557,486],[1600,471],[1629,486],[1671,557],[1714,657],[1771,729],[1810,762]];
+const rev=a=>a.slice().reverse();
+const VIA={colt:[[1771,729],[1714,657],[1671,557],[1629,486]],hosanna:[[1557,486]],weep:[[1457,614],[1371,629]],look:[[1286,650],[1186,671],[1100,625],[1050,590],[990,540]],
+ figcurse:[...RD_E,[1771,729]],cleanse:rev(RD_E.slice(0,13)),withered:[...RD_E,[1771,729]],authority:rev(RD_E.slice(0,13)),
+ olivet:[[990,540],[1050,590],[1100,625],[1186,671],[1286,650],[1380,590]],silver:[[1514,543],[1557,486],[1600,471],[1629,486],[1671,557],[1714,657],[1771,729]],
+ feet:[...rev(RD_E.slice(1,14)),[990,560],[800,620],[600,700],[400,760]],geth:[[300,860],[430,930],[445,965],[600,1010],[800,1000],[1000,960],[1060,840],[1085,700],[1120,650],[1180,690]],
+ denial:[[1180,690],[1120,650],[1085,700],[1060,840],[1000,960],[800,1000],[600,1010],[445,965],[420,905]],pilate:[[450,800],[560,700],[660,560],[730,420]],
+ via:[[730,345],[670,345]],cross:[[575,312]],burial:[[460,300],[420,312]],mary:[],emmaus:[[300,360],[200,430],[110,510]],evening:[[110,510],[200,540],[250,660]]};
+EV.forEach(e=>{e.via=VIA[e.id]||[];});
+EV.forEach((e,i)=>{e.i=i;e.abs=e.day*24+e.h;e.pinPlace=e.pinPlace||e.place;e.loc=PL[e.place];});
+const N=EV.length, IDX=Object.fromEntries(EV.map(e=>[e.id,e.i]));
+const DEATH=IDX.death, RISEN=IDX.risen;
+
+const PARABLES={
+ twosons:{t:'The Two Sons',r:'Matthew 21:28–32',s:'A father asks his two sons to work in his vineyard. One says no but later goes. The other says yes but never goes. Jesus asks which one did what his father wanted.',v:'He answered and said, I will not: but afterward he repented, and went.',vr:'Matthew 21:29'},
+ tenants:{t:'The Wicked Tenants',r:'Mark 12:1–12',s:'A man plants a vineyard and rents it out. When he sends servants to collect his share of the fruit, the tenants beat them. Last of all he sends his beloved son, and they kill him. The leaders realize Jesus told this parable about them.',v:'Having yet therefore one son, his wellbeloved, he sent him also last unto them, saying, They will reverence my son.',vr:'Mark 12:6'},
+ wedding:{t:'The Wedding Feast',r:'Matthew 22:1–14',s:'A king prepares a wedding banquet for his son, but the invited guests refuse to come. So he sends his servants out to the roads to invite everyone they find, good and bad, until the hall is full.',v:'For many are called, but few are chosen.',vr:'Matthew 22:14'},
+ virgins:{t:'The Ten Virgins',r:'Matthew 25:1–13',s:'Ten young women wait with lamps for a bridegroom who is delayed. Five brought extra oil and five did not. When he arrives at midnight, only the prepared five go in to the wedding feast.',v:'Watch therefore, for ye know neither the day nor the hour wherein the Son of man cometh.',vr:'Matthew 25:13'},
+ talents:{t:'The Talents',r:'Matthew 25:14–30',s:'Before a long journey, a master trusts his servants with his money. Two put it to work and double it. One buries it in the ground out of fear. When the master returns, he rewards the faithful ones.',v:'Well done, thou good and faithful servant: thou hast been faithful over a few things, I will make thee ruler over many things.',vr:'Matthew 25:21'},
+ sheepgoats:{t:'The Sheep and the Goats',r:'Matthew 25:31–46',s:'When the Son of Man comes in glory, he will separate people as a shepherd separates sheep from goats. Whatever was done for the hungry, the stranger, the sick and the prisoner was done for him.',v:'Inasmuch as ye have done it unto one of the least of these my brethren, ye have done it unto me.',vr:'Matthew 25:40'},
+ samaritan:{t:'The Good Samaritan',r:'Luke 10:25–37',s:'A man going down from Jerusalem to Jericho is robbed and left half dead. A priest and a Levite pass by on the other side. A Samaritan, an outsider, stops, bandages his wounds and pays for his care.',v:'Go, and do thou likewise.',vr:'Luke 10:37'}
+};
+
+const DISC=[
+ {id:'bethesda',x:950,y:333,t:'Pool of Bethesda',b:'<p>Earlier in his ministry Jesus healed a man here who had been ill for thirty-eight years (John 5). Archaeologists have uncovered the pools and the remains of their colonnades just north of the Temple.</p><p class="note"><a href="https://claude.ai/artifact/3mkTRHbRBJ7rNQSFvqCTcv#m-bethesda" target="_blank" rel="noopener" style="color:inherit;font-weight:700">Step through The Pool of Bethesda in The Miracles of Jesus ›</a></p>'},
+ {id:'siloam',x:851,y:934,t:'Pool of Siloam',b:'<p>Jesus sent a man born blind to wash here, and he came back seeing (John 9). The first-century pool was rediscovered in 2004 during repair work on a sewer line.</p><p class="note"><a href="https://claude.ai/artifact/3mkTRHbRBJ7rNQSFvqCTcv#m-born-blind" target="_blank" rel="noopener" style="color:inherit;font-weight:700">Step through The Man Born Blind in The Miracles of Jesus ›</a></p>'},
+ {id:'kidron',x:1078,y:660,t:'Brook Kidron',b:'<p>John says Jesus crossed the Kidron on the night he was betrayed (John 18:1). A thousand years earlier King David crossed the same brook, fleeing a betrayal of his own (2 Samuel 15:23).</p>'},
+ {id:'press',x:1168,y:505,t:'The Oil Press',b:'<p>“Gethsemane” comes from words meaning “oil press.” Olives were crushed here under heavy stones to release their oil.</p>'},
+ {id:'akeldama',x:762,y:1046,t:'The Field of Blood',b:'<p>When Judas threw back the thirty pieces of silver, the priests used it to buy a potter’s field as a burial place for strangers (Matthew 27:6–8). It became known as the Field of Blood.</p>'},
+ {id:'lambs',x:1500,y:800,t:'Passover Lambs',b:'<p>Flocks on these hills were raised for the feast. The historian Josephus reported more than 250,000 lambs sacrificed at one Passover. John the Baptist had called Jesus “the Lamb of God, which taketh away the sin of the world” (John 1:29).</p>'},
+ {id:'jericho',x:1905,y:690,t:'The Jericho Road',b:'<p>From Jericho, about 850 feet below sea level, this road climbs more than 3,000 feet over roughly fifteen miles up to Jerusalem. Jesus had just walked it on his way to Bethany. It is the setting of one of his best-known parables.</p>',parable:'samaritan'},
+ {id:'towers',x:548,y:496,t:'Herod’s Palace',b:'<p>Herod the Great’s palace was guarded by three great towers. Some scholars think Pilate judged Jesus here rather than at the Antonia Fortress.</p>'},
+ {id:'summitd',x:1352,y:356,t:'Summit of the Mount of Olives',b:'<p>Zechariah foresaw the Lord standing on this mountain (Zechariah 14:4). Forty days after Easter, Jesus ascended to heaven from the Mount of Olives (Acts 1:9–12).</p>'},
+ {id:'pinnacle',x:1040,y:600,t:'Pinnacle of the Temple',b:'<p>The southeast corner of the Temple platform towered over the Kidron Valley. Many think this is where the devil tempted Jesus to throw himself down (Matthew 4:5).</p>'},
+ {id:'lazarus',x:1752,y:628,t:'Tomb of Lazarus',b:'<p>Only weeks earlier, Jesus raised Lazarus here after four days in the tomb (John 11). Many people came to Bethany just to see Lazarus (John 12:9).</p><p class="note"><a href="https://claude.ai/artifact/3mkTRHbRBJ7rNQSFvqCTcv#m-lazarus" target="_blank" rel="noopener" style="color:inherit;font-weight:700">Step through Lazarus, Come Forth in The Miracles of Jesus ›</a></p>'}
+];
+
+const DPOS={bethesda:[935,312],siloam:[815,887],kidron:[1062,820],press:[1240,606],akeldama:[300,1060],lambs:[1450,1010],jericho:[1960,712],towers:[330,545],summitd:[1430,330],pinnacle:[1078,578],lazarus:[1700,862]};
+DISC.forEach(d=>{[d.x,d.y]=DPOS[d.id];});
+const ICON={
+ jar:'M9 3h6M10 3v3c-3 1-5 4-5 8 0 4 3 7 7 7s7-3 7-7c0-4-2-7-5-8V3',
+ donkey:'M4 15c0-3 3-5 7-5h5l2-5 1 5c1 1 2 2 2 4M7 15v6M10 15v6M15 14v7M18 14v7',
+ palm:'M12 22V10M12 10C9 6 5 6 3 8M12 10c3-4 7-4 9-2M12 10C10 5 11 3 12 2M12 10c-4 0-7 2-8 5M12 10c4 0 7 2 8 5',
+ tear:'M12 3c3 5 6 8 6 12a6 6 0 0 1-12 0c0-4 3-7 6-12z',
+ temple:'M3 21h18M5 21V10M19 21V10M9 21V10M15 21V10M2 10h20L12 3z',
+ fig:'M12 21v-7M12 14c-5 0-8-4-7-9 4 0 7 3 7 9zM12 14c5 0 8-4 7-9-4 0-7 3-7 9z',
+ table:'M3 9h18M6 9l-2 11M18 9l2 11M8 5h2M14 5h2',
+ eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',
+ scroll:'M7 4h11a3 3 0 0 1 0 6H9M7 4a3 3 0 0 0 0 6h2v8a3 3 0 0 0 3 3h7a3 3 0 0 0 0-6h-8',
+ coin:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM9 9h6M9 15h6M12 7v10',
+ coins:'M9 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM15 5a5 5 0 0 1 0 10',
+ cloud:'M7 18h10a4 4 0 0 0 0-8 6 6 0 0 0-11-1A4 4 0 0 0 7 18z',
+ basin:'M3 11h18a9 6 0 0 1-18 0zM8 21h8M12 17v4',
+ cup:'M6 3h12l-1 7a5 5 0 0 1-10 0zM12 15v5M8 21h8',
+ moon:'M20 14A8 8 0 1 1 10 4a7 7 0 0 0 10 10z',
+ torch:'M12 22V12M9 12h6M12 12c-3-2-3-5 0-9 3 4 3 7 0 9z',
+ rooster:'M5 20h14M8 20c-3-5 0-10 5-10l1-4 2 2 2-1-1 4c2 2 2 6 0 9M17 8l3 1',
+ bowl:'M3 10h18a9 7 0 0 1-18 0zM10 2c0 2 2 3 2 5M14 2c0 2-2 3-2 5',
+ beam:'M5 21L19 7M9 5l10 10',
+ cross:'M12 2v20M6 8h12',
+ veil:'M4 3h16v18H4zM12 3l-2 4 3 3-3 4 3 3-1 4',
+ stone:'M3 20h18M5 20a7 7 0 0 1 14 0M12 20v-4',
+ seal:'M5 20a7 7 0 0 1 14 0M3 20h18M12 10a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',
+ sun:'M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1',
+ flower:'M12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM12 10c-1-3 0-6 0-6s1 3 0 6M14 12c3-1 6 0 6 0s-3 1-6 0M12 14c1 3 0 6 0 6s-1-3 0-6M10 12c-3 1-6 0-6 0s3-1 6 0M12 20v2',
+ bread:'M3 13c0-4 4-7 9-7s9 3 9 7v5H3zM8 9l1 3M12 8v3M16 9l-1 3',
+ door:'M6 21V3h12v18M3 21h18M14 12h1'
+};
+
+/* =========================================================
+   HELPERS
+   ========================================================= */
+const $=s=>document.querySelector(s);
+const NS='http://www.w3.org/2000/svg';
+function el(tag,a,p){const e=document.createElementNS(NS,tag);if(a)for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+let seed=11;function rnd(){seed=(seed*16807)%2147483647;return(seed-1)/2147483646;}
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function hex(c){c=c.replace('#','');return[parseInt(c.slice(0,2),16),parseInt(c.slice(2,4),16),parseInt(c.slice(4,6),16)];}
+function mix(a,b,t){const A=hex(a),B=hex(b);return'#'+A.map((v,i)=>Math.round(lerp(v,B[i],t)).toString(16).padStart(2,'0')).join('');}
+function inPoly(x,y,p){let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const[xi,yi]=p[i],[xj,yj]=p[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c;}return c;}
+function catmull(pts,steps){const out=[];for(let i=0;i<pts.length-1;i++){const p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2;for(let k=0;k<steps;k++){const t=k/steps,t2=t*t,t3=t2*t;const f=j=>.5*(2*p1[j]+(-p0[j]+p2[j])*t+(2*p0[j]-5*p1[j]+4*p2[j]-p3[j])*t2+(-p0[j]+3*p1[j]-3*p2[j]+p3[j])*t3);out.push([f(0),f(1)]);}}out.push(pts[pts.length-1].slice());return out;}
+function pathD(pts){return pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+','+p[1].toFixed(1)).join('');}
+function iconSVG(name,size){return `<svg viewBox="0 0 24 24" width="${size||18}" height="${size||18}"><path d="${ICON[name]||ICON.sun}"/></svg>`;}
+
+/* =========================================================
+   ROUTE
+   ========================================================= */
+const segs=[null];let totalD=0;
+for(let i=1;i<N;i++){
+  const pts=[EV[i-1].loc,...(EV[i].via||[]),EV[i].loc];
+  const s=catmull(pts,14);const cum=[0];
+  for(let k=1;k<s.length;k++)cum.push(cum[k-1]+Math.hypot(s[k][0]-s[k-1][0],s[k][1]-s[k-1][1]));
+  segs.push({s,cum,len:cum[cum.length-1],start:totalD});totalD+=cum[cum.length-1];
+}
+function DofP(P){if(P<=0)return 0;if(P>=N-1)return totalD;const i=Math.floor(P),f=P-i,sg=segs[i+1];return sg.start+f*sg.len;}
+function ptAtD(D){D=clamp(D,0,totalD);let i=1;while(i<N-1&&segs[i+1].start<=D)i++;const sg=segs[i];let d=D-sg.start;if(sg.len<=0)return sg.s[0].slice();let k=1;while(k<sg.cum.length-1&&sg.cum[k]<d)k++;const a=sg.s[k-1],b=sg.s[k],sl=(sg.cum[k]-sg.cum[k-1])||1,t=clamp((d-sg.cum[k-1])/sl,0,1);return[lerp(a[0],b[0],t),lerp(a[1],b[1],t)];}
+function PofD(D){for(let i=1;i<N;i++){const sg=segs[i];if(D<=sg.start+sg.len||i===N-1){return(i-1)+(sg.len>0?clamp((D-sg.start)/sg.len,0,1):1);}}return N-1;}
+
+/* =========================================================
+   MAP ART (layered placeholders)
+   ========================================================= */
+const svg=$('#map');
+const defs=el('defs',null,svg);
+defs.innerHTML=`
+<linearGradient id="landG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a7ab6f"/><stop offset="1" stop-color="#b9b079"/></linearGradient>
+<radialGradient id="hillG" cx=".38" cy=".32" r=".7"><stop offset="0" stop-color="#d0c791"/><stop offset=".6" stop-color="#b7b379"/><stop offset="1" stop-color="#a3a56a" stop-opacity="0"/></radialGradient>
+<radialGradient id="olivG" cx=".4" cy=".25" r=".75"><stop offset="0" stop-color="#cfc68c"/><stop offset=".55" stop-color="#b0ad72"/><stop offset="1" stop-color="#97995f" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowG"><stop offset="0" stop-color="#fff3c4" stop-opacity=".95"/><stop offset=".4" stop-color="#ffd36a" stop-opacity=".45"/><stop offset="1" stop-color="#ffd36a" stop-opacity="0"/></radialGradient>
+<radialGradient id="lampG"><stop offset="0" stop-color="#ffd27a" stop-opacity=".9"/><stop offset="1" stop-color="#ff9a3c" stop-opacity="0"/></radialGradient>
+<radialGradient id="floodG"><stop offset="0" stop-color="#fffbe6" stop-opacity=".95"/><stop offset=".35" stop-color="#ffe08a" stop-opacity=".55"/><stop offset="1" stop-color="#ffcf5a" stop-opacity="0"/></radialGradient>
+<filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="10"/></filter>
+<filter id="soft2"><feGaussianBlur stdDeviation="3"/></filter>
+<filter id="goldGlow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3" result="b"/><feFlood flood-color="#ffd36a"/><feComposite in2="b" operator="in"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>`;
+
+const LAYERS=[{id:'L3',n:'Land',f:'L3'},{id:'L4',n:'Water',f:'L4'},{id:'L5',n:'City and buildings',f:'L5'},{id:'L6',n:'Trees and foreground',f:'L6'}];
+const G={};
+el('rect',{x:-2000,y:-2000,width:6000,height:5200,fill:'#a9763f'},svg);
+LAYERS.forEach(l=>{G[l.id]=el('g',{id:'layer-'+l.id},svg);el('image',{href:`art/map/${l.f}.webp`,x:0,y:0,width:2000,height:1200,preserveAspectRatio:'none'},G[l.id]);});
+['clouds','route','foot','life','light','lamps','flood','disc','markers','followers','jesus','labels'].forEach(k=>G[k]=el('g',{id:'g-'+k},svg));
+['light','lamps','flood','life','clouds','foot','labels','route'].forEach(k=>G[k].style.pointerEvents='none');G.light.style.mixBlendMode='multiply';
+const CITY=[[95,560],[160,470],[240,400],[330,360],[460,330],[660,300],[740,270],[1080,280],[1085,580],[1000,640],[985,880],[900,950],[690,985],[450,945],[140,840],[95,800]];
+const NOHOUSE=[[650,250,1085,590],[300,510,670,690],[780,860,850,910]];
+window.HOUSES=[];
+for(let i=0;i<900&&HOUSES.length<150;i++){const x=95+rnd()*990,y=270+rnd()*715;if(!inPoly(x,y,CITY))continue;if(NOHOUSE.some(([a,b,c,d])=>x>a&&x<c&&y>b&&y<d))continue;HOUSES.push([x,y]);}
+for(let i=0;i<14;i++){const a=rnd()*6.28,d=rnd()*48;HOUSES.push([1840+Math.cos(a)*d,775+Math.sin(a)*d*.7]);}
+for(let i=0;i<6;i++){const a=rnd()*6.28,d=rnd()*30;HOUSES.push([1620+Math.cos(a)*d,445+Math.sin(a)*d*.6]);}
+const ROADS=[[[1060,600],[1100,625],[1186,671],[1286,650],[1371,629],[1457,614],[1514,543],[1557,486],[1600,471]],[[1600,471],[1629,486],[1671,557],[1714,657],[1771,729],[1810,762]],[[1810,762],[1771,757],[1571,800],[1357,857],[1214,929],[1143,986]],[[1830,750],[1886,743],[2000,700]],[[440,960],[450,1000],[470,1100],[560,1200]]];
+(function labels(){const Lb=(x,y,t,size,cls,rot)=>{const e=el('text',{x,y,'font-size':size,class:'lbl '+(cls||''),'text-anchor':'middle'},G.labels);if(rot)e.setAttribute('transform',`rotate(${rot} ${x} ${y})`);e.textContent=t;};
+ window.gardenRing=el('ellipse',{cx:1285,cy:712,rx:105,ry:62,fill:'rgba(255,230,160,.06)',stroke:'#f3d88a','stroke-width':2,'stroke-dasharray':'6 6',opacity:.55},G.labels);Lb(1285,792,'Garden of Gethsemane',15,'it');
+ Lb(560,770,'JERUSALEM',26,'big');Lb(1460,430,'Mount of Olives',20);Lb(1075,960,'Kidron Valley',14,'it',78);Lb(1845,870,'Bethany',16);Lb(1620,418,'Bethphage',14);Lb(150,650,'← to Emmaus, about 7 miles',13,'it');Lb(1925,684,'to Jericho →',13,'it');})();
+const cloudShadows=[0,1,2,3].map(i=>el('ellipse',{cx:400*i,cy:300+i*230,rx:220,ry:110,fill:'rgba(30,30,55,.10)',filter:'url(#soft)'},G.clouds));
+
+/* =========================================================
+   STORY LAYERS
+   ========================================================= */
+// faint future path
+el('path',{d:pathD(segs.slice(1).flatMap(s=>s.s)),fill:'none',stroke:'rgba(90,60,30,.22)','stroke-width':2,'stroke-dasharray':'2 7','stroke-linecap':'round'},G.route);
+// footprints
+const FOOT=[];
+(function(){let side=1;for(let d=0;d<totalD;d+=15){const p=ptAtD(d),q=ptAtD(d+2);const a=Math.atan2(q[1]-p[1],q[0]-p[0]);const ox=-Math.sin(a)*3.4*side,oy=Math.cos(a)*3.4*side;side*=-1;
+ const e=el('ellipse',{cx:(p[0]+ox).toFixed(1),cy:(p[1]+oy).toFixed(1),rx:3.6,ry:1.9,transform:`rotate(${(a*57.3).toFixed(0)} ${(p[0]+ox).toFixed(1)} ${(p[1]+oy).toFixed(1)})`,class:'foot hid'},G.foot);FOOT.push({d,e,vis:false});}})();
+const D_RISEN=DofP(RISEN);FOOT.forEach(f=>{if(f.d>D_RISEN)f.e.classList.add('gold');});
+
+// lighting overlay + lamps
+const lightRect=el('rect',{x:-200,y:-200,width:2400,height:1600,fill:'#000',opacity:0},G.light);
+const LAMPS=[];window.HOUSES.forEach((h,i)=>{if(i%3)return;LAMPS.push({e:el('circle',{cx:h[0].toFixed(1),cy:h[1].toFixed(1),r:4+(i%5),fill:'url(#lampG)',opacity:0},G.lamps),ph:Math.random()*6});});
+const floodC=el('circle',{cx:378,cy:318,r:0,fill:'url(#floodG)',opacity:0},G.flood);
+
+// ambient life
+const LIFE={birds:[],smoke:[],sheep:[],pil:[]};
+for(let i=0;i<7;i++){const g=el('path',{d:'M-7,0 Q-3.5,-5 0,0 Q3.5,-5 7,0',fill:'none',stroke:'#3a3428','stroke-width':1.6,'stroke-linecap':'round'},G.life);LIFE.birds.push({e:g,x:Math.random()*2000,y:200+Math.random()*800,v:30+Math.random()*30,ph:Math.random()*6});}
+const SMOKE_SRC=[[300,700],[560,800],[680,470],[250,620],[840,780],[1840,760],[1620,440],[450,880],[200,760]];
+for(let i=0;i<54;i++){LIFE.smoke.push({e:el('circle',{r:3,fill:'#efeadd',opacity:0},G.life),src:SMOKE_SRC[i%SMOKE_SRC.length],age:Math.random()*7});}
+const ROADPTS=ROADS.map(r=>catmull(r,8));
+const pcol=['#8a5a3a','#5a6a8a','#7a3a4a','#b08a4a','#4a6a4a','#d8cfb6'];
+for(let i=0;i<40;i++){const road=i%ROADPTS.length,dir=Math.random()<.5?1:-1,t=Math.random(),v=(.005+Math.random()*.008)*dir,grp=Math.random()<.35?1+Math.floor(Math.random()*2):0;
+ for(let k=0;k<=grp;k++){const g=el('g',{opacity:0},G.life);el('ellipse',{cx:0,cy:0,rx:4,ry:1.5,fill:'rgba(0,0,0,.28)'},g);const body=el('g',null,g);el('image',{href:`art/figures/follower_0${1+Math.floor(Math.random()*6)}.webp`,x:-6.5,y:-16,width:13,height:16.25,class:'npc'},body);
+  LIFE.pil.push({g,body,road,t:t-dir*k*.012,v:v*(1+(Math.random()-.5)*.06),lat:(k%2?1:-1)*(2+Math.random()*3)*(k?1:Math.random()<.5?1:-1),ph:Math.random()*6,pause:0,face:1});}}
+
+// discoveries
+const found=new Set();
+DISC.forEach(d=>{const g=el('g',{class:'disc',transform:`translate(${d.x},${d.y})`,tabindex:0,role:'button','aria-label':'Discover: '+d.t},G.disc);el('circle',{r:14,fill:'transparent'},g);el('path',{class:'sp',d:'M0,-9 L2.2,-2.2 L9,0 L2.2,2.2 L0,9 L-2.2,2.2 L-9,0 L-2.2,-2.2Z'},g);d.g=g;
+ const open=()=>{openDisc(d);};g.addEventListener('click',e=>{e.stopPropagation();open();});g.addEventListener('keydown',e=>{if(e.key==='Enter')open();});});
+function openDisc(d){found.add(d.id);d.g.classList.add('found');$('#discT').textContent=d.t;$('#discImg').src=`art/details/${d.id}.webp`;$('#discImg').alt=d.t;$('#discB').innerHTML=d.b+(d.parable?`<button class="pbtn" id="discPar">${iconSVG('scroll')}<span>Open “${PARABLES[d.parable].t}”<small>${PARABLES[d.parable].r}</small></span></button>`:'');$('#disc').classList.add('open');if(d.parable)$('#discPar').onclick=()=>openParable(d.parable);sfx('chime');}
+$('#discX').onclick=()=>$('#disc').classList.remove('open');
+
+// markers grouped by place
+const MK={};
+EV.forEach(e=>{const k=e.pinPlace;(MK[k]=MK[k]||{place:k,evs:[]}).evs.push(e.i);});
+Object.values(MK).forEach(m=>{const[x,y]=PL[m.place];const g=el('g',{class:'mk',tabindex:0,role:'button','aria-label':PLACENAME[m.place]},G.markers);
+ const inner=el('g',null,g);
+ el('circle',{class:'pulse',r:15},inner);
+ if(UNCERTAIN.has(m.place))el('circle',{class:'ring',r:20},inner);
+ el('circle',{class:'base',r:14},inner);
+ el('path',{class:'ico',d:ICON[EV[m.evs[0]].icon],transform:'translate(-8.4,-8.4) scale(.7)'},inner);
+ if(m.evs.length>1){el('circle',{class:'cntbg',cx:11,cy:-11,r:7},inner);const t=el('text',{class:'cnt',x:11,y:-8,'text-anchor':'middle'},inner);t.textContent=m.evs.length;}
+ const lb=el('text',{class:'mlabel',x:0,y:32,'text-anchor':'middle'},inner);lb.textContent=PLACENAME[m.place];
+ m.g=g;m.inner=inner;m.x=x;m.y=y;
+ const go=()=>{const nxt=m.evs.find(i=>i>Math.round(P))??m.evs.find(i=>i===Math.round(P))??m.evs[0];const tgt=m.evs.includes(Math.round(P))&&m.evs.length>1?m.evs[(m.evs.indexOf(Math.round(P))+1)%m.evs.length]:nxt;goTo(tgt);};
+ g.addEventListener('click',e=>{e.stopPropagation();go();});g.addEventListener('keydown',e=>{if(e.key==='Enter')go();});
+});
+
+// followers & Jesus
+const FOL=[];
+for(let i=0;i<40;i++){const g=el('g',{opacity:0},G.followers);el('ellipse',{cx:0,cy:0,rx:5,ry:2,fill:'rgba(0,0,0,.28)'},g);el('image',{href:`art/figures/follower_0${i%6+1}.webp`,x:-9,y:-22,width:18,height:22.5},g);FOL.push({g,x:0,y:0,op:0});}
+const JG=el('g',null,G.jesus);
+const aura=el('circle',{r:26,cy:-10,fill:'url(#glowG)'},JG);
+el('ellipse',{cx:0,cy:0,rx:6,ry:2.4,fill:'rgba(0,0,0,.3)'},JG);
+el('image',{href:'art/figures/jesus.webp',x:-10.5,y:-25,width:21,height:26.25},JG);
+JG.style.cursor='grab';
+
+/* =========================================================
+   STATE
+   ========================================================= */
+let P=0, curIdx=-1, playing=false, dwell=0, risenOpen=false, floodT=-1;
+const visited=new Set();
+const cam={x:1200,y:520,w:900,tx:1200,ty:520,tw:900,manual:false};
+let vpW=800,vpH=600;
+const vp=$('#viewport');
+
+
+/* =========================================================
+   LIGHT & TIME
+   ========================================================= */
+const KEY=[
+ [0,{top:'#0b1026',bot:'#1c2547',ov:'#1d2552',a:.62,n:1}],
+ [4.6,{top:'#0b1026',bot:'#1c2547',ov:'#1d2552',a:.62,n:1}],
+ [5.7,{top:'#2c3566',bot:'#e7a07c',ov:'#6a5a8a',a:.36,n:.55}],
+ [7,{top:'#6fa4d8',bot:'#f3d6a8',ov:'#f2d0a0',a:.12,n:0}],
+ [12,{top:'#5d9ddc',bot:'#d4e6f2',ov:'#ffffff',a:0,n:0}],
+ [16.4,{top:'#6a9fd2',bot:'#f0d9b0',ov:'#f3c98a',a:.12,n:0}],
+ [18,{top:'#4a5a9a',bot:'#f08a4b',ov:'#d9784a',a:.3,n:.2}],
+ [19.4,{top:'#1d2550',bot:'#7a4a6a',ov:'#3a2f62',a:.5,n:.8}],
+ [21,{top:'#0b1026',bot:'#1c2547',ov:'#1d2552',a:.62,n:1}],
+ [24,{top:'#0b1026',bot:'#1c2547',ov:'#1d2552',a:.62,n:1}]];
+const DARK={top:'#1a0d0d',bot:'#40201a',ov:'#2b1310',a:.7,n:.85};
+function lightAt(abs){const h=((abs%24)+24)%24;let k=0;while(k<KEY.length-2&&KEY[k+1][0]<=h)k++;const[h0,a]=KEY[k],[h1,b]=KEY[k+1];const t=clamp((h-h0)/(h1-h0),0,1);
+ let L={top:mix(a.top,b.top,t),bot:mix(a.bot,b.bot,t),ov:mix(a.ov,b.ov,t),a:lerp(a.a,b.a,t),n:lerp(a.n,b.n,t),h};
+ const day=Math.floor(abs/24);
+ if(day===6){const d=clamp((h-11.7)/.5,0,1)*clamp((15.3-h)/.5,0,1);if(d>0)L={top:mix(L.top,DARK.top,d),bot:mix(L.bot,DARK.bot,d),ov:mix(L.ov,DARK.ov,d),a:lerp(L.a,DARK.a,d),n:lerp(L.n,DARK.n,d),h,dark:d};}
+ if(day===7){L.ov=mix(L.ov,'#6b6f7a',.5);L.a=Math.max(L.a,.18);L.top=mix(L.top,'#7c818d',.4);}
+ if(day===8&&risenOpen&&h>5&&h<19){L.ov=mix(L.ov,'#ffd27a',.6);L.a=Math.max(.08,L.a*.6);L.bot=mix(L.bot,'#ffd98f',.4);}
+ return L;}
+function absAtP(p){const i=Math.floor(clamp(p,0,N-1)),j=Math.min(N-1,i+1),f=p-i;return lerp(EV[i].abs,EV[j].abs,f);}
+const ORD=['','first','second','third','fourth','fifth','sixth','seventh','eighth','ninth','tenth','eleventh','twelfth'];
+function clockText(abs){const day=Math.floor(abs/24),h=((abs%24)+24)%24;const hh=Math.floor(h),mm=h-hh;const h12=((hh+11)%12)+1,ap=hh<12?'AM':'PM';const ts=`${h12}${mm>=.5?':30':''} ${ap}`;let extra='';
+ if(h>=6.5&&h<18.5){const jh=Math.max(1,Math.round(h-6));extra=`the ${ORD[jh]} hour of the day`;}
+ else{const w=h>=18||h<0?'evening watch':'';extra=h>=18.5&&h<21?'the evening watch':h>=21||h<0?'the midnight watch':h<3?'the cockcrow watch':'the morning watch';}
+ return{day:DAYS[clamp(day,0,8)],hour:`About ${ts} · ${extra}`};}
+
+/* sky canvas */
+const sky=$('#sky'),skx=sky.getContext('2d');
+const STARS=Array.from({length:140},()=>[Math.random(),Math.random()*.5,Math.random()*1.4+.3,Math.random()*6]);
+function drawSky(L,now){const w=sky.width,h=sky.height,dp=devicePixelRatio||1;skx.setTransform(1,0,0,1,0,0);const g=skx.createLinearGradient(0,0,0,h*.55);g.addColorStop(0,L.top);g.addColorStop(1,L.bot);skx.fillStyle=g;skx.fillRect(0,0,w,h);
+ if(L.n>.05){STARS.forEach(([x,y,r,ph])=>{skx.globalAlpha=L.n*(.5+.5*Math.sin(now/700+ph));skx.fillStyle='#fff';skx.beginPath();skx.arc(x*w,y*h,r*dp,0,7);skx.fill();});skx.globalAlpha=1;}
+ const hh=L.h;
+ if(hh>5.2&&hh<18.8){const t=(hh-5.5)/13;const x=w*(.92-.84*t),y=h*(.42-.32*Math.sin(Math.PI*clamp(t,0,1)));const R=26*dp;const gg=skx.createRadialGradient(x,y,0,x,y,R*4);gg.addColorStop(0,L.dark?'rgba(150,60,40,.5)':'rgba(255,240,200,.9)');gg.addColorStop(1,'rgba(255,220,150,0)');skx.fillStyle=gg;skx.fillRect(x-R*4,y-R*4,R*8,R*8);skx.fillStyle=L.dark?'#6a2a1c':'#fff4d6';skx.beginPath();skx.arc(x,y,R*.6,0,7);skx.fill();}
+ let mh=hh<12?hh+24:hh; if(mh>17.5&&mh<30.5){const t=(mh-18)/12;const x=w*(.9-.8*t),y=h*(.4-.28*Math.sin(Math.PI*clamp(t,0,1)));const R=16*dp;skx.globalAlpha=clamp(L.n*1.3,0,1);const gg=skx.createRadialGradient(x,y,0,x,y,R*4);gg.addColorStop(0,'rgba(230,236,255,.6)');gg.addColorStop(1,'rgba(230,236,255,0)');skx.fillStyle=gg;skx.fillRect(x-R*4,y-R*4,R*8,R*8);skx.fillStyle='#eef0f8';skx.beginPath();skx.arc(x,y,R,0,7);skx.fill();skx.fillStyle='rgba(180,186,205,.5)';skx.beginPath();skx.arc(x-R*.3,y-R*.2,R*.25,0,7);skx.arc(x+R*.35,y+R*.3,R*.18,0,7);skx.fill();skx.globalAlpha=1;}
+ skx.globalAlpha=.35*(1-L.n);skx.fillStyle='#fff';for(let i=0;i<4;i++){const x=((now/90000+i*.27)%1.2-.1)*w,y=h*(.08+i*.06);skx.beginPath();skx.ellipse(x,y,90*dp,14*dp,0,0,7);skx.ellipse(x+40*dp,y-6*dp,60*dp,12*dp,0,0,7);skx.fill();}skx.globalAlpha=1;}
+
+/* =========================================================
+   CAMERA
+   ========================================================= */
+function effW(){return cam.w*(vp.classList.contains('tilt')?1.45:1);}
+function setVB(){const w=effW(),h=w*vpH/vpW;svg.setAttribute('viewBox',`${(cam.x-w/2).toFixed(1)} ${(cam.y-h/2).toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`);}
+function camTarget(){if(cam.manual)return;const i=Math.floor(clamp(P,0,N-1)),j=Math.min(N-1,i+1),f=P-i,sf=f*f*(3-2*f);
+ const zf=e=>clamp(e.zoom*1.25,760,1500);let z=lerp(zf(EV[i]),zf(EV[j]),sf);const sg=segs[j];if(j>i&&sg&&sg.len>300)z*=1+.35*Math.sin(Math.PI*f);
+ const jp=ptAtD(DofP(P));const r=Math.round(clamp(P,0,N-1));const rest=1-clamp(Math.abs(P-r)/.2,0,1),rs=rest*rest*(3-2*rest);
+ const e=EV[r],pin=PL[e.pinPlace],foc=[(pin[0]+e.loc[0])/2,(pin[1]+e.loc[1])/2];cam.tx=lerp(jp[0],foc[0],rs);cam.ty=lerp(jp[1],foc[1],rs);cam.tw=z;}
+
+/* =========================================================
+   UI BUILD
+   ========================================================= */
+// timeline
+const ticksEl=$('#ticks'),daysEl=$('#days'),slider=$('#slider');slider.max=N-1;
+EV.forEach(e=>{const b=document.createElement('button');b.className='tick';b.style.left=(e.i/(N-1)*100)+'%';b.title=`${DAYSHORT[e.day]} · ${e.title}`;b.setAttribute('aria-label',e.title);b.onclick=()=>goTo(e.i);ticksEl.appendChild(b);e.tick=b;});
+for(let d=0;d<=8;d++){const ids=EV.filter(e=>e.day===d).map(e=>e.i);if(!ids.length)continue;const a=ids[0],b=ids[ids.length-1];const s=document.createElement('span');s.style.left=((a+b)/2/(N-1)*100)+'%';s.textContent=DAYSHORT[d]+(d===1?' · Palms':d===6?' · Cross':d===8?' · Easter':'');s.dataset.day=d;daysEl.appendChild(s);if(a>0){const i=document.createElement('i');i.style.left=((a-.5)/(N-1)*100)+'%';daysEl.appendChild(i);}}
+// stamps
+const stampsEl=$('#stamps');
+const SHORT=['Anointed','The colt','Hosanna','Jesus weeps','Temple look','Leafy fig','Tables','Healing','Withered fig','Authority','Caesar’s coin','Widow’s mites','Olivet','30 silver','Feet washed','Last Supper','Gethsemane','Arrest','Peter denies','Pilate','Via Dolorosa','Crucified','It is finished','The tomb','Sealed','He is risen','Mary!','Emmaus','Peace']; 
+EV.forEach(e=>{const b=document.createElement('button');b.className='stamp';b.innerHTML=`<span class="s"><img src="art/stamps/${String(e.i+1).padStart(2,'0')}.webp" alt="" loading="lazy"></span><small>${SHORT[e.i]}</small>`;b.onclick=()=>goTo(e.i);b.setAttribute('aria-label',e.title);stampsEl.appendChild(b);e.stamp=b;});
+// filters
+// layers panel
+
+function refreshStates(){
+ EV.forEach(e=>{e.tick.classList.toggle('visited',visited.has(e.i));e.tick.classList.toggle('cur',e.i===curIdx);e.stamp.classList.toggle('got',visited.has(e.i));e.stamp.classList.toggle('cur',e.i===curIdx);});
+ Object.values(MK).forEach(m=>{m.g.classList.toggle('visited',m.evs.every(i=>visited.has(i)));m.g.classList.toggle('active',m.evs.includes(curIdx));});
+ $('#collected').innerHTML=`<b>${visited.size}</b> of ${N} moments collected · <b>${found.size}</b> of ${DISC.length} hidden details found`;
+ document.querySelectorAll('.days span').forEach(s=>s.classList.toggle('cur',curIdx>=0&&+s.dataset.day===EV[curIdx].day));
+}
+
+/* =========================================================
+   CARD
+   ========================================================= */
+function showEvent(i){
+ if(i===curIdx)return;curIdx=i;const e=EV[i];visited.add(i);
+ $('#cWhen').textContent=`${DAYS[e.day]} · ${clockText(e.abs).hour.replace('About ','')}`;
+ $('#cTitle').textContent=e.title;const pn=PLACENAME[e.pinPlace];$('#cWhere').innerHTML=`<svg viewBox="0 0 24 24"><path d="M12 22s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span>${pn}${PLACESUB[e.pinPlace]?` <small>· ${PLACESUB[e.pinPlace]}</small>`:''}</span>`;$('#placeTag').textContent=pn;
+ $('#cBadges').innerHTML=Object.entries(GOS).map(([k,v])=>`<span class="gb ${e.g.includes(k)?'':'off'}" style="background:${v.c}" title="${v.n}${e.g.includes(k)?' records this':' does not record this'}">${k}</span>`).join('')+e.types.map(t=>`<span class="tb" style="color:${TYPES[t].c};border-color:${TYPES[t].c}">${TYPES[t].n}</span>`).join('');
+ $('#cRefs').textContent=e.refs;
+ {const MIR={figcurse:'fig-tree',withered:'fig-tree',arrest:'malchus'},mk=MIR[e.id];$('#cRefs').innerHTML=e.refs.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))+(mk?` · <a href="https://claude.ai/artifact/3mkTRHbRBJ7rNQSFvqCTcv#m-${mk}" target="_blank" rel="noopener" style="color:inherit;font-weight:700">See this miracle step by step ›</a>`:'');}
+ $('#cStory').textContent=e.story;
+ $('#cVerse').textContent='“'+e.verse.t+'”';$('#cVref').textContent=e.verse.r+' (KJV)';
+ $('#cEcho').innerHTML=e.echo?`<div class="echo"><h4>Old Testament echo</h4><p>“${e.echo.t}”</p><footer><span>${e.echo.r}${e.echo.n?' · '+e.echo.n:''}</span><button class="read" id="readE">Read aloud</button></footer></div>`:'';
+ if(e.echo)$('#readE').onclick=()=>speak(e.echo.t+' '+e.echo.r,$('#readE'));
+ $('#cParables').innerHTML=e.parables?`<h4>Parables told here</h4>`+e.parables.map(k=>`<button class="pbtn" data-p="${k}">${iconSVG('scroll')}<span>${PARABLES[k].t}<small>${PARABLES[k].r} · opens a Parable Village scene</small></span></button>`).join(''):'';
+ document.querySelectorAll('#cParables .pbtn').forEach(b=>b.onclick=()=>openParable(b.dataset.p));
+ const ppl=[...e.people,...(e.others||[])];
+ $('#cPeople').innerHTML=ppl.length?`<h4>People in this moment</h4><div class="pchips">${ppl.map(p=>`<span class="pchip">${p}</span>`).join('')}</div>`:'';
+ const sn=SITE[e.pinPlace];$('#cSite').innerHTML=sn?`<div class="site"><div><h4>About this place</h4>${sn}</div></div>`:'';
+ $('#cPrev').disabled=i===0;$('#cNext').textContent=i===N-1?'Start again':'Next moment';
+ stopSpeak();setScene(i);
+ refreshStates();
+ stampsEl.scrollTo({left:e.stamp.offsetLeft-stampsEl.clientWidth/2+26,behavior:reduced?'auto':'smooth'});
+}
+$('#readV').onclick=()=>{const e=EV[curIdx];speak(e.verse.t+' '+e.verse.r,$('#readV'));};
+$('#cPrev').onclick=()=>goTo(Math.max(0,curIdx-1));
+$('#cNext').onclick=()=>goTo(curIdx>=N-1?0:curIdx+1);
+
+/* narration */
+let speakBtn=null;
+function speak(text,btn){if(!('speechSynthesis'in window))return;if(speechSynthesis.speaking&&speakBtn===btn){stopSpeak();return;}stopSpeak();const u=new SpeechSynthesisUtterance(text.replace(/[“”]/g,''));u.rate=.9;u.pitch=1;const v=speechSynthesis.getVoices().find(v=>/en-GB/i.test(v.lang))||speechSynthesis.getVoices().find(v=>/^en/i.test(v.lang));if(v)u.voice=v;u.onend=()=>{if(btn)btn.textContent='Read aloud';speakBtn=null;};speakBtn=btn;if(btn)btn.textContent='Stop';if(AU.on&&AU.master)AU.master.gain.setTargetAtTime(.35,AU.ctx.currentTime,.3);u.onend=()=>{if(btn)btn.textContent='Read aloud';speakBtn=null;if(AU.on&&AU.master)AU.master.gain.setTargetAtTime(.8,AU.ctx.currentTime,.5);};speechSynthesis.speak(u);}
+function stopSpeak(){if('speechSynthesis'in window)speechSynthesis.cancel();if(speakBtn)speakBtn.textContent='Read aloud';speakBtn=null;}
+
+/* =========================================================
+   NAVIGATION
+   ========================================================= */
+let anim=null;
+const KSEG=260;
+function MofP(p){return DofP(p)+KSEG*clamp(p,0,N-1);}
+function PofM(m){let lo=0,hi=N-1;for(let k=0;k<36;k++){const mid=(lo+hi)/2;if(MofP(mid)<m)lo=mid;else hi=mid;}return(lo+hi)/2;}
+let figFade=1;const LS={};
+function goTo(i,fromPlay){i=clamp(i,0,N-1);cam.manual=false;$('#bOver').setAttribute('aria-pressed','false');if(Math.abs(i-P)>1.05){anim={fade:true,to:i,t0:performance.now()};if(!fromPlay)setPlaying(false);return;}const m0=MofP(P),m1=MofP(i);if(Math.abs(m1-m0)<1){P=i;anim=null;dwell=performance.now();if(!fromPlay)setPlaying(false);return;}const dur=clamp(Math.abs(m1-m0)*2.4,2600,9000);anim={m0,m1,to:i,t0:performance.now(),dur};if(!fromPlay)setPlaying(false);}
+function setPlaying(v){playing=v;$('#tPlay span').textContent=v?'Pause':'Play';$('#tPlay svg').innerHTML=v?'<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>':'<path d="M7 4l13 8-13 8z"/>';dwell=performance.now();if(v&&Math.abs(P-Math.round(P))>.02)goTo(Math.ceil(P),true);}
+$('#tPlay').onclick=()=>{if(!playing&&curIdx===N-1&&Math.abs(P-(N-1))<.02){goTo(0,true);}setPlaying(!playing);};
+$('#tPrev').onclick=()=>goTo(Math.ceil(P-.03)-1);
+$('#tNext').onclick=()=>goTo(Math.floor(P+.03)+1);
+slider.addEventListener('input',()=>{anim=null;figFade=1;setPlaying(false);cam.manual=false;P=+slider.value;});
+slider.addEventListener('change',()=>{const r=Math.round(P);if(Math.abs(P-r)<.2)goTo(r);});
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'&&e.target!==slider||e.target.tagName==='SELECT')return;if(e.key==='ArrowRight'){e.preventDefault();$('#tNext').click();}else if(e.key==='ArrowLeft'){e.preventDefault();$('#tPrev').click();}else if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();$('#tPlay').click();}else if(e.key==='Escape'){closeParable();$('#disc').classList.remove('open');}});
+
+/* header toggles */
+function tog(btn,fn){btn.onclick=()=>{const v=btn.getAttribute('aria-pressed')!=='true';btn.setAttribute('aria-pressed',v);fn(v);};}
+let walkOn=false;
+tog($('#bWalk'),v=>{walkOn=v;vp.classList.toggle('walk',v);if(v){setPlaying(false);cam.manual=false;}});
+tog($('#bOver'),v=>{if(v){cam.manual=true;cam.tx=1000;cam.ty=600;cam.tw=Math.min(2000,1200*vpW/vpH);}else{cam.manual=false;}});
+
+/* map pan / zoom / walk */
+let drag=null;
+function worldFromClient(cx,cy){const pt=svg.createSVGPoint();pt.x=cx;pt.y=cy;const m=svg.getScreenCTM();if(!m)return[0,0];const r=pt.matrixTransform(m.inverse());return[r.x,r.y];}
+vp.addEventListener('pointerdown',e=>{if(e.target.closest('.mk,.disc,#disc,.legend'))return;
+ if(walkOn){drag={walk:true};vp.setPointerCapture(e.pointerId);walkTo(e.clientX,e.clientY);return;}
+ drag={x:e.clientX,y:e.clientY,cx:cam.x,cy:cam.y};vp.setPointerCapture(e.pointerId);vp.style.cursor='grabbing';});
+vp.addEventListener('pointermove',e=>{if(!drag)return;if(drag.walk){walkTo(e.clientX,e.clientY);return;}const k=cam.w/vpW*(vp.classList.contains('tilt')?.8:1);const dx=(e.clientX-drag.x)*k,dy=(e.clientY-drag.y)*k*(vp.classList.contains('tilt')?1.4:1);if(Math.abs(e.clientX-drag.x)+Math.abs(e.clientY-drag.y)>4){cam.manual=true;cam.tx=cam.x=drag.cx-dx;cam.ty=cam.y=drag.cy-dy;cam.tw=cam.w;}});
+vp.addEventListener('pointerup',e=>{if(drag&&drag.walk){const r=Math.round(P);if(Math.abs(P-r)<.12)goTo(r);}drag=null;vp.style.cursor='';});
+vp.addEventListener('wheel',e=>{e.preventDefault();cam.manual=true;cam.tw=clamp(cam.tw*(e.deltaY>0?1.12:.89),400,Math.min(2000,1200*vpW/vpH));},{passive:false});
+function walkTo(cx,cy){const[wx,wy]=worldFromClient(cx,cy);const Dc=DofP(P);let best=Dc,bd=1e9;for(let d=Math.max(0,Dc-500);d<=Math.min(totalD,Dc+500);d+=4){const p=ptAtD(d);const dd=(p[0]-wx)**2+(p[1]-wy)**2;if(dd<bd){bd=dd;best=d;}}anim=null;setPlaying(false);cam.manual=false;P=PofD(best);}
+
+/* =========================================================
+   PARABLE OVERLAY
+   ========================================================= */
+let curPar=null;const PIMG={twosons:'two_sons',tenants:'wicked_tenants',wedding:'wedding_feast',virgins:'ten_virgins',talents:'talents',sheepgoats:'sheep_and_goats',samaritan:'good_samaritan'};
+function openParable(k){curPar=k;{const PVID={twosons:15,tenants:16,wedding:17,virgins:19,talents:20,samaritan:24},pv=PVID[k],n=document.getElementById('pvNote');if(n){n.style.display=pv?'':'none';if(pv)document.getElementById('pvLink').href='https://claude.ai/artifact/46xVNBKc3vyxxd3mHMrQYU#p'+pv+'-from-passion';}}$('#pImg').src=`art/parables/${PIMG[k]}.webp`;const p=PARABLES[k];$('#pRef').textContent='Parable · '+p.r;$('#pTitle').textContent=p.t;$('#pSum').textContent=p.s;$('#pVerse').textContent='“'+p.v+'”';$('#pVref').textContent=p.vr+' (KJV)';$('#parable').classList.add('open');$('#readP').onclick=()=>speak(p.v+' '+p.vr,$('#readP'));sfx('chime');setTimeout(()=>$('#pClose').focus(),50);}
+function closeParable(){$('#parable').classList.remove('open');curPar=null;stopSpeak();}
+$('#pClose').onclick=closeParable;$('#parable').addEventListener('click',e=>{if(e.target.id==='parable')closeParable();});
+
+/* Sound removed for now: sfx() is a hook for recorded sound files later. */
+const AU={on:false};function sfx(){}
+
+/* =========================================================
+   SCENES (Phil's layered artwork, 1600×800 art space)
+   ========================================================= */
+const AW=1600,AH=800;const sc=$('#scene'),sx=sc.getContext('2d');let scene=null,ss={},sceneNum='01';
+const IMG={};
+function img(key){if(!IMG[key]){const im=new Image();im.decoding='async';im.src=`art/m/${key}.webp`;IMG[key]=im;}return IMG[key];}
+function ready(key){const im=img(key);return im.complete&&im.naturalWidth>0;}
+function sizeCanvas(cv){const dp=devicePixelRatio||1;const cw=cv.clientWidth||400;cv.width=Math.round(cw*dp);cv.height=Math.round(cw*dp*.5);}
+function bc(k){const b=BOUNDS[k];return b?[(b[0]+b[2])/2,(b[1]+b[3])/2]:[800,400];}
+function btop(k){const b=BOUNDS[k];return b?[(b[0]+b[2])/2,b[1]]:[800,200];}
+// draw one full-canvas layer; o: a alpha, x/y offset, sx/sy scale and r rotate about c (default piece centre)
+function Lr(c,key,o){o=o||{};if(!ready(key))return;c.save();if(o.a!=null)c.globalAlpha=clamp(o.a,0,1);c.translate(o.x||0,o.y||0);if(o.sx!=null||o.sy!=null||o.r){const[cx,cy]=o.c||bc(key);c.translate(cx,cy);if(o.r)c.rotate(o.r);c.scale(o.sx==null?1:o.sx,o.sy==null?1:o.sy);c.translate(-cx,-cy);}c.drawImage(img(key),0,0,AW,AH);c.restore();}
+const bob=(t,ph,amp)=>Math.sin(t*1.4+(ph||0))*(amp||3);
+function glow(c,x,y,r,col,a){if(r<=0)return;c.save();c.globalAlpha=a==null?1:clamp(a,0,1);const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2);c.restore();}
+function tint(c,col,a){if(a<=0)return;c.save();c.globalAlpha=clamp(a,0,1);c.fillStyle=col;c.fillRect(0,0,AW,AH);c.restore();}
+function T(c,s,x,y,size,col,a,style){if(a!=null&&a<=0)return;size*=1.25;c.save();c.globalAlpha=a==null?1:clamp(a,0,1);c.font=`${style==='b'?'600 ':'italic '}${size}px ${style==='b'?'"Alegreya Sans", sans-serif':'Alegreya, Georgia, serif'}`;c.textAlign='center';c.lineJoin='round';c.lineWidth=size*.18;c.strokeStyle='rgba(20,14,8,.75)';c.strokeText(s,x,y);c.fillStyle=col||'#fff6e2';c.fillText(s,x,y);c.restore();}
+function TW(c,s,x,y,maxW,size,col,a){c.save();c.font=`italic ${size*1.25}px Alegreya, Georgia, serif`;const w=s.split(' ');let line='',lines=[];w.forEach(x2=>{const tt=line?line+' '+x2:x2;if(c.measureText(tt).width>maxW&&line){lines.push(line);line=x2;}else line=tt;});lines.push(line);c.restore();lines.forEach((l,i)=>T(c,l,x,y+i*size*1.55,size,col,a));}
+function bubble(c,s,x,y,a){if(a<=0)return;c.save();c.globalAlpha=clamp(a,0,1);c.font='italic 50px Alegreya, Georgia, serif';const w=c.measureText(s).width+56;x=clamp(x,w/2+10,AW-w/2-10);c.fillStyle='rgba(252,247,232,.96)';c.beginPath();c.roundRect(x-w/2,y-62,w,84,30);c.fill();c.beginPath();c.moveTo(x-14,y+16);c.lineTo(x+4,y+40);c.lineTo(x+14,y+16);c.fill();c.fillStyle='#2a2116';c.textAlign='center';c.fillText(s,x,y);c.restore();}
+function parts(c,arr,dt,draw){for(let i=arr.length-1;i>=0;i--){const p=arr[i];p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=(p.g||0)*dt;p.life-=dt;if(p.floor&&p.y>p.floor){p.y=p.floor;p.vy*=-.3;p.vx*=.7;}if(p.life<=0){arr.splice(i,1);continue;}draw(p);}}
+function coinDot(c,x,y,r){c.fillStyle='#e0b45a';c.beginPath();c.arc(x,y,r,0,7);c.fill();c.strokeStyle='rgba(110,70,10,.7)';c.lineWidth=r*.2;c.beginPath();c.arc(x,y,r*.7,0,7);c.stroke();}
+const ease2=t=>t<0?0:t>1?1:t*t*(3-2*t);
+
+const SC={
+'01':{hint:'Click to break the jar open',A:['background','mary','jesus','jar_whole','jar_broken'],init(s){s.p=[];},click(s){if(!s.broke){s.broke=true;s.bt=s.t;}},
+ draw(c,t,s,dt){Lr(c,'01/background');Lr(c,'01/mary',{y:bob(t,1,2)});Lr(c,'01/jesus',{y:bob(t,0,2)});
+  const[jx,jy]=bc('01/jar_whole');if(!s.broke){Lr(c,'01/jar_whole');glow(c,jx,jy,70,'rgba(255,250,235,.5)',.5+.5*Math.sin(t*3));}
+  else{Lr(c,'01/jar_broken');if(Math.random()<.7)s.p.push({x:jx,y:jy-10,vx:(Math.random()-.5)*90,vy:-40-Math.random()*70,life:6,r:8});const k=ease2((t-s.bt)/5);tint(c,'#f3c87a',.16*k);TW(c,'“and the house was filled with the odour of the ointment”',800,80,1200,46,'#fff3d6',k);}
+  parts(c,s.p,dt,p=>{p.r+=dt*14;c.strokeStyle=`rgba(255,226,160,${clamp(p.life/6,0,1)*.55})`;c.lineWidth=4;c.beginPath();c.arc(p.x,p.y,p.r,0,4.6);c.stroke();});}},
+'02':{hint:'Click the colt to untie it',A:['background','tie_post_rope','colt','two_disciples'],click(s){if(!s.free){s.free=true;s.ft=s.t;}},
+ draw(c,t,s){Lr(c,'02/background');const k=s.free?ease2((t-s.ft)/3.5):0;Lr(c,'02/tie_post_rope',{a:1-k*.0});const walking=s.free&&k<1;Lr(c,'02/colt',{x:k*300,y:walking?-Math.abs(Math.sin(t*7))*6:bob(t,2,1.5)});Lr(c,'02/two_disciples',{y:bob(t,.5,2)});
+  if(s.free){const[x,y]=btop('02/two_disciples');bubble(c,'The Lord hath need of him.',x+60,y-20,(t-s.ft)/.6);}}},
+'03':{hint:'Click to wave the palm branches',A:['background','cloaks','jesus_on_donkey','crowd_palms'],init(s){s.w=[];},click(s,x,y){s.wave=s.t;s.w.push({x,y,t:s.t});},
+ draw(c,t,s){Lr(c,'03/background');Lr(c,'03/cloaks');Lr(c,'03/jesus_on_donkey',{y:-Math.abs(Math.sin(t*3))*5});const amp=s.wave&&t-s.wave<2.5?.035:.012;Lr(c,'03/crowd_palms',{r:Math.sin(t*2.6)*amp,c:[350,734]});
+  const k=Math.floor(t/1.5);if(s.last!==k){s.last=k;s.w.push({x:150+Math.random()*450,y:330,t});}s.w=s.w.filter(w=>t-w.t<3.2);s.w.forEach(w=>T(c,'Hosanna!',w.x,w.y-(t-w.t)*70,50,'#fff7dd',1-(t-w.t)/3.2));}},
+'04':{hint:'Click to see what Jesus foresaw',A:['background','jesus_from_behind','roman_siege_ring'],click(s){s.on=!s.on;s.st=s.t;},
+ draw(c,t,s){Lr(c,'04/background');const k=s.on?ease2((t-s.st)/1.5):0;if(k>0){Lr(c,'04/roman_siege_ring',{a:k});const[x,y]=btop('04/roman_siege_ring');T(c,'Roman siege, AD 70',x,y-20,40,'#ffd8cc',k,'b');}Lr(c,'04/jesus_from_behind',{y:bob(t,0,1.5)});
+  TW(c,'“If thou hadst known… the things which belong unto thy peace!”',560,90,900,44,'#fff3d6',ease2(t/2.5));}},
+'05':{hint:'Watch the evening fall over the Temple',A:['background','the_twelve','jesus'],
+ draw(c,t){Lr(c,'05/background');Lr(c,'05/the_twelve',{y:bob(t,1,1.5)});Lr(c,'05/jesus',{y:bob(t,0,1.5)});const k=ease2(t/10);tint(c,'#2a1d40',.4*k);T(c,'“now the eventide was come”',800,90,48,'#fff2d6',k);}},
+'06':{hint:'Click the tree to look for fruit',A:['background','leafy_fig_tree','jesus_reaching'],click(s){s.look=s.t;},
+ draw(c,t,s){Lr(c,'06/background');const sh=s.look&&t-s.look<1.2?Math.sin(t*45)*5:0;Lr(c,'06/leafy_fig_tree',{x:sh,r:Math.sin(t*.9)*.004,c:[455,745]});Lr(c,'06/jesus_reaching',{y:bob(t,0,1.5)});
+  if(s.look)T(c,'nothing but leaves',455,120,52,'#fff3d6',ease2((t-s.look)/1.2));}},
+'07':{hint:'Click to overturn the tables',A:['background','coins','dove_cage','doves','table_1_upright','table_1_tipped','table_2_upright','table_2_tipped','table_3_upright','table_3_tipped'],init(s){s.tip=0;s.p=[];},
+ click(s){if(s.tip<3){s.tip++;s.tt=s.t;const[x,y]=bc(`07/table_${s.tip}_upright`);for(let i=0;i<22;i++)s.p.push({x,y:y-40,vx:(Math.random()-.4)*420,vy:-Math.random()*520,g:1300,floor:740,life:3,r:9});if(s.tip===1)s.dt=s.t;}},
+ draw(c,t,s,dt){Lr(c,'07/background');if(s.tip)Lr(c,'07/coins',{a:ease2((t-s.dt)/.6)});for(let i=1;i<=3;i++){if(i<=s.tip){const kk=i===s.tip?ease2((t-s.tt)/.35):1;Lr(c,`07/table_${i}_tipped`,{a:kk});if(kk<1)Lr(c,`07/table_${i}_upright`,{a:1-kk});}else Lr(c,`07/table_${i}_upright`);}
+  Lr(c,'07/dove_cage');if(s.tip){const k=(t-s.dt)/5;if(k<1)Lr(c,'07/doves',{a:k<.15?k/.15:1-ease2((k-.6)/.4),y:-k*160,x:Math.sin(t*3)*8});}
+  parts(c,s.p,dt,p=>coinDot(c,p.x,p.y,p.r));if(s.tip>=3)TW(c,'“My house shall be called of all nations the house of prayer”',800,80,1200,46,'#fff3d6',ease2((t-s.tt-.5)/1.5));}},
+'08':{hint:'Drag across to see before and after',wipe:true,A:['background_before_gray','blind_man_hunched','background_after_color','healed_man','children'],
+ before(c,t){Lr(c,'08/background_before_gray');Lr(c,'08/blind_man_hunched',{y:bob(t,0,1.5)});T(c,'Before',120,70,40,'#fff',1,'b');},
+ after(c,t){Lr(c,'08/background_after_color');Lr(c,'08/children',{y:-Math.abs(Math.sin(t*3))*6});Lr(c,'08/healed_man',{y:bob(t,1,2)});const k=(t%2.4)/2.4;T(c,'Hosanna!',1250,330-k*90,46,'#fff7dd',1-k);T(c,'After',1480,70,40,'#fff',1,'b');}},
+'09':{hint:'Drag across to compare Monday and Tuesday',wipe:true,A:['background_monday_leafy','background_tuesday_withered','peter'],
+ before(c){Lr(c,'09/background_monday_leafy');T(c,'Monday: full of leaves',260,70,40,'#fff',1,'b');},
+ after(c,t){Lr(c,'09/background_tuesday_withered');Lr(c,'09/peter',{y:bob(t,0,1.5)});T(c,'Tuesday: dried up from the roots',1300,70,40,'#fff',1,'b');}},
+'10':{hint:'Click a parable to open it',A:['background','listeners','temple_leaders','jesus'],init(s){s.cards=[{k:'twosons',x:330},{k:'tenants',x:800},{k:'wedding',x:1270}];},
+ click(s,x,y){s.cards.forEach(cd=>{if(Math.abs(x-cd.x)<210&&y>30&&y<200)openParable(cd.k);});},
+ draw(c,t,s){Lr(c,'10/background');Lr(c,'10/listeners',{y:bob(t,2,1.5)});Lr(c,'10/temple_leaders',{y:bob(t,1,1.5)});Lr(c,'10/jesus',{y:bob(t,0,1.5)});
+  s.cards.forEach((cd,i)=>{const b=Math.sin(t*1.6+i)*6,k=ease2((t-i*.5)/.8);c.save();c.globalAlpha=k;c.fillStyle='rgba(28,40,29,.9)';c.strokeStyle='#8fbf6a';c.lineWidth=4;c.beginPath();c.roundRect(cd.x-200,40+b,400,140,26);c.fill();c.stroke();c.restore();T(c,PARABLES[cd.k].t,cd.x,108+b,44,'#eaf5dd',k);T(c,'Click to open',cd.x,152+b,28,'#a9c98f',k,'b');});}},
+'11':{hint:'Click to flip the coin',A:['background','coin_front','coin_back'],init(s){s.f=0;s.ft=-10;},click(s){s.f=1-s.f;s.ft=s.t;},
+ draw(c,t,s){Lr(c,'11/background');const k=ease2((t-s.ft)/.7);const ang=(s.f?k:1-k)*Math.PI;const back=ang>Math.PI/2;const sxv=Math.max(.02,Math.abs(Math.cos(ang)));const cc=bc('11/coin_front');glow(c,cc[0],cc[1],420,'rgba(230,182,92,.22)');
+  Lr(c,back?'11/coin_back':'11/coin_front',{sx:sxv,c:cc,y:bob(t,0,4)});T(c,back?'Caesar’s coin bears Caesar’s image. You bear God’s.':'“Whose is this image and superscription?”',800,755,40,'#f2e7cf',1);}},
+'12':{hint:'Click to let the widow give her two coins',A:['background','rich_man','widow','coins'],click(s){if(!s.gave){s.gave=true;s.gt=s.t;}},
+ draw(c,t,s){Lr(c,'12/background');Lr(c,'12/rich_man',{y:bob(t,1,1.5)});Lr(c,'12/widow',{y:bob(t,0,1.5)});if(s.gave){const k=ease2((t-s.gt)/1.2);const[x,y]=bc('12/coins');glow(c,x,y,140*k+10,'rgba(255,226,140,.95)',k);Lr(c,'12/coins',{a:k});TW(c,'“she of her want did cast in all that she had”',800,80,1100,46,'#fff3d6',k);}}},
+'13':{hint:'Click once for the stones, again for the clouds',A:['background','fallen_stones','glowing_clouds'],click(s){if(s.n===1)s.t1=s.t;if(s.n===2)s.t2=s.t;},
+ draw(c,t,s){Lr(c,'13/background');if(s.t1!=null){const k=ease2((t-s.t1)/2);Lr(c,'13/fallen_stones',{a:k,y:(1-k)*-40});T(c,'“There shall not be left one stone upon another”',800,770,42,'#fff3dc',k);}
+  if(s.t2!=null){const k=ease2((t-s.t2)/2.5);glow(c,810,170,520*k,'rgba(255,248,220,.85)',k);Lr(c,'13/glowing_clouds',{a:k});T(c,'coming in the clouds of heaven',800,360,50,'#fff7e3',k);}}},
+'14':{hint:'Click to count the silver faster',A:['background','priests','judas','silver_coin'],init(s){s.cnt=0;s.next=0;},click(s){s.boost=s.t;},
+ draw(c,t,s){Lr(c,'14/background');Lr(c,'14/priests',{y:bob(t,1,1.5)});Lr(c,'14/judas',{y:bob(t,0,1.5)});const rate=s.boost&&t-s.boost<3?.07:.3;if(s.cnt<30&&t>s.next){s.cnt++;s.next=t+rate;}
+  for(let i=0;i<s.cnt;i++){const dx=((i*37)%11-5)*7,dy=-Math.floor(i/5)*5;Lr(c,'14/silver_coin',{x:dx,y:dy});}const[x,y]=btop('14/silver_coin');T(c,`${s.cnt} of 30`,x,y-70,52,'#eef2f8',1,'b');
+  if(s.cnt>=30)T(c,'“So they weighed for my price thirty pieces of silver.” Zechariah 11:12',800,780,34,'#e8e2d4',1);}},
+'15':{hint:'Click the water',A:['background','disciples','jesus_kneeling','basin','towel'],init(s){s.r=[];},click(s){s.r.push(s.t);},
+ draw(c,t,s){Lr(c,'15/background');Lr(c,'15/disciples',{y:bob(t,1,1.5)});Lr(c,'15/jesus_kneeling',{y:bob(t,0,1.5)});Lr(c,'15/basin');const[x,y]=bc('15/basin');s.r=s.r.filter(r=>t-r<2.2);[...s.r,t-((t%3))].forEach(r=>{const k=(t-r)/2.2;if(k<0||k>1)return;c.strokeStyle=`rgba(225,242,255,${(1-k)*.8})`;c.lineWidth=3;c.beginPath();c.ellipse(x,y-22,10+k*80,3+k*16,0,0,7);c.stroke();});Lr(c,'15/towel');
+  TW(c,'“ye also ought to wash one another’s feet”',800,80,1100,46,'#ffeacc',ease2(t/3));}},
+'16':{hint:'Click to break the bread, then lift the cup',A:['background','bread_whole','bread_broken','cup','judas_leaving'],click(s){if(s.n===1)s.t1=s.t;if(s.n===2)s.t2=s.t;},
+ draw(c,t,s){Lr(c,'16/background');if(s.t1==null)Lr(c,'16/bread_whole');else{const k=ease2((t-s.t1)/.6);Lr(c,'16/bread_broken',{a:k});if(k<1)Lr(c,'16/bread_whole',{a:1-k});}
+  const cu=bc('16/cup');if(s.t2!=null)glow(c,cu[0],cu[1],130,'rgba(220,60,60,.75)',ease2((t-s.t2)/1.5));Lr(c,'16/cup');
+  const jl=s.t2!=null?ease2((t-s.t2-1.5)/2.5):0;Lr(c,'16/judas_leaving',{x:jl*320,a:1-jl});
+  if(s.t1!=null&&s.t2==null)T(c,'“This is my body which is given for you”',800,80,46,'#ffeacc',ease2((t-s.t1)/1.2));if(s.t2!=null)T(c,'“This cup is the new testament in my blood”',800,80,46,'#ffeacc',ease2((t-s.t2)/1.2));if(jl>.3)T(c,'Judas went out into the night',1300,780,34,'#e8d9c8',jl);}},
+'17':{hint:'Click to wake the disciples',A:['background','three_sleeping_disciples','jesus_praying'],click(s){s.st=s.t;},
+ draw(c,t,s){Lr(c,'17/background');Lr(c,'17/three_sleeping_disciples',{y:Math.sin(t*1.1)*1.5});const[jx,jy]=btop('17/jesus_praying');glow(c,jx,jy-40,260,'rgba(255,250,230,.55)',.35+.35*Math.sin(t*.7));Lr(c,'17/jesus_praying');
+  const[zx,zy]=btop('17/three_sleeping_disciples');for(let i=0;i<3;i++){const k=((t+i)%3)/3;T(c,'z',zx-200+i*200+k*40,zy-k*80,30+k*20,'#d6dcff',1-k,'b');}if(s.st!=null&&t-s.st<4)bubble(c,'Could ye not watch with me one hour?',jx,jy-30,Math.min((t-s.st)/.4,(4-(t-s.st))/.6));T(c,'The Garden of Gethsemane',1330,775,30,'#e6e9ff',.9,'b');}},
+'18':{hint:'Click to see what Jesus did',A:['background','torch_bearers','malchus','peter_sword'],click(s){if(s.ht==null)s.ht=s.t;},
+ draw(c,t,s){Lr(c,'18/background');const adv=ease2(t/4);const b=BOUNDS['18/torch_bearers'];for(let i=0;i<4;i++){const x=b[0]+60+i*(b[2]-b[0]-120)/3+(1-adv)*420,y=b[1]+20;glow(c,x,y,110,'rgba(255,150,60,.55)',.8+.2*Math.sin(t*11+i));}Lr(c,'18/torch_bearers',{x:(1-adv)*420});
+  Lr(c,'18/malchus');const run=s.ht!=null?ease2((t-s.ht-1.6)/2):0;Lr(c,'18/peter_sword',{x:-run*360,a:1-run});
+  if(s.ht!=null){const k=ease2((t-s.ht)/1.2);const[mx,my]=btop('18/malchus');glow(c,mx,my+40,120,'rgba(255,248,210,.95)',1-k*.5);T(c,'He touched his ear, and healed him.',800,80,46,'#fff2d0',k);if(run>0)T(c,'They all forsook him, and fled.',800,140,38,'#d8ddf5',run);}T(c,'The Garden of Gethsemane',1330,775,30,'#e6e9ff',.9,'b');}},
+'19':{hint:'Click three times',A:['background','fire','servant_girl','peter','rooster'],init(s){s.p=[];},click(s){s.st=s.t;},
+ draw(c,t,s,dt){const dawn=s.n>=3?ease2((t-s.st-1)/4):0;Lr(c,'19/background');const[fx,fy]=bc('19/fire');glow(c,fx,fy-20,330,'rgba(255,150,60,.5)',.8+.2*Math.sin(t*13));Lr(c,'19/fire',{sy:1+Math.sin(t*14)*.03,c:[fx,BOUNDS['19/fire'][3]]});
+  if(Math.random()<.5)s.p.push({x:fx+(Math.random()-.5)*60,y:fy-40,vx:(Math.random()-.5)*40,vy:-120-Math.random()*90,life:1.4});parts(c,s.p,dt,p=>{c.fillStyle=`rgba(255,${160+Math.random()*80},70,${p.life/1.4})`;c.fillRect(p.x,p.y,4,4);});
+  Lr(c,'19/servant_girl',{y:bob(t,1,1.5)});const out=s.n>=3?ease2((t-s.st-2.2)/3):0;Lr(c,'19/peter',{x:-out*420,a:1-out*.9});
+  const L3=['Woman, I know him not.','Man, I am not.','Man, I know not what thou sayest.'];const[px,py]=btop('19/peter');for(let i=0;i<Math.min(3,s.n);i++){const cur=i===s.n-1;bubble(c,L3[i],px+120,py-10-(s.n-1-i)*84,cur?(t-s.st)/.4:.35);}
+  if(s.n>=3){Lr(c,'19/rooster',{a:ease2((t-s.st)/.5)});const[rx,ry]=btop('19/rooster');T(c,'and the cock crew',rx-40,ry-30,40,'#ffe3c8',ease2((t-s.st)/.6));tint(c,'#e8915c',.18*dawn);if(out>0)T(c,'And Peter went out, and wept bitterly.',800,780,40,'#ffe3c8',out);}}},
+'20':{hint:'Click to see Pilate wash his hands',A:['background','crowd','pilate','wash_basin'],init(s){s.p=[];},click(s){s.st=s.t;},
+ draw(c,t,s,dt){Lr(c,'20/background');Lr(c,'20/pilate',{y:bob(t,0,1.5)});Lr(c,'20/wash_basin');Lr(c,'20/crowd',{r:Math.sin(t*3)*.01,c:[1290,735]});const[cx,cy]=btop('20/crowd');T(c,'Crucify him!',cx,cy-20+Math.sin(t*5)*6,48,'#ffd8c8',.6+.4*Math.sin(t*5));
+  if(s.st!=null){const[bx,by]=btop('20/wash_basin');if(Math.random()<.7)s.p.push({x:bx+(Math.random()-.5)*30,y:by-90,vx:0,vy:60,g:900,life:.5});parts(c,s.p,dt,p=>{c.fillStyle='#cdeaff';c.fillRect(p.x,p.y,4,8);});TW(c,'“I am innocent of the blood of this just person”',800,80,1100,46,'#fff3d6',ease2((t-s.st)/1.2));}}},
+'21':{hint:'Click to see who carried the cross',A:['background','mourning_women','jesus_beam','simon'],click(s){if(s.st==null)s.st=s.t;},
+ draw(c,t,s){Lr(c,'21/background');Lr(c,'21/mourning_women',{y:bob(t,1,1.5)});Lr(c,'21/jesus_beam',{y:-Math.abs(Math.sin(t*1.6))*4});if(s.st!=null){const k=ease2((t-s.st)/1.4);Lr(c,'21/simon',{a:k,x:(1-k)*80});T(c,'Simon, a Cyrenian, coming out of the country',800,80,44,'#fff3d6',k);}}},
+'22':{hint:'Click to see what the soldiers did',A:['background','watchers','soldiers_casting_lots'],init(s){s.p=[];},click(s){s.st=s.t;const[x,y]=bc('22/soldiers_casting_lots');for(let i=0;i<3;i++)s.p.push({x:x+i*20,y,vx:(Math.random()-.5)*200,vy:-380,g:1100,floor:y+60,life:2.5});},
+ draw(c,t,s,dt){Lr(c,'22/background');Lr(c,'22/watchers',{y:bob(t,1,1.2)});Lr(c,'22/soldiers_casting_lots');parts(c,s.p,dt,p=>{c.fillStyle='#efe6d2';c.fillRect(p.x,p.y,16,16);});
+  T(c,'“Father, forgive them; for they know not what they do.”',800,80,44,'#fff3d6',ease2(t/2));if(s.st!=null)T(c,'They parted his raiment, and cast lots.',800,140,38,'#f2e6d6',ease2((t-s.st)/1));}},
+'23':{hint:'Click to hear his last words',A:['background','veil_whole','veil_torn','centurion'],click(s){if(s.st==null){s.st=s.t;if(!reduced){vp.classList.add('shake');setTimeout(()=>vp.classList.remove('shake'),2400);}}},
+ draw(c,t,s){const sh=s.st!=null&&t-s.st<2.5&&!reduced?Math.sin(t*50)*6:0;c.save();c.translate(sh,0);Lr(c,'23/background');if(s.st==null)Lr(c,'23/veil_whole');else{const k=ease2((t-s.st-.8)/1.2);if(k<1)Lr(c,'23/veil_whole',{a:1-k});Lr(c,'23/veil_torn',{a:k});const[vx,vy]=btop('23/veil_torn');glow(c,vx,vy+300,300,'rgba(255,220,160,.6)',k*(1-ease2((t-s.st-3)/3)));}
+  if(s.st!=null)Lr(c,'23/centurion',{a:ease2((t-s.st-3)/1.5)});c.restore();if(s.st!=null){T(c,'“It is finished.”',800,90,58,'#ffe0c8',ease2((t-s.st)/1));T(c,'“Truly this man was the Son of God.”',800,780,42,'#f0d6c4',ease2((t-s.st-3.5)/1.5));}}},
+'24':{hint:'Watch as the stone is rolled',A:['background','stone','joseph','nicodemus','women'],
+ draw(c,t){const k=ease2(t/7);Lr(c,'24/background');Lr(c,'24/stone',{x:625*k});Lr(c,'24/joseph',{y:bob(t,0,1.2)});Lr(c,'24/nicodemus',{y:bob(t,1,1.2)});Lr(c,'24/women',{y:bob(t,2,1.2)});tint(c,'#2a1f4a',.35*ease2((t-5)/5));if(t>6)T(c,'The Sabbath begins at sunset',800,80,42,'#ece6f6',ease2((t-6)/2),'b');}},
+'25':{hint:'A quiet day. The tomb is sealed.',A:['background','stone_closed','seal_cord','two_guards'],
+ draw(c,t){Lr(c,'25/background');Lr(c,'25/stone_closed');Lr(c,'25/seal_cord');Lr(c,'25/two_guards',{x:Math.sin(t*.45)*30,y:bob(t,0,1.5)});T(c,'“sealing the stone, and setting a watch”',800,80,44,'#f2f0ea',ease2(t/3));}},
+'26':{hint:'Drag the stone to roll it away',A:['background_before_dawn','background_sunrise','stone','guard','angel'],init(s){s.off=0;if(risenOpen){s.open=true;s.ot=-10;s.off=-625;}},
+ down(s,x,y){const b=BOUNDS['26/stone'];if(x>b[0]+s.off-40&&x<b[2]+s.off+40&&y>b[1]&&y<b[3])s.grab=x-s.off;},
+ move(s,x){if(s.grab!=null&&!s.open){s.off=clamp(x-s.grab,-625,0);if(s.off<-380){s.open=true;s.ot=s.t;s.from=s.off;triggerRisen();}}},up(s){s.grab=null;},
+ draw(c,t,s){s.t=t;const k=s.open?ease2((t-s.ot)/2.5):0;Lr(c,'26/background_before_dawn');if(k>0)Lr(c,'26/background_sunrise',{a:k});const sc2=bc('26/stone');
+  if(s.open)s.off=lerp(s.from??-625,-625,ease2((t-s.ot)/.8));
+  if(k>0)glow(c,sc2[0],sc2[1],520*k,'rgba(255,250,225,.9)',k);
+  Lr(c,'26/stone',{x:s.off});Lr(c,'26/guard',{a:s.open?1-k*.2:1});if(s.open)Lr(c,'26/angel',{a:ease2((t-s.ot-.8)/1.5),y:bob(t,0,3)});
+  if(!s.open&&s.off>-5){const a=.5+.5*Math.sin(t*3);T(c,'← drag the stone',sc2[0],sc2[1]+40,44,'#fff2d0',a,'b');}
+  if(s.open)T(c,'He is not here: for he is risen.',800,90,56,'#fff6dc',ease2((t-s.ot-1)/1.2));}},
+'27':{hint:'Click to hear him speak her name',A:['background','risen_jesus','mary_weeping','mary_turned'],click(s){if(s.st==null)s.st=s.t;},
+ draw(c,t,s){Lr(c,'27/background');const[jx,jy]=bc('27/risen_jesus');glow(c,jx,jy,330,'rgba(255,250,220,.45)',.7+.3*Math.sin(t*1.5));Lr(c,'27/risen_jesus',{y:bob(t,0,2)});const turned=s.st!=null&&t-s.st>1.4;const k=turned?ease2((t-s.st-1.4)/.5):0;
+  if(k<1)Lr(c,'27/mary_weeping',{a:1-k,y:bob(t,1,1.5)});if(k>0)Lr(c,'27/mary_turned',{a:k});
+  if(s.st!=null){const[tx,ty]=btop('27/risen_jesus');bubble(c,'Mary.',tx,ty-10,(t-s.st)/.4);}if(turned){const[mx,my]=btop('27/mary_turned');bubble(c,'Rabboni!',mx,my-10,k);}}},
+'28':{hint:'Click to sit down to supper',A:['background_road_sunset','three_walkers','background_supper_room','bread'],click(s){if(s.st==null)s.st=s.t;},
+ draw(c,t,s){if(s.st==null){Lr(c,'28/background_road_sunset');Lr(c,'28/three_walkers',{y:-Math.abs(Math.sin(t*1.8))*4});const W=['Moses','the Prophets','the Psalms','“Ought not Christ to have suffered these things?”'];const i=Math.floor(t/2.6)%W.length,f=(t%2.6)/2.6;T(c,W[i],800,170-f*30,44,'#fff1d8',1-f);}
+  else{const d=t-s.st,k=ease2(d/2),v=ease2((d-3)/2.5);Lr(c,'28/background_supper_room');const[bx,by]=bc('28/bread');glow(c,bx,by,420*k,'rgba(255,225,160,.75)',k);Lr(c,'28/bread',{sx:1+.03*Math.sin(t*2)});glow(c,800,330,520*v,'rgba(255,252,236,.97)',v);glow(c,800,330,260*v,'rgba(255,255,250,1)',v);if(d<3.2)TW(c,'“he took bread, and blessed it, and brake, and gave to them”',800,80,1250,42,'#ffeacc',k);else TW(c,'“their eyes were opened, and they knew him; and he vanished out of their sight”',800,80,1250,42,'#ffeacc',ease2((d-3.2)/1));}}},
+'29':{hint:'Click to see who stood among them',A:['background','disciples','risen_jesus'],click(s){if(s.st==null)s.st=s.t;},
+ draw(c,t,s){Lr(c,'29/background');Lr(c,'29/disciples',{y:bob(t,0,1.2)});if(s.st!=null){const k=ease2((t-s.st)/2);const[x,y]=bc('29/risen_jesus');glow(c,x,y,460*k,'rgba(255,250,228,.8)',k);Lr(c,'29/risen_jesus',{a:k});T(c,'“Peace be unto you.”',800,90,56,'#fff3d6',ease2((t-s.st-1)/1));}}}
+};
+function preloadScene(n){const S=SC[n];if(S)S.A.forEach(a=>img(n+'/'+a));}
+function setScene(i){sceneNum=String(i+1).padStart(2,'0');scene=SC[sceneNum];preloadScene(sceneNum);if(i+1<N)preloadScene(String(i+2).padStart(2,'0'));ss={t0:performance.now(),n:0,wipe:.5};if(scene.init)scene.init(ss);$('#sceneHint').textContent=scene.hint||'';}
+function scenePt(e){const r=sc.getBoundingClientRect();return[(e.clientX-r.left)/r.width*AW,(e.clientY-r.top)/r.height*AH];}
+sc.addEventListener('pointerdown',e=>{const[x,y]=scenePt(e);ss.down=[x,y];sc.setPointerCapture(e.pointerId);if(scene.wipe){ss.wd=true;ss.wipe=clamp(x/AW,.02,.98);ss.moved=true;}if(scene.down)scene.down(ss,x,y);});
+sc.addEventListener('pointermove',e=>{const[x,y]=scenePt(e);if(ss.wd)ss.wipe=clamp(x/AW,.02,.98);if(ss.down&&scene.move)scene.move(ss,x,y);});
+sc.addEventListener('pointerup',e=>{const[x,y]=scenePt(e);const moved=ss.down&&Math.hypot(x-ss.down[0],y-ss.down[1])>12;if(!moved&&scene.click&&!scene.wipe){ss.n++;scene.click(ss,x,y);}if(scene.up)scene.up(ss,x,y);ss.down=null;ss.wd=false;});
+let lastSceneT=0;
+function drawScene(now){if(!scene)return;const dt=Math.min(.05,(now-(lastSceneT||now))/1000);lastSceneT=now;const t=(now-ss.t0)/1000;ss.t=t;const k=sc.width/AW;sx.setTransform(k,0,0,k,0,0);sx.fillStyle='#14121c';sx.fillRect(0,0,AW,AH);
+ const bg=scene.A[0];if(!ready(sceneNum+'/'+bg)){T(sx,'Loading the scene…',800,410,40,'#a8a4b6',1,'b');return;}
+ if(scene.wipe){scene.before(sx,t);const wx=ss.wipe*AW;sx.save();sx.beginPath();sx.rect(wx,0,AW-wx,AH);sx.clip();scene.after(sx,t);sx.restore();sx.fillStyle='#fff';sx.fillRect(wx-3,0,6,AH);sx.beginPath();sx.arc(wx,AH/2,36,0,7);sx.fill();sx.fillStyle='#1b1407';sx.font='bold 36px "Alegreya Sans", sans-serif';sx.textAlign='center';sx.fillText('‹ ›',wx,AH/2+12);if(!ss.moved)ss.wipe=.5+.2*Math.sin(t*1.2);}
+ else scene.draw(sx,t,ss,dt);}
+
+/* risen trigger */
+function triggerRisen(){if(risenOpen)return;risenOpen=true;floodT=performance.now();document.body.classList.add('risen');sfx('swell');refreshStates();}
+
+/* =========================================================
+   MAIN LOOP
+   ========================================================= */
+let lastFrame=performance.now(),lastP=-1,prevD=null;const ACT=new Set();
+function resize(){const r=vp.getBoundingClientRect();vpW=r.width||800;vpH=r.height||600;const dp=devicePixelRatio||1;sizeCanvas(sc);}
+addEventListener('resize',resize);
+function frame(now){const dt=Math.min(.05,(now-lastFrame)/1000);lastFrame=now;
+ // animation
+ if(anim&&anim.fade){const e=now-anim.t0,OUT=500,PAN=1300,IN=500;
+  if(e<OUT)figFade=1-e/OUT;
+  else{if(!anim.swapped){anim.swapped=true;P=anim.to;lastP=-1;camTarget();anim.pan={x0:cam.x,y0:cam.y,w0:cam.w,x1:cam.tx,y1:cam.ty,w1:cam.tw};showEvent(anim.to);}
+   const pk=clamp((e-OUT)/PAN,0,1),pe=-(Math.cos(Math.PI*pk)-1)/2,pn=anim.pan;anim.camOverride=[lerp(pn.x0,pn.x1,pe),lerp(pn.y0,pn.y1,pe),lerp(pn.w0,pn.w1,pe)];
+   figFade=e<OUT+PAN?0:clamp((e-OUT-PAN)/IN,0,1);if(e>=OUT+PAN+IN){anim=null;dwell=now;figFade=1;}}}
+ else if(anim){const k=clamp((now-anim.t0)/anim.dur,0,1);if(k>=1){P=anim.to;anim=null;dwell=now;}else P=PofM(lerp(anim.m0,anim.m1,-(Math.cos(Math.PI*k)-1)/2));}
+ G.jesus.style.opacity=figFade.toFixed(3);G.followers.style.opacity=figFade.toFixed(3);G.foot.style.opacity=(.35+.65*figFade).toFixed(3);
+ if(!anim&&playing&&Math.abs(P-Math.round(P))<.001){const r=Math.round(P);if(now-dwell>7000){if(r>=N-1)setPlaying(false);else goTo(r+1,true);}}
+ slider.value=P;
+ if(!anim){const ri=Math.round(P);if(Math.abs(P-ri)<.02)showEvent(ri);}
+ {const atRest=!anim&&Math.abs(P-Math.round(P))<.02;$('#placeTag').classList.toggle('on',atRest);const gOn=atRest&&EV[Math.round(P)].place==='gethsemane';gardenRing.setAttribute('opacity',gOn?(.75+.25*Math.sin(now/400)).toFixed(2):'.45');gardenRing.setAttribute('stroke-width',gOn?3.5:2);}
+ // time & light
+ const abs=absAtP(P);const L=lightAt(abs);
+ {const lk=1-Math.pow(.15,dt);LS.ov=LS.ov?mix(LS.ov,L.ov,lk):L.ov;LS.a=LS.a==null?L.a:lerp(LS.a,L.a,lk);LS.n=LS.n==null?L.n:lerp(LS.n,L.n,lk);L.ov=LS.ov;L.a=LS.a;L.n=LS.n;}lightRect.setAttribute('fill',L.ov);lightRect.setAttribute('opacity',L.a.toFixed(3));
+ const ct=clockText(abs);$('#clkDay').textContent=ct.day;$('#clkHour').textContent=ct.hour;
+ LAMPS.forEach(l=>l.e.setAttribute('opacity',(L.n*(.55+.35*Math.sin(now/300+l.ph))).toFixed(2)));
+ // camera
+ camTarget();cam.tw=Math.min(cam.tw,2000,1200*vpW/vpH);if(anim&&anim.camOverride){[cam.x,cam.y,cam.w]=anim.camOverride;}else{const ck=1-Math.pow(.02,dt);cam.x=lerp(cam.x,cam.tx,ck);cam.y=lerp(cam.y,cam.ty,ck);cam.w=lerp(cam.w,cam.tw,ck);}{const w=effW(),h=w*vpH/vpW;cam.x=w>=2000?1000:clamp(cam.x,w/2,2000-w/2);cam.y=h>=1200?600:clamp(cam.y,h/2,1200-h/2);}setVB();
+ const sk=effW()/900;
+ // footprints
+ const D=DofP(P);
+ // fresh footprints: only the steps just walked appear, then fade away over ~7 seconds
+ if(prevD!=null&&D!==prevD&&Math.abs(D-prevD)<120){const lo=Math.min(D,prevD),hi=Math.max(D,prevD);let i0=0,i1=FOOT.length;while(i0<i1){const m=(i0+i1)>>1;if(FOOT[m].d<lo)i0=m+1;else i1=m;}for(let i=i0;i<FOOT.length&&FOOT[i].d<=hi;i++){FOOT[i].t=now;ACT.add(FOOT[i]);}}
+ prevD=D;
+ ACT.forEach(f=>{const a=1-(now-f.t)/7000;if(a<=0){f.e.classList.add('hid');ACT.delete(f);}else{f.e.classList.remove('hid');f.e.style.opacity=(a<.3?a/.3:1).toFixed(2);}});
+ // jesus
+ const jp=ptAtD(D);const moving=Math.abs(P-Math.round(P))>.02;const hidden=P>DEATH+.02&&(P<RISEN-.001||(Math.round(P)===RISEN&&!risenOpen)||(P>=RISEN&&!risenOpen&&P<RISEN+.02));const after=P>=RISEN&&risenOpen;
+ const bob=moving?Math.abs(Math.sin(now/120))*2.2:0;JG.setAttribute('transform',`translate(${jp[0].toFixed(1)},${(jp[1]-bob).toFixed(1)}) scale(${(sk*1.25).toFixed(3)})`);JG.style.display=hidden?'none':'';aura.setAttribute('r',after?46:26+L.n*8);aura.setAttribute('opacity',after?1:(.45+L.n*.5));
+ // followers
+ const i0=Math.floor(clamp(P,0,N-1)),f=P-i0;const crowd=Math.round(f<.5?EV[i0].crowd:EV[Math.min(N-1,i0+1)].crowd);const rest=1-clamp(Math.abs(P-Math.round(P))*6,0,1);
+ FOL.forEach((fo,j)=>{const on=j<crowd;fo.op=lerp(fo.op,on?1:0,1-Math.pow(.02,dt));if(fo.op<.01){fo.g.setAttribute('opacity',0);return;}
+  const back=14+j*(crowd>20?5:9),lat=((j%5)-2)*(crowd>20?9:6);const tp=ptAtD(D-back),tq=ptAtD(D-back+3);const a=Math.atan2(tq[1]-tp[1],tq[0]-tp[0]);const trail=[tp[0]-Math.sin(a)*lat,tp[1]+Math.cos(a)*lat];
+  const ang=j*2.399,rad=(18+Math.sqrt(j)*9)*sk;const ring=[jp[0]+Math.cos(ang)*rad*1.2,jp[1]+Math.sin(ang)*rad*.8+6*sk];
+  const tx=lerp(trail[0],ring[0],rest),ty=lerp(trail[1],ring[1],rest);fo.x=fo.x?lerp(fo.x,tx,.25):tx;fo.y=fo.y?lerp(fo.y,ty,.25):ty;const b=moving?Math.abs(Math.sin(now/130+j))*1.6:0;
+  fo.g.setAttribute('transform',`translate(${fo.x.toFixed(1)},${(fo.y-b).toFixed(1)}) scale(${(sk*1.05).toFixed(3)})`);fo.g.setAttribute('opacity',fo.op.toFixed(2));});
+ // markers & discoveries scale
+ Object.values(MK).forEach(m=>m.inner.setAttribute('transform',`translate(${m.x},${m.y}) scale(${sk.toFixed(3)})`));
+ DISC.forEach(d=>d.g.setAttribute('transform',`translate(${d.x},${d.y}) scale(${sk.toFixed(3)})`));
+ // flood
+ if(floodT>0){const k=clamp((now-floodT)/3500,0,1);floodC.setAttribute('r',(k*2600).toFixed(0));floodC.setAttribute('opacity',(k<.6?1:1-(k-.6)/.4*.75).toFixed(2));}
+ // ambient life
+ const day=1-L.n;
+ cloudShadows.forEach((e,i)=>{let x=((now/1000*8+i*520)%2600)-300;e.setAttribute('cx',x.toFixed(0));e.setAttribute('opacity',(day*.9).toFixed(2));});
+ LIFE.birds.forEach(b=>{b.x+=b.v*dt;if(b.x>2100)b.x=-100;const fl=Math.sin(now/90+b.ph)*.5+.6;b.e.setAttribute('transform',`translate(${b.x.toFixed(1)},${(b.y+Math.sin(now/900+b.ph)*12).toFixed(1)}) scale(${sk.toFixed(2)},${(fl*sk).toFixed(2)})`);b.e.setAttribute('opacity',(day*.85).toFixed(2));});
+ LIFE.smoke.forEach(p=>{p.age+=dt;if(p.age>7)p.age=0;const k=p.age/7;p.e.setAttribute('cx',(p.src[0]+k*30+Math.sin(p.age*2)*3).toFixed(1));p.e.setAttribute('cy',(p.src[1]-k*60).toFixed(1));p.e.setAttribute('r',(2+k*9).toFixed(1));p.e.setAttribute('opacity',((1-k)*.45).toFixed(2));});
+ LIFE.pil.forEach(p=>{if(p.pause>0)p.pause-=dt;else{p.t+=p.v*dt;if(Math.random()<.0006)p.pause=1+Math.random()*3;}if(p.t>1)p.t-=1;if(p.t<0)p.t+=1;const pts=ROADPTS[p.road];const fi=p.t*(pts.length-1),k=Math.floor(fi),fr=fi-k;const a=pts[k],b=pts[Math.min(pts.length-1,k+1)];
+  const dx=(b[0]-a[0])*Math.sign(p.v),dy=(b[1]-a[1])*Math.sign(p.v),len=Math.hypot(dx,dy)||1;if(Math.abs(dx)>.5)p.face=dx<0?-1:1;const x=lerp(a[0],b[0],fr)-dy/len*p.lat,y=lerp(a[1],b[1],fr)+dx/len*p.lat;
+  const walk=p.pause>0?0:Math.abs(Math.sin(now/170+p.ph))*1.1,edge=Math.min(1,p.t/.04,(1-p.t)/.04);
+  p.g.setAttribute('transform',`translate(${x.toFixed(1)},${y.toFixed(1)})`);p.body.setAttribute('transform',`translate(0,${(-walk).toFixed(2)}) scale(${p.face},1)`);p.g.setAttribute('opacity',(day*edge).toFixed(2));});
+ // scenes
+ drawScene(now);
+ requestAnimationFrame(frame);}
+
+/* boot */
+resize();setVB();cam.x=cam.tx=EV[0].loc[0];cam.y=cam.ty=EV[0].loc[1];
+showEvent(0);refreshStates();
+requestAnimationFrame(frame);
+if('speechSynthesis'in window)speechSynthesis.getVoices();
+</script>
+
+</body>
+</html>

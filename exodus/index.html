@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Exodus</title>
+<link rel="icon" href="data:image/webp;base64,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">
+<link href="../fonts.css" rel="stylesheet">
+<style>
+/* Lampertown night palette with desert gold; the route map and scene list on the left, the living scene and its story on the right. */
+:root{
+  --night:#efe2c6; --panel:#fbf4e4; --panel2:#f4e7cc; --line:#d8c299;
+  --text:#2e1f0e; --muted:#6f5a3a; --lamp:#a9661a; --sand:#b0782a; --sea:#2f7f9c;
+  --display:"Cormorant Garamond", Georgia, serif; --sc:"Cormorant Garamond", Georgia, serif;
+  --body:Nunito, system-ui, -apple-system, Segoe UI, sans-serif; color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--night);color:var(--text);font-family:var(--body);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+a{color:var(--lamp)}
+:focus-visible{outline:2px solid var(--lamp);outline-offset:2px}
+.wrap{max-width:1320px;margin:0 auto;padding:16px 18px 40px}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.home{display:inline-flex;align-items:center;gap:6px;color:var(--muted);text-decoration:none;font-weight:700;font-size:13px}
+.home:hover{color:var(--lamp)}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(32px,4.6vw,48px);margin:4px 0 2px;line-height:1.05}
+.sub{color:var(--muted);margin:0;max-width:64ch;font-size:15px}
+.journal{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 8px;font-weight:700;font-size:13px}
+.journal .seal{min-width:30px;height:30px;border-radius:50%;background:var(--sand);color:#2a1d0c;display:grid;place-items:center;font-weight:800;padding:0 6px}
+.journal small{display:block;color:var(--muted);font-weight:600;font-size:11.5px}
+.grid{display:grid;grid-template-columns:400px minmax(0,1fr);gap:14px;align-items:start;margin-top:14px}
+@media(max-width:960px){.grid{grid-template-columns:1fr}.grid>main{order:-1}}
+.mapcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;position:sticky;top:10px}
+@media(max-width:960px){.mapcard{position:static}}
+.mbar{display:flex;gap:6px;flex-wrap:wrap;padding:8px}
+.mbar button{border:1px solid var(--line);background:var(--panel2);border-radius:999px;padding:5px 11px;font-weight:700;font-size:12.5px;cursor:pointer}
+.map{position:relative;aspect-ratio:1/1;background:#45879b;overflow:hidden;touch-action:none;cursor:grab;user-select:none}
+.map.drag{cursor:grabbing}
+.world{position:absolute;left:0;top:0;width:3600px;height:3000px;transform-origin:0 0}
+.world img{position:absolute;left:0;top:0;width:3600px;height:3000px;pointer-events:none;-webkit-user-drag:none}
+.world svg{position:absolute;left:0;top:0;width:3600px;height:3000px;overflow:visible;pointer-events:none}
+.route{fill:none;stroke:rgba(70,45,20,.55);stroke-width:3;stroke-dasharray:2 7;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.route.lit{stroke:var(--lamp);stroke-width:4;stroke-dasharray:none;filter:drop-shadow(0 0 3px rgba(242,192,99,.9))}
+.route.mid{stroke:rgba(90,60,140,.6);stroke-dasharray:1 6}
+.over{position:absolute;inset:0;pointer-events:none}
+.pin{position:absolute;transform:translate(-50%,-50%);min-width:26px;height:26px;border-radius:999px;border:2px solid #fff;background:#8a6a3c;color:#fff;font-weight:800;font-size:12px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.45);pointer-events:auto;padding:0 6px;transition:transform .15s;white-space:nowrap}
+.pin:hover{transform:translate(-50%,-50%) scale(1.12);z-index:3}
+.pin.has{background:var(--lamp);color:#2a1d0c}
+.pin.on{background:#fff;color:#2a1d0c;box-shadow:0 0 0 4px rgba(242,192,99,.6),0 0 18px 6px rgba(242,192,99,.5);z-index:4}
+.pin.empty{min-width:12px;height:12px;padding:0;border-width:2px;background:#6b5233;cursor:default}
+.pin.mid{background:#7f63b0}
+.maplab{position:absolute;transform:translate(-50%,-50%);font-family:var(--display);font-style:italic;color:#3a2a17;font-size:13px;pointer-events:none;white-space:nowrap;text-shadow:0 0 6px rgba(255,245,225,.95)}
+.maplab.water{color:#eaf6ff;text-shadow:0 0 6px rgba(20,60,90,.8)}
+.maplab.region{font-family:var(--sc);font-style:normal;letter-spacing:.12em;font-size:12px;color:#5a4a33}
+.ztools{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:4px;z-index:5}
+.ztools button{width:32px;height:32px;border-radius:8px;border:1px solid var(--line);background:rgba(34,28,23,.88);font-weight:800;font-size:17px;cursor:pointer}
+.mhint{position:absolute;left:8px;bottom:8px;z-index:5;background:rgba(23,19,15,.8);color:var(--muted);font-size:11.5px;padding:4px 8px;border-radius:7px;pointer-events:none}
+.list{display:flex;flex-direction:column;gap:2px;padding:8px;max-height:460px;overflow:auto}
+.lhead{font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:8px 8px 2px}
+.mi{display:flex;gap:10px;align-items:center;text-align:left;border:1px solid transparent;background:none;border-radius:10px;padding:6px 8px;cursor:pointer}
+.mi:hover{background:var(--panel2)}
+.mi.on{background:var(--panel2);border-color:var(--lamp)}
+.mi .num{flex:0 0 28px;height:28px;border-radius:50%;background:var(--panel2);border:1px solid var(--line);display:grid;place-items:center;font-weight:800;font-size:12.5px;color:var(--lamp)}
+.mi.done .num{background:var(--sand);color:#2a1d0c;border-color:var(--sand)}
+.mi b{display:block;font-size:14.5px}
+.mi small{color:var(--muted);font-size:12px}
+.stage{container-type:inline-size;position:relative;aspect-ratio:2/1;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#2a2018;touch-action:pan-y}
+.stage{user-select:none;-webkit-user-select:none}
+.stage img{-webkit-user-drag:none;pointer-events:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .7s ease}
+.stage img.off{opacity:0!important}
+.stage img.fr{transition:none}
+.ph{position:absolute;inset:0;z-index:0;display:grid;place-items:center;color:var(--muted);font-weight:700}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* motion */
+.fx-drift{animation:drift 9s ease-in-out infinite}
+@keyframes drift{0%,100%{transform:translateX(-1.2%)}50%{transform:translateX(1.2%)}}
+.fx-surge{animation:surge 3s ease-in-out infinite}
+@keyframes surge{0%,100%{transform:translateY(0)}50%{transform:translateY(1.2%)}}
+.fx-bob{animation:bob 3.4s ease-in-out infinite;transform-origin:42% 75%}
+@keyframes bob{0%,100%{transform:rotate(-1deg) translateY(0)}50%{transform:rotate(1deg) translateY(-.5%)}}
+.fx-pulse{animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.6}50%{opacity:1}}
+.fx-sway{animation:sway 5s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes sway{0%,100%{transform:skewX(-1deg)}50%{transform:skewX(1deg)}}
+.fx-hop{animation:hop 1.6s ease-in-out infinite}
+@keyframes hop{0%,60%,100%{transform:translateY(0)}75%{transform:translateY(-.8%)}}
+.fx-shimmer{animation:shimmer 2.2s ease-in-out infinite}
+@keyframes shimmer{0%,100%{opacity:.75;transform:translateY(0)}50%{opacity:1;transform:translateY(-.4%)}}
+.fx-swarm{animation:swarm 4s ease-in-out infinite}
+@keyframes swarm{0%,100%{transform:translate(0,0)}25%{transform:translate(-.8%,.5%)}50%{transform:translate(.6%,-.6%)}75%{transform:translate(-.4%,-.3%)}}
+.fx-fall{animation:fall .9s linear infinite}
+@keyframes fall{from{transform:translate(0,-2%)}to{transform:translate(-1%,2%)}}
+.fx-spray{animation:spray 2.6s ease-in-out infinite}
+@keyframes spray{0%,100%{opacity:.7;transform:translateY(0)}50%{opacity:1;transform:translateY(-.8%)}}
+.fx-fly{animation:fly 7s ease-out both}
+@keyframes fly{from{transform:translate(30%,-6%)}to{transform:none}}
+.fx-mist{animation:mist 6s ease-in-out infinite}
+@keyframes mist{0%,100%{opacity:.9;transform:translateX(0)}50%{opacity:.45;transform:translateX(1.5%)}}
+.fx-flow{animation:flow 1.8s ease-in-out infinite}
+@keyframes flow{0%,100%{transform:translateX(0)}50%{transform:translateX(-.8%)}}
+.fx-flash{animation:flash 3.2s steps(1) infinite}
+@keyframes flash{0%,8%{opacity:1}9%,48%{opacity:0}49%,53%{opacity:1}54%,100%{opacity:0}}
+.fx-turn{animation:turn 14s ease-in-out infinite;transform-origin:70% 10%}
+@keyframes turn{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+.fx-gleam{animation:gleam 2.8s ease-in-out infinite}
+@keyframes gleam{0%,100%{opacity:.2}50%{opacity:1}}
+/* special overlays */
+.pbar{position:absolute;left:8px;right:8px;top:8px;z-index:60;display:flex;gap:4px;justify-content:center;flex-wrap:wrap}
+.pbar button{width:44px;height:44px;border-radius:10px;border:2px solid rgba(255,255,255,.25);background:rgba(23,19,15,.72);padding:3px;cursor:pointer;position:relative}
+.pbar button img{position:static;width:100%;height:100%;object-fit:contain;opacity:.6}
+.pbar button.on{border-color:var(--lamp);box-shadow:0 0 10px rgba(242,192,99,.7)}
+.pbar button.on img,.pbar button.seen img{opacity:1}
+.pbar button span{position:absolute;right:-4px;bottom:-4px;background:var(--lamp);color:#2a1d0c;border-radius:999px;font-size:10px;font-weight:800;padding:0 4px}
+@media(max-width:700px){.pbar button{width:30px;height:30px;border-radius:7px}}
+.hard{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);z-index:60;background:rgba(23,19,15,.82);border:1px solid #7a2e22;color:#f3c3b8;font-family:var(--display);font-size:clamp(14px,1.8vw,20px);padding:6px 14px;border-radius:10px;white-space:nowrap;animation:pop .5s ease}
+@keyframes pop{from{transform:translate(-50%,8px);opacity:0}to{transform:translateX(-50%);opacity:1}}
+.parthint{position:absolute;left:50%;top:10%;transform:translateX(-50%);z-index:60;background:rgba(23,19,15,.8);color:var(--text);font-weight:800;font-size:14px;padding:7px 14px;border-radius:999px;pointer-events:none;display:flex;gap:8px;align-items:center}
+.parthint i{display:block;width:120px;height:6px;border-radius:3px;background:rgba(255,255,255,.2);overflow:hidden}
+.parthint i b{display:block;height:100%;width:0;background:var(--sea)}
+.stage.partable{cursor:ew-resize}
+.gcount{position:absolute;left:50%;top:8px;transform:translateX(-50%);z-index:60;background:rgba(23,19,15,.8);color:var(--text);font-weight:800;font-size:14px;padding:6px 14px;border-radius:999px;pointer-events:none}
+.stage.gathering{cursor:pointer}
+.plus{position:absolute;z-index:61;color:#fff;font-weight:800;text-shadow:0 1px 4px #000;pointer-events:none;animation:plus 1s ease-out forwards}
+@keyframes plus{from{opacity:1;transform:translate(-50%,0)}to{opacity:0;transform:translate(-50%,-40px)}}
+.tab{position:absolute;z-index:60;top:23%;height:58%;display:flex;flex-direction:column;justify-content:center;gap:2%;padding:2% 2.2%;cursor:pointer;color:#2a221a;font-family:var(--display);text-align:center;font-size:1.16cqw;line-height:1.18;font-weight:600;text-shadow:0 1px 0 rgba(255,255,255,.35)}
+.tab.l{left:27.5%;width:20%}.tab.r{left:51.6%;width:20.5%}
+.tab p{margin:0;opacity:0;transform:scale(.96);transition:opacity .6s,transform .6s}
+.tab p.on{opacity:1;transform:none}
+.tab p b{display:block;font-family:var(--sc);font-weight:400;color:#5b4a35;font-size:.9em}
+.tabhint{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);z-index:60;background:rgba(23,19,15,.8);color:var(--text);font-weight:800;font-size:13.5px;padding:6px 14px;border-radius:999px;pointer-events:none}
+.controls{display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+.dots{display:flex;gap:6px}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--line);display:block}
+.dots i.on{background:var(--lamp)}
+.act{border:none;background:var(--lamp);color:#2a1d0c;font-weight:800;border-radius:12px;padding:11px 18px;cursor:pointer;font-size:15px}
+.act:hover{background:#f7d184}
+.act:disabled{opacity:.45;cursor:default}
+.ghost{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:10px 14px;cursor:pointer;font-weight:700;font-size:13.5px}
+.ghost:disabled{opacity:.35;cursor:default}
+.spacer{flex:1}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:12px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px}
+@media(max-width:760px){.card{grid-template-columns:1fr}}
+.eyebrow{font-family:var(--sc);letter-spacing:.06em;color:var(--sand);font-size:14px}
+.card h2{font-family:var(--display);font-weight:400;font-size:30px;margin:2px 0 4px;line-height:1.1}
+.meta{color:var(--muted);font-size:13px;line-height:1.5}
+.approx{color:#c9b6ea}
+.story{font-size:17px;line-height:1.6;margin:10px 0 0;min-height:4.8em}
+.kjv{font-family:var(--display);font-size:18px;line-height:1.45;border-left:2px solid var(--lamp);padding:2px 0 2px 12px;color:#f2e6c8;margin:0}
+.kjv cite{display:block;font-family:var(--body);font-style:normal;font-size:12px;color:var(--muted);margin-top:4px}
+.side{display:flex;flex-direction:column;gap:12px}
+.label{font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.ppl{display:flex;flex-wrap:wrap;gap:6px}
+.ppl a{border:1px solid var(--line);background:var(--panel2);border-radius:999px;padding:4px 11px;font-size:13px;font-weight:700;text-decoration:none;color:var(--text)}
+.ppl a:hover{border-color:var(--lamp)}
+details.wonder{background:#2c2433;border-radius:12px;padding:10px 12px}
+details.wonder summary{cursor:pointer;font-weight:800;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:#c9b6ea}
+details.wonder p{margin:8px 0 2px}
+.stamp{display:flex;align-items:center;gap:10px;background:#2d2418;border:1px solid #6a5232;border-radius:12px;padding:8px 10px;font-weight:700;font-size:13.5px}
+.stamp img{width:48px;height:48px;border-radius:50%;object-fit:contain;background:#3a2e1e}
+.stamp[hidden]{display:none}
+footer{color:var(--muted);font-size:12px;margin-top:18px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+/* ===== Lampertown frame (shared by every story) ===== */
+.ltown-bar{position:relative;z-index:60;flex:none;display:flex;align-items:center;gap:16px;height:48px;padding:0 16px;background:linear-gradient(#1c2c4d,#14213b);border-bottom:1px solid rgba(232,195,124,.4);font-family:"Cormorant Garamond",Georgia,serif;color:#f4e7c9;box-sizing:border-box}
+.ltown-bar a{color:#f4e7c9;text-decoration:none}
+.ltb-brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:22px;letter-spacing:.01em}
+.ltb-brand img{width:30px;height:30px}
+.ltb-here{font-style:italic;font-size:18px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ltb-sp{flex:1}
+.ltb-map{font-size:17px;font-weight:600;white-space:nowrap;border-bottom:1px solid rgba(244,231,201,.45)}
+.ltb-map:hover,.ltb-brand:hover{color:#ffe2a0}
+.ltb-back{font-size:17px;font-weight:700;white-space:nowrap;padding:5px 14px;border-radius:8px;background:linear-gradient(#8d5726,#5c3313);border:1px solid #b07c43;color:#fbefd5!important}
+.ltb-back:hover{filter:brightness(1.1)}
+@media(max-width:720px){.ltb-here,.ltb-map{display:none}.ltb-back{font-size:15px;padding:4px 10px}.ltb-brand{font-size:19px}}
+a.home{display:none!important}.kjv{color:#3a2814!important}
+.ztools button{background:rgba(251,244,228,.94)!important;color:#3a2814}
+.mhint{background:rgba(251,244,228,.9)!important;color:#5a4528!important}
+details.wonder{background:#f6ead0!important;border:1px solid #d8c299}
+.stamp{background:#fbf4e4!important;border-color:#d8c299!important}
+.stamp img,.stamp .sfb{background:#f1e2c2!important}
+details.wonder summary{color:#7a4a1f!important}
+.parthint,.gcount,.tabhint,.hard{color:#fbefd5!important}
+
+</style>
+</head>
+<body>
+<nav class="ltown-bar" aria-label="Lampertown"><a class="ltb-brand" href="../index.html#home"><img src="data:image/webp;base64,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" alt="">Lampertown</a><span class="ltb-here">The Exodus</span><span class="ltb-sp"></span><a class="ltb-map" href="../index.html#story-exodus">See it on the map</a><a class="ltb-back" href="../index.html#stories">&lsaquo; Back to the Story Gallery</a></nav>
+<div class="wrap">
+  <header>
+    <div>
+      <a class="home" href="../index.html#story-exodus">‹ Lampertown · Moses &amp; the Exodus</a>
+      <h1>The Exodus</h1>
+      <p class="sub">From a basket in the Nile to the glory filling the tabernacle. Follow Israel's road out of Egypt on the map, choose a moment, then step through what happened.</p>
+    </div>
+    <div class="journal"><span class="seal" id="jN">0</span><span>Moments witnessed<small id="jT">0 lanterns lit</small></span></div>
+  </header>
+
+  <div class="grid">
+    <aside class="mapcard">
+      <div class="mbar" id="mbar"><button data-go="egypt">Egypt</button><button data-go="road">The road to Sinai</button><button data-go="all">Whole map</button></div>
+      <div class="map" id="map" aria-label="Map of the Exodus. Drag to move, scroll or pinch to zoom.">
+        <div class="world" id="world"><img src="exodus/map/exodus_map.webp" alt=""><svg id="routeSvg" viewBox="0 0 3600 3000"></svg></div>
+        <div class="over" id="over"></div>
+        <div class="ztools"><button id="zIn" aria-label="Zoom in">+</button><button id="zOut" aria-label="Zoom out">−</button></div>
+        <span class="mhint">Drag to look around · scroll or pinch to zoom</span>
+      </div>
+      <div class="list" id="list"></div>
+    </aside>
+    <main>
+      <div class="stage" id="stage" aria-live="polite"></div>
+      <div class="controls">
+        <button class="ghost" id="back" aria-label="Previous step">‹ Back</button>
+        <div class="dots" id="dots"></div>
+        <span class="spacer"></span>
+        <button class="act" id="act">Begin</button>
+      </div>
+      <section class="card">
+        <div>
+          <div class="eyebrow" id="cKind"></div>
+          <h2 id="cTitle"></h2>
+          <div class="meta" id="cMeta"></div>
+          <p class="story" id="cStory"></p>
+        </div>
+        <div class="side">
+          <p class="kjv" id="cVerse"></p>
+          <div id="cPplWrap"><div class="label">Who was there</div><div class="ppl" id="cPpl"></div></div>
+          <details class="wonder" id="cWonderBox"><summary>Wonder together</summary><p id="cWonder"></p></details>
+          <div class="stamp" id="cStamp" hidden></div>
+        </div>
+      </section>
+      <div class="controls"><button class="ghost" id="prevM">‹ Previous</button><span class="spacer"></span><button class="ghost" id="nextM">Next ›</button></div>
+    </main>
+  </div>
+  <footer><span>15 moments from Exodus 2–40 · Scripture: King James Version · Places marked “traditional” or “debated” follow one common view.</span><span>Map base: Natural Earth (public domain), with terrain shading.</span></footer>
+</div>
+
+<script src="exodus.js"></script>
+<script>
+(() => {
+const M = window.SCENES, STOPS = window.STOPS, MID = window.MIDIAN, $ = s => document.querySelector(s);
+const HUB = '../index.html';
+const NAMES = {moses:'Moses', aaron:'Aaron', miriam:'Miriam', jochebed:'Jochebed', pharaoh:'Pharaoh', jethro:'Jethro', joshua:'Joshua'};
+const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let cur = 0, step = 0;
+// the plagues become ten steps
+M.forEach(m => { if (m.plagues) m.steps = m.panels.map((p, i) => ({bg: p.bg, show: p.show, text: p.text, btn: i < 9 ? 'Next plague' : null, panel: i})); });
+let stamps = new Set(); try { stamps = new Set(JSON.parse(localStorage.getItem('exo-stamps') || '[]')); } catch (e) {}
+const saveStamps = () => { try { localStorage.setItem('exo-stamps', JSON.stringify([...stamps])); } catch (e) {} };
+
+// ——— map ——— world units are map pixels: x = (lon − 30.5) × 600, y = (32.5 − lat) × 600
+const WX = lon => (lon - 30.5) * 600, WY = lat => (32.5 - lat) * 600;
+const map = $('#map'), world = $('#world'), over = $('#over');
+const VIEWS = {egypt: [31.1, 32.9, 29.7, 31.3], road: [31.6, 34.4, 28.2, 31.0], all: [30.6, 36.4, 27.6, 32.4]};
+const LABELS = [
+  ['Egypt',31.0,29.6,0,3600,'region'],['Goshen',31.55,30.95,0,2200,'region'],['Wilderness of Shur',33.2,30.4,0,3600,'region'],['Wilderness of Paran',34.4,29.8,0,3600,'region'],
+  ['Midian',35.6,28.3,0,3600,'region'],['Sinai',33.9,28.25,1200,3600,'region'],['Canaan',35.0,31.5,0,3600,'region'],
+  ['The Great Sea',32.6,32.05,0,3600,'water'],['Red Sea',32.95,28.35,0,3600,'water'],['Gulf of Aqaba',34.62,28.9,0,2600,'water'],['Salt Sea',35.48,31.5,0,2400,'water'],['Nile',31.15,30.6,0,2000,'water'],['Bitter Lakes',32.36,30.38,0,1200,'water']];
+let V = {cx: 0, cy: 0, w: 2000};
+const MINW = 260, MAXW = 3600;
+function boxView(w, e, s0, n, pad = 1.1) {
+  const r = map.clientHeight / map.clientWidth || 1;
+  const bw = (WX(e) - WX(w)) * pad, bh = (WY(s0) - WY(n)) * pad;
+  return {cx: (WX(w) + WX(e)) / 2, cy: (WY(n) + WY(s0)) / 2, w: Math.min(MAXW, Math.max(MINW, bw, bh / r))};
+}
+function clamp(v) {
+  v.w = Math.min(MAXW, Math.max(MINW, v.w)); const h = v.w * (map.clientHeight / map.clientWidth || 1);
+  v.cx = Math.min(3600 - Math.min(v.w, 3600) / 2, Math.max(Math.min(v.w, 3600) / 2, v.cx));
+  v.cy = Math.min(3000 - Math.min(h, 3000) / 2, Math.max(Math.min(h, 3000) / 2, v.cy)); return v;
+}
+let anim = null;
+function flyTo(t, ms = 650) {
+  t = clamp({...t}); cancelAnimationFrame(anim);
+  if (RM) { V = t; draw(); return; }
+  const a = {...V}, t0 = performance.now();
+  const f = now => { const p = Math.min(1, (now - t0) / ms), e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+    V = {cx: a.cx + (t.cx - a.cx) * e, cy: a.cy + (t.cy - a.cy) * e, w: Math.exp(Math.log(a.w) + (Math.log(t.w) - Math.log(a.w)) * e)}; draw(); if (p < 1) anim = requestAnimationFrame(f); };
+  anim = requestAnimationFrame(f);
+}
+$('#mbar').querySelectorAll('button').forEach(b => b.onclick = () => flyTo(boxView(...VIEWS[b.dataset.go])));
+const nums = a => { const out = []; a.forEach(n => { const l = out[out.length - 1]; if (l && n === l[1] + 1) l[1] = n; else out.push([n, n]); }); return out.map(([a, b]) => a === b ? a : b === a + 1 ? a + ' · ' + b : a + '–' + b).join(' · '); };
+const toScreen = (x, y) => { const k = map.clientWidth / V.w; return [(x - V.cx) * k + map.clientWidth / 2, (y - V.cy) * k + map.clientHeight / 2]; };
+// the route, Rameses to Sinai, and Moses' earlier flight to Midian
+const stopById = Object.fromEntries(STOPS.map(s => [s.id, s]));
+const order = STOPS.map(s => s.id);
+const P = s => `${WX(s.lon).toFixed(1)},${WY(s.lat).toFixed(1)}`;
+function drawRoute() {
+  const m = M[cur], upto = order.indexOf(m.stop);
+  const lit = m.n >= 5 && m.n !== 2 ? order.slice(0, upto + 1) : [];
+  const all = 'M' + STOPS.map(P).join(' L');
+  const egyptToMidian = `M${P(stopById.rameses)} Q${WX(33.6)},${WY(29.8)} ${P(MID)} L${P(stopById.sinai)}`;
+  $('#routeSvg').innerHTML = `<path class="route mid" d="${egyptToMidian}"/><path class="route" d="${all}"/>${lit.length > 1 ? `<path class="route lit" d="M${lit.map(id => P(stopById[id])).join(' L')}"/>` : ''}${m.n === 2 ? `<path class="route lit" d="${egyptToMidian}"/>` : ''}`;
+}
+function draw() {
+  clamp(V); const cw = map.clientWidth, ch = map.clientHeight, k = cw / V.w;
+  world.style.transform = `translate(${cw / 2 - V.cx * k}px,${ch / 2 - V.cy * k}px) scale(${k})`;
+  let html = '';
+  LABELS.forEach(([t, lo, la, a, b, cls]) => { if (V.w < a || V.w > b) return; const [x, y] = toScreen(WX(lo), WY(la)); if (x < -80 || x > cw + 80 || y < -20 || y > ch + 20) return;
+    html += `<div class="maplab ${cls || ''}" style="left:${x}px;top:${y}px">${t}</div>`; });
+  STOPS.forEach(s => {
+    const [x, y] = toScreen(WX(s.lon), WY(s.lat)); const ms = M.filter(m => m.stop === s.id); const on = M[cur].stop === s.id;
+    if (!ms.length) { html += `<span class="pin empty" style="left:${x}px;top:${y}px" title="${esc(s.name)}"></span>`; }
+    else html += `<button class="pin has${on ? ' on' : ''}" data-s="${s.id}" style="left:${x}px;top:${y}px" title="${esc(s.name)}: ${ms.map(m => esc(m.title)).join(', ')}">${nums(ms.map(m => m.n))}</button>`;
+    if ((V.w < 2400 && (ms.length || V.w < 1300)) || on) { const r = s.lab === 'r'; html += `<div class="maplab" style="left:${x + (r ? 18 : 0)}px;top:${y + (r ? 0 : 22)}px;${r ? 'transform:translate(0,-50%)' : ''}">${esc(s.name)}${s.approx ? '?' : ''}</div>`; }
+  });
+  const [mx, my] = toScreen(WX(MID.lon), WY(MID.lat)); html += `<span class="pin empty mid" style="left:${mx}px;top:${my}px" title="${esc(MID.name)}: ${esc(MID.note)}"></span>`;
+  over.innerHTML = html;
+  over.querySelectorAll('.pin[data-s]').forEach(b => b.onclick = () => { if (moved) return; const ms = M.filter(m => m.stop === b.dataset.s); const i = ms.findIndex(m => m.n - 1 === cur); open(ms[(i + 1) % ms.length].n - 1, false, true); });
+}
+function list() {
+  const grp = [['In Egypt', [1, 3, 4, 5]], ['Moses at Horeb', [2]], ['Out of Egypt', [6, 7]], ['Through the wilderness', [8, 9, 10, 11]], ['At Mount Sinai', [12, 13, 14, 15]]];
+  $('#list').innerHTML = grp.map(([h, ns]) => `<div class="lhead">${h}</div>` + ns.map(n => { const m = M[n - 1]; return `<button class="mi${n - 1 === cur ? ' on' : ''}${stamps.has(m.id) ? ' done' : ''}" data-i="${n - 1}"><span class="num">${n}</span><span><b>${esc(m.title)}</b><small>${esc(m.place)} · ${esc(m.refs)}</small></span></button>`; }).join('')).join('');
+  $('#list').querySelectorAll('.mi').forEach(b => b.onclick = () => open(+b.dataset.i));
+}
+const zoomAt = (f, sx, sy) => { const cw = map.clientWidth, ch = map.clientHeight; sx = sx ?? cw / 2; sy = sy ?? ch / 2;
+  const k = cw / V.w, wx = V.cx + (sx - cw / 2) / k, wy = V.cy + (sy - ch / 2) / k; const nw = Math.min(MAXW, Math.max(MINW, V.w * f)), nk = cw / nw;
+  V = {w: nw, cx: wx - (sx - cw / 2) / nk, cy: wy - (sy - ch / 2) / nk}; draw(); };
+$('#zIn').onclick = () => flyTo({...V, w: V.w / 1.8}, 350);
+$('#zOut').onclick = () => flyTo({...V, w: V.w * 1.8}, 350);
+map.addEventListener('wheel', e => { e.preventDefault(); cancelAnimationFrame(anim); const r = map.getBoundingClientRect(); zoomAt(Math.exp(e.deltaY * 0.0015), e.clientX - r.left, e.clientY - r.top); }, {passive: false});
+const ptrs = new Map(); let moved = false, pinch0 = null;
+map.addEventListener('pointerdown', e => { if (e.target.closest('.ztools')) return; ptrs.set(e.pointerId, {x: e.clientX, y: e.clientY}); moved = false; cancelAnimationFrame(anim);
+  if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch0 = {d: Math.hypot(a.x - b.x, a.y - b.y), w: V.w}; } });
+map.addEventListener('pointermove', e => { const p = ptrs.get(e.pointerId); if (!p) return; const dx = e.clientX - p.x, dy = e.clientY - p.y;
+  if (Math.abs(dx) + Math.abs(dy) > 3 && !moved) { moved = true; map.classList.add('drag'); try { map.setPointerCapture(e.pointerId); } catch (_) {} }
+  if (ptrs.size === 2 && pinch0) { p.x = e.clientX; p.y = e.clientY; const [a, b] = [...ptrs.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y); const r = map.getBoundingClientRect();
+    V.w = pinch0.w * pinch0.d / d; zoomAt(1, (a.x + b.x) / 2 - r.left, (a.y + b.y) / 2 - r.top); return; }
+  if (!moved) return; const k = map.clientWidth / V.w; V.cx -= dx / k; V.cy -= dy / k; p.x = e.clientX; p.y = e.clientY; draw(); });
+const endPtr = e => { ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch0 = null; map.classList.remove('drag'); setTimeout(() => { if (!ptrs.size) moved = false; }, 0); };
+map.addEventListener('pointerup', endPtr); map.addEventListener('pointercancel', endPtr);
+addEventListener('resize', () => draw());
+
+// ——— scene ———
+const stage = $('#stage'); let imgs = {}, flickT = null, hardT = null, partP = 0, gathered = 0, tabN = 0;
+const framesOf = (m, panel) => [...(m.frames || []), ...((panel && panel.frames) || [])];
+const fxOf = (m, panel) => { const o = {}; [m.fx || {}, (panel && panel.fx) || {}].forEach(f => Object.entries(f).forEach(([k, v]) => { o[k] = (o[k] || []).concat(v); })); return o; };
+const cssOf = (m, panel) => Object.assign({}, m.css || {}, (panel && panel.css) || {});
+function buildScene() {
+  const m = M[cur]; stage.innerHTML = '<div class="ph">Loading…</div>'; imgs = {};
+  const names = new Set();
+  m.steps.forEach(s => { names.add(s.bg || 'background'); s.show.forEach(n => names.add(n)); });
+  if (m.plagues) { ['moses_aaron_standing', 'pharaoh_hardened'].forEach(n => names.add(n)); m.panels.forEach(p => (p.frames || []).flat().forEach(n => names.add(n))); }
+  (m.frames || []).flat().forEach(n => names.add(n));
+  if (m.gather) names.add('omer_jar');
+  [...names].forEach(n => {
+    const im = new Image(); im.alt = ''; im.className = 'off'; im.decoding = 'async'; im.draggable = false;
+    im.src = `exodus/${m.dir}/${n}.webp`; im.onerror = () => im.remove();
+    imgs[n] = im; stage.appendChild(im);
+  });
+  if (m.plagues) {
+    const bar = document.createElement('div'); bar.className = 'pbar';
+    bar.innerHTML = m.panels.map((p, i) => `<button data-p="${i}" title="${i + 1}. ${esc(p.name)}" aria-label="Plague ${i + 1}: ${esc(p.name)}"><img src="exodus/${m.dir}/${p.icon}.webp" alt=""><span>${i + 1}</span></button>`).join('');
+    bar.querySelectorAll('button').forEach(b => b.onclick = e => { e.stopPropagation(); step = +b.dataset.p; render(); });
+    stage.appendChild(bar);
+  }
+}
+function layerShow(list, bg, m, panel, hardened) {
+  const fr = framesOf(m, panel), fx = fxOf(m, panel), css = cssOf(m, panel);
+  let show = list.slice();
+  if (hardened) show = show.map(n => n === 'moses_aaron_rod_raised' ? 'moses_aaron_standing' : /^pharaoh_/.test(n) ? 'pharaoh_hardened' : n);
+  // a flicker set shows all its frames at the first frame's place in the stack
+  const stack = []; show.forEach(n => { const set = fr.find(f => f[0] === n); if (set) set.forEach(x => stack.push(x)); else stack.push(n); });
+  Object.entries(imgs).forEach(([n, im]) => {
+    const on = n === bg || stack.includes(n);
+    im.classList.toggle('off', !on);
+    im.style.zIndex = n === bg ? 1 : on ? 2 + stack.indexOf(n) : 1;
+    const want = on ? Object.keys(fx).filter(c => fx[c].includes(n)).map(c => 'fx-' + c) : [];
+    [...im.classList].filter(c => c.startsWith('fx-') && !want.includes(c)).forEach(c => im.classList.remove(c));
+    want.forEach(c => im.classList.add(c));
+    im.style.cssText = (css[n] || '') + `;z-index:${im.style.zIndex}`;
+    im.classList.toggle('fr', fr.some(f => f.includes(n)));
+  });
+  // flicker: show one frame of each set at a time
+  clearInterval(flickT);
+  const sets = fr.filter(f => f.some(x => stack.includes(x)));
+  const tick = () => sets.forEach(f => { const k = Math.floor(Math.random() * f.length); f.forEach((x, i) => { if (imgs[x]) imgs[x].style.opacity = i === k ? '' : '0'; }); });
+  tick(); if (sets.length && !RM) flickT = setInterval(tick, 140);
+}
+function specials() {
+  const m = M[cur], s = m.steps[step];
+  stage.querySelectorAll('.hard,.parthint,.gcount,.tab,.tabhint').forEach(x => x.remove());
+  stage.classList.remove('partable', 'gathering'); clearTimeout(hardT);
+  // plagues: Pharaoh hardens his heart after each one, until the last
+  if (m.plagues) {
+    const p = m.panels[step];
+    stage.querySelectorAll('.pbar button').forEach((b, i) => { b.classList.toggle('on', i === step); b.classList.toggle('seen', i < step); });
+    if (!p.last) hardT = setTimeout(() => {
+      if (p.bg === 'background') layerShow(s.show, s.bg, m, p, true);
+      const h = document.createElement('div'); h.className = 'hard'; h.textContent = step === 8 ? "Pharaoh: “Get thee from me.”" : "But Pharaoh's heart was hardened"; stage.appendChild(h);
+    }, RM ? 0 : 3400);
+  }
+  // the Red Sea: drag to part the water
+  if (s.partStep) {
+    stage.classList.add('partable');
+    const hint = document.createElement('div'); hint.className = 'parthint'; hint.innerHTML = '<span>Drag across the sea</span><i><b></b></i>'; stage.appendChild(hint);
+    setPart(partP);
+  }
+  if (m.part && !s.partStep) resetPartStyles();
+  // manna: tap to gather
+  if (s.gatherStep) {
+    stage.classList.add('gathering'); gathered = 0;
+    const g = document.createElement('div'); g.className = 'gcount'; g.id = 'gcount'; g.textContent = 'Tap to gather manna · 0 omers'; stage.appendChild(g);
+    if (imgs.omer_jar) imgs.omer_jar.classList.add('off');
+  }
+  // tablets: tap to reveal the commandments
+  if (s.tabletStep) {
+    const C = window.COMMANDMENTS, [a, b] = s.tabletStep; tabN = a;
+    ['l', 'r'].forEach((side, t) => { const d = document.createElement('div'); d.className = 'tab ' + side;
+      d.innerHTML = C.slice(t * 5, t * 5 + 5).map(([n, x], i) => `<p class="${t * 5 + i < a ? 'on' : ''}"><b>${n}</b>${esc(x)}</p>`).join(''); stage.appendChild(d); });
+    const h = document.createElement('div'); h.className = 'tabhint'; h.id = 'tabhint'; h.textContent = 'Tap the tablets'; stage.appendChild(h);
+    stage.querySelectorAll('.tab').forEach(d => d.onclick = revealNext);
+  }
+}
+function revealNext() {
+  const s = M[cur].steps[step]; if (!s.tabletStep) return; const [, b] = s.tabletStep;
+  if (tabN >= b) return; const ps = stage.querySelectorAll('.tab p'); ps[tabN].classList.add('on'); tabN++;
+  $('#tabhint').textContent = tabN >= b ? (b === 10 ? 'All ten commandments' : 'Five revealed. Keep reading') : `${tabN} of 10`;
+  if (tabN >= b) $('#act').disabled = false;
+}
+// sea parting
+const WALL = ['water_wall_left', 'water_wall_right', 'wall_spray_left', 'wall_spray_right'];
+function setPart(p) {
+  partP = Math.max(0, Math.min(1, p));
+  const sc = imgs.sea_closed; if (sc) sc.style.opacity = String(1 - partP);
+  WALL.forEach((n, i) => { const im = imgs[n]; if (!im) return; im.style.opacity = String(Math.min(1, partP * 1.3)); im.style.transform = `translateY(${(1 - partP) * 45}%) scaleY(${0.3 + 0.7 * partP})`; im.style.transformOrigin = '50% 90%'; });
+  if (imgs.east_wind) imgs.east_wind.style.opacity = String(.3 + .7 * Math.min(1, partP * 2));
+  const b = stage.querySelector('.parthint b'); if (b) b.style.width = (partP * 100) + '%';
+  const s = M[cur].steps[step];
+  if (s && s.partStep) {
+    $('#act').textContent = partP >= 1 ? s.btn : 'Part the sea';
+    $('#cStory').textContent = partP >= 1 ? s.done : s.text;
+    if (partP >= 1) { const h = stage.querySelector('.parthint'); if (h) h.remove(); stage.classList.remove('partable'); }
+  }
+}
+function resetPartStyles() { WALL.forEach(n => { const im = imgs[n]; if (im) { im.style.transform = ''; } }); }
+let partAnim = null;
+function animatePart() { cancelAnimationFrame(partAnim); const a = partP, t0 = performance.now(); const f = now => { const p = Math.min(1, (now - t0) / 2200); setPart(a + (1 - a) * (1 - Math.pow(1 - p, 3))); if (p < 1) partAnim = requestAnimationFrame(f); }; partAnim = requestAnimationFrame(f); }
+let drag = null;
+stage.addEventListener('dragstart', e => e.preventDefault());
+stage.addEventListener('pointerdown', e => { const s = M[cur].steps[step]; if (s && s.partStep && partP < 1) { drag = {x: e.clientX, p: partP}; stage.setPointerCapture(e.pointerId); } });
+stage.addEventListener('pointermove', e => { if (!drag) return; const w = stage.clientWidth; setPart(drag.p + Math.abs(e.clientX - drag.x) / (w * .55)); });
+const endDrag = () => { if (drag && partP > .85) animatePart(); drag = null; };
+stage.addEventListener('pointerup', endDrag); stage.addEventListener('pointercancel', endDrag);
+// manna gathering
+stage.addEventListener('click', e => {
+  const s = M[cur].steps[step]; if (!s || !s.gatherStep || e.target.closest('.pbar')) return;
+  gathered++; const r = stage.getBoundingClientRect(); const p = document.createElement('span'); p.className = 'plus'; p.textContent = '+1 omer';
+  p.style.left = (e.clientX - r.left) + 'px'; p.style.top = (e.clientY - r.top - 10) + 'px'; stage.appendChild(p); setTimeout(() => p.remove(), 1000);
+  const g = $('#gcount');
+  if (gathered < 6) g.textContent = `Tap to gather manna · ${gathered} omer${gathered === 1 ? '' : 's'}`;
+  else if (gathered === 6) { g.textContent = 'Six days gathered. On the sixth, twice as much!'; }
+  else if (gathered === 7) { g.textContent = '“Fill an omer of it to be kept for your generations”'; if (imgs.omer_jar) { imgs.omer_jar.classList.remove('off'); imgs.omer_jar.style.zIndex = 40; } $('#cStory').textContent = 'Moses tells Aaron: “Take a pot, and put an omer full of manna therein, and lay it up before the LORD, to be kept for your generations.” Later it is kept in the ark of the covenant (Hebrews 9:4).'; }
+});
+function render() {
+  const m = M[cur], s = m.steps[step], last = step === m.steps.length - 1, panel = m.plagues ? m.panels[step] : null;
+  if (m.part) { if (step === 0) partP = 0; else if (step >= 2) partP = 1; }
+  layerShow(s.show, s.bg || 'background', m, panel, false);
+  if (m.part && step >= 2) { WALL.forEach(n => { const im = imgs[n]; if (im) { im.style.opacity = ''; im.style.transform = ''; } }); }
+  stage.querySelector('.ph') && (stage.querySelector('.ph').style.display = 'none');
+  $('#dots').innerHTML = m.steps.map((_, i) => `<i class="${i <= step ? 'on' : ''}"></i>`).join('');
+  $('#back').disabled = step === 0;
+  $('#act').disabled = false;
+  $('#act').textContent = last ? (cur < M.length - 1 ? 'Next ›' : 'Start again') : (s.btn || 'Next');
+  $('#cStory').textContent = (panel ? `${step + 1}. ${panel.name}. ` : '') + s.text;
+  if (panel) $('#cVerse').innerHTML = `<cite>${esc(panel.ref)}</cite>`, $('#cVerse').innerHTML = `“${esc(m.verse)}”<cite>${esc(m.vref)} (KJV) · this plague: ${esc(panel.ref)}</cite>`;
+  specials();
+  if (s.tabletStep && tabN < s.tabletStep[1]) $('#act').disabled = true;
+  if (last && !stamps.has(m.id)) { stamps.add(m.id); saveStamps(); list(); }
+  const got = stamps.has(m.id); const st = $('#cStamp'); st.hidden = !got;
+  st.innerHTML = `<img src="exodus/${m.dir}/stamp.webp" alt=""><span>Stamp collected: ${esc(m.title)}</span>`;
+  journal();
+}
+function open(i, keepStep, fromPin) {
+  cur = (i + M.length) % M.length; if (!keepStep) step = 0; const m = M[cur]; partP = 0;
+  const s0 = stopById[m.stop];
+  const st = m.n === 2 ? stopById.sinai : s0;
+  if (!fromPin) { const [x, y] = toScreen(WX(st.lon), WY(st.lat)); if (x < 30 || y < 30 || x > map.clientWidth - 30 || y > map.clientHeight - 30) flyTo({cx: WX(st.lon), cy: WY(st.lat), w: Math.min(V.w, 2000)}); }
+  drawRoute(); draw();
+  $('#cKind').textContent = `Moment ${m.n} of ${M.length}`;
+  $('#cTitle').textContent = m.title;
+  $('#cMeta').innerHTML = `${esc(m.place)}${st.approx ? `<br><span class="approx">${esc(st.note || 'Place traditional')}</span>` : ''}<br>${esc(m.refs)}`;
+  $('#cVerse').innerHTML = `“${esc(m.verse)}”<cite>${esc(m.vref)} (KJV)</cite>`;
+  $('#cPplWrap').hidden = !m.people.length;
+  $('#cPpl').innerHTML = m.people.map(p => `<a href="${HUB}#tree-${p}" target="_blank" rel="noopener">${esc(NAMES[p] || p)}</a>`).join('');
+  $('#cWonder').textContent = m.wonder; $('#cWonderBox').open = false;
+  buildScene(); list(); render();
+  try { history.replaceState(null, '', '#s-' + m.id); } catch (e) {}
+}
+$('#act').onclick = () => {
+  const m = M[cur], s = m.steps[step];
+  if (s.partStep && partP < 1) { animatePart(); return; }
+  if (step < m.steps.length - 1) { step++; render(); } else open(cur + 1);
+};
+$('#back').onclick = () => { if (step > 0) { step--; if (M[cur].part && step === 1) partP = 1; render(); } };
+$('#prevM').onclick = () => open(cur - 1);
+$('#nextM').onclick = () => open(cur + 1);
+document.addEventListener('keydown', e => { if (e.target.closest('input,select,textarea')) return; if (e.key === 'ArrowRight' && !$('#act').disabled) $('#act').click(); if (e.key === 'ArrowLeft') $('#back').click(); });
+function journal() { const n = M.filter(m => stamps.has(m.id)).length; $('#jN').textContent = n; $('#jT').textContent = `${n} of ${M.length} lanterns lit`; }
+const fromHash = () => { const h = (location.hash || '').replace('#s-', ''); const i = M.findIndex(m => m.id === h); V = clamp(boxView(...VIEWS.road)); open(i >= 0 ? i : 0, false, true); };
+addEventListener('hashchange', () => { const h = (location.hash || '').replace('#s-', ''); const i = M.findIndex(m => m.id === h); if (i >= 0 && i !== cur) open(i); });
+fromHash();
+})();
+</script>
+</body>
+</html>

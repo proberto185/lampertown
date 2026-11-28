@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Miracles of Jesus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: Lampertown's night palette with lake blue; the Galilee map and miracle list on the left, the living scene and its story on the right. */
+:root{
+  --night:#13151f; --panel:#1c1f2c; --panel2:#252a3a; --line:#343a50;
+  --text:#eef0f2; --muted:#a3a9b8; --lamp:#f2c063; --lake:#6fb3d2; --lake2:#2f6a88;
+  --display:"IM Fell English", Georgia, serif; --sc:"IM Fell English SC", Georgia, serif;
+  --body:Nunito, system-ui, -apple-system, Segoe UI, sans-serif; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--night);color:var(--text);font-family:var(--body);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+a{color:var(--lamp)}
+:focus-visible{outline:2px solid var(--lamp);outline-offset:2px}
+.wrap{max-width:1280px;margin:0 auto;padding:16px 18px 40px}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.home{display:inline-flex;align-items:center;gap:6px;color:var(--muted);text-decoration:none;font-weight:700;font-size:13px}
+.home:hover{color:var(--lamp)}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(32px,4.6vw,48px);margin:4px 0 2px;line-height:1.05}
+.sub{color:var(--muted);margin:0;max-width:62ch;font-size:15px}
+.journal{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 8px;font-weight:700;font-size:13px}
+.journal .seal{min-width:30px;height:30px;border-radius:50%;background:var(--lake);color:#0d2633;display:grid;place-items:center;font-weight:800;padding:0 6px}
+.journal small{display:block;color:var(--muted);font-weight:600;font-size:11.5px}
+.kinds{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 12px}
+.kind{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 12px 6px 6px;font-weight:700;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:7px;color:var(--muted)}
+.kind img,.kind .kdot{width:22px;height:22px;border-radius:50%;object-fit:contain;background:var(--panel2)}
+.kind[aria-pressed="true"]{color:var(--text);border-color:var(--lake)}
+.kind.all{padding-left:12px}
+.grid{display:grid;grid-template-columns:400px minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:960px){.grid{grid-template-columns:1fr}}
+.mapcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;position:sticky;top:10px}
+.mbar{display:flex;gap:6px;flex-wrap:wrap;padding:8px}
+.mbar button{border:1px solid var(--line);background:var(--panel2);border-radius:999px;padding:5px 11px;font-weight:700;font-size:12.5px;cursor:pointer}
+.mbar button.on{border-color:var(--lamp);color:var(--lamp)}
+.map{position:relative;aspect-ratio:4/5;background:#7fb2c4;overflow:hidden;touch-action:none;cursor:grab;user-select:none}
+.map.drag{cursor:grabbing}
+.world{position:absolute;left:0;top:0;width:2600px;height:3200px;transform-origin:0 0}
+.world img{position:absolute;pointer-events:none;-webkit-user-drag:none}
+.world .land{left:0;top:0;width:2600px;height:3200px}
+.world .gal{left:1350px;top:600px;width:400px;height:400px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(transparent,#000 9%,#000 91%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(transparent,#000 9%,#000 91%,transparent);mask-composite:intersect}
+.over{position:absolute;inset:0;pointer-events:none}
+.pin{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;border:2px solid #fff;background:var(--lamp);color:#24180a;font-weight:800;font-size:12.5px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.45);pointer-events:auto;padding:0;transition:transform .15s}
+.pin:hover{transform:translate(-50%,-50%) scale(1.15);z-index:3}
+.pin.on{background:#fff;box-shadow:0 0 0 4px rgba(242,192,99,.6),0 0 18px 6px rgba(242,192,99,.5);z-index:4}
+.pin.done{border-color:var(--lake)}
+.pin.k-raising{background:#e9a8d0}
+.pin.cl{width:auto;min-width:34px;height:34px;border-radius:999px;padding:0 9px;background:#2a2f44;color:#fff;border-color:var(--lamp);font-size:13px}
+.pin.cl small{font-weight:600;color:var(--muted);margin-left:4px;font-size:11px}
+.leg{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none}
+.leg i{position:absolute;left:0;top:0;height:1.5px;background:rgba(255,255,255,.8);transform-origin:0 50%}
+.maplab{position:absolute;transform:translate(-50%,-50%);font-family:var(--display);font-style:italic;color:#2c3a33;font-size:13px;pointer-events:none;white-space:nowrap;text-shadow:0 0 6px rgba(255,250,235,.9)}
+.maplab.water{color:#eaf6ff;text-shadow:0 0 6px rgba(20,60,90,.8)}
+.maplab.region{font-family:var(--sc);font-style:normal;letter-spacing:.12em;font-size:12px;color:#5a4a33}
+.ztools{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:4px;z-index:5}
+.ztools button{width:32px;height:32px;border-radius:8px;border:1px solid var(--line);background:rgba(28,31,44,.88);font-weight:800;font-size:17px;cursor:pointer}
+.mhint{position:absolute;left:8px;bottom:8px;z-index:5;background:rgba(19,21,31,.78);color:var(--muted);font-size:11.5px;padding:4px 8px;border-radius:7px;pointer-events:none}
+.list{display:flex;flex-direction:column;gap:4px;padding:8px;max-height:430px;overflow:auto}
+.lhead{font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:4px 8px 2px}
+.lempty{color:var(--muted);font-size:13px;padding:8px}
+.mi{display:flex;gap:10px;align-items:center;text-align:left;border:1px solid transparent;background:none;border-radius:10px;padding:7px 8px;cursor:pointer}
+.mi:hover{background:var(--panel2)}
+.mi.on{background:var(--panel2);border-color:var(--lake)}
+.mi .num{flex:0 0 28px;height:28px;border-radius:50%;background:var(--panel2);border:1px solid var(--line);display:grid;place-items:center;font-weight:800;font-size:12.5px;color:var(--lamp)}
+.mi.done .num{background:var(--lake);color:#0d2633;border-color:var(--lake)}
+.mi b{display:block;font-size:14.5px}
+.mi small{color:var(--muted);font-size:12px}
+.mi .approx{color:#c9b6ea}
+.stage{position:relative;aspect-ratio:2/1;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#20283a}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .7s ease,transform 1.8s ease-in-out}
+.stage img.fx-late{animation:late .8s ease 1.4s both}
+@keyframes late{from{opacity:0}to{opacity:1}}
+.stage img.layer{object-fit:contain}
+.stage img.off{opacity:0}
+.ph{position:absolute;inset:0;z-index:0;pointer-events:none;display:flex;flex-direction:column;justify-content:flex-end;padding:14px;gap:8px;transition:background .7s}
+.ph .bgnote{position:absolute;top:10px;left:12px;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.65);background:rgba(0,0,0,.25);padding:3px 8px;border-radius:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.lchip{background:rgba(15,18,28,.72);border:1px dashed rgba(255,255,255,.4);border-radius:10px;padding:6px 10px;font-size:12.5px;font-weight:700;color:#fff;animation:pop .45s ease}
+@keyframes pop{from{transform:translateY(6px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.baskets{position:absolute;left:50%;transform:translateX(-50%);top:10px;z-index:60;display:flex;gap:2px;background:rgba(15,18,28,.72);padding:5px 10px;border-radius:12px;align-items:center;font-weight:800;font-size:13px}
+.baskets[hidden]{display:none}
+.baskets b{margin-right:6px;min-width:5.5em}
+.baskets i{width:40px;height:27px;display:block;background-repeat:no-repeat;background-size:512px 256px;background-position:-432px -211.5px;opacity:.18;filter:grayscale(1);transition:opacity .25s,filter .25s,transform .25s}
+.baskets i.f{opacity:1;filter:none;transform:translateY(-2px)}
+@media(max-width:700px){.baskets i{width:22px;height:15px;background-size:281.6px 140.8px;background-position:-237.6px -116.3px}}
+.stage img.fx-rock{animation:rock 2.6s ease-in-out infinite;transform-origin:50% 75%}
+@keyframes rock{0%,100%{transform:rotate(-2.2deg) translateY(0)}50%{transform:rotate(2.2deg) translateY(-1.2%)}}
+.stage img.fx-surge{animation:surge 2.6s ease-in-out infinite}
+@keyframes surge{0%,100%{transform:translateY(0)}50%{transform:translateY(1.5%)}}
+.stage img.fx-bob{animation:bob 3.4s ease-in-out infinite;transform-origin:50% 80%}
+@keyframes bob{0%,100%{transform:rotate(-.8deg)}50%{transform:rotate(.8deg) translateY(-.6%)}}
+.stage img.fx-approach{animation:approach 1.8s ease-out both}
+@keyframes approach{from{transform:translateX(16%)}to{transform:none}}
+.stage img.fx-rush{animation:rush 3.2s ease-in .3s forwards}
+@keyframes rush{0%{transform:none;opacity:1}75%{opacity:1}100%{transform:translate(6%,9%);opacity:0}}
+.stage img.fx-glow{animation:glow 1.8s ease-in-out infinite}
+@keyframes glow{0%,100%{opacity:.55}50%{opacity:1}}
+.controls{display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+.dots{display:flex;gap:6px}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--line);display:block}
+.dots i.on{background:var(--lamp)}
+.act{border:none;background:var(--lamp);color:#24180a;font-weight:800;border-radius:12px;padding:11px 18px;cursor:pointer;font-size:15px}
+.act:hover{background:#f7d184}
+.ghost{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:10px 14px;cursor:pointer;font-weight:700;font-size:13.5px}
+.ghost:disabled{opacity:.35;cursor:default}
+.spacer{flex:1}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:12px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px}
+@media(max-width:760px){.card{grid-template-columns:1fr}}
+.eyebrow{font-family:var(--sc);letter-spacing:.06em;color:var(--lake);font-size:14px}
+.card h2{font-family:var(--display);font-weight:400;font-size:30px;margin:2px 0 4px;line-height:1.1}
+.meta{color:var(--muted);font-size:13px;line-height:1.5}
+.story{font-size:17px;line-height:1.6;margin:10px 0 0;min-height:4.8em}
+.kjv{font-family:var(--display);font-size:18px;line-height:1.45;border-left:2px solid var(--lamp);padding:2px 0 2px 12px;color:#f2e6c8;margin:0}
+.kjv cite{display:block;font-family:var(--body);font-style:normal;font-size:12px;color:var(--muted);margin-top:4px}
+.side{display:flex;flex-direction:column;gap:12px}
+.label{font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.ppl{display:flex;flex-wrap:wrap;gap:6px}
+.ppl a{border:1px solid var(--line);background:var(--panel2);border-radius:999px;padding:4px 11px;font-size:13px;font-weight:700;text-decoration:none;color:var(--text)}
+.ppl a:hover{border-color:var(--lamp)}
+details.wonder{background:#24263a;border-radius:12px;padding:10px 12px}
+details.wonder summary{cursor:pointer;font-weight:800;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:#c9b6ea}
+details.wonder p{margin:8px 0 2px}
+.stamp{display:flex;align-items:center;gap:10px;background:#1d2b33;border:1px solid #2f5566;border-radius:12px;padding:8px 10px;font-weight:700;font-size:13.5px}
+.stamp img,.stamp .sfb{width:48px;height:48px;border-radius:50%;object-fit:contain;background:#14323f;display:grid;place-items:center;font-family:var(--display);font-size:22px;color:var(--lake)}
+.stamp[hidden]{display:none}
+footer{color:var(--muted);font-size:12px;margin-top:18px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <a class="home" id="homeLink" href="https://claude.ai/artifact/9nZywQ4qswtkxrmqyDQnMB#story-miracles">‹ Lampertown · The Life of Jesus</a>
+      <h1>The Miracles of Jesus</h1>
+      <p class="sub">From the Sea of Galilee to Jerusalem, Jesus healed, fed, calmed the storm and raised the dead. Explore the map, choose a miracle, then step through what happened.</p>
+    </div>
+    <div class="journal"><span class="seal" id="jN">0</span><span>Miracles witnessed<small id="jT">0 stamps collected</small></span></div>
+  </header>
+
+  <div class="kinds" id="kinds" role="group" aria-label="Kinds of miracle"></div>
+
+  <div class="grid">
+    <aside class="mapcard">
+      <div class="mbar" id="mbar">
+        <button data-go="sea">By the Sea</button><button data-go="north">Galilee &amp; North</button><button data-go="judea">Jerusalem &amp; Judea</button><button data-go="all">Whole map</button>
+      </div>
+      <div class="map" id="map" aria-label="Map of the miracles. Drag to move, scroll or pinch to zoom.">
+        <div class="world" id="world"><img class="land" src="map/land.webp" alt=""><img class="gal" src="map/galilee.webp" alt=""></div>
+        <div class="over" id="over"></div>
+        <div class="ztools"><button id="zIn" aria-label="Zoom in">+</button><button id="zOut" aria-label="Zoom out">−</button></div>
+        <span class="mhint" id="mhint">Drag to look around · scroll or pinch to zoom</span>
+      </div>
+      <div class="list" id="list"></div>
+    </aside>
+    <main>
+      <div class="stage" id="stage" aria-live="polite"></div>
+      <div class="controls">
+        <button class="ghost" id="back" aria-label="Previous step">‹ Back</button>
+        <div class="dots" id="dots"></div>
+        <span class="spacer"></span>
+        <button class="act" id="act">Begin</button>
+      </div>
+      <section class="card">
+        <div>
+          <div class="eyebrow" id="cKind"></div>
+          <h2 id="cTitle"></h2>
+          <div class="meta" id="cMeta"></div>
+          <p class="story" id="cStory"></p>
+        </div>
+        <div class="side">
+          <p class="kjv" id="cVerse"></p>
+          <div id="cPplWrap"><div class="label">Who was there</div><div class="ppl" id="cPpl"></div></div>
+          <details class="wonder" id="cWonderBox"><summary>Wonder together</summary><p id="cWonder"></p></details>
+          <div class="stamp" id="cStamp" hidden></div>
+        </div>
+      </section>
+      <div class="controls"><button class="ghost" id="prevM">‹ Previous miracle</button><span class="spacer"></span><button class="ghost" id="nextM">Next miracle ›</button></div>
+    </main>
+  </div>
+  <footer><span><span id="fN"></span> miracles recorded in the Gospels · Scripture: King James Version</span><span>Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, via <a href="https://www.openbible.info/geo/" target="_blank" rel="noopener">OpenBible.info</a>. Terrain: Mapzen Terrain Tiles; SRTM courtesy of USGS.</span></footer>
+</div>
+
+<script src="miracles.js"></script>
+<script src="miracles_more.js"></script>
+<script>
+(() => {
+const M = window.MIRACLES, K = window.KINDS, $ = s => document.querySelector(s);
+const HUB = 'https://claude.ai/artifact/9nZywQ4qswtkxrmqyDQnMB';
+const NAMES = {peter:'Peter', andrew:'Andrew', 'james-z':'James', 'john-a':'John', jesus:'Jesus', mary:'Mary', lazarus:'Lazarus', martha:'Martha', thomas:'Thomas'};
+const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pretty = n => n.replace(/_/g, ' ').replace(/^./, c => c.toUpperCase());
+
+const SCENE_BG = {dawn:'linear-gradient(#f3c99a,#a9c9d6 55%,#4f8aa6)', house:'linear-gradient(#7a5a3f,#4a3627)', street:'linear-gradient(#cdb48c,#8c7354)',
+  storm:'linear-gradient(#1c2333,#2c3e52 55%,#1b2c3d)', calm:'linear-gradient(#e8d9b0,#9cc6d8 55%,#5f9bb8)', hill:'linear-gradient(#c9b98f,#7c8f5a 60%,#3f6f86)',
+  hillside:'linear-gradient(#f2c98a,#a8b86a 55%,#5d8a52)', night:'linear-gradient(#0e1424,#1d3048 60%,#122334)',
+  synagogue:'linear-gradient(#8a6d4c,#5a4632)', shore:'linear-gradient(#e9cf9f,#8fbfcf 55%,#c8b48a)', wedding:'linear-gradient(#e8b770,#8a5a3a)', town:'linear-gradient(#d9c39a,#9a8058)',
+  road:'linear-gradient(#e7d3a6,#b99a68 60%,#8a7350)', mount:'linear-gradient(#cfd8de,#8f9c86 55%,#6d7a5b)', coast:'linear-gradient(#f0d3a0,#6fa9c4 55%,#c9b48c)', pool:'linear-gradient(#d8c39b,#7fb0bf 60%,#a58a62)',
+  tomb:'linear-gradient(#cdb48c,#7a6650 60%,#4d4033)', garden:'linear-gradient(#0e1424,#24324a 55%,#1f2b22)'};
+let cur = 0, step = 0, kind = null;
+M.forEach(m => { m.region = m.region || 'sea'; });
+$('#fN').textContent = M.length;
+let stamps = new Set(); try { stamps = new Set(JSON.parse(localStorage.getItem('mbs-stamps') || '[]')); } catch (e) {}
+const saveStamps = () => { try { localStorage.setItem('mbs-stamps', JSON.stringify([...stamps])); } catch (e) {} };
+
+// ——— map ———
+// World units are land.webp pixels: x = (lon − 34) × 1000, y = (33.6 − lat) × 1000.
+const WX = lon => (lon - 34) * 1000, WY = lat => (33.6 - lat) * 1000;
+const map = $('#map'), world = $('#world'), over = $('#over');
+const VIEWS = {sea: [35.47, 35.70, 32.74, 32.93], north: [35.12, 35.78, 32.45, 33.33], judea: [35.18, 35.52, 31.72, 31.92]};
+const LABELS = [
+  ['Capernaum',35.575,32.888,0,330],['Bethsaida',35.630,32.920,0,330],['Magdala',35.515,32.826,0,330],['Tiberias',35.535,32.792,0,260],
+  ['Sea of Galilee',35.598,32.815,0,900,'water'],['Gadarenes',35.652,32.818,0,330],['Cana',35.342,32.740,0,700],['Nain',35.348,32.624,0,700],
+  ['Tyre',35.195,33.262,0,1400],['Jerusalem',35.232,31.787,0,420],['Bethany',35.262,31.765,0,260],['Jericho',35.444,31.851,0,700],
+  ['Decapolis',35.73,32.70,250,2000,'region'],['Galilee',35.30,32.85,450,2000,'region'],['Samaria',35.25,32.25,450,2600,'region'],['Judea',35.10,31.65,450,2600,'region'],
+  ['Phoenicia',35.30,33.40,450,2600,'region'],['Perea',35.66,32.05,450,2600,'region'],['Jordan River',35.555,32.35,300,2600,'water'],['Salt Sea',35.48,31.45,300,2600,'water'],
+  ['Great Sea',34.55,32.70,700,2600,'water']];
+let V = {cx: 0, cy: 0, w: 400};
+const MINW = 70, MAXW = 2600;
+function boxView(w, e, s0, n, pad = 1.15) {
+  const r = map.clientHeight / map.clientWidth || 1.25;
+  const bw = (WX(e) - WX(w)) * pad, bh = (WY(s0) - WY(n)) * pad;
+  return {cx: (WX(w) + WX(e)) / 2, cy: (WY(n) + WY(s0)) / 2, w: Math.min(MAXW, Math.max(MINW, bw, bh / r))};
+}
+function clamp(v) {
+  v.w = Math.min(MAXW, Math.max(MINW, v.w));
+  const h = v.w * (map.clientHeight / map.clientWidth || 1.25);
+  v.cx = Math.min(2600 - Math.min(v.w, 2600) / 2, Math.max(Math.min(v.w, 2600) / 2, v.cx));
+  v.cy = Math.min(3200 - Math.min(h, 3200) / 2, Math.max(Math.min(h, 3200) / 2, v.cy));
+  return v;
+}
+let anim = null;
+function flyTo(t, ms = 650) {
+  t = clamp({...t}); cancelAnimationFrame(anim);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { V = t; draw(); return; }
+  const a = {...V}, t0 = performance.now();
+  const stepF = now => { const p = Math.min(1, (now - t0) / ms), e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+    V = {cx: a.cx + (t.cx - a.cx) * e, cy: a.cy + (t.cy - a.cy) * e, w: Math.exp(Math.log(a.w) + (Math.log(t.w) - Math.log(a.w)) * e)}; draw();
+    if (p < 1) anim = requestAnimationFrame(stepF); };
+  anim = requestAnimationFrame(stepF);
+}
+const goRegion = r => { const b = r === 'all' ? [35.15, 35.75, 31.70, 33.32] : VIEWS[r]; flyTo(boxView(...b)); };
+$('#mbar').querySelectorAll('button').forEach(b => b.onclick = () => goRegion(b.dataset.go));
+function toScreen(x, y) { const k = map.clientWidth / V.w; return [(x - V.cx) * k + map.clientWidth / 2, (y - V.cy) * k + map.clientHeight / 2]; }
+let inView = [];
+function draw() {
+  clamp(V);
+  const cw = map.clientWidth, ch = map.clientHeight, k = cw / V.w;
+  world.style.transform = `translate(${cw / 2 - V.cx * k}px,${ch / 2 - V.cy * k}px) scale(${k})`;
+  // which miracles are in view (any kind)
+  inView = M.filter(m => { const [x, y] = toScreen(WX(m.lon), WY(m.lat)); return x >= 0 && x <= cw && y >= 0 && y <= ch; });
+  // pins, clustered by screen distance; at close zoom, overlapping pins fan out instead
+  const shown = M.filter(m => !kind || m.kind === kind).map(m => { const [x, y] = toScreen(WX(m.lon), WY(m.lat)); return {m, x, y}; });
+  const groups = [];
+  shown.forEach(p => { const g = groups.find(g => Math.hypot(g.x - p.x, g.y - p.y) < (V.w > 420 ? 34 : 46)); if (g) g.items.push(p); else groups.push({x: p.x, y: p.y, items: [p]}); });
+  let html = '';
+  LABELS.forEach(([t, lo, la, a, b, cls]) => { if (V.w < a || V.w > b) return; const [x, y] = toScreen(WX(lo), WY(la)); if (x < -60 || x > cw + 60 || y < -20 || y > ch + 20) return;
+    html += `<div class="maplab ${cls || ''}" style="left:${x}px;top:${y + (cls ? 0 : 20)}px">${t}</div>`; });
+  const pinH = (m, x, y) => `<button class="pin k-${m.kind}${m.n - 1 === cur ? ' on' : ''}${stamps.has(m.id) ? ' done' : ''}" data-i="${m.n - 1}" style="left:${x}px;top:${y}px" aria-label="${m.n}. ${esc(m.title)}" title="${esc(m.title)}">${m.n}</button>`;
+  groups.forEach(g => {
+    if (g.items.length === 1) { html += pinH(g.items[0].m, g.x, g.y); return; }
+    if (V.w > 420 || g.items.length > 14) {
+      const place = '';
+      html += `<button class="pin cl" data-cl="${g.items.map(p => p.m.n - 1).join(',')}" style="left:${g.x}px;top:${g.y}px" aria-label="${g.items.length} miracles here — zoom in">${g.items.length}<small>${place}</small></button>`;
+      return;
+    }
+    const n = g.items.length, r = Math.max(28, n * 33 / (2 * Math.PI));
+    g.items.forEach((p, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / n, x = g.x + r * Math.cos(a), y = g.y + r * Math.sin(a);
+      html += `<div class="leg" style="left:${g.x}px;top:${g.y}px"><i style="width:${r}px;transform:rotate(${a}rad)"></i></div>` + pinH(p.m, x, y); });
+  });
+  over.innerHTML = html;
+  over.querySelectorAll('.pin[data-i]').forEach(b => b.onclick = e => { if (moved) return; open(+b.dataset.i, false, true); });
+  over.querySelectorAll('.pin[data-cl]').forEach(b => b.onclick = () => { if (moved) return;
+    const ms = b.dataset.cl.split(',').map(i => M[+i]); const lo = ms.map(m => m.lon), la = ms.map(m => m.lat);
+    const t = boxView(Math.min(...lo) - .01, Math.max(...lo) + .01, Math.min(...la) - .01, Math.max(...la) + .01, 1.6); flyTo(t); });
+  $('#mbar').querySelectorAll('button').forEach(b => b.classList.remove('on'));
+  counts(); list();
+}
+// kinds: counts follow what's in view
+$('#kinds').innerHTML = `<button class="kind all" data-k="" aria-pressed="true">All <span></span></button>` + Object.entries(K).map(([k, v]) =>
+  `<button class="kind" data-k="${k}" aria-pressed="false"><img src="${v.icon}.png" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'kdot'}))">${esc(v.name)} · <span></span></button>`).join('');
+$('#kinds').querySelectorAll('.kind').forEach(b => b.onclick = () => { kind = b.dataset.k || null; $('#kinds').querySelectorAll('.kind').forEach(x => x.setAttribute('aria-pressed', (x.dataset.k || null) === kind)); draw(); });
+function counts() {
+  $('#kinds').querySelectorAll('.kind').forEach(b => { const k = b.dataset.k; const n = inView.filter(m => !k || m.kind === k).length; b.querySelector('span:not(.kdot)').textContent = n; b.title = 'Miracles in view on the map'; });
+}
+let lastList = '';
+function list() {
+  const items = inView.filter(m => !kind || m.kind === kind).sort((a, b) => a.n - b.n);
+  const key = items.map(m => m.n + (stamps.has(m.id) ? 'd' : '') + (m.n - 1 === cur ? 'o' : '')).join() + kind;
+  if (key === lastList) return; lastList = key;
+  const hdr = items.length === M.length ? 'All miracles' : `${items.length} in view on the map`;
+  $('#list').innerHTML = `<div class="lhead">${hdr}</div>` + (items.length ? items.map(m => `<button class="mi${m.n - 1 === cur ? ' on' : ''}${stamps.has(m.id) ? ' done' : ''}" data-i="${m.n - 1}"><span class="num">${m.n}</span><span><b>${esc(m.title)}</b><small>${esc(m.place)} · ${esc(K[m.kind].name)}${m.approx ? ' · <span class="approx">place approximate</span>' : ''}</small></span></button>`).join('')
+    : `<div class="lempty">No miracles ${kind ? 'of this kind ' : ''}in this part of the map. Try “Whole map”.</div>`);
+  $('#list').querySelectorAll('.mi').forEach(b => b.onclick = () => open(+b.dataset.i));
+}
+// zoom and pan
+const zoomAt = (f, sx, sy) => { const cw = map.clientWidth, ch = map.clientHeight; sx = sx ?? cw / 2; sy = sy ?? ch / 2;
+  const k = cw / V.w, wx = V.cx + (sx - cw / 2) / k, wy = V.cy + (sy - ch / 2) / k; const nw = Math.min(MAXW, Math.max(MINW, V.w * f)), nk = cw / nw;
+  V = {w: nw, cx: wx - (sx - cw / 2) / nk, cy: wy - (sy - ch / 2) / nk}; draw(); };
+$('#zIn').onclick = () => flyTo({...V, w: V.w / 1.8}, 350);
+$('#zOut').onclick = () => flyTo({...V, w: V.w * 1.8}, 350);
+map.addEventListener('wheel', e => { e.preventDefault(); cancelAnimationFrame(anim); const r = map.getBoundingClientRect(); zoomAt(Math.exp(e.deltaY * 0.0015), e.clientX - r.left, e.clientY - r.top); }, {passive: false});
+const ptrs = new Map(); let moved = false, pinch0 = null;
+map.addEventListener('pointerdown', e => { if (e.target.closest('.ztools')) return; ptrs.set(e.pointerId, {x: e.clientX, y: e.clientY}); moved = false; cancelAnimationFrame(anim);
+  if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch0 = {d: Math.hypot(a.x - b.x, a.y - b.y), w: V.w}; } });
+map.addEventListener('pointermove', e => { const p = ptrs.get(e.pointerId); if (!p) return; const dx = e.clientX - p.x, dy = e.clientY - p.y;
+  if (Math.abs(dx) + Math.abs(dy) > 3 && !moved) { moved = true; map.classList.add('drag'); try { map.setPointerCapture(e.pointerId); } catch (_) {} }
+  if (ptrs.size === 2 && pinch0) { p.x = e.clientX; p.y = e.clientY; const [a, b] = [...ptrs.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y); const r = map.getBoundingClientRect();
+    V.w = pinch0.w * pinch0.d / d; zoomAt(1, (a.x + b.x) / 2 - r.left, (a.y + b.y) / 2 - r.top); return; }
+  if (!moved) return; const k = map.clientWidth / V.w; V.cx -= dx / k; V.cy -= dy / k; p.x = e.clientX; p.y = e.clientY; draw(); });
+const endPtr = e => { ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch0 = null; map.classList.remove('drag'); setTimeout(() => { if (!ptrs.size) moved = false; }, 0); };
+map.addEventListener('pointerup', endPtr); map.addEventListener('pointercancel', endPtr);
+addEventListener('resize', () => draw());
+
+// scene
+const stage = $('#stage'); let imgs = {}, missing = new Set();
+function buildScene() {
+  const m = M[cur]; stage.innerHTML = ''; imgs = {}; missing = new Set();
+  const ph = document.createElement('div'); ph.className = 'ph'; ph.id = 'ph'; ph.innerHTML = '<span class="bgnote" id="bgnote"></span><div class="chips" id="phChips"></div>'; stage.appendChild(ph);
+  const bgs = [...new Set(m.steps.map(s => s.bg || 'background'))];
+  const layers = [...new Set(m.steps.flatMap(s => s.show))];
+  [...bgs.map(n => [n, 'bg']), ...layers.map(n => [n, 'layer'])].forEach(([n, t]) => {
+    const im = new Image(); im.alt = ''; im.className = 'off'; im.decoding = 'async';
+    const exts = (t === 'bg' || m.n >= 9) ? ['webp', 'png'] : ['png', 'webp']; let k = 0;
+    im.onerror = () => { if (++k < exts.length) im.src = `miracles/${m.dir}/${n}.${exts[k]}`; else { missing.add(n); im.remove(); show(); } };
+    im.onload = () => show();
+    im.src = `miracles/${m.dir}/${n}.${exts[0]}`;
+    if (m.origins && m.origins[n]) { im.style.transformOrigin = m.origins[n]; const f = m.steps.find(x => x.show.includes(n)); im.style.transform = (f && f.pose && f.pose[n]) || ''; }
+    (m.sizes || []).forEach(g => { if (g.layers.includes(n)) { im.style.scale = g.scale; im.style.transformOrigin = g.origin; if (g.translate) im.style.translate = g.translate; } });
+    im.dataset.kind = t; imgs[n] = im; stage.appendChild(im);
+  });
+  if (m.baskets) { const b = document.createElement('div'); b.className = 'baskets'; b.id = 'baskets'; b.hidden = true;
+    b.innerHTML = '<b id="bkN">Baskets 0</b>' + `<i style="background-image:url('miracles/${m.dir}/basket_fragments.png')"></i>`.repeat(12); stage.appendChild(b); }
+}
+let basketTimer = null;
+function show() {
+  const m = M[cur], s = m.steps[step], bg = s.bg || 'background', fx = s.fx || {};
+  Object.entries(imgs).forEach(([n, im]) => {
+    const on = n === bg || s.show.includes(n);
+    im.classList.toggle('off', !on);
+    if (m.origins && m.origins[n] && on) im.style.transform = (s.pose && s.pose[n]) || '';
+    im.style.zIndex = n === bg ? 1 : on ? 2 + s.show.indexOf(n) : 1;
+    const want = on ? Object.keys(fx).filter(c => fx[c].includes(n)).map(c => 'fx-' + c) : [];
+    const have = [...im.classList].filter(c => c.startsWith('fx-'));
+    if (want.join() !== have.join() || im.dataset.step !== String(cur + ':' + step)) {
+      have.forEach(c => im.classList.remove(c)); void im.offsetWidth; want.forEach(c => im.classList.add(c));
+    }
+    im.dataset.step = cur + ':' + step;
+  });
+  const ph = $('#ph'); if (!ph) return;
+  const bgReady = imgs[bg] && imgs[bg].complete && imgs[bg].naturalWidth && !missing.has(bg);
+  ph.style.background = bgReady ? 'transparent' : SCENE_BG[bg === 'background_calm' ? 'calm' : m.scene];
+  ph.style.zIndex = bgReady ? 0 : 1;
+  $('#bgnote').textContent = bgReady ? '' : `Art coming: ${m.dir}/${bg}`;
+  $('#bgnote').style.display = bgReady ? 'none' : '';
+  $('#phChips').innerHTML = s.show.filter(n => missing.has(n)).map(n => `<span class="lchip">${esc(pretty(n))}</span>`).join('');
+}
+function baskets() {
+  const m = M[cur], bk = $('#baskets'); clearInterval(basketTimer); if (!bk) return;
+  const last = step === m.steps.length - 1; bk.hidden = !last; const is = [...bk.querySelectorAll('i')]; is.forEach(i => i.classList.remove('f')); $('#bkN').textContent = 'Baskets 0';
+  if (last) { let k = 0; basketTimer = setInterval(() => { if (k < 12) { is[k++].classList.add('f'); $('#bkN').textContent = 'Baskets ' + k; } else clearInterval(basketTimer); }, 220); }
+}
+function render() {
+  const m = M[cur], s = m.steps[step], last = step === m.steps.length - 1;
+  show(); baskets();
+  $('#dots').innerHTML = m.steps.map((_, i) => `<i class="${i <= step ? 'on' : ''}"></i>`).join('');
+  $('#back').disabled = step === 0;
+  $('#act').textContent = last ? (cur < M.length - 1 ? 'Next miracle ›' : 'Start again') : s.btn;
+  $('#cStory').textContent = s.text;
+  if (last && !stamps.has(m.id)) { stamps.add(m.id); saveStamps(); }
+  const got = stamps.has(m.id);
+  const st = $('#cStamp'); st.hidden = !got;
+  st.innerHTML = `<img src="miracles/${m.dir}/stamp.png" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'sfb',textContent:'${m.n}'}))"><span>Stamp collected: ${esc(m.title)}</span>`;
+  journal();
+}
+function open(i, keepStep, fromPin) {
+  cur = (i + M.length) % M.length; if (!keepStep) step = 0; const m = M[cur];
+  if (!inView.includes(m) && !fromPin) { const b = VIEWS[m.region]; flyTo(boxView(...b)); } else draw();
+  $('#cKind').textContent = `${K[m.kind].name} · Miracle ${m.n} of ${M.length}`;
+  $('#cTitle').textContent = m.title;
+  $('#cMeta').innerHTML = `${esc(m.place)}${m.approx ? `<br><span class="approx" style="color:#c9b6ea">${esc(m.note || 'Place approximate')}</span>` : ''}<br>${esc(m.refs)}`;
+  $('#cVerse').innerHTML = `“${esc(m.verse)}”<cite>${esc(m.vref)} (KJV)</cite>`;
+  $('#cPplWrap').hidden = !m.people.length;
+  $('#cPpl').innerHTML = m.people.map(p => `<a href="${HUB}#tree-${p}" target="_blank" rel="noopener">${esc(NAMES[p] || p)}</a>`).join('');
+  $('#cWonder').textContent = m.wonder.replace(/\*/g, ''); $('#cWonderBox').open = false;
+  buildScene(); render();
+  try { history.replaceState(null, '', '#m-' + m.id); } catch (e) {}
+}
+$('#act').onclick = () => { const m = M[cur]; if (step < m.steps.length - 1) { step++; render(); } else open(cur + 1); };
+$('#back').onclick = () => { if (step > 0) { step--; render(); } };
+$('#prevM').onclick = () => open(cur - 1);
+$('#nextM').onclick = () => open(cur + 1);
+document.addEventListener('keydown', e => { if (e.target.closest('input,select,textarea')) return; if (e.key === 'ArrowRight') $('#act').click(); if (e.key === 'ArrowLeft') $('#back').click(); });
+function journal() {
+  const n = M.filter(m => stamps.has(m.id)).length; $('#jN').textContent = n; $('#jT').textContent = `${n} of ${M.length} stamps collected`;
+  lastList = ''; if (map.clientWidth) draw();
+}
+const fromHash = () => { const h = (location.hash || '').replace('#m-', ''); const i = M.findIndex(m => m.id === h); const m = M[i >= 0 ? i : 0]; V = clamp(boxView(...VIEWS[m.region])); open(i >= 0 ? i : 0, false, true); };
+addEventListener('hashchange', fromHash);
+fromHash();
+})();
+</script>
+</body>
+</html>
