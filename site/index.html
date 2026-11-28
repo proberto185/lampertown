@@ -928,7 +928,7 @@ footer #stats{display:none}
 .vt{position:relative;background:#2a1a0e}
 .vtscroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
 .vt .tst{min-width:1100px}
-body.vine-on #vgst,body.vine-on #vFruitList,body.vine-on #fpList,body.vine-on #vCardsList{display:none!important}
+body.vine-on #vgst,body.vine-on #vFruitList,body.vine-on #fpList,body.vine-on #vCardsList,body.armor-on #vgst,body.armor-on #vFruitList,body.armor-on #fpList,body.armor-on #vCardsList,body.armor-on .vverse{display:none!important}
 .vtphone{display:none;margin:0;padding:8px 14px;text-align:center;font-family:var(--town);font-style:italic;font-size:17px;color:#f3e4c2;background:#3a2716}
 @media(max-width:1100px){.vtphone{display:block}}
 .vtglow{opacity:0;mix-blend-mode:screen}
@@ -991,6 +991,101 @@ body.vine-on #vgst,body.vine-on #vFruitList,body.vine-on #fpList,body.vine-on #v
 .vcb{display:flex;gap:8px;flex-wrap:wrap;margin-top:.6em}
 dialog.ltdlg.fruitdlg{max-width:min(760px,94vw)}
 .fruitdlg .fplist{margin-top:1em}
+
+/* ---------- the Armory on the Wall ---------- */
+.ar{background:#2a1a0e}
+.arwrap{position:relative;container-type:inline-size}
+.arwrap .tst{width:100%}
+.artitle{left:2.2%;top:2.4%;max-width:40%;z-index:6}
+.artitle .crumb a{color:inherit}
+.artitle .ttl{font-size:clamp(26px,3.6cqw,68px);color:#fff4dc;text-shadow:0 2px 3px rgba(30,16,4,.9),0 1px 8px rgba(30,16,4,.55);margin-top:.2em}
+.arsub{font-family:var(--town);font-style:italic;font-weight:600;font-size:clamp(14px,1.35cqw,26px);line-height:1.2;color:#fff4dc;text-shadow:0 1px 2px rgba(30,16,4,.9),0 1px 4px rgba(30,16,4,.55);margin-top:.25em}
+.arsub span{font-style:normal;font-size:.75em;white-space:nowrap}
+.arlit,.arflame{opacity:0;transition:opacity .9s}
+#arAst.lit .arlit,#arAst.lit .arflame{opacity:1}
+.arpeg{transition:opacity .35s}.arpeg.gone{opacity:0}
+.arworn{opacity:0;transform:translateY(-1.5%);transition:opacity .45s,transform .45s}
+.arworn.on{opacity:1;transform:none}
+.arsg,.arsoldier,.arglow,.arflare{opacity:0}
+.arsg{transition:opacity 1.1s}
+#arAst.charge .arsg{opacity:.95}
+.arsoldier{transition:opacity .7s}
+#arAst.done .arsoldier{opacity:1}
+#arAst.done .arstand,#arAst.done .arworn{opacity:0;transition:opacity .6s}
+.arglow{transition:opacity 1.4s}
+#arAst.flare .arglow{opacity:1;transition:opacity .3s}
+#arAst.done:not(.flare) .arglow{opacity:.32;animation:arPulse 5s ease-in-out infinite}
+@keyframes arPulse{50%{opacity:.45}}
+.arflare{background:radial-gradient(ellipse at 50% 45%,rgba(255,240,185,.95),rgba(255,214,120,.55) 35%,rgba(255,200,90,0) 70%);transition:opacity .6s}
+#arAst.flare .arflare{opacity:1;transition:opacity .25s}
+.arhit{all:unset;position:absolute;cursor:pointer;z-index:5;border-radius:14px}
+.arhit:hover,.arhit:focus-visible{background:radial-gradient(rgba(255,226,150,.28),rgba(255,226,150,0) 70%)}
+.arhit:focus-visible{outline:3px solid #ffd76a}
+.arhit.next{animation:arNext 1.8s ease-in-out infinite}
+@keyframes arNext{0%,100%{box-shadow:0 0 0 0 rgba(255,214,120,0);background:rgba(255,226,150,0)}50%{box-shadow:0 0 1.6cqw .3cqw rgba(255,214,120,.55);background:rgba(255,226,150,.18)}}
+.arhit.bump{animation:arBump .5s}
+@keyframes arBump{25%{transform:translateY(-3%)}60%{transform:translateY(1%)}}
+.arstair{all:unset;position:absolute;cursor:pointer;z-index:5}
+.arstair span{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);white-space:nowrap;font-family:var(--town);font-weight:700;font-size:clamp(12px,1.05cqw,20px);color:#3a2610;background:rgba(253,246,230,.9);border:1px solid #c9a86c;border-radius:999px;padding:.15em .8em;opacity:.8}
+.arstair:hover span,.arstair:focus-visible span{opacity:1}
+#arAst.ready .arstair span{opacity:1;animation:arNext 1.8s ease-in-out infinite}
+.arbar{position:absolute;z-index:7;left:47%;top:86.6%;display:flex;gap:.55cqw}
+.arib,.arwb{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;width:4.9cqw;border-radius:.8cqw;transition:transform .15s,opacity .2s,filter .2s}
+.arib img,.arwb img{width:3.7cqw;height:3.7cqw;filter:drop-shadow(0 .15cqw .3cqw rgba(40,20,5,.45))}
+.arib b,.arwb b{font-family:var(--town);font-weight:700;font-size:clamp(11px,.82cqw,16px);line-height:1.1;color:#3a2610;background:rgba(253,246,230,.92);border:1px solid #c9a86c;border-radius:999px;padding:.05em .55em;margin-top:.15cqw;white-space:nowrap}
+.arib{opacity:.72}.arib img{filter:saturate(.4) brightness(.92) drop-shadow(0 .15cqw .3cqw rgba(40,20,5,.45))}
+.arib.done,.arib.next{opacity:1}.arib.done img,.arib.next img{filter:drop-shadow(0 .15cqw .3cqw rgba(40,20,5,.45))}
+.arib.next img{animation:arIcon 1.8s ease-in-out infinite;border-radius:50%}
+@keyframes arIcon{50%{box-shadow:0 0 1.4cqw .3cqw rgba(255,214,120,.8)}}
+.arib:hover,.arwb:hover,.arib:focus-visible,.arwb:focus-visible{transform:translateY(-.2cqw)}
+.arbar.w{left:50%;top:86%;transform:translateX(-50%);gap:1cqw}
+.arwb{width:7.4cqw}.arwb img{width:5.4cqw;height:5.4cqw}.arwb b{font-size:clamp(12px,1.05cqw,19px)}
+.arwb.no{animation:arNo .45s}
+@keyframes arNo{20%{transform:translateX(-6%)}40%{transform:translateX(6%)}60%{transform:translateX(-4%)}80%{transform:translateX(3%)}}
+.arcard{position:absolute;z-index:8;right:1.4cqw;top:1.4cqw;width:33cqw;max-height:41%;overflow:auto;box-sizing:border-box;padding:14px 18px;border-radius:12px;background:linear-gradient(rgba(253,247,233,.97),rgba(243,229,198,.97));border:1px solid #c7a467;box-shadow:0 10px 30px rgba(40,20,5,.35);color:#2e1f0e;font-size:clamp(14px,1cqw,17px);line-height:1.4}
+.arcard.w{width:50cqw;max-height:31%}
+.arcard h3{font-family:var(--town);font-weight:700;font-size:clamp(20px,1.6cqw,30px);line-height:1.05;margin:.1em 0 .2em}
+.arcard p{margin:.45em 0}
+.ark{font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:#8a5a22}
+.arv{font-family:var(--town);font-style:italic;font-size:clamp(16px,1.2cqw,21px);line-height:1.3}
+.arcard cite,.ardlg cite{font-style:normal;font-size:.8em;color:#7a5a30;white-space:nowrap}
+.arhead{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center}
+.arhead img{width:clamp(44px,4cqw,70px);height:auto}
+.arbtns{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:.7em!important}
+.arnext{font-family:var(--town);font-size:17px;color:#6b4a1d}
+.arhint{background:#fff4d6;border:1px solid #e0b860;border-radius:8px;padding:6px 10px;font-weight:600;color:#6b3f12}
+.arlink{all:unset;cursor:pointer;font-weight:700;color:#7a4a1f;text-decoration:underline;font-size:14px}
+.arprog{font-size:13px;color:#7a5a30;font-weight:600}
+.ardart{position:absolute;width:13%;z-index:6;pointer-events:none}
+.ardart img{display:block;width:100%}
+.arlie{position:absolute;right:15%;bottom:100%;margin-bottom:.3cqw;white-space:nowrap;font-family:var(--town);font-weight:700;font-style:italic;font-size:clamp(12px,1.3cqw,24px);color:#fff4dc;background:rgba(40,18,8,.8);border:1px solid rgba(255,190,110,.65);border-radius:999px;padding:.12em .75em;box-shadow:0 0 1cqw rgba(255,120,40,.45)}
+.ardart.hover{animation:arBob 1.6s ease-in-out infinite}
+@keyframes arBob{50%{transform:translateY(-6%)}}
+.ardart.out .arlie{opacity:0;transition:opacity .25s}
+.ardart.out img{animation:arFall .9s ease-in forwards}
+@keyframes arFall{to{transform:translate(-20%,180%) rotate(-35deg);opacity:0}}
+.arflash{opacity:0}
+.arflash.go{animation:arFlash .7s ease-out}
+@keyframes arFlash{0%{opacity:0;transform:scale(.4)}25%{opacity:1;transform:scale(1.1)}100%{opacity:0;transform:scale(1.6)}}
+.ardawn{opacity:0;transition:opacity 2.5s}
+#arWst.dawn .ardawn{opacity:1}
+.ardlg h4{font-family:var(--town);font-size:21px;margin:16px 0 4px;color:#6b3f12}
+.ardq{font-family:var(--town);font-style:italic;font-size:18px;margin:4px 0}
+.ardgo a{margin-right:16px;font-weight:700;color:#7a4a1f}
+.ardask{font-family:var(--town);font-size:19px;font-weight:600;background:rgba(255,250,236,.8);border:1px dashed #c7a467;border-radius:10px;padding:8px 12px}
+.arscrollimg{width:130px;display:block}
+.arsc{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:start;margin:12px 0}
+.arsc img{width:44px;height:44px}.arsc s{color:#8a6a40;font-size:14px}.arsc p{margin:2px 0;font-family:var(--town);font-size:18px;line-height:1.3}
+@media(prefers-reduced-motion:reduce){.arhit.next,.arib.next img,#arAst.done .arglow,.ardart.hover,#arAst.ready .arstair span{animation:none}}
+@media(max-width:760px){
+  .arcard,.arcard.w,.arbar,.arbar.w{position:static;width:auto;max-height:none;transform:none}
+  .arcard{border-radius:0;border-left:0;border-right:0;box-shadow:none}
+  .arbar,.arbar.w{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;padding:8px 6px;background:#3a2716}
+  .arib,.arwb{width:46px}.arib img,.arwb img{width:40px;height:40px}.arib b,.arwb b{font-size:11px}
+  .arsub,.artitle .crumb{display:none}.artitle .ttl{font-size:22px}
+  .arstair span{display:none}
+  .arlie{font-size:10px}
+}
 /* top bar: site links and the gift button */
 .ltnav button{all:unset;cursor:pointer;position:relative;color:#eadfc6;font-family:var(--town);font-weight:600;font-size:clamp(16px,1.35vw,21px);padding:6px clamp(10px,1.4vw,24px);white-space:nowrap}
 .ltnav button:hover,.ltnav button:focus-visible{color:var(--gold2)}
@@ -1285,6 +1380,7 @@ details.mirs.lbs summary::before{transform:none;border-radius:50%;background:#8a
         <div class="fpanel fp-stage" id="fpStage" hidden></div>
       </div>
 
+    <div class="ar bleed" id="ar" hidden></div>
     <div class="vt bleed" id="vt" hidden>
      <div class="vtscroll" id="vtScroll">
       <div class="tst" id="vtst">
@@ -1785,6 +1881,7 @@ function journal() { const n = S.filter(s => seen.has(s.id)).length; $('#jCount'
 // ---------- doors ----------
 function showDoor(d, keep) {
   try { VINE.hide(); } catch (e) {}
+  try { ARMOR.hide(); } catch (e) {}
   document.querySelectorAll('.door').forEach(b => b.setAttribute('aria-selected', b.dataset.door === d));
   ['land', 'people', 'stories', 'garden'].forEach(k => { $('#v-' + k).hidden = k !== d; document.body.classList.toggle('door-' + k, k === d); });
   document.body.classList.toggle('scene-door', d === 'stories' || d === 'garden');
@@ -2768,7 +2865,7 @@ new MutationObserver(() => { $('#card').scrollTop = 0; }).observe($('#card'), {c
   const lib = L.library || '#';
   const cards = `<button class="vcard big" data-vine><img src="town/garden/card_vine.webp" alt=""><div><em>Open</em><b>The Vine</b><span>Explore the fruit of the Spirit through biblical lives and stories.</span><span class="ltbtn">Explore the fruit <span aria-hidden="true">&rsaquo;</span></span></div></button>
     <a class="vcard big" href="${lib}"><img src="town/garden/card_library.webp" alt=""><div><em>Open</em><b>The Library</b><span>All 66 books on one shelf. Take one down, see its stories, and remember what you learn.</span><span class="ltbtn">Open the Library <span aria-hidden="true">&rsaquo;</span></span></div></a>
-    <div class="vcard"><img src="town/garden/card_armor.webp" alt=""><div><em>Planned</em><b>The Armor</b><span>Ephesians 6. Put on each piece and learn what it guards.</span></div></div>
+    <a class="vcard big" href="#armor"><img src="town/garden/card_armor.webp" alt=""><div><em>Open</em><b>The Armor</b><span>Ephesians 6. Put on each piece, then stand on the wall against the fiery darts.</span><span class="ltbtn">Put on the armor <span aria-hidden="true">&rsaquo;</span></span></div></a>
     <div class="vcard"><img src="town/garden/card_night_sky.webp" alt=""><div><em>Planned</em><b>The Night Sky</b><span>The names of God as stars, like the sky Abraham was told to count.</span></div></div>
     <div class="vcard"><img src="town/garden/card_tabernacle.webp" alt=""><div><em>Planned</em><b>The Tabernacle</b><span>Walk from the gate to the Holy of Holies.</span></div></div>`;
   $('#vCards').innerHTML = cards; $('#vCardsList').innerHTML = cards;
@@ -2995,6 +3092,290 @@ const VINE = (() => {
   return {show, hide};
 })();
 
+// ---------- the Armory on the Wall (Ephesians 6:10-18) ----------
+// Part 1: put the armor on, piece by piece, in Paul's order; prayer lights the lantern and the stand becomes a soldier.
+// Part 2: stand on the wall and answer each fiery dart with the piece (and the verse) that stops it.
+const ARMOR = (() => {
+  const W = 3200, H = 1800, P = (v, t) => (v / t * 100).toFixed(3) + '%';
+  const BX = {"lantern_lit": [450, 600, 482, 458], "peg_belt": [1709, 771, 182, 209], "peg_breastplate": [1908, 772, 194, 312], "peg_helmet": [2504, 772, 183, 250], "peg_shield": [2312, 772, 177, 431], "peg_shoes": [2114, 771, 182, 245], "peg_sword": [2752, 772, 86, 442], "soldier_back": [1134, 783, 373, 764], "soldier_glow": [729, 288, 856, 1284], "soldier_ready": [973, 412, 526, 1142], "stand": [972, 415, 527, 1139], "stand_glow": [845, 281, 744, 1351], "worn_belt": [1065, 871, 282, 238], "worn_breastplate": [1071, 616, 283, 274], "worn_helmet": [1083, 413, 209, 204], "worn_shield": [1300, 643, 195, 592], "worn_shoes": [1054, 1316, 345, 163], "worn_sword": [1016, 790, 143, 440]};
+  const at = n => { const b = BX[n]; return `left:${P(b[0], W)};top:${P(b[1], H)};width:${P(b[2], W)};height:${P(b[3], H)}`; };
+  const box = (x, y, w, h) => `left:${P(x, W)};top:${P(y, H)};width:${P(w, W)};height:${P(h, H)}`;
+  const A = 'town/armor/';
+  const ORDER = ['belt', 'breastplate', 'shoes', 'shield', 'helmet', 'sword'];
+  const PC = {
+    belt: {name: 'Belt of truth', short: 'Belt', verse: 'Stand therefore, having your loins girt about with truth,', ref: 'Ephesians 6:14',
+      roots: [['Isaiah 11:5', 'And righteousness shall be the girdle of his loins, and faithfulness the girdle of his reins.'], ['John 14:6', 'Jesus saith unto him, I am the way, the truth, and the life.']],
+      roman: 'The belt held the tunic and the sword in place, so the soldier could move freely and fight without tripping.',
+      guards: 'Truth holds everything else together. Every other piece hangs on it.',
+      who: {name: 'Nathan', quote: 'Thou art the man.', ref: '2 Samuel 12:7', note: 'Nathan told King David the hard truth about his sin, and David turned back to God.', story: 'lib-9-5', life: 'nathan'},
+      ask: 'When is it hard to tell the truth?'},
+    breastplate: {name: 'Breastplate of righteousness', short: 'Breastplate', verse: 'and having on the breastplate of righteousness;', ref: 'Ephesians 6:14',
+      roots: [['Isaiah 59:17', 'For he put on righteousness as a breastplate, and an helmet of salvation upon his head.'], ['1 Thessalonians 5:8', 'putting on the breastplate of faith and love; and for an helmet, the hope of salvation.']],
+      roman: 'The breastplate covered the chest and protected the heart.',
+      guards: 'Doing what is right, and the right standing with God that Jesus gives us. It is God’s own armor (Isaiah 59:17), given to us.',
+      who: {name: 'Joseph', quote: 'How then can I do this great wickedness, and sin against God?', ref: 'Genesis 39:9', note: 'Alone in Potiphar’s house, with no one watching, Joseph chose what was right.', story: 'joseph', life: 'joseph'},
+      ask: 'What helps you do right when no one is watching?'},
+    shoes: {name: 'Shoes of the gospel of peace', short: 'Shoes', verse: 'And your feet shod with the preparation of the gospel of peace;', ref: 'Ephesians 6:15',
+      roots: [['Isaiah 52:7', 'How beautiful upon the mountains are the feet of him that bringeth good tidings, that publisheth peace.']],
+      roman: 'Hobnailed sandals gripped the ground so the soldier could stand firm and march a long way.',
+      guards: 'Being ready to go, to share the good news, and to make peace.',
+      who: {name: 'Philip', quote: 'and preached unto him Jesus.', ref: 'Acts 8:35', note: 'Philip ran to a traveler’s chariot on a desert road and told him the good news about Jesus.', story: 'lib-43-3'},
+      ask: 'Who could you bring peace to this week?'},
+    shield: {name: 'Shield of faith', short: 'Shield', verse: 'Above all, taking the shield of faith, wherewith ye shall be able to quench all the fiery darts of the wicked.', ref: 'Ephesians 6:16',
+      roots: [['Genesis 15:1', 'Fear not, Abram: I am thy shield, and thy exceeding great reward.'], ['Psalm 28:7', 'The LORD is my strength and my shield; my heart trusted in him, and I am helped.']],
+      roman: 'A big curved shield. Soldiers locked their shields together into a wall, and many think the leather was soaked in water to put out flaming arrows.',
+      guards: 'Trusting God when doubts and fears fly at us, and standing together with other believers.',
+      who: {name: 'David', quote: 'I come to thee in the name of the LORD of hosts.', ref: '1 Samuel 17:45', note: 'David faced Goliath trusting God, not a borrowed suit of armor.', story: 'elah', life: 'david'},
+      ask: 'What fear could you hand to God today?'},
+    helmet: {name: 'Helmet of salvation', short: 'Helmet', verse: 'And take the helmet of salvation,', ref: 'Ephesians 6:17',
+      roots: [['Isaiah 59:17', 'and an helmet of salvation upon his head.'], ['1 Thessalonians 5:8', 'and for an helmet, the hope of salvation.']],
+      roman: 'The helmet protected the head, where one blow could end the fight.',
+      guards: 'Our minds, kept safe by the hope that we belong to God and He has saved us.',
+      who: {name: 'Stephen', quote: 'Behold, I see the heavens opened, and the Son of man standing on the right hand of God.', ref: 'Acts 7:56', note: 'Even facing an angry crowd, Stephen’s hope was fixed on heaven.'},
+      ask: 'How does knowing you belong to God change a hard day?'},
+    sword: {name: 'Sword of the Spirit', short: 'Sword', verse: 'and the sword of the Spirit, which is the word of God:', ref: 'Ephesians 6:17',
+      roots: [['Isaiah 49:2', 'And he hath made my mouth like a sharp sword.'], ['Hebrews 4:12', 'For the word of God is quick, and powerful, and sharper than any twoedged sword.']],
+      roman: 'A short sword for close fighting. It is the only piece that strikes back.',
+      guards: 'God’s Word, ready in our hearts to answer temptation and lies.',
+      who: {name: 'Jesus', quote: 'It is written, Man shall not live by bread alone, but by every word that proceedeth out of the mouth of God.', ref: 'Matthew 4:4', note: 'Tempted in the wilderness, Jesus answered every temptation with Scripture.', life: 'jesus'},
+      ask: 'Which verse could you keep ready this week?'},
+    prayer: {name: 'Prayer', short: 'Prayer', verse: 'Praying always with all prayer and supplication in the Spirit, and watching thereunto with all perseverance.', ref: 'Ephesians 6:18',
+      roots: [['Philippians 4:6', 'Be careful for nothing; but in every thing by prayer and supplication with thanksgiving let your requests be made known unto God.'], ['1 Thessalonians 5:17', 'Pray without ceasing.']],
+      roman: 'A soldier on watch kept a lamp burning and stayed awake through the night.',
+      guards: 'Prayer keeps the whole armor on. It is how we stay close to the One who gives it.',
+      who: {name: 'Daniel', quote: 'he kneeled upon his knees three times a day, and prayed, and gave thanks before his God.', ref: 'Daniel 6:10', note: 'Even when praying was against the law, Daniel kept praying at his open window.', story: 'babylon', life: 'daniel'},
+      ask: 'What could you pray about together tonight?'}
+  };
+  const DARTS = [
+    {lie: 'It’s only a little lie.', p: 'belt', v: 'Wherefore putting away lying, speak every man truth with his neighbour.', r: 'Ephesians 4:25', hint: 'Which piece is made of truth?'},
+    {lie: 'God has forgotten you.', p: 'shield', v: 'For he hath said, I will never leave thee, nor forsake thee.', r: 'Hebrews 13:5', hint: 'Which piece quenches the fiery darts of doubt?'},
+    {lie: 'God can’t forgive you.', p: 'breastplate', v: 'There is therefore now no condemnation to them which are in Christ Jesus.', r: 'Romans 8:1', hint: 'Which piece covers your heart with the righteousness Jesus gives?'},
+    {lie: 'Get back at them.', p: 'shoes', v: 'If it be possible, as much as lieth in you, live peaceably with all men.', r: 'Romans 12:18', hint: 'Which piece carries the gospel of peace?'},
+    {lie: 'Just this once. No one will see.', p: 'sword', v: 'Thy word have I hid in mine heart, that I might not sin against thee.', r: 'Psalm 119:11', hint: 'Which piece is the word of God?'},
+    {lie: 'Be afraid.', p: 'shield', v: 'Fear thou not; for I am with thee: be not dismayed; for I am thy God.', r: 'Isaiah 41:10', hint: 'Which piece is about trusting God?'},
+    {lie: 'You’re not good enough for heaven.', p: 'helmet', v: 'For by grace are ye saved through faith; and that not of yourselves: it is the gift of God.', r: 'Ephesians 2:8', hint: 'Which piece is the hope of salvation?'},
+    {lie: 'Everyone bends the rules.', p: 'belt', v: 'Lying lips are abomination to the LORD: but they that deal truly are his delight.', r: 'Proverbs 12:22', hint: 'Which piece is made of truth?'},
+    {lie: 'You’re on your own.', p: 'prayer', v: 'Be careful for nothing; but in every thing by prayer and supplication with thanksgiving let your requests be made known unto God.', r: 'Philippians 4:6', hint: 'Who can you talk to at any time, about anything?'}
+  ];
+  let built = false, worn = 0, ready = false, busy = false, timers = [], flick = 0, mode = 'armory';
+  let di = -1, dartEl = null, dartAnim = null, gathered = [];
+  const later = (f, ms) => timers.push(setTimeout(f, ms));
+  const clearT = () => { timers.forEach(clearTimeout); timers = []; };
+  const iconBtn = (id, cls) => `<button type="button" class="${cls}" data-p="${id}" aria-label="${esc(PC[id].name)}"><img src="${A}icon_${id}.webp" alt=""><b>${esc(PC[id].short)}</b></button>`;
+  const go = (life, story) => `${story && byId[story] ? `<a href="#story-${story}">See the story ›</a>` : ''}${life && pById[life] ? `<a href="#life-${life}">Follow ${esc(pById[life].name)}’s life ›</a>` : ''}`;
+
+  function build() {
+    if (built) return; built = true;
+    const pegs = ORDER.map(id => `<img class="L arpeg" data-p="${id}" src="${A}peg_${id}.webp" alt="" style="${at('peg_' + id)}">`).join('');
+    const hits = ORDER.map(id => { const b = BX['peg_' + id]; return `<button type="button" class="arhit" data-p="${id}" style="${box(b[0] - 20, b[1] - 10, b[2] + 40, b[3] + 20)}" aria-label="Put on the ${esc(PC[id].name)}"></button>`; }).join('');
+    const wornL = ORDER.map(id => `<img class="L arworn" data-p="${id}" src="${A}worn_${id}.webp" alt="" style="${at('worn_' + id)}">`).join('');
+    $('#ar').innerHTML = `
+     <div class="arwrap" id="arA">
+      <div class="tst" id="arAst">
+        <img class="L" src="${A}armory_bg.webp" alt="A stone armory room in the city gatehouse, with an arched window, a lantern, a wooden armor stand and the armor of God hanging on pegs" style="left:0;top:0;width:100%;height:100%">
+        <img class="L arlit" src="${A}lantern_lit.webp" alt="" style="${at('lantern_lit')}">
+        <img class="L arflame" id="arFlame" src="${A}lantern_flame_1.webp" alt="" style="${box(654, 790, 60, 90)}">
+        <img class="L arstand" src="${A}stand.webp" alt="" style="${at('stand')}">
+        ${wornL}
+        <img class="L arsg" src="${A}stand_glow.webp" alt="" style="${at('stand_glow')}">
+        <img class="L arsoldier" src="${A}soldier_ready.webp" alt="" style="${at('soldier_ready')}">
+        <img class="L arglow" src="${A}soldier_glow.webp" alt="" style="${at('soldier_glow')}">
+        <i class="L arflare" style="${box(820, 330, 840, 1300)}"></i>
+        ${pegs}${hits}
+        <button type="button" class="arstair" id="arStair" style="${box(2880, 560, 320, 980)}" aria-label="Go up the stair to the wall"><span>Up to the wall ›</span></button>
+        <div class="room-title artitle"><div class="crumb chip-crumb"><a href="#home">Home</a><i>&rsaquo;</i><a href="#garden">Discover a truth</a><i>&rsaquo;</i>The Armor</div>
+          <h2 class="ttl">The Armory</h2><div class="arsub">Put on the whole armour of God, one piece at a time, in Paul’s order.</div></div>
+      </div>
+      <div class="arbar" id="arBar">${ORDER.map(id => iconBtn(id, 'arib')).join('')}${iconBtn('prayer', 'arib')}</div>
+      <div class="arcard" id="arCard" aria-live="polite"></div>
+     </div>
+     <div class="arwrap" id="arW" hidden>
+      <div class="tst" id="arWst">
+        <img class="L" src="${A}wall_bg.webp" alt="The top of the city wall at dusk, a soldier in full armor standing watch over the hills" style="left:0;top:0;width:100%;height:100%">
+        <img class="L ardawn" src="${A}wall_dawn.webp" alt="" style="left:0;top:0;width:100%;height:100%">
+        <img class="L" src="${A}soldier_back.webp" alt="" style="${at('soldier_back')}">
+        <div class="ardart" id="arDart" hidden><span class="arlie" id="arLie"></span><img src="${A}dart.webp" alt=""></div>
+        <img class="L arflash" id="arFlash" src="${A}flash.webp" alt="" style="${box(1100, 870, 200, 200)}">
+        <div class="room-title artitle w"><div class="crumb chip-crumb"><a href="#home">Home</a><i>&rsaquo;</i><a href="#garden">Discover a truth</a><i>&rsaquo;</i><a href="#armor">The Armor</a><i>&rsaquo;</i>The Wall</div>
+          <h2 class="ttl">The Wall</h2><div class="arsub">“…that ye may be able to withstand in the evil day, and having done all, to stand.” <span>Ephesians 6:13</span></div></div>
+      </div>
+      <div class="arbar w" id="arWBar">${ORDER.map(id => iconBtn(id, 'arwb')).join('')}${iconBtn('prayer', 'arwb')}</div>
+      <div class="arcard w" id="arWCard" aria-live="polite"></div>
+     </div>`;
+    $('#ar').querySelectorAll('.arhit').forEach(b => b.onclick = () => wear(b.dataset.p));
+    $('#arBar').querySelectorAll('.arib').forEach(b => b.onclick = () => {
+      const id = b.dataset.p, i = ORDER.indexOf(id);
+      if (id === 'prayer') { if (ready) readyCard(); else hint('Prayer comes last. When the whole armor is on, the lantern will be lit.'); return; }
+      if (i < worn) pieceCard(id); else wear(id);
+    });
+    $('#arStair').onclick = () => { location.hash = '#armor-wall'; };
+    $('#arWBar').querySelectorAll('.arwb').forEach(b => b.onclick = () => answer(b.dataset.p, b));
+  }
+  // ---------- Part 1: the armory ----------
+  function paint() {
+    const s = $('#arAst');
+    ORDER.forEach((id, i) => {
+      s.querySelector(`.arpeg[data-p="${id}"]`).classList.toggle('gone', i < worn);
+      s.querySelector(`.arworn[data-p="${id}"]`).classList.toggle('on', i < worn);
+      s.querySelector(`.arhit[data-p="${id}"]`).classList.toggle('next', i === worn && !ready);
+      s.querySelector(`.arhit[data-p="${id}"]`).hidden = i < worn;
+    });
+    $('#arBar').querySelectorAll('.arib').forEach(b => { const i = ORDER.indexOf(b.dataset.p);
+      b.classList.toggle('done', b.dataset.p === 'prayer' ? ready : i < worn); b.classList.toggle('next', !ready && i === worn); });
+    s.classList.toggle('ready', ready);
+  }
+  function introCard() {
+    $('#arCard').innerHTML = `<div class="ark">Ephesians 6</div><h3>Put on the whole armour of God</h3>
+      <p class="arv">“Put on the whole armour of God, that ye may be able to stand against the wiles of the devil.” <cite>Ephesians 6:11</cite></p>
+      <p>Paul wrote these words in chains, “an ambassador in bonds” (6:20), probably with a Roman guard standing beside him. He looked at the guard’s armor and saw what God gives us.</p>
+      <p class="arnext">Tap the <b>belt</b> on the wall to begin.</p>`;
+  }
+  function hint(t) { const c = $('#arCard'); let h = c.querySelector('.arhint'); if (!h) { h = document.createElement('p'); h.className = 'arhint'; c.prepend(h); } h.textContent = t; }
+  function pieceCard(id) {
+    const p = PC[id], i = ORDER.indexOf(id), nxt = ORDER[i + 1];
+    $('#arCard').innerHTML = `<div class="arhead"><img src="${A}icon_${id}.webp" alt=""><div><div class="ark">${id === 'prayer' ? 'The lantern' : `Piece ${i + 1} of 6`}</div><h3>${esc(p.name)}</h3></div></div>
+      <p class="arv">“${esc(p.verse)}” <cite>${esc(p.ref)}</cite></p>
+      <p><b>It guards:</b> ${esc(p.guards)}</p>
+      <p><b>Who wore it:</b> ${esc(p.who.name)}, “${esc(p.who.quote)}” <cite>${esc(p.who.ref)}</cite></p>
+      <p class="arbtns"><button type="button" class="ltbtn sm" data-study="${id}">Study this piece ›</button>${!ready && nxt && i === worn - 1 ? `<span class="arnext">Next: the <b>${esc(PC[nxt].short.toLowerCase())}</b></span>` : ''}</p>`;
+    $('#arCard [data-study]').onclick = () => study(id);
+  }
+  function wear(id) {
+    if (busy || ready) { if (ready) pieceCard(id); return; }
+    const i = ORDER.indexOf(id);
+    if (i < worn) { pieceCard(id); return; }
+    if (i > worn) { hint(`Not yet. Paul’s next piece is the ${PC[ORDER[worn]].name.toLowerCase()}.${worn === 0 ? ' Everything else hangs on the belt.' : ''}`); bump(ORDER[worn]); return; }
+    worn++; paint(); pieceCard(id); save();
+    if (worn === 6) transform();
+  }
+  function bump(id) { const b = $(`#arAst .arhit[data-p="${id}"]`); if (!b) return; b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); }
+  function flicker(on) {
+    clearInterval(flick); const f = $('#arFlame'); if (!f) return;
+    if (!on) return; let k = 1;
+    flick = setInterval(() => { k = k % 4 + 1; f.src = `${A}lantern_flame_${k}.webp`; }, 120 + Math.random() * 40);
+  }
+  function transform() {
+    busy = true; const s = $('#arAst'), rm = reduceMotion();
+    later(() => { s.classList.add('lit'); if (!rm) flicker(true); }, rm ? 400 : 1600);
+    if (rm) { later(() => { ready = true; busy = false; s.classList.add('done'); paint(); readyCard(); save(); }, 900); return; }
+    later(() => s.classList.add('charge'), 2800);
+    later(() => s.classList.add('flare'), 4000);
+    later(() => { s.classList.add('done'); s.classList.remove('charge'); }, 4300);
+    later(() => { s.classList.remove('flare'); ready = true; busy = false; paint(); readyCard(); save(); }, 5200);
+  }
+  function readyCard() {
+    $('#arCard').innerHTML = `<div class="arhead"><img src="${A}icon_prayer.webp" alt=""><div><div class="ark">Fully prepared</div><h3>“Be strong in the Lord, and in the power of his might.”</h3></div></div>
+      <p class="arv" style="margin-top:.2em"><cite>Ephesians 6:10</cite></p>
+      <p>The lantern is lit: “Praying always with all prayer and supplication in the Spirit” <cite>6:18</cite>. Prayer keeps the armor on, like Daniel, who prayed three times a day at his open window <cite>Daniel 6:10</cite>.</p>
+      <p class="arbtns"><a class="ltbtn sm" href="#armor-wall">Go up to the wall ›</a><button type="button" class="ltbtn sm ghost" data-study="prayer">Study prayer ›</button><button type="button" class="arlink" id="arAgain">Start over</button></p>`;
+    $('#arCard [data-study]').onclick = () => study('prayer');
+    $('#arAgain').onclick = () => reset();
+  }
+  function reset() {
+    clearT(); flicker(false); worn = 0; ready = false; busy = false;
+    $('#arAst').classList.remove('lit', 'charge', 'flare', 'done', 'ready'); paint(); introCard(); save();
+  }
+  function study(id) {
+    const p = PC[id], d = $('#dlg-armor');
+    d.querySelector('.ardbody').innerHTML = `<img class="dlgemb" src="${A}icon_${id}.webp" alt="" style="width:64px;height:64px">
+      <h2>${esc(p.name)}</h2><p class="dlgv">“${esc(p.verse)}” <cite>${esc(p.ref)}</cite></p>
+      <h4>Where Paul found it</h4>${p.roots.map(r => `<p class="ardq">“${esc(r[1])}” <cite>${esc(r[0])}</cite></p>`).join('')}
+      <h4>For a Roman soldier</h4><p>${esc(p.roman)}</p>
+      <h4>What it guards in us</h4><p>${esc(p.guards)}</p>
+      <h4>Who wore it: ${esc(p.who.name)}</h4><p class="ardq">“${esc(p.who.quote)}” <cite>${esc(p.who.ref)}</cite></p><p>${esc(p.who.note)}</p>
+      <p class="ardgo">${go(p.who.life, p.who.story)}</p>
+      <h4>Around the table</h4><p class="ardask">${esc(p.ask)}</p>`;
+    d.querySelectorAll('.ardgo a').forEach(a => a.addEventListener('click', () => d.close()));
+    if (!d.dataset.wired) { d.dataset.wired = 1; d.addEventListener('click', e => { if (e.target === d) d.close(); }); }
+    if (!d.open) d.showModal(); d.scrollTop = 0;
+  }
+  const KEY = 'lt-armor';
+  function save() { try { localStorage.setItem(KEY, JSON.stringify({worn, ready})); } catch (e) {} }
+  function load() { try { const o = JSON.parse(localStorage.getItem(KEY) || '{}'); worn = Math.min(6, o.worn | 0); ready = !!o.ready && worn === 6; } catch (e) {} }
+  // ---------- Part 2: the wall ----------
+  function wcard(html) { $('#arWCard').innerHTML = html; }
+  function wallIntro() {
+    di = -1; gathered = []; $('#arWst').classList.remove('dawn'); hideDart();
+    wcard(`<div class="ark">Stand firm</div><h3>Fiery darts are coming</h3>
+      <p class="arv">“Above all, taking the shield of faith, wherewith ye shall be able to quench all the fiery darts of the wicked.” <cite>Ephesians 6:16</cite></p>
+      <p>Each dart carries a lie. Choose the piece of armor that stops it, and God’s Word will answer the lie.</p>
+      <p class="arbtns"><button type="button" class="ltbtn sm" id="arGo">Stand firm ›</button>${ready ? '' : '<a class="arlink" href="#armor">Put the armor on first</a>'}</p>`);
+    $('#arGo').onclick = () => nextDart();
+  }
+  function hideDart() { if (dartAnim) dartAnim.cancel(); dartAnim = null; const d = $('#arDart'); if (d) { d.hidden = true; d.classList.remove('out'); } }
+  function dartAt(x, y) { return {left: P(x, W), top: P(y - 55, H)}; }
+  function nextDart() {
+    di++; if (di >= DARTS.length) return finish();
+    const t = DARTS[di], d = $('#arDart');
+    $('#arWBar').querySelectorAll('.arwb').forEach(b => b.classList.remove('no'));
+    d.querySelector('img').src = `${A}dart.webp`; d.classList.remove('out'); $('#arLie').textContent = `“${t.lie}”`; d.hidden = false;
+    wcard(`<div class="ark">Dart ${di + 1} of ${DARTS.length}</div><h3>“${esc(t.lie)}”</h3><p>Which piece of armor stops this lie?</p><p class="arhint" hidden></p>`);
+    const from = dartAt(2940, 760), to = dartAt(1980, 880);
+    if (reduceMotion()) { Object.assign(d.style, to); return; }
+    Object.assign(d.style, from);
+    dartAnim = d.animate([from, to], {duration: 4200, easing: 'cubic-bezier(.25,.6,.35,1)', fill: 'forwards'});
+    dartAnim.onfinish = () => { Object.assign(d.style, to); d.classList.add('hover'); };
+  }
+  function answer(id, btn) {
+    if (di < 0 || di >= DARTS.length || $('#arDart').hidden || $('#arDart').classList.contains('out')) return;
+    const t = DARTS[di];
+    if (id !== t.p) {
+      btn.classList.remove('no'); void btn.offsetWidth; btn.classList.add('no');
+      const h = $('#arWCard .arhint'); if (h) { h.hidden = false; h.textContent = `Not quite. ${t.hint}`; }
+      return;
+    }
+    const d = $('#arDart'), rm = reduceMotion(); d.classList.remove('hover');
+    const cs = getComputedStyle(d), cur = {left: cs.left, top: cs.top}, hit = dartAt(1215, 990);
+    if (dartAnim) dartAnim.cancel();
+    const land = () => {
+      Object.assign(d.style, hit); d.classList.add('out'); d.querySelector('img').src = `${A}dart_out.webp`;
+      const f = $('#arFlash'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go');
+      gathered.push(t); const me = di; later(() => { if (!rm && di === me) d.hidden = true; }, rm ? 0 : 900);
+      const p = PC[t.p];
+      wcard(`<div class="arhead"><img src="${A}icon_${t.p}.webp" alt=""><div><div class="ark">Quenched by the ${esc(p.name.toLowerCase())}</div><h3>“${esc(t.lie)}”</h3></div></div>
+        <p class="arv">“${esc(t.v)}” <cite>${esc(t.r)}</cite></p>
+        <p class="arbtns"><button type="button" class="ltbtn sm" id="arNext">${di + 1 < DARTS.length ? 'Next dart ›' : 'Watch for the morning ›'}</button><span class="arprog">${di + 1} of ${DARTS.length} answered</span></p>`);
+      $('#arNext').onclick = () => nextDart();
+    };
+    if (rm) return land();
+    dartAnim = d.animate([cur, hit], {duration: 380, easing: 'ease-in', fill: 'forwards'});
+    dartAnim.onfinish = land;
+  }
+  function finish() {
+    hideDart(); $('#arWst').classList.add('dawn');
+    try { localStorage.setItem(KEY + '-wall', '1'); } catch (e) {}
+    wcard(`<div class="ark">Morning on the wall</div><h3>“…and having done all, to stand.”</h3><p class="arv"><cite>Ephesians 6:13</cite></p>
+      <p>The night is over and the soldier is still standing. You answered ${gathered.length} lies with the Word of God.</p>
+      <p class="arbtns"><button type="button" class="ltbtn sm" id="arScroll">Read your scroll ›</button><button type="button" class="ltbtn sm ghost" id="arAgainW">Stand watch again</button><a class="arlink" href="#garden">Back to the garden</a></p>`);
+    $('#arScroll').onclick = scroll; $('#arAgainW').onclick = wallIntro;
+  }
+  function scroll() {
+    const d = $('#dlg-armor');
+    d.querySelector('.ardbody').innerHTML = `<img src="${A}scroll.webp" alt="" class="arscrollimg"><h2>Your scroll</h2>
+      <p class="dlgv">“Thy word have I hid in mine heart.” <cite>Psalm 119:11</cite></p>
+      ${gathered.map(t => `<div class="arsc"><img src="${A}icon_${t.p}.webp" alt=""><div><s>“${esc(t.lie)}”</s><p>“${esc(t.v)}” <cite>${esc(t.r)}</cite></p></div></div>`).join('')}
+      <p class="ardask">Pick one verse to learn by heart this week.</p>`;
+    if (!d.open) d.showModal(); d.scrollTop = 0;
+  }
+  // ---------- show / hide ----------
+  function show(which) {
+    build(); load();
+    document.body.classList.add('armor-on'); $('#ar').hidden = false;
+    mode = which === 'wall' ? 'wall' : 'armory';
+    try { history.replaceState(null, '', mode === 'wall' ? '#armor-wall' : '#armor'); } catch (e) {}
+    $('#arA').hidden = mode !== 'armory'; $('#arW').hidden = mode !== 'wall';
+    clearT(); flicker(false); busy = false;
+    const s = $('#arAst'); s.classList.remove('charge', 'flare');
+    s.classList.toggle('lit', ready); s.classList.toggle('done', ready);
+    if (ready) flicker(!reduceMotion());
+    paint();
+    if (mode === 'armory') { document.title = 'The Armory · Lampertown'; if (ready) readyCard(); else if (worn) pieceCard(ORDER[worn - 1]); else introCard(); }
+    else { document.title = 'The Wall · Lampertown'; wallIntro(); }
+  }
+  function hide() { document.body.classList.remove('armor-on'); const a = $('#ar'); if (a) a.hidden = true; clearT(); flicker(false); hideDart(); }
+  return {show, hide};
+})();
+
 // ---------- hash routing ----------
 let hashLock = false;
 function setHash(h) { try { hashLock = true; history.replaceState(null, '', '#' + h); } catch (e) {} setTimeout(() => hashLock = false, 0); }
@@ -3005,6 +3386,7 @@ function route(instant) {
   showDoor('land', true);
   if (h === 'stories') { setChapter(chIdx, {instant: true}); showDoor('stories'); return; }
   if (h === 'time') { setChapter(chIdx, {instant: true}); requestAnimationFrame(() => { if (target) { vb = fitBox(target); draw(); } }); return; }
+  if (h === 'armor' || h === 'armor-wall') { setChapter(chIdx, {instant: true}); showDoor('garden', true); ARMOR.show(h === 'armor-wall' ? 'wall' : 'armory'); return; }
   if (h === 'vine' || h.startsWith('vine-')) { setChapter(chIdx, {instant: true}); showDoor('garden', true); VINE.show(h.slice(5)); return; }
   if (h === 'people' || h === 'garden') { setChapter(chIdx, {instant: true}); showDoor(h); return; }
   if (h.startsWith('tree-') && FAM[h.slice(5)]) { setChapter(chIdx, {instant: true}); openTree(h.slice(5)); return; }
@@ -3125,6 +3507,7 @@ requestAnimationFrame(() => { openDrawer(drawerOpen); tlD.build(); route(true); 
   </form>
   <div class="ideathanks" id="ideaThanks" hidden><h3>Thank you!</h3><p>Your message is on its way. If it needs a reply, someone from our family will write back to you.</p><p class="dlgbtns"><button type="button" class="ltbtn ghost" id="ideaAgain">Send another idea</button></p></div>
 </dialog>
+<dialog class="ltdlg ardlg" id="dlg-armor" aria-label="The armor of God"><button class="dlgx" type="button" aria-label="Close">&times;</button><div class="ardbody"></div></dialog>
 <dialog class="ltdlg fruitdlg" id="dlg-fruit" aria-label="Fruit of the Spirit"><button class="dlgx" type="button" aria-label="Close">&times;</button><div class="fdbody"></div></dialog>
 <dialog class="ltdlg" id="dlg-give" aria-labelledby="dlgGiveT">
   <button class="dlgx" type="button" aria-label="Close">&times;</button>
