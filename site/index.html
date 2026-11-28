@@ -1018,6 +1018,11 @@ a.enter.lib:hover{background:#f4e7cc}
 .dots .lbdot{background:#8a4f22!important;border-radius:50%}
 .dots .lbn{font-style:normal;font-size:11px;font-weight:800;color:#7a4a1f;margin-left:2px}
 details.mirs.lbs summary::before{transform:none;border-radius:50%;background:#8a4f22}
+
+.fpnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 2px;padding:6px 0;border-top:1px solid #dcc597;border-bottom:1px solid #dcc597}
+.fpnav button{all:unset;cursor:pointer;font-family:var(--town);font-weight:700;font-size:clamp(15px,1cqw,19px);color:#7a4a1f;padding:2px 6px;border-radius:6px}
+.fpnav button:hover,.fpnav button:focus-visible{background:#f4e2bd}
+.fpnav span{font-size:12.5px;color:#6b4e2c;font-weight:700}
 </style>
 </head>
 <body>
@@ -2598,7 +2603,9 @@ new MutationObserver(() => { $('#card').scrollTop = 0; }).observe($('#card'), {c
     const f = fById[id], list = S.filter(s => s.themes.includes(id)).sort((a, b) => a.y - b.y);
     const items = list.map(s => `<li><img src="art/${s.art || 'village'}.webp" alt=""><div><b>${esc(s.title)}</b><small>${esc(s.place || '')}${s.ref ? ' · ' + esc(s.ref) : ''}</small>
       <span class="fpbtns">${s.built ? `<a class="ltbtn sm" href="${L[s.link]}${s.hash || ''}" target="_blank" rel="noopener">Enter ›</a>` : ''}${libLink(s, 'ltbtn sm ghost')}<a class="fpmap" href="#story-${s.id}">See it on the map</a></span></div></li>`).join('');
+    const fi = F.findIndex(x => x.id === id), pv = F[(fi + F.length - 1) % F.length], nx = F[(fi + 1) % F.length];
     return `<div class="fphead"><button class="fpclose" type="button" aria-label="Back to the garden">‹ Back to the garden</button>
+      <div class="fpnav"><button type="button" data-fgo="${pv.id}" aria-label="Previous fruit">‹ ${esc(pv.name)}</button><span>${fi + 1} of ${F.length}</span><button type="button" data-fgo="${nx.id}" aria-label="Next fruit">${esc(nx.name)} ›</button></div>
       <h3>${esc(f.name)}</h3><p class="fpv">&ldquo;${fv[id] || ''}&rdquo; <cite>${fr[id] || ''}</cite></p>
       <p class="fpn">${list.length ? list.length + (list.length === 1 ? ' story' : ' stories') + ' where this fruit is lived out' : 'This fruit is still growing: no stories are tagged with it yet.'}</p>
       ${list.length ? `<a class="ltbtn" href="#fruit-${id}">See them all on the map ›</a>` : ''}</div><ol class="fplist">${items}</ol>`;
@@ -2606,7 +2613,7 @@ new MutationObserver(() => { $('#card').scrollTop = 0; }).observe($('#card'), {c
   window.openFruit = function (id) {
     openF = id; const html = fruitHTML(id), i = F.findIndex(f => f.id === id);
     ['#fpStage', '#fpList'].forEach(sel => { const el = $(sel); el.innerHTML = html; el.hidden = false; el.scrollTop = 0;
-      el.querySelector('.fpclose').onclick = closeFruit; });
+      el.querySelector('.fpclose').onclick = closeFruit; el.querySelectorAll('[data-fgo]').forEach(b => b.onclick = () => openFruit(b.dataset.fgo)); });
     $('#vCards').classList.add('away'); lit(i);
     document.querySelectorAll('#vgst .fglow').forEach(g => g.classList.toggle('keep', +g.dataset.i === i));
     const ph = $('#fpList'); if (getComputedStyle($('#vFruitList')).display !== 'none') ph.scrollIntoView({behavior: 'smooth', block: 'start'});
@@ -2624,8 +2631,7 @@ new MutationObserver(() => { $('#card').scrollTop = 0; }).observe($('#card'), {c
   $('#vCards').innerHTML = cards; $('#vCardsList').innerHTML = cards;
   let tour = 0;
   document.querySelectorAll('[data-vine]').forEach(b => b.onclick = () => {
-    clearInterval(tour); let i = 0; $('#vgst').scrollIntoView({block: 'start', behavior: 'smooth'});
-    tour = setInterval(() => { lit(i); if (++i > F.length) { clearInterval(tour); lit(-1); const h = document.querySelector('#vgst .fruit-hit'); if (h) h.focus({preventScroll: true}); } }, 420);
+    clearInterval(tour); openFruit(F[0].id);
   });
 })();
 
