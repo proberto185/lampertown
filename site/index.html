@@ -939,7 +939,7 @@ dialog.ltdlg::backdrop{background:rgba(16,22,40,.55);backdrop-filter:blur(2px)}
 .ltdlg .dlgemb{width:46px;height:46px;display:block}
 .ltdlg .dlgx{all:unset;cursor:pointer;position:absolute;right:16px;top:10px;font-size:30px;line-height:1;color:#7a4a1f;padding:4px 8px}
 .ltdlg .dlgv{font-family:var(--town);font-style:italic;font-size:20px;color:#5a3a16;margin:0 0 12px}
-.ltdlg .dlgv cite{font-style:normal;font-size:.8em;color:#7a5a30}
+.ltdlg .dlgv cite{font-style:normal;font-size:.8em;color:#7a5a30;white-space:nowrap}
 .ltdlg .dlgways{list-style:none;padding:0;margin:12px 0;display:grid;gap:8px}
 .ltdlg .dlgways a{display:block;text-decoration:none;color:#2e1f0e;background:rgba(255,251,240,.85);border:1px solid #dcc597;border-radius:10px;padding:9px 13px}
 .ltdlg .dlgways a:hover,.ltdlg .dlgways a:focus-visible{border-color:#a9661a;background:#fffaf0}
@@ -951,6 +951,22 @@ dialog.ltdlg::backdrop{background:rgba(16,22,40,.55);backdrop-filter:blur(2px)}
 .ltdlg .ltbtn.venmo{background:linear-gradient(#3d95ce,#2a6fa0);border-color:#5aa9da}
 .ltnav .ltgive i{font-style:normal}
 @media(max-width:720px){.ltnav .lglong{display:none}.ltnav button{font-size:16px;padding:6px 12px}.ltnav .ltgive{padding:4px 12px}dialog.ltdlg{padding:22px 20px 18px}}
+
+/* About: a letter from the family, with the photo pinned like a keepsake */
+dialog.ltdlg.letter{max-width:min(800px,94vw);padding:34px 40px 26px;background:
+  radial-gradient(120% 80% at 50% 0,rgba(255,252,242,.9),transparent 70%),linear-gradient(#fbf2dc,#efdcb4);
+  border:1px solid #c7a467;box-shadow:0 24px 70px rgba(20,12,4,.55),inset 0 0 60px rgba(160,110,40,.18)}
+.letter .lteyebrow{font-family:var(--town);font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:14px;color:#7a4a1f;margin:0}
+.letter h2{margin:2px 0 6px;font-size:clamp(32px,4.4vw,46px)}
+.letter .keepsake{float:right;width:clamp(150px,30%,230px);margin:6px -6px 14px 22px;padding:10px 10px 6px;background:#fffdf6;box-shadow:0 8px 22px rgba(40,22,6,.35);transform:rotate(3deg);position:relative;shape-outside:margin-box}
+.letter .keepsake img{display:block;width:100%;height:auto}
+.letter .keepsake figcaption{font-family:var(--town);font-style:italic;font-size:19px;text-align:center;color:#5a3a16;padding-top:4px}
+.letter .tack{position:absolute;left:50%;top:-9px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f5d38a,#b0782a 60%,#6b4217);box-shadow:0 2px 4px rgba(0,0,0,.4)}
+.letter .letterbody p{font-family:var(--town);font-size:clamp(18px,1.6vw,21px);line-height:1.5;color:#2e1f0e;margin:0 0 .8em}
+.letter .sig{font-style:italic;margin-top:.4em!important}
+.letter .sig span{display:block;font-size:1.45em;font-weight:600;color:#5a3312;margin-top:2px}
+.letter .waysh{clear:both;font-family:var(--town);font-size:22px;margin:16px 0 4px;color:#5a3a16;border-top:1px solid #d8c299;padding-top:14px}
+@media(max-width:600px){dialog.ltdlg.letter{padding:24px 20px 18px}.letter .keepsake{float:none;width:62%;margin:6px auto 14px;display:block}}
 </style>
 </head>
 <body>
@@ -2701,20 +2717,26 @@ requestAnimationFrame(() => { openDrawer(drawerOpen); tlD.build(); route(true); 
 </script>
 
 <!-- ===== About and Support (opened from the top bar) ===== -->
-<dialog class="ltdlg" id="dlg-about" aria-labelledby="dlgAboutT">
+<dialog class="ltdlg letter" id="dlg-about" aria-labelledby="dlgAboutT">
   <button class="dlgx" type="button" aria-label="Close">&times;</button>
-  <img class="dlgemb" src="town/shared/emblem_small.webp" alt="">
-  <h2 id="dlgAboutT">About Lampertown</h2>
+  <figure class="keepsake"><span class="tack" aria-hidden="true"></span><img src="town/shared/family.webp" alt="Phillip and Dawn Roberto sitting together on a stone bench outdoors"><figcaption>Phillip &amp; Dawn</figcaption></figure>
+  <p class="lteyebrow">About Lampertown</p>
+  <h2 id="dlgAboutT">A note from our family</h2>
   <p class="dlgv">&ldquo;Thy word is a lamp unto my feet, and a light unto my path.&rdquo; <cite>Psalm 119:105</cite></p>
-  <p>Lampertown is a lamplit village for exploring the Bible. Each place in the village opens a different way into Scripture, so you can wander, wonder and see how the whole story fits together.</p>
+  <div class="letterbody">
+    <p>Hi, I&rsquo;m Phillip Roberto. Lampertown started as something I built for myself. I&rsquo;ve always been a visual learner, and I wanted a way to dig deeper into the Bible: to see where things happened, who was alive at the same time, and how one story leads into the next. So I began drawing it out, with maps, family lines and scenes I could step into, and Scripture started to open up for me in a whole new way.</p>
+    <p>Then I shared it with my kids, and they loved it. That&rsquo;s when I realized it was meant for more than my own study. Lampertown lives somewhere between VeggieTales and a theology class: simple enough for a child to wander through, and deep enough that a grown-up keeps finding something new. Our family&rsquo;s prayer is that every lamp in this little village helps you see God&rsquo;s Word a little more clearly, and that it lights your path the way it has lit ours.</p>
+    <p class="sig">With love,<span>Phillip &amp; Dawn Roberto</span></p>
+  </div>
+  <h3 class="waysh">Find your way in</h3>
   <ul class="dlgways">
     <li><a href="#people" data-close><b>Meet the people</b><span>The Courtyard of Lives: family trees, whole lives and the women of faith.</span></a></li>
     <li><a href="#stories" data-close><b>Step inside a story</b><span>The Story Gallery: interactive scenes you can walk into.</span></a></li>
     <li><a href="#garden" data-close><b>Discover a truth</b><span>The Vine Study Garden and the Library of all 66 books.</span></a></li>
-    <li><a href="#time" data-close><b>Walk through time</b><span>The Biblical Map Room: the places and journeys of Scripture, from Creation to the early church.</span></a></li>
+    <li><a href="#time" data-close><b>Walk through time</b><span>The Biblical Map Room: the places and journeys of Scripture.</span></a></li>
   </ul>
-  <p>It is made for families, homeschool co-ops, Sunday school classes and anyone who is curious, to explore together or alone. Lampertown is free to use, and new stories are added as they are finished. Scripture is quoted from the King James Version.</p>
-  <p class="dlgbtns"><button type="button" class="ltbtn" data-dlg="give">Support Lampertown &rsaquo;</button></p>
+  <p class="dlgsmall">Lampertown is free to use, and new stories are added as they are finished. Scripture is quoted from the King James Version.</p>
+  <p class="dlgbtns"><button type="button" class="ltbtn" data-dlg="give">&#9829; Support Lampertown &rsaquo;</button></p>
 </dialog>
 <dialog class="ltdlg" id="dlg-give" aria-labelledby="dlgGiveT">
   <button class="dlgx" type="button" aria-label="Close">&times;</button>
