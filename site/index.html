@@ -1037,7 +1037,6 @@ details.mirs.lbs summary::before{transform:none;border-radius:50%;background:#8a
 .fplife small{font-size:11px;color:#8a6a40;font-weight:800}
 
 /* Share an idea */
-.ltnav .ltidea span{font-size:.9em;margin-right:2px}
 .ideaform{display:grid;gap:10px;margin-top:6px}
 .ideakinds{display:flex;flex-wrap:wrap;gap:6px}
 .ideakinds label{cursor:pointer}
@@ -1053,13 +1052,14 @@ details.mirs.lbs summary::before{transform:none;border-radius:50%;background:#8a
 .hp{position:absolute;left:-9999px;width:1px;height:1px}
 .ideastat{font-size:14px;font-weight:700;color:#5a3a16}.ideastat.err{color:#a3261e}
 .ideathanks h3{font-family:var(--town);font-size:28px;margin:8px 0 4px}
-@media(max-width:720px){.ltnav .ltidea{font-size:0!important;padding:6px 10px}.ltnav .ltidea span{font-size:18px}}
+.ltnav .ltidea{display:inline-flex;align-items:center;gap:5px}.ibulb{width:1.05em;height:1.05em;flex:none}.ishort{display:none}
+@media(max-width:720px){.ilong{display:none}.ishort{display:inline}}
 </style>
 </head>
 <body>
 <header class="ltbar" id="ltbar">
   <a class="ltbrand" href="#home" title="Lampertown: back to the village square"><img src="town/shared/emblem_small.webp" alt=""><span>Lampertown</span></a>
-  <nav class="ltnav" aria-label="Site"><a href="#home" data-door="home">Home</a><span class="ltabout"><button type="button" class="ltaboutbtn" aria-haspopup="true" aria-expanded="false">About <i aria-hidden="true">&#9662;</i></button><span class="ltmenu" role="menu"><button type="button" role="menuitem" data-dlg="about" data-tab="us"><b>About Us</b><small>The Roberto family</small></button><button type="button" role="menuitem" data-dlg="about" data-tab="town"><b>About Lampertown</b><small>How to explore the village</small></button></span></span><button type="button" data-dlg="idea" class="ltidea"><span aria-hidden="true">&#9993;</span> Share an idea</button><button type="button" class="ltgive" data-dlg="give"><span aria-hidden="true">&#9829;</span> Support<i class="lglong"> Lampertown</i></button></nav>
+  <nav class="ltnav" aria-label="Site"><a href="#home" data-door="home">Home</a><span class="ltabout"><button type="button" class="ltaboutbtn" aria-haspopup="true" aria-expanded="false">About <i aria-hidden="true">&#9662;</i></button><span class="ltmenu" role="menu"><button type="button" role="menuitem" data-dlg="about" data-tab="us"><b>About Us</b><small>The Roberto family</small></button><button type="button" role="menuitem" data-dlg="about" data-tab="town"><b>About Lampertown</b><small>How to explore the village</small></button></span></span><button type="button" data-dlg="idea" class="ltidea"><svg class="ibulb" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ilong">Share an idea</span><span class="ishort">Ideas</span></button><button type="button" class="ltgive" data-dlg="give"><span aria-hidden="true">&#9829;</span> Support<i class="lglong"> Lampertown</i></button></nav>
   <div class="journal" title="Places you have opened are stamped in your journal on this device">
     <span class="seal" id="jCount">0</span>
     <span>Your lantern journal<small id="jText">0 of 0 places discovered</small></span>
@@ -2841,7 +2841,7 @@ requestAnimationFrame(() => { openDrawer(drawerOpen); tlD.build(); route(true); 
     <p class="sig">With love,<span>Phillip &amp; Dawn Roberto</span></p>
   </div>
   
-  <p class="dlgbtns"><button type="button" class="ltbtn" data-dlg="give">&#9829; Support Lampertown &rsaquo;</button><button type="button" class="ltbtn ghost" data-tab-go="town">How to explore Lampertown &rsaquo;</button><button type="button" class="ltbtn ghost" data-dlg="idea">&#9993; Share an idea</button></p>
+  <p class="dlgbtns"><button type="button" class="ltbtn" data-dlg="give">&#9829; Support Lampertown &rsaquo;</button><button type="button" class="ltbtn ghost" data-tab-go="town">How to explore Lampertown &rsaquo;</button><button type="button" class="ltbtn ghost" data-dlg="idea">Share an idea &rsaquo;</button></p>
   </div>
   <div class="abpane" data-pane="town" hidden>
   <p class="lteyebrow">About Lampertown</p>
