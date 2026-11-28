@@ -1,0 +1,10 @@
+{
+  // Lampertown.com: a static site served from Cloudflare Workers.
+  // Every push to main redeploys it automatically.
+  "name": "lampertown-site",
+  "compatibility_date": "2026-11-28",
+  "assets": {
+    "directory": "./site",
+    "not_found_handling": "404-page"
+  }
+}
