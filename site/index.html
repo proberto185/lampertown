@@ -994,7 +994,8 @@ dialog.ltdlg.fruitdlg{max-width:min(760px,94vw)}
 
 /* ---------- the Armory on the Wall ---------- */
 .ar{background:#2a1a0e}
-.arwrap{position:relative;container-type:inline-size}
+.arwrap{position:relative;container-type:inline-size;width:min(100%,calc((100svh - 66px) * 16 / 9));margin:0 auto}
+@media(max-width:760px){.arwrap{width:100%}}
 .arwrap .tst{width:100%}
 .artitle{left:2.2%;top:2.4%;max-width:40%;z-index:6}
 .artitle .crumb a{color:inherit}
@@ -1040,6 +1041,7 @@ dialog.ltdlg.fruitdlg{max-width:min(760px,94vw)}
 .arib:hover,.arwb:hover,.arib:focus-visible,.arwb:focus-visible{transform:translateY(-.2cqw)}
 .arbar.w{left:50%;top:86%;transform:translateX(-50%);gap:1cqw}
 .arwb{width:7.4cqw}.arwb img{width:5.4cqw;height:5.4cqw}.arwb b{font-size:clamp(12px,1.05cqw,19px)}
+.arbar.w.ask .arwb img{animation:arIcon 2.2s ease-in-out infinite;border-radius:50%}
 .arwb.no{animation:arNo .45s}
 @keyframes arNo{20%{transform:translateX(-6%)}40%{transform:translateX(6%)}60%{transform:translateX(-4%)}80%{transform:translateX(3%)}}
 .arcard{position:absolute;z-index:8;right:1.4cqw;top:1.4cqw;width:33cqw;max-height:41%;overflow:auto;box-sizing:border-box;padding:14px 18px;border-radius:12px;background:linear-gradient(rgba(253,247,233,.97),rgba(243,229,198,.97));border:1px solid #c7a467;box-shadow:0 10px 30px rgba(40,20,5,.35);color:#2e1f0e;font-size:clamp(14px,1cqw,17px);line-height:1.4}
@@ -3302,14 +3304,16 @@ const ARMOR = (() => {
       <p class="arbtns"><button type="button" class="ltbtn sm" id="arGo">Stand firm ›</button>${ready ? '' : '<a class="arlink" href="#armor">Put the armor on first</a>'}</p>`);
     $('#arGo').onclick = () => nextDart();
   }
-  function hideDart() { if (dartAnim) dartAnim.cancel(); dartAnim = null; const d = $('#arDart'); if (d) { d.hidden = true; d.classList.remove('out'); } }
+  function hideDart() { const wb = $('#arWBar'); if (wb) wb.classList.remove('ask'); if (dartAnim) dartAnim.cancel(); dartAnim = null; const d = $('#arDart'); if (d) { d.hidden = true; d.classList.remove('out'); } }
   function dartAt(x, y) { return {left: P(x, W), top: P(y - 55, H)}; }
   function nextDart() {
     di++; if (di >= DARTS.length) return finish();
     const t = DARTS[di], d = $('#arDart');
     $('#arWBar').querySelectorAll('.arwb').forEach(b => b.classList.remove('no'));
+    $('#arWBar').classList.add('ask');
     d.querySelector('img').src = `${A}dart.webp`; d.classList.remove('out'); $('#arLie').textContent = `“${t.lie}”`; d.hidden = false;
-    wcard(`<div class="ark">Dart ${di + 1} of ${DARTS.length}</div><h3>“${esc(t.lie)}”</h3><p>Which piece of armor stops this lie?</p><p class="arhint" hidden></p>`);
+    wcard(`<div class="ark">Dart ${di + 1} of ${DARTS.length}</div><h3>“${esc(t.lie)}”</h3><p>Which piece of armor stops this lie? Tap it below.</p><p class="arhint" hidden></p>`);
+    const wr = $('#arW').getBoundingClientRect(); if (wr.bottom > innerHeight || wr.top < 0) $('#arW').scrollIntoView({block: 'end', behavior: reduceMotion() ? 'auto' : 'smooth'});
     const from = dartAt(2940, 760), to = dartAt(1980, 880);
     if (reduceMotion()) { Object.assign(d.style, to); return; }
     Object.assign(d.style, from);
@@ -3328,7 +3332,7 @@ const ARMOR = (() => {
     const cs = getComputedStyle(d), cur = {left: cs.left, top: cs.top}, hit = dartAt(1215, 990);
     if (dartAnim) dartAnim.cancel();
     const land = () => {
-      Object.assign(d.style, hit); d.classList.add('out'); d.querySelector('img').src = `${A}dart_out.webp`;
+      $('#arWBar').classList.remove('ask'); Object.assign(d.style, hit); d.classList.add('out'); d.querySelector('img').src = `${A}dart_out.webp`;
       const f = $('#arFlash'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go');
       gathered.push(t); const me = di; later(() => { if (!rm && di === me) d.hidden = true; }, rm ? 0 : 900);
       const p = PC[t.p];
