@@ -113,8 +113,8 @@ nav.doors{display:flex;gap:10px;margin-top:22px;align-items:flex-end}
 .pin.lit .lab,.pin:hover .lab,.pin:focus-visible .lab,.pin.sel .lab{opacity:1;transform:none}
 .pin.sel .dot{background:#fff}
 .pin.seen .dot::after{content:"";display:block;width:100%;height:100%;border-radius:50%;box-shadow:inset 0 0 0 2px var(--leaf)}
-.pin.home .dot{width:18px;height:18px;border-radius:5px 5px 3px 3px;background:#5f8a3a;opacity:1;box-shadow:0 0 0 3px rgba(90,60,25,0.27),0 0 14px 4px rgba(156,191,106,.6)}
-.pin.home .lab{border-color:#5f8a3a;opacity:1;transform:none}
+.pin.homepin .dot{width:18px;height:18px;border-radius:5px 5px 3px 3px;background:#5f8a3a;opacity:1;box-shadow:0 0 0 3px rgba(90,60,25,0.27),0 0 14px 4px rgba(156,191,106,.6)}
+.pin.homepin .lab{border-color:#5f8a3a;opacity:1;transform:none}
 .pin.left .lab{left:auto;right:24px}
 .pin.mir{width:22px;height:22px}
 .pin.mir .dot{width:11px;height:11px;border-radius:2px;transform:rotate(45deg);background:#fbe3a6;opacity:.85;box-shadow:0 0 0 2px rgba(90,60,25,0.25),0 0 8px 2px rgba(242,192,99,.5)}
@@ -1421,7 +1421,7 @@ function buildPins() {
     box.appendChild(b); pinEls.push(b);
   });
   if (homePin) {
-    const b = document.createElement('button'); b.className = 'pin home lit'; b.dataset.home = '1';
+    const b = document.createElement('button'); b.className = 'pin homepin lit'; b.dataset.home = '1';
     b.setAttribute('aria-label', `${homePin.name}'s home: ${homePin.place}`);
     b.innerHTML = `<span class="dot"></span><span class="lab">${esc(homePin.name)} · ${esc(homePin.place)}</span>`;
     b.addEventListener('click', e => { e.stopPropagation(); personCard(lvById[homePin.id]); });
