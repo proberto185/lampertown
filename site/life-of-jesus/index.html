@@ -205,7 +205,7 @@ details.wonder summary{color:#7a4a1f!important}
           <div class="stamp" id="cStamp" hidden></div>
         </div>
       </section>
-      <div class="controls"><button class="ghost" id="prevM">‹ Previous miracle</button><span class="spacer"></span><button class="ghost" id="nextM">Next miracle ›</button></div>
+      <div class="controls"><button class="ghost" id="prevM">‹ Previous miracle</button><span class="spacer"></span><a class="ghost" id="presentBtn" href="present.html" target="_blank" rel="noopener" style="text-decoration:none;color:inherit" title="Teach this miracle to a class on a TV or projector">Present to a class</a><button class="ghost" id="nextM">Next miracle ›</button></div>
     </main>
   </div>
   <footer><span><span id="fN"></span> miracles recorded in the Gospels · Scripture: King James Version</span><span>Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, via <a href="https://www.openbible.info/geo/" target="_blank" rel="noopener">OpenBible.info</a>. Terrain: Mapzen Terrain Tiles; SRTM courtesy of USGS.</span></footer>
@@ -414,6 +414,7 @@ function open(i, keepStep, fromPin) {
   $('#cPpl').innerHTML = m.people.map(p => `<a href="${HUB}#tree-${p}" target="_blank" rel="noopener">${esc(NAMES[p] || p)}</a>`).join('');
   $('#cWonder').textContent = m.wonder.replace(/\*/g, ''); $('#cWonderBox').open = false;
   buildScene(); render();
+  $('#presentBtn').href = 'present.html#m-' + m.id;
   try { history.replaceState(null, '', '#m-' + m.id); } catch (e) {}
 }
 $('#act').onclick = () => { const m = M[cur]; if (step < m.steps.length - 1) { step++; render(); } else open(cur + 1); };

@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Present · The Miracles of Jesus · Lampertown</title>
+<link href="../fonts.css" rel="stylesheet">
+<style>
+/* Presenter mode for The Miracles of Jesus.
+   present.html            → the teacher's view (notes, controls, what's next)
+   present.html?screen     → the kids' screen (the scene only, full size)
+   The two windows talk through a BroadcastChannel, so no server is needed and it works offline once loaded. */
+:root{
+  --night:#0d1424; --panel:#fbf4e4; --panel2:#f4e7cc; --line:#d8c299; --text:#2e1f0e; --muted:#6f5a3a;
+  --lamp:#c27a22; --glow:#f2c063; --lake:#2f7f9c;
+  --display:"Cormorant Garamond", Georgia, serif; --body:Nunito, system-ui, -apple-system, Segoe UI, sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:var(--body);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
+
+/* ——— the living scene (shared by both views) ——— */
+.stage{position:relative;aspect-ratio:2/1;overflow:hidden;background:#20283a}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .7s ease,transform 1.8s ease-in-out}
+.stage img.layer{object-fit:contain}
+.stage img.off{opacity:0}
+.stage img.fx-late{animation:late .8s ease 1.4s both}
+@keyframes late{from{opacity:0}to{opacity:1}}
+.stage img.fx-rock{animation:rock 2.6s ease-in-out infinite;transform-origin:50% 75%}
+@keyframes rock{0%,100%{transform:rotate(-2.2deg)}50%{transform:rotate(2.2deg) translateY(-1.2%)}}
+.stage img.fx-surge{animation:surge 2.6s ease-in-out infinite}
+@keyframes surge{0%,100%{transform:translateY(0)}50%{transform:translateY(1.5%)}}
+.stage img.fx-bob{animation:bob 3.4s ease-in-out infinite;transform-origin:50% 80%}
+@keyframes bob{0%,100%{transform:rotate(-.8deg)}50%{transform:rotate(.8deg) translateY(-.6%)}}
+.stage img.fx-approach{animation:approach 1.8s ease-out both}
+@keyframes approach{from{transform:translateX(16%)}to{transform:none}}
+.stage img.fx-rush{animation:rush 3.2s ease-in .3s forwards}
+@keyframes rush{0%{transform:none;opacity:1}75%{opacity:1}100%{transform:translate(6%,9%);opacity:0}}
+.stage img.fx-glow{animation:glow 1.8s ease-in-out infinite}
+@keyframes glow{0%,100%{opacity:.55}50%{opacity:1}}
+.ph{position:absolute;inset:0;z-index:0;pointer-events:none;display:grid;place-items:center;transition:background .7s;color:rgba(255,255,255,.7);font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:12px}
+.baskets{position:absolute;left:50%;transform:translateX(-50%);top:3%;z-index:60;display:flex;gap:2px;background:rgba(15,18,28,.72);color:#fff;padding:.4em .8em;border-radius:12px;align-items:center;font-weight:800;font-size:clamp(10px,1.4vw,22px)}
+.baskets[hidden]{display:none}
+.baskets b{margin-right:6px;min-width:5.5em}
+.baskets i{width:3.1em;height:2.1em;display:block;background-repeat:no-repeat;background-size:39.4em 19.7em;background-position:-33.2em -16.27em;opacity:.18;filter:grayscale(1);transition:opacity .25s,filter .25s,transform .25s}
+.baskets i.f{opacity:1;filter:none;transform:translateY(-2px)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ——— the kids' screen ——— */
+body.screen{background:#000;color:#fff;overflow:hidden;cursor:none}
+body.screen.mouse{cursor:default}
+.scr{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.scr .stage{width:min(100vw,calc((100vh - var(--cap,0px)) * 2));border-radius:0}
+.scr .cap{width:min(100vw,calc((100vh - var(--cap,0px)) * 2));height:var(--cap,0px);display:flex;align-items:center;justify-content:center;padding:0 4vw;text-align:center;
+  font-family:var(--display);font-size:clamp(18px,2.6vw,46px);line-height:1.25;color:#f4e7c9;background:linear-gradient(#0d1424,#000);overflow:hidden;transition:opacity .5s}
+body.nocap .cap{display:none}
+.title{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 42%,rgba(242,192,99,.2),rgba(0,0,0,.88) 60%);
+  opacity:0;pointer-events:none;transition:opacity .9s;text-align:center;z-index:80}
+.title.on{opacity:1}
+.title .k{font-family:var(--body);font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--glow);font-size:clamp(12px,1.4vw,22px)}
+.title h1{font-family:var(--display);font-weight:500;font-size:clamp(40px,7vw,120px);margin:.15em 0;color:#fff6e0;text-shadow:0 0 40px rgba(242,192,99,.45)}
+.title .r{font-family:var(--display);font-style:italic;font-size:clamp(18px,2.4vw,40px);color:#e9d6ad}
+.black{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .6s;z-index:90;display:grid;place-items:center}
+.black.on{opacity:1}
+.black .flame{width:18px;height:30px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 50% 70%,#fff3c4,#f2c063 45%,#c27a22 75%,transparent 76%);box-shadow:0 0 50px 20px rgba(242,192,99,.18);animation:flick 2.4s ease-in-out infinite;opacity:.55}
+@keyframes flick{0%,100%{transform:scale(1) rotate(-2deg)}50%{transform:scale(1.08,1.14) rotate(2deg)}}
+.tapgo{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;background:rgba(5,8,16,.86);text-align:center;cursor:pointer}
+.tapgo[hidden]{display:none}
+.tapgo b{font-family:var(--display);font-weight:500;font-size:clamp(28px,4vw,60px);color:#fff6e0}
+.tapgo span{color:#cbb98f;font-size:clamp(14px,1.4vw,20px);max-width:40em}
+.hint{position:fixed;right:14px;bottom:12px;z-index:95;font-size:12.5px;color:rgba(255,255,255,.55);background:rgba(0,0,0,.4);padding:5px 10px;border-radius:8px;opacity:0;transition:opacity .4s}
+body.mouse .hint{opacity:1}
+
+/* ——— the teacher's view ——— */
+body.teacher{background:var(--night);color:#f4e7c9;min-height:100%}
+.tbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 16px;background:linear-gradient(#1c2c4d,#14213b);border-bottom:1px solid rgba(232,195,124,.4)}
+.tbar .brand{font-family:var(--display);font-size:22px;font-weight:600;color:#f4e7c9;text-decoration:none;white-space:nowrap}
+.tbar .brand small{font-family:var(--body);font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--glow);margin-left:8px}
+.tbar select{font:inherit;font-weight:700;background:#0f1a30;color:#f4e7c9;border:1px solid #3a4d73;border-radius:10px;padding:7px 10px;max-width:min(340px,60vw)}
+.sp{flex:1}
+.tb{border:1px solid #3a4d73;background:#0f1a30;border-radius:10px;padding:7px 12px;font-weight:800;font-size:13.5px;white-space:nowrap}
+.tb:hover{border-color:var(--glow)}
+.tb.on{background:var(--glow);color:#24180a;border-color:var(--glow)}
+.tb.big{background:linear-gradient(#e0a44a,#c27a22);color:#24180a;border-color:#e0a44a}
+.status{font-size:12.5px;font-weight:800;display:flex;align-items:center;gap:6px;white-space:nowrap;color:#cbb98f}
+.status i{width:9px;height:9px;border-radius:50%;background:#7a6a4e;display:block}
+.status.ok i{background:#6fd08c;box-shadow:0 0 8px #6fd08c}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;font-size:14px;color:#f4e7c9;background:#0f1a30;border:1px solid #3a4d73;border-radius:10px;padding:7px 10px;cursor:pointer}
+.tgrid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(300px,1fr);gap:16px;padding:16px;max-width:1700px;margin:0 auto}
+@media(max-width:980px){.tgrid{grid-template-columns:1fr}}
+.lab{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--glow);margin:0 0 6px;display:flex;align-items:center;gap:8px}
+.lab em{font-style:normal;color:#cbb98f;letter-spacing:.04em;text-transform:none;font-weight:700}
+.live{position:relative;border-radius:12px;overflow:hidden;border:2px solid #e0a44a;box-shadow:0 0 0 4px rgba(242,192,99,.12)}
+.live .tag{position:absolute;left:10px;top:10px;z-index:70;background:#c0392b;color:#fff;font-weight:800;font-size:11.5px;letter-spacing:.12em;padding:3px 8px;border-radius:6px}
+.live.dark .stage::after{content:"BLACKED OUT · kids see a dark screen";position:absolute;inset:0;z-index:75;display:grid;place-items:center;background:rgba(0,0,0,.72);color:#f2c063;font-weight:800;letter-spacing:.1em;font-size:13px}
+.capline{margin-top:8px;font-family:var(--display);font-size:20px;line-height:1.35;color:#e9d6ad;min-height:2.7em}
+.capline.offc{opacity:.4}
+.nav{display:flex;align-items:center;gap:10px;margin-top:12px}
+.nav .go{flex:1;border:none;border-radius:14px;padding:16px 18px;font-weight:800;font-size:18px;background:linear-gradient(#f2c063,#c27a22);color:#24180a;text-align:left}
+.nav .go small{display:block;font-size:12.5px;font-weight:700;opacity:.75}
+.nav .bk{border:1px solid #3a4d73;background:#0f1a30;border-radius:14px;padding:16px 18px;font-weight:800;font-size:16px}
+.nav .bk:disabled{opacity:.35;cursor:default}
+.steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:12px}
+.steps button{text-align:left;border:1px solid #3a4d73;background:#0f1a30;border-radius:10px;padding:8px 10px;font-size:12.5px;line-height:1.35;color:#cbb98f}
+.steps button b{display:block;color:#f4e7c9;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2px}
+.steps button.on{border-color:var(--glow);background:#1d2a44;color:#f4e7c9}
+.steps button.on b{color:var(--glow)}
+.side{display:flex;flex-direction:column;gap:14px}
+.next{border-radius:10px;overflow:hidden;border:1px solid #3a4d73;opacity:.92}
+.nextT{display:grid;place-items:center;aspect-ratio:2/1;background:radial-gradient(circle,#24324f,#0d1424);font-family:var(--display);font-size:24px;text-align:center;padding:10px}
+.note{background:var(--panel);color:var(--text);border-radius:12px;padding:14px 16px}
+.note h3{margin:0 0 6px;font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.note p{margin:0;font-size:16px;line-height:1.55}
+.note.read p{font-size:17px}
+.note.ask{background:#efe3fb}
+.note.ask h3{color:#6b4aa0}
+.note.ask p+p{margin-top:8px}
+.note.ask .lvl{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#6b4aa0;margin-right:6px}
+.note.verse p{font-family:var(--display);font-size:19px;line-height:1.4}
+.note.verse cite{display:block;font-style:normal;font-size:12.5px;color:var(--muted);margin-top:4px}
+.keys{font-size:12px;color:#8f8263;line-height:1.7}
+.keys kbd{font:inherit;font-weight:800;color:#cbb98f;border:1px solid #3a4d73;border-radius:5px;padding:0 5px;margin:0 2px}
+.setup{position:fixed;inset:0;z-index:200;background:rgba(5,8,16,.82);display:grid;place-items:center;padding:20px}
+.setup[hidden]{display:none}
+.setup .box{background:var(--panel);color:var(--text);border-radius:16px;max-width:560px;padding:22px 24px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.setup h2{font-family:var(--display);font-weight:500;font-size:32px;margin:0 0 8px}
+.setup ol{margin:0 0 14px;padding-left:20px;line-height:1.6}
+.setup .row{display:flex;gap:10px;flex-wrap:wrap}
+.setup .row button{border-radius:10px;padding:10px 14px;font-weight:800;border:1px solid var(--line);background:var(--panel2)}
+.setup .row button.pri{background:linear-gradient(#f2c063,#c27a22);border-color:#c27a22}
+.setup small{display:block;color:var(--muted);margin-top:10px;line-height:1.5}
+</style>
+</head>
+<body>
+<script src="miracles.js"></script>
+<script src="miracles_more.js"></script>
+<script>
+(() => {
+const M = window.MIRACLES, K = window.KINDS;
+const IS_SCREEN = new URLSearchParams(location.search).has('screen');
+const $ = s => document.querySelector(s);
+const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const SCENE_BG = {dawn:'linear-gradient(#f3c99a,#a9c9d6 55%,#4f8aa6)', house:'linear-gradient(#7a5a3f,#4a3627)', street:'linear-gradient(#cdb48c,#8c7354)',
+  storm:'linear-gradient(#1c2333,#2c3e52 55%,#1b2c3d)', calm:'linear-gradient(#e8d9b0,#9cc6d8 55%,#5f9bb8)', hill:'linear-gradient(#c9b98f,#7c8f5a 60%,#3f6f86)',
+  hillside:'linear-gradient(#f2c98a,#a8b86a 55%,#5d8a52)', night:'linear-gradient(#0e1424,#1d3048 60%,#122334)', synagogue:'linear-gradient(#8a6d4c,#5a4632)',
+  shore:'linear-gradient(#e9cf9f,#8fbfcf 55%,#c8b48a)', wedding:'linear-gradient(#e8b770,#8a5a3a)', town:'linear-gradient(#d9c39a,#9a8058)', road:'linear-gradient(#e7d3a6,#b99a68 60%,#8a7350)',
+  mount:'linear-gradient(#cfd8de,#8f9c86 55%,#6d7a5b)', coast:'linear-gradient(#f0d3a0,#6fa9c4 55%,#c9b48c)', pool:'linear-gradient(#d8c39b,#7fb0bf 60%,#a58a62)',
+  tomb:'linear-gradient(#cdb48c,#7a6650 60%,#4d4033)', garden:'linear-gradient(#0e1424,#24324a 55%,#1f2b22)'};
+
+// ——— shared state, kept in step between the two windows ———
+// cur = miracle index, step = step index, black = blackout, cap = captions on the kids' screen
+let S = {cur: 0, step: 0, black: false, cap: true};
+const h = (location.hash || '').replace('#m-', ''); const hi = M.findIndex(m => m.id === h); if (hi >= 0) S.cur = hi;
+try { const c = localStorage.getItem('lt-present-cap'); if (c !== null) S.cap = c === '1'; } catch (e) {}
+const ch = 'BroadcastChannel' in window ? new BroadcastChannel('lampertown-present') : null;
+const send = msg => { if (ch) ch.postMessage(msg); };
+let onState = () => {};
+function setState(patch, from) {
+  const was = S; S = {...S, ...patch};
+  if (S.cur !== was.cur) S.step = patch.step ?? 0;
+  if (!from) send({type: 'state', S});
+  onState(was);
+}
+// moves, so a clicker works whichever window has focus
+function next() { const m = M[S.cur]; if (S.step < m.steps.length - 1) setState({step: S.step + 1}); else if (S.cur < M.length - 1) setState({cur: S.cur + 1, step: 0}); }
+function back() { if (S.step > 0) setState({step: S.step - 1}); else if (S.cur > 0) setState({cur: S.cur - 1, step: M[S.cur - 1].steps.length - 1}); }
+document.addEventListener('keydown', e => {
+  if (e.target.closest('input,select,textarea')) return;
+  const k = e.key;
+  if (['ArrowRight', 'PageDown', ' ', 'Enter', 'ArrowDown'].includes(k)) { e.preventDefault(); next(); }
+  else if (['ArrowLeft', 'PageUp', 'ArrowUp', 'Backspace'].includes(k)) { e.preventDefault(); back(); }
+  else if (k === 'b' || k === 'B' || k === '.') setState({black: !S.black});
+  else if (k === 'c' || k === 'C') setState({cap: !S.cap});
+  else if ((k === 'f' || k === 'F') && IS_SCREEN) full();
+  else if (k === 'Home') setState({step: 0});
+});
+
+// ——— a scene: background + layers that change per step ———
+function Scene(el) {
+  let imgs = {}, missing = new Set(), mi = -1, si = -1, timer = null, ph;
+  function load(i) {
+    if (i === mi) return; mi = i; si = -1; const m = M[i];
+    el.innerHTML = ''; imgs = {}; missing = new Set(); clearInterval(timer);
+    ph = document.createElement('div'); ph.className = 'ph'; el.appendChild(ph);
+    const bgs = [...new Set(m.steps.map(s => s.bg || 'background'))], layers = [...new Set(m.steps.flatMap(s => s.show))];
+    [...bgs.map(n => [n, 'bg']), ...layers.map(n => [n, 'layer'])].forEach(([n, t]) => {
+      const im = new Image(); im.alt = ''; im.className = 'off' + (t === 'layer' ? ' layer' : ''); im.decoding = 'async';
+      const exts = (t === 'bg' || m.n >= 9) ? ['webp', 'png'] : ['png', 'webp']; let k = 0;
+      im.onerror = () => { if (++k < exts.length) im.src = `miracles/${m.dir}/${n}.${exts[k]}`; else { missing.add(n); im.remove(); paint(true); } };
+      im.onload = () => paint(true);
+      im.src = `miracles/${m.dir}/${n}.${exts[0]}`;
+      if (m.origins && m.origins[n]) { im.style.transformOrigin = m.origins[n]; const f = m.steps.find(x => x.show.includes(n)); im.style.transform = (f && f.pose && f.pose[n]) || ''; }
+      (m.sizes || []).forEach(g => { if (g.layers.includes(n)) { im.style.scale = g.scale; im.style.transformOrigin = g.origin; if (g.translate) im.style.translate = g.translate; } });
+      imgs[n] = im; el.appendChild(im);
+    });
+    if (m.baskets) { const b = document.createElement('div'); b.className = 'baskets'; b.hidden = true;
+      b.innerHTML = '<b>Baskets 0</b>' + `<i style="background-image:url('miracles/${m.dir}/basket_fragments.png')"></i>`.repeat(12); el.appendChild(b); }
+  }
+  function paint(quiet) {
+    const m = M[mi], s = m.steps[si]; if (!s) return; const bg = s.bg || 'background', fx = s.fx || {};
+    Object.entries(imgs).forEach(([n, im]) => {
+      const on = n === bg || s.show.includes(n);
+      im.classList.toggle('off', !on);
+      if (m.origins && m.origins[n] && on) im.style.transform = (s.pose && s.pose[n]) || '';
+      im.style.zIndex = n === bg ? 1 : on ? 2 + s.show.indexOf(n) : 1;
+      const want = on ? Object.keys(fx).filter(c => fx[c].includes(n)).map(c => 'fx-' + c) : [];
+      const have = [...im.classList].filter(c => c.startsWith('fx-'));
+      if (!quiet && (want.join() !== have.join() || true)) { have.forEach(c => im.classList.remove(c)); void im.offsetWidth; want.forEach(c => im.classList.add(c)); }
+    });
+    const ready = imgs[bg] && imgs[bg].complete && imgs[bg].naturalWidth && !missing.has(bg);
+    ph.style.background = ready ? 'transparent' : SCENE_BG[bg === 'background_calm' ? 'calm' : m.scene];
+    ph.style.zIndex = ready ? 0 : 1; ph.textContent = ready ? '' : 'Art coming';
+  }
+  function baskets() {
+    const m = M[mi], bk = el.querySelector('.baskets'); clearInterval(timer); if (!bk) return;
+    const last = si === m.steps.length - 1, is = [...bk.querySelectorAll('i')]; bk.hidden = !last; is.forEach(i => i.classList.remove('f')); bk.querySelector('b').textContent = 'Baskets 0';
+    if (last) { let k = 0; timer = setInterval(() => { if (k < 12) { is[k++].classList.add('f'); bk.querySelector('b').textContent = 'Baskets ' + k; } else clearInterval(timer); }, 220); }
+  }
+  return {show(i, s) { load(i); if (s === si) return; si = s; paint(false); baskets(); }};
+}
+// load the next step's pictures ahead of time so nothing flashes on the big screen
+const warm = i => { const m = M[i]; if (!m) return; [...new Set([...m.steps.map(s => s.bg || 'background'), ...m.steps.flatMap(s => s.show)])].forEach(n => { const im = new Image(); im.src = `miracles/${m.dir}/${n}.${m.n >= 9 ? 'webp' : 'png'}`; }); };
+
+// ===================== the kids' screen =====================
+function full() { const d = document.documentElement; if (!document.fullscreenElement && d.requestFullscreen) d.requestFullscreen().catch(() => {}); }
+if (IS_SCREEN) {
+  document.body.className = 'screen';
+  document.body.innerHTML = `<div class="scr"><div class="stage" id="st"></div><div class="cap" id="cap"></div></div>
+    <div class="title" id="title"><div class="k" id="tK"></div><h1 id="tH"></h1><div class="r" id="tR"></div></div>
+    <div class="black" id="black"><div class="flame"></div></div>
+    <div class="tapgo" id="tapgo"><b>Tap anywhere to fill this screen</b><span>This is the kids' screen. The lesson is run from the teacher's window.</span></div>
+    <div class="hint">F full screen · → next · ← back · B blackout · C captions</div>`;
+  const sc = Scene($('#st'));
+  let titleT = null, lastCur = -1;
+  const fit = () => document.documentElement.style.setProperty('--cap', S.cap ? Math.round(Math.min(innerHeight * .2, innerWidth * .11)) + 'px' : '0px');
+  onState = () => {
+    const m = M[S.cur], s = m.steps[S.step];
+    document.body.classList.toggle('nocap', !S.cap); fit();
+    sc.show(S.cur, S.step);
+    $('#cap').textContent = s.text; shrink();
+    $('#black').classList.toggle('on', S.black);
+    if (S.cur !== lastCur) {
+      lastCur = S.cur;
+      if (S.step === 0) { // a title card between miracles
+        $('#tK').textContent = `${K[m.kind].name} · Miracle ${m.n}`; $('#tH').textContent = m.title; $('#tR').textContent = `${m.place} · ${m.refs}`;
+        $('#title').classList.add('on'); clearTimeout(titleT); titleT = setTimeout(() => $('#title').classList.remove('off', 'on'), 3200);
+      }
+    } else { clearTimeout(titleT); $('#title').classList.remove('on'); }
+    warm(S.cur + 1);
+  };
+  // long steps get smaller type so the whole caption always fits its band
+  function shrink() { const c = $('#cap'); if (!S.cap) return; let f = Math.min(46, Math.max(18, innerWidth * .026)); c.style.fontSize = f + 'px';
+    while (c.scrollHeight > c.clientHeight + 1 && f > 14) { f -= 1; c.style.fontSize = f + 'px'; } }
+  addEventListener('resize', () => { fit(); shrink(); });
+  $('#tapgo').onclick = () => { full(); $('#tapgo').hidden = true; };
+  document.addEventListener('fullscreenchange', () => { if (document.fullscreenElement) $('#tapgo').hidden = true; });
+  document.addEventListener('click', e => { if (!e.target.closest('.tapgo') && document.fullscreenElement) next(); });
+  let mt = null; document.addEventListener('mousemove', () => { document.body.classList.add('mouse'); clearTimeout(mt); mt = setTimeout(() => document.body.classList.remove('mouse'), 2000); });
+  if (ch) ch.onmessage = e => { const d = e.data; if (d.type === 'state') setState(d.S, true); if (d.type === 'ping') send({type: 'pong'}); };
+  send({type: 'hello'});
+  onState({});
+  return;
+}
+
+// ===================== the teacher's view =====================
+document.body.className = 'teacher';
+document.body.innerHTML = `
+<div class="tbar">
+  <a class="brand" href="index.html" title="Back to The Miracles of Jesus">Lampertown<small>Presenter</small></a>
+  <select id="pick" aria-label="Choose a miracle"></select>
+  <span class="sp"></span>
+  <span class="status" id="status"><i></i><span>Kids' screen not open</span></span>
+  <button class="tb big" id="openScr">Open kids' screen</button>
+  <button class="tb" id="blk" title="B">Blackout</button>
+  <button class="tb" id="capB" title="C">Captions</button>
+  <span class="timer" id="timer" title="Click to restart">0:00</span>
+</div>
+<div class="tgrid">
+  <section>
+    <div class="lab">On the big screen now <em id="where"></em></div>
+    <div class="live" id="live"><span class="tag">LIVE</span><div class="stage" id="cur"></div></div>
+    <div class="capline" id="capline"></div>
+    <div class="nav"><button class="bk" id="bk">‹ Back</button><button class="go" id="go"></button></div>
+    <div class="steps" id="steps"></div>
+  </section>
+  <aside class="side">
+    <div><div class="lab">Up next <em id="nextL"></em></div><div class="next" id="nextW"><div class="stage" id="nxt"></div></div></div>
+    <div class="note read"><h3>Read aloud</h3><p id="read"></p></div>
+    <div class="note ask"><h3>Pause and ask</h3><div id="ask"></div></div>
+    <div class="note verse"><h3>Key verse</h3><p id="verse"></p></div>
+    <div class="keys"><kbd>→</kbd> or clicker: next · <kbd>←</kbd> back · <kbd>B</kbd> blackout · <kbd>C</kbd> captions · <kbd>Home</kbd> first step</div>
+  </aside>
+</div>
+<div class="setup" id="setup" hidden><div class="box">
+  <h2>Two screens</h2>
+  <ol>
+    <li>Plug the laptop into the TV or projector.</li>
+    <li>Set the display to <b>Extend</b>, not Duplicate. On Windows press <b>Windows key + P</b> and choose Extend. On a Mac, open Displays settings and turn off mirroring.</li>
+    <li>Press <b>Open kids' screen</b>. If it opens on the laptop, drag that window to the TV, then click it once to fill the screen.</li>
+  </ol>
+  <div class="row"><button class="pri" id="sGo">Open kids' screen</button><button id="sNo">Not now</button></div>
+  <small>No TV handy? Open it anyway and the kids' screen appears as a second window, so you can try it on one laptop.</small>
+</div></div>`;
+
+const cur = Scene($('#cur')), nxt = Scene($('#nxt'));
+$('#pick').innerHTML = M.map((m, i) => `<option value="${i}">${m.n}. ${esc(m.title)}</option>`).join('');
+$('#pick').onchange = e => { setState({cur: +e.target.value, step: 0}); e.target.blur(); };
+$('#go').onclick = next; $('#bk').onclick = back;
+$('#blk').onclick = () => setState({black: !S.black});
+$('#capB').onclick = () => setState({cap: !S.cap});
+
+// questions to ask: a simple one and a deeper one at each pause
+function prompts(m, i) {
+  const s = m.steps[i], last = i === m.steps.length - 1;
+  if (last) return [['Simple', 'What did Jesus do? How did the people feel?'], ['Deeper', m.wonder.replace(/\*/g, '')]];
+  if (i === 0) return [['Simple', 'Who do you see in the picture? Where are they?'], ['Deeper', `What do you think will happen when Jesus says or does the next thing: “${s.btn}”?`]];
+  return [['Simple', 'What changed in the picture?'], ['Deeper', 'What do you think happens next? Why?']];
+}
+function onTeacher() {
+  const m = M[S.cur], s = m.steps[S.step], last = S.step === m.steps.length - 1;
+  cur.show(S.cur, S.step);
+  $('#pick').value = S.cur;
+  $('#where').textContent = `${m.title} · step ${S.step + 1} of ${m.steps.length}`;
+  $('#capline').textContent = s.text; $('#capline').classList.toggle('offc', !S.cap);
+  $('#read').textContent = s.text;
+  $('#ask').innerHTML = prompts(m, S.step).map(([l, q]) => `<p><span class="lvl">${l}</span>${esc(q)}</p>`).join('');
+  $('#verse').innerHTML = `“${esc(m.verse)}”<cite>${esc(m.vref)} (KJV) · ${esc(m.refs)}</cite>`;
+  $('#bk').disabled = S.cur === 0 && S.step === 0;
+  const nm = M[S.cur + 1];
+  $('#go').innerHTML = !last ? `${esc(s.btn || 'Next')} ›<small>Next step</small>` : nm ? `Next miracle: ${esc(nm.title)} ›<small>The kids see a title card first</small>` : `The end<small>That was the last miracle</small>`;
+  $('#steps').innerHTML = m.steps.map((x, i) => `<button class="${i === S.step ? 'on' : ''}" data-i="${i}"><b>Step ${i + 1}</b>${esc(x.text.split(/(?<=[.!?”])\s/)[0].slice(0, 90))}</button>`).join('');
+  $('#steps').querySelectorAll('button').forEach(b => b.onclick = () => setState({step: +b.dataset.i}));
+  if (!last) { $('#nextW').innerHTML = '<div class="stage" id="nxt2"></div>'; nxtScene = Scene($('#nxt2')); nxtScene.show(S.cur, S.step + 1); $('#nextL').textContent = `step ${S.step + 2}`; }
+  else { $('#nextW').innerHTML = `<div class="nextT">${nm ? esc(nm.title) : 'The end'}</div>`; $('#nextL').textContent = nm ? 'next miracle' : ''; }
+  $('#blk').classList.toggle('on', S.black); $('#blk').textContent = S.black ? 'Blacked out' : 'Blackout';
+  $('#live').classList.toggle('dark', S.black);
+  $('#capB').classList.toggle('on', S.cap); $('#capB').textContent = S.cap ? 'Captions on' : 'Captions off';
+  try { localStorage.setItem('lt-present-cap', S.cap ? '1' : '0'); history.replaceState(null, '', '#m-' + m.id); } catch (e) {}
+  warm(S.cur + 1);
+}
+let nxtScene = nxt;
+onState = onTeacher;
+
+// opening the kids' screen, on the second display when the browser can tell us about it
+let scrWin = null;
+async function openScreen() {
+  $('#setup').hidden = true;
+  const url = 'present.html?screen#m-' + M[S.cur].id;
+  let feat = 'popup,width=1280,height=720';
+  try {
+    if ('getScreenDetails' in window) {
+      const sd = await window.getScreenDetails();
+      const other = sd.screens.find(x => x !== sd.currentScreen) || null;
+      if (other) feat = `popup,left=${other.availLeft},top=${other.availTop},width=${other.availWidth},height=${other.availHeight}`;
+    }
+  } catch (e) {}
+  scrWin = window.open(url, 'lampertown-kids-screen', feat);
+  if (!scrWin) alert('Your browser blocked the new window. Allow pop-ups for this site, then try again.');
+}
+$('#openScr').onclick = () => { if (scrWin && !scrWin.closed) { scrWin.focus(); return; } $('#setup').hidden = false; };
+$('#sGo').onclick = openScreen; $('#sNo').onclick = () => $('#setup').hidden = true;
+
+// is the kids' screen there?
+let seen = 0;
+if (ch) ch.onmessage = e => { const d = e.data;
+  if (d.type === 'hello') { seen = Date.now(); send({type: 'state', S}); }
+  if (d.type === 'pong') seen = Date.now();
+  if (d.type === 'state') setState(d.S, true); };
+setInterval(() => { send({type: 'ping'}); const ok = Date.now() - seen < 3500; $('#status').classList.toggle('ok', ok);
+  $('#status span').textContent = ok ? "Kids' screen connected" : "Kids' screen not open"; $('#openScr').textContent = ok ? "Show kids' screen" : "Open kids' screen"; }, 1000);
+if (!ch) $('#status span').textContent = 'This browser cannot link two windows';
+
+// lesson timer
+let t0 = Date.now(); $('#timer').onclick = () => t0 = Date.now();
+setInterval(() => { const s = Math.floor((Date.now() - t0) / 1000); $('#timer').textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; }, 1000);
+
+onTeacher();
+})();
+</script>
+</body>
+</html>
