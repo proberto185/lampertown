@@ -721,6 +721,13 @@ body.door-land .view#v-land{background:rgba(24,16,10,.62);border-color:rgba(232,
 .mrplaque .ttl{font-size:clamp(28px,2.7vw,46px);line-height:1.05}
 .mrplaque .ttl-sub{font-size:clamp(16px,1.35vw,23px)}
 .mrplaque p{font-family:var(--town);font-style:italic;font-weight:600;color:#3a2814;margin:2px 0 0;font-size:clamp(13px,1vw,16px)}
+.mapyears{position:absolute;left:50%;top:clamp(4px,.6vw,10px);transform:translateX(-50%);z-index:7;display:flex;align-items:baseline;gap:10px;white-space:nowrap;padding:5px 20px 6px;border-radius:999px;background:linear-gradient(#fbf1d8,#efdcb0);border:2px solid #b8893a;box-shadow:0 0 0 2px rgba(255,236,190,.55) inset,0 4px 12px rgba(40,20,5,.35);font-family:var(--town);color:#3a2610;pointer-events:none;transition:opacity .35s,transform .35s}
+.mapyears b{font-size:clamp(17px,1.5vw,24px);font-weight:700;letter-spacing:.02em}
+.mapyears small{font-size:clamp(13px,1.05vw,16px);font-style:italic;font-weight:600;color:#7a5522}
+.mapyears.swap{opacity:0;transform:translateX(-50%) translateY(-6px)}
+.mapyears[hidden]{display:none}
+@media(max-width:600px){.mapyears small{display:none}.mapyears{padding:4px 14px}}
+@media (prefers-reduced-motion: reduce){.mapyears{transition:none}}
 body.door-land .map::after{content:"";position:absolute;inset:0;border:clamp(20px,2.4vw,40px) solid transparent;border-image:url(town/map-room/map_frame.webp) 95 stretch;pointer-events:none;z-index:6}
 
 /* Courtyard of Lives */
@@ -829,6 +836,7 @@ body.door-people.p-shelf .cyhero{margin-bottom:clamp(18px,2.4vw,36px)}
 body.door-land .map .zoomtools{right:clamp(26px,2.8vw,48px);top:clamp(26px,2.8vw,48px)}
 body.door-land .map .maptools{right:clamp(26px,2.8vw,48px);bottom:clamp(24px,2.6vw,44px)}
 body.door-land .map .hint{left:clamp(26px,2.8vw,48px);bottom:clamp(24px,2.6vw,44px)}
+@media(max-width:700px){body.door-land .map .hint{bottom:calc(clamp(24px,2.6vw,44px) + 48px);max-width:calc(100% - 56px)}}
 .mrplaque{padding:10px clamp(60px,9vw,190px) 13px;min-width:min(820px,94vw)}
 @media(min-width:901px){body.door-land #v-land{--mapH:clamp(360px,calc(100svh - var(--mapTop,366px)),1400px)}}
 .vfruits{display:none}
@@ -1474,6 +1482,7 @@ details.mirs.lbs summary::before{transform:none;border-radius:50%;background:#8a
         <div class="pins" id="pins"></div>
         <svg class="lampcur" id="lampcur" viewBox="0 0 64 64" aria-hidden="true"><path d="M33 6c5 7 6 11 0 18-6-7-5-11 0-18z" fill="#f2c063"/><path d="M8 34c6-6 40-6 48 0 0 9-10 15-24 15S8 43 8 34z" fill="#b9773f"/></svg>
         <div class="empty" id="empty" hidden>No places built for this chapter yet</div>
+        <div class="mapyears" id="mapYears" aria-live="polite"><small id="mapYName"></small><b id="mapYDates"></b></div>
         <div class="hint" id="hint">Move your lamp to reveal places. Scroll or pinch to zoom; drag to look around.</div>
         <div class="zoomtools" role="group" aria-label="Map zoom">
           <button class="ztool" id="zIn" aria-label="Zoom in">+</button>
@@ -1922,13 +1931,23 @@ function setChapter(i, opt = {}) {
   chIdx = Math.max(0, Math.min(CH.length - 1, i)); mode = null; sel = null; if (!opt.keepHome) homePin = null;
   $('#mode').classList.remove('show');
   if (!opt.keepFocus && tlD) tlD.clear();
-  markScrub(); buildPins(); flyTo(chapterBounds(chIdx), opt.instant); chapterCard(); setHash('ch-' + CH[chIdx].id);
+  markScrub(); buildPins(); flyTo(chapterBounds(chIdx), opt.instant); chapterCard(); setHash('ch-' + CH[chIdx].id); mapYears();
   if (tlD) { tlD.markChapter(chIdx); tlD.scrollToChapter(chIdx, opt.instant); $('#dName').textContent = CH[chIdx].name; }
 }
 
+// the years of the chapter, on the top of the map's frame
+let myT = 0;
+function mapYears() {
+  const el = $('#mapYears'); if (!el) return; const c = CH[chIdx], d = chYears(c);
+  if (!el.hidden && $('#mapYDates').textContent === d) return;
+  const put = () => { $('#mapYName').textContent = c.name; $('#mapYDates').textContent = d; el.classList.remove('swap'); };
+  clearTimeout(myT);
+  if (el.hidden || !$('#mapYDates').textContent || matchMedia('(prefers-reduced-motion: reduce)').matches) { el.hidden = false; put(); return; }
+  el.classList.add('swap'); myT = setTimeout(put, 260);
+}
 // ---------- modes ----------
 function setMode(type, id) {
-  mode = {type, id}; sel = null; homePin = null; showDoor('land', true);
+  mode = {type, id}; sel = null; homePin = null; showDoor('land', true); $('#mapYears').hidden = true;
   const list = visible();
   $('#mode').classList.add('show');
   if (type === 'person') $('#modeText').textContent = `Following ${pById[id].name} · ${list.length} ${list.length === 1 ? 'stop' : 'stops'} in order`;
