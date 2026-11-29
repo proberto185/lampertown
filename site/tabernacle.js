@@ -413,7 +413,7 @@
         <div class="bpcount" id="bpCount" hidden><b id="bpNum">0</b><span id="bpWhat"></span></div>
       </div>
       <div class="bpside">
-        <div class="bpgroup"><span class="bplab">Look from</span><button type="button" class="bpchip on" data-view="court">The whole court</button><button type="button" class="bpchip" data-view="tent">The tent</button><button type="button" class="bpchip" data-view="inside">Inside the Holy Place</button><button type="button" class="bpchip" data-view="top">Straight above</button><button type="button" class="bpchip" id="b3Spin" aria-pressed="false">↻ Spin</button></div>
+        <div class="bpgroup"><span class="bplab">Look from</span><button type="button" class="bpchip on" data-view="court">The whole court</button><button type="button" class="bpchip" data-view="tent">The tent</button><button type="button" class="bpchip" data-view="inside">Inside the Holy Place</button><button type="button" class="bpchip" data-view="gate">Standing at the gate</button><button type="button" class="bpchip" data-view="top">Straight above</button><button type="button" class="bpchip" id="b3Spin" aria-pressed="false">↻ Spin</button></div>
         <div class="bpgroup"><span class="bplab">Take it apart</span>
           <input type="range" class="b3range big" id="b3Ex" min="0" max="100" value="0" aria-label="Take the tabernacle apart">
           <div class="b3steps"><span>Standing</span><span>Coverings off</span><span>Walls apart</span><span>Every piece</span></div>
@@ -430,7 +430,7 @@
       catch (e) { el.dataset.built = ''; buildBlueSVG(); return; }
       $('#bp3load').remove(); Object.entries(b3Op).forEach(([k, v]) => B3.setOpacity(k, v)); B3.setExplode(b3Explode);
     };
-    if (window.TAB3D) go3(); else loadScript('tab3d.js?v=2').then(go3, () => { el.dataset.built = ''; buildBlueSVG(); });
+    if (window.TAB3D) go3(); else loadScript('tab3d.js?v=4').then(go3, () => { el.dataset.built = ''; buildBlueSVG(); });
     const hint = on => { const h = $('#bp3hint'); if (h) h.classList.toggle('gone', !on); };
     setTimeout(() => hint(false), 9000);
     el.querySelectorAll('[data-view]').forEach(b => b.onclick = () => { el.querySelectorAll('[data-view]').forEach(x => x.classList.toggle('on', x === b)); if (b.dataset.view === 'inside') { ['badger', 'rams', 'goats', 'linen'].forEach(k => { if (b3Op[k] < 1) setOp(k, 1); }); } B3 && B3.view(b.dataset.view); });
