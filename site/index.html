@@ -1488,7 +1488,7 @@ details.mirs.lbs summary::before{transform:none;border-radius:50%;background:#8a
           <button class="ztool" id="zIn" aria-label="Zoom in">+</button>
           <button class="ztool" id="zOut" aria-label="Zoom out">−</button>
         </div>
-        <div class="maptools"><button class="tool" id="zWorld">Whole map</button><button class="tool" id="zBack" hidden>Back to view</button><button class="tool" id="lightAll" aria-pressed="false">Light everything</button></div>
+        <div class="maptools"><button class="tool" id="zWorld">Whole map</button><button class="tool" id="zChap">Zoom to this chapter</button><button class="tool" id="zBack" hidden>Back to view</button><button class="tool" id="lightAll" aria-pressed="false">Light everything</button></div>
       </div>
       <aside class="card" id="card" aria-live="polite"></aside>
     </div>
@@ -1739,7 +1739,7 @@ function clampVB(v) {
   return {x, y, w, h};
 }
 let userMoved = false;
-function markUserMoved() { $('#zBack').textContent = mode && mode.type === 'person' ? 'Back to journey' : mode ? 'Back to view' : 'Back to chapter'; if (!userMoved) { userMoved = true; $('#zBack').hidden = false; } }
+function markUserMoved() { if (!mode) { userMoved = true; return; } $('#zBack').textContent = mode && mode.type === 'person' ? 'Back to journey' : mode ? 'Back to view' : 'Back to chapter'; if (!userMoved) { userMoved = true; $('#zBack').hidden = false; } }
 function zoomAt(f, cx, cy) {
   cancelAnimationFrame(anim);
   const W = map.clientWidth, H = map.clientHeight, wx = vb.x + cx / W * vb.w, wy = vb.y + cy / H * vb.h;
@@ -1750,7 +1750,8 @@ function zoomAt(f, cx, cy) {
 map.addEventListener('wheel', e => { e.preventDefault(); const r = map.getBoundingClientRect(); zoomAt(Math.exp(e.deltaY * (e.deltaMode ? 0.05 : 0.0015)), e.clientX - r.left, e.clientY - r.top); }, {passive: false});
 $('#zIn').onclick = () => zoomAt(0.6, map.clientWidth / 2, map.clientHeight / 2);
 $('#zOut').onclick = () => zoomAt(1 / 0.6, map.clientWidth / 2, map.clientHeight / 2);
-$('#zWorld').onclick = () => { const keep = target; flyTo(WORLD_B); target = keep; markUserMoved(); };
+$('#zWorld').onclick = () => { if (!mode) { flyTo(WORLD_B); return; } const keep = target; flyTo(WORLD_B); target = keep; markUserMoved(); };
+$('#zChap').onclick = () => flyTo(chapterBounds(chIdx));
 $('#zBack').onclick = () => { userMoved = false; $('#zBack').hidden = true; if (target) flyTo(target); };
 // drag to pan (mouse and one finger), pinch to zoom (two fingers)
 const ptrs = new Map(); let panStart = null, panMoved = false, pinch = null;
@@ -1931,7 +1932,7 @@ function setChapter(i, opt = {}) {
   chIdx = Math.max(0, Math.min(CH.length - 1, i)); mode = null; sel = null; if (!opt.keepHome) homePin = null;
   $('#mode').classList.remove('show');
   if (!opt.keepFocus && tlD) tlD.clear();
-  markScrub(); buildPins(); flyTo(chapterBounds(chIdx), opt.instant); chapterCard(); setHash('ch-' + CH[chIdx].id); mapYears();
+  markScrub(); buildPins(); flyTo(WORLD_B, opt.instant); $('#zChap').hidden = false; chapterCard(); setHash('ch-' + CH[chIdx].id); mapYears();
   if (tlD) { tlD.markChapter(chIdx); tlD.scrollToChapter(chIdx, opt.instant); $('#dName').textContent = CH[chIdx].name; }
 }
 
@@ -1947,7 +1948,7 @@ function mapYears() {
 }
 // ---------- modes ----------
 function setMode(type, id) {
-  mode = {type, id}; sel = null; homePin = null; showDoor('land', true); $('#mapYears').hidden = true;
+  mode = {type, id}; sel = null; homePin = null; showDoor('land', true); $('#mapYears').hidden = true; $('#zChap').hidden = true;
   const list = visible();
   $('#mode').classList.add('show');
   if (type === 'person') $('#modeText').textContent = `Following ${pById[id].name} · ${list.length} ${list.length === 1 ? 'stop' : 'stops'} in order`;
