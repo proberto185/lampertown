@@ -112,6 +112,7 @@ h1{font-family:var(--display);font-weight:400;font-size:clamp(32px,4.6vw,48px);m
 .ghost{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:10px 14px;cursor:pointer;font-weight:700;font-size:13.5px}
 .ghost:disabled{opacity:.35;cursor:default}
 .spacer{flex:1}
+#presentBtn[hidden]{display:none}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:12px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px}
 @media(max-width:760px){.card{grid-template-columns:1fr}}
 .eyebrow{font-family:var(--sc);letter-spacing:.06em;color:var(--lake);font-size:14px}
@@ -205,7 +206,7 @@ details.wonder summary{color:#7a4a1f!important}
           <div class="stamp" id="cStamp" hidden></div>
         </div>
       </section>
-      <div class="controls"><button class="ghost" id="prevM">‹ Previous miracle</button><span class="spacer"></span><a class="ghost" id="presentBtn" href="present.html" target="_blank" rel="noopener" style="text-decoration:none;color:inherit" title="Teach this miracle to a class on a TV or projector">Present to a class</a><button class="ghost" id="nextM">Next miracle ›</button></div>
+      <div class="controls"><button class="ghost" id="prevM">‹ Previous miracle</button><span class="spacer"></span><a class="ghost" id="presentBtn" hidden href="present.html" target="_blank" rel="noopener" style="text-decoration:none;color:inherit" title="Teach this miracle to a class on a TV or projector">Present to a class</a><button class="ghost" id="nextM">Next miracle ›</button></div>
     </main>
   </div>
   <footer><span><span id="fN"></span> miracles recorded in the Gospels · Scripture: King James Version</span><span>Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, via <a href="https://www.openbible.info/geo/" target="_blank" rel="noopener">OpenBible.info</a>. Terrain: Mapzen Terrain Tiles; SRTM courtesy of USGS.</span></footer>
@@ -419,6 +420,8 @@ function open(i, keepStep, fromPin) {
 }
 $('#act').onclick = () => { const m = M[cur]; if (step < m.steps.length - 1) { step++; render(); } else open(cur + 1); };
 $('#back').onclick = () => { if (step > 0) { step--; render(); } };
+// the Present button shows only on devices where teacher tools are on (lampertown.com/teach)
+try { if (localStorage.getItem('lt-teacher') === '1') $('#presentBtn').hidden = false; } catch (e) {}
 $('#prevM').onclick = () => open(cur - 1);
 $('#nextM').onclick = () => open(cur + 1);
 document.addEventListener('keydown', e => { if (e.target.closest('input,select,textarea')) return; if (e.key === 'ArrowRight') $('#act').click(); if (e.key === 'ArrowLeft') $('#back').click(); });
