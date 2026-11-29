@@ -513,7 +513,7 @@
       return;
     }
     if (ch.id === 'march') {
-      card.innerHTML = `<div class="ark">Numbers 4, 7 and 10</div><h3>Packing up and the march</h3>
+      card.innerHTML = `<div class="ark">From the book of Numbers, chapters 4, 7 and 10</div><h3>Packing up and the march</h3>
         <p class="arv">“And the Kohathites set forward, bearing the sanctuary: and the other did set up the tabernacle against they came.” <cite>Numbers 10:21</cite></p>
         <ul class="ylist"><li><b>The priests wrapped every holy piece first</b> (Numbers 4:5–14). The ark went under the vail, then badgers’ skins, then “a cloth wholly of blue” on top, the only piece that showed blue on the march.</li>
         <li><b>The Kohathites</b> carried the holy things on their shoulders, never on wagons (Numbers 7:9).</li>
