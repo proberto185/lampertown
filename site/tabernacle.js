@@ -89,7 +89,7 @@
   const ICONS = ST.filter(s => s.icon);
 
   // ---------------- state ----------------
-  let built = false, mode = 'walk', si = 0, torn = false, atone = false, frameT = 0, frame = 0;
+  let curScene = '', tranT = 0, built = false, mode = 'walk', si = 0, torn = false, atone = false, frameT = 0, frame = 0;
   const KEY = 'lt-tabernacle';
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify({si})); } catch (e) {} };
   const load = () => { try { const o = JSON.parse(localStorage.getItem(KEY) || '{}'); return o.si | 0; } catch (e) { return 0; } };
@@ -108,7 +108,7 @@
         <button type="button" role="tab" data-mode="year">A Priest’s Year</button>
       </div>
       <div class="tbwrap" id="tbWalk">
-        <div class="tst" id="tbst">${scenes}${hots}
+        <div class="tst" id="tbst"><div class="tbcam"><div class="tbzoom" id="tbZoom">${scenes}${hots}</div></div>
           <div class="room-title tbtitle"><div class="crumb chip-crumb"><a href="#home">Home</a><i>&rsaquo;</i><a href="#garden">Discover a truth</a><i>&rsaquo;</i>The Tabernacle</div>
             <h2 class="ttl" id="tbTitle">The Tabernacle</h2><div class="tbsub" id="tbSub">Walk from the gate to the mercy seat.</div></div>
         </div>
@@ -131,7 +131,11 @@
     if (s.id !== 'vail') torn = s.scene === 'most' ? true : false;
     if (s.id !== 'ark') atone = false;
     const st = $('#tbst');
-    st.querySelectorAll('.tbscene').forEach(d => d.hidden = d.dataset.scene !== s.scene);
+    if (curScene && curScene !== s.scene && !rm()) sceneMove(curScene, s.scene);
+    else { clearTimeout(tranT); st.querySelectorAll('.tbscene').forEach(d => { d.hidden = d.dataset.scene !== s.scene; d.classList.remove('tbleaveF', 'tbenterF', 'tbleaveB', 'tbenterB'); }); }
+    curScene = s.scene;
+    const k = ZOOM[s.id] || 1, cx = (s.hot[0] + s.hot[2]) / 2 / W * 100, cy = (s.hot[1] + s.hot[3]) / 2 / H * 100;
+    $('#tbZoom').style.transform = k === 1 ? 'none' : `translate(${((1 - k) * cx).toFixed(2)}%, ${((1 - k) * cy).toFixed(2)}%) scale(${k})`;
     st.querySelectorAll('.tbhot').forEach(h => { const hs = byId[h.dataset.st]; h.hidden = hs.scene !== s.scene; h.classList.toggle('on', h.dataset.st === s.id); });
     st.classList.toggle('torn', torn); st.classList.toggle('atone', atone); st.classList.remove('gateopen');
     st.dataset.f = st.dataset.f || 1;
@@ -141,6 +145,20 @@
     card(); save();
     if (!(opts && opts.keepHash)) try { history.replaceState(null, '', '#tabernacle-walk-' + s.id); } catch (e) {}
     animate(true);
+  }
+  // the camera: moving forward pushes into the place we are walking toward; moving back pulls out of it
+  const ORDER = ['camp', 'outside', 'court', 'holy', 'most'];
+  const FOC = {camp: [49.7, 74], outside: [50, 63], court: [50, 29], holy: [49, 43]};
+  const ZOOM = {gate: 1.05, altar: 1.1, laver: 1.12, door: 1.1, table: 1.08, lampstand: 1.08, incense: 1.12, vail: 1.06, ark: 1.06};
+  function sceneMove(a, b) {
+    const st = $('#tbst'), A = st.querySelector(`[data-scene="${a}"]`), B = st.querySelector(`[data-scene="${b}"]`), fwd = ORDER.indexOf(b) > ORDER.indexOf(a);
+    clearTimeout(tranT);
+    st.querySelectorAll('.tbscene').forEach(d => { d.classList.remove('tbleaveF', 'tbenterF', 'tbleaveB', 'tbenterB'); d.style.transformOrigin = ''; d.hidden = d !== A && d !== B; });
+    const f = FOC[fwd ? a : b] || [50, 50];
+    (fwd ? A : B).style.transformOrigin = `${f[0]}% ${f[1]}%`;
+    A.classList.add(fwd ? 'tbleaveF' : 'tbleaveB'); B.classList.add(fwd ? 'tbenterF' : 'tbenterB');
+    st.classList.add('moving');
+    tranT = setTimeout(() => { A.hidden = true; [A, B].forEach(d => { d.classList.remove('tbleaveF', 'tbenterF', 'tbleaveB', 'tbenterB'); d.style.transformOrigin = ''; }); st.classList.remove('moving'); }, 1250);
   }
   function facts(s) {
     return `<dl class="tbfacts">${s.size ? `<dt>Size</dt><dd>${esc(s.size)}</dd>` : ''}${s.made ? `<dt>Made of</dt><dd>${esc(s.made)}</dd>` : ''}</dl>`;
@@ -442,7 +460,12 @@
       <rect class="plring r-court" x="200" y="200" width="2800" height="1400"/><rect class="plring r-holy" x="1040" y="760" width="560" height="280"/><rect class="plring r-most" x="760" y="760" width="280" height="280"/>
       <rect x="200" y="200" width="2800" height="1400" class="plfence"/><line x1="3000" y1="620" x2="3000" y2="1180" class="plgate"/>
       ${pillars.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="13" class="plpost"/>`).join('')}
-      <path id="plPath" class="plpath" d=""/><circle id="plDot" r="30" class="pldot" cx="-100" cy="-100"/>
+      <defs><filter id="plBlur" filterUnits="userSpaceOnUse" x="0" y="0" width="3200" height="1800"><feGaussianBlur stdDeviation="14"/></filter>
+        <radialGradient id="plOrbG"><stop offset="0" stop-color="#fffbe8"/><stop offset=".25" stop-color="#ffe9a8" stop-opacity=".95"/><stop offset=".6" stop-color="#f5c050" stop-opacity=".45"/><stop offset="1" stop-color="#f5c050" stop-opacity="0"/></radialGradient>
+        <linearGradient id="plLine" gradientUnits="userSpaceOnUse" x1="200" y1="0" x2="3000" y2="0"><stop offset="0" stop-color="#e9b949"/><stop offset=".5" stop-color="#fff0b8"/><stop offset="1" stop-color="#e9b949"/></linearGradient></defs>
+      <path id="plGlow" class="plglow" d="" filter="url(#plBlur)"/><path id="plPath" class="plpath" d=""/>
+      <circle id="plHalo" class="plhalo" r="70" cx="-300" cy="-300"/>
+      <g id="plOrb" transform="translate(-300 -300)"><circle r="95" fill="url(#plOrbG)"/><circle r="15" fill="#fffdf2"/></g>
       <text x="3040" y="610" class="pltext">Gate</text><text x="2300" y="1040" class="pltext" text-anchor="middle">Altar</text><text x="1950" y="1010" class="pltext" text-anchor="middle">Laver</text><text x="1320" y="740" class="pltext" text-anchor="middle">Holy Place</text><text x="900" y="740" class="pltext" text-anchor="middle">Most Holy</text>
     </svg>`;
   }
@@ -457,6 +480,20 @@
       <div class="ychap" id="yChap">${YEAR.map((c, i) => `<button type="button" data-yc="${i}">${esc(c.n)}</button>`).join('')}</div>
       <div class="tbcard y" id="yCard" aria-live="polite"></div>`;
     el.querySelectorAll('[data-yc]').forEach(b => b.onclick = () => yGo(+b.dataset.yc, 0));
+  }
+  let trailRaf = 0;
+  // a golden trail that draws itself from place to place, carried by a small travelling light
+  function trail(keys) {
+    const d = pathD(keys), core = $('#plPath'), glow = $('#plGlow'), orb = $('#plOrb'), halo = $('#plHalo');
+    cancelAnimationFrame(trailRaf); core.setAttribute('d', d); glow.setAttribute('d', d); halo.classList.remove('on');
+    const len = core.getTotalLength ? core.getTotalLength() : 0, end = PL[keys[keys.length - 1]];
+    [core, glow].forEach(p => { p.style.strokeDasharray = `${len + 1} ${len + 1}`; p.style.strokeDashoffset = len; });
+    const place = t => { const off = len * (1 - t); core.style.strokeDashoffset = off; glow.style.strokeDashoffset = off; const q = len ? core.getPointAtLength(len * t) : {x: end[0], y: end[1]}; orb.setAttribute('transform', `translate(${q.x.toFixed(1)} ${q.y.toFixed(1)})`); };
+    const done = () => { halo.setAttribute('cx', end[0]); halo.setAttribute('cy', end[1]); halo.classList.add('on'); };
+    if (rm() || !len) { place(1); done(); return; }
+    const dur = Math.min(3200, 900 + len * 0.9), t0 = performance.now(), ease = x => x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+    const tick = now => { const x = Math.min(1, (now - t0) / dur); place(ease(x)); if (x < 1) trailRaf = requestAnimationFrame(tick); else done(); };
+    place(0); trailRaf = requestAnimationFrame(tick);
   }
   function pathD(keys) { return keys.map((k, i) => `${i ? 'L' : 'M'}${PL[k][0]} ${PL[k][1]}`).join(' '); }
   function yGo(c, s) {
@@ -486,11 +523,7 @@
     }
     const st = ch.steps[ys], plan = $('#ystPlan');
     plan.dataset.ring = st.ring;
-    const path = $('#plPath'); path.setAttribute('d', pathD(st.path));
-    const len = path.getTotalLength ? path.getTotalLength() : 0, dot = $('#plDot');
-    path.style.strokeDasharray = len; path.style.strokeDashoffset = rm() ? 0 : len;
-    if (!rm()) { void path.getBoundingClientRect(); path.style.transition = 'stroke-dashoffset 1.6s ease'; path.style.strokeDashoffset = 0; }
-    const end = PL[st.path[st.path.length - 1]]; dot.setAttribute('cx', end[0]); dot.setAttribute('cy', end[1]);
+    trail(st.path);
     const sp = $('#ySprite'); if (ch.sprite) { sp.src = A + ch.sprite + '.webp'; sp.hidden = false; } else sp.hidden = true;
     card.innerHTML = `<div class="ark">${esc(ch.n)}${ch.steps.length > 1 ? ` · ${ys + 1} of ${ch.steps.length}` : ''}</div><h3>${esc(st.who ? st.who + ': ' + st.h : st.h)}</h3><p>${esc(st.t)}</p>
       <p class="arbtns">${ys > 0 ? '<button type="button" class="ltbtn sm ghost" id="yPrev">‹ Back</button>' : ''}${ys < ch.steps.length - 1 ? '<button type="button" class="ltbtn sm" id="yNext">Next ›</button>' : (c < YEAR.length - 1 ? `<button type="button" class="ltbtn sm" id="yNextC">${esc(YEAR[c + 1].n)} ›</button>` : '')}</p>`;
