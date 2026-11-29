@@ -430,7 +430,7 @@
       catch (e) { el.dataset.built = ''; buildBlueSVG(); return; }
       $('#bp3load').remove(); Object.entries(b3Op).forEach(([k, v]) => B3.setOpacity(k, v)); B3.setExplode(b3Explode);
     };
-    if (window.TAB3D) go3(); else loadScript('tab3d.js?v=1').then(go3, () => { el.dataset.built = ''; buildBlueSVG(); });
+    if (window.TAB3D) go3(); else loadScript('tab3d.js?v=2').then(go3, () => { el.dataset.built = ''; buildBlueSVG(); });
     const hint = on => { const h = $('#bp3hint'); if (h) h.classList.toggle('gone', !on); };
     setTimeout(() => hint(false), 9000);
     el.querySelectorAll('[data-view]').forEach(b => b.onclick = () => { el.querySelectorAll('[data-view]').forEach(x => x.classList.toggle('on', x === b)); if (b.dataset.view === 'inside') { ['badger', 'rams', 'goats', 'linen'].forEach(k => { if (b3Op[k] < 1) setOp(k, 1); }); } B3 && B3.view(b.dataset.view); });
