@@ -273,6 +273,8 @@
     incense: {n: 'The altar of incense', c: [1, 1, 2], d: 'Overlaid with pure gold, with horns and a crown, before the vail.', r: 'Exodus 30:1–6'},
     ark: {n: 'The ark and the mercy seat', c: [2.5, 1.5, 1.5], d: 'Overlaid with pure gold within and without; the mercy seat of pure gold with two cherubim.', r: 'Exodus 25:10–22'},
     tent: {n: 'The tent', c: [30, 10, 10], d: 'Holy Place 20 × 10 × 10 and Most Holy Place 10 × 10 × 10. Worked out from 20 boards of 1½ cubits on each side and the vail hanging under the taches.', r: 'Exodus 26:15–33'},
+    tenon: {n: 'The tenons', c: null, d: 'Two tenons at the foot of every board, set into its two silver sockets. Take the model apart to see them.', r: 'Exodus 26:17, 19'},
+    arkin: {n: 'Inside the ark', c: null, d: 'The two tables of the testimony, the golden pot that had manna, and Aaron’s rod that budded. By Solomon’s day only the two tables remained (1 Kings 8:9).', r: 'Exodus 25:16; 16:33–34; Numbers 17:10; Hebrews 9:4'},
     person: {n: 'A man, for scale', c: [null, null, 3.75], d: 'About 5 ft 8 in tall, standing in the court.', r: ''}
   };
   let keepWall = false, cubitIn = 18, bpView = 'court', bpLayers = {badger: 1, rams: 1, goats: 1, linen: 1, hang: 1, fence: 1}, counting = 0;
@@ -371,8 +373,8 @@
     {k: 'pillar', n: 'Court pillars', total: 60, note: '20 south, 20 north, 10 west, and 3 + 4 + 3 on the east around the gate (Exodus 27:10–16).'},
     {k: 'bar', n: 'Bars', total: 15, note: 'Five on each of three walls (Exodus 26:26–28). The 5 on the south wall face you here; the north and west walls’ bars are on their far sides.'}
   ];
-  function buildBlue() {
-    const el = $('#tbBlue'); if (el.dataset.built) return; el.dataset.built = 1;
+  function buildBlueSVG() {
+    const el = $('#tbBlue'); el.dataset.built = 1;
     el.innerHTML = `<div class="bpstage" id="bpStage">
         <svg id="bpSvg" viewBox="0 0 1600 1060" role="img" aria-label="A to-scale drawing of the tabernacle and its court">
           <defs>${Object.entries(TEX).map(([k, f]) => `<pattern id="bp${k}" patternUnits="userSpaceOnUse" width="${TSZ[k]}" height="${TSZ[k]}"><image href="${A}${f}.webp" width="${TSZ[k]}" height="${TSZ[k]}" preserveAspectRatio="none"/></pattern>`).join('')}</defs>
@@ -394,6 +396,69 @@
     $('#bpSvg').addEventListener('click', e => { const g = e.target.closest('[data-part]'); if (g) info(g.dataset.part, g); });
     bpApply();
   }
+
+  // ---------------- the Blueprint in 3D ----------------
+  let B3 = null, b3Explode = 0, b3Play = 0;
+  const B3LAYERS = [['badger', 'Badgers’ skins'], ['rams', 'Rams’ skins dyed red'], ['goats', 'Goats’ hair'], ['linen', 'Linen with cherubim'], ['walls', 'Boards, bars and sockets'], ['hang', 'Door and vail'], ['furniture', 'Furniture'], ['fence', 'Court fence']];
+  const b3Op = {badger: 1, rams: 1, goats: 1, linen: 1, walls: 1, hang: 1, furniture: 1, fence: 1};
+  const glOK = () => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } };
+  function loadScript(src) { return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
+  function buildBlue() {
+    const el = $('#tbBlue'); if (el.dataset.built) { B3 && B3.resume(); return; }
+    if (!glOK()) { buildBlueSVG(); return; }
+    el.dataset.built = 1;
+    el.innerHTML = `<div class="bpstage bp3" id="bpStage">
+        <div class="bp3d" id="bp3d"><div class="bp3load" id="bp3load">Raising the tabernacle…</div></div>
+        <div class="bp3hint" id="bp3hint">Drag to turn it all the way around · pinch or scroll to zoom · tap any piece</div>
+        <div class="bpcount" id="bpCount" hidden><b id="bpNum">0</b><span id="bpWhat"></span></div>
+      </div>
+      <div class="bpside">
+        <div class="bpgroup"><span class="bplab">Look from</span><button type="button" class="bpchip on" data-view="court">The whole court</button><button type="button" class="bpchip" data-view="tent">The tent</button><button type="button" class="bpchip" data-view="inside">Inside the Holy Place</button><button type="button" class="bpchip" data-view="top">Straight above</button><button type="button" class="bpchip" id="b3Spin" aria-pressed="false">↻ Spin</button></div>
+        <div class="bpgroup"><span class="bplab">Take it apart</span>
+          <input type="range" class="b3range big" id="b3Ex" min="0" max="100" value="0" aria-label="Take the tabernacle apart">
+          <div class="b3steps"><span>Standing</span><span>Coverings off</span><span>Walls apart</span><span>Every piece</span></div>
+          <button type="button" class="bpchip" id="b3Play">Take it apart slowly ›</button></div>
+        <div class="bpgroup"><span class="bplab">See through</span>${B3LAYERS.map(([k, n]) => `<label class="b3op"><span>${n}</span><input type="range" class="b3range" min="0" max="100" value="100" data-op="${k}" aria-label="How solid: ${n}"><i data-opv="${k}">100%</i></label>`).join('')}
+          <button type="button" class="bpchip" id="b3All">All solid</button><button type="button" class="bpchip" id="b3Ghost">Ghost the tent</button></div>
+        <div class="bpgroup"><span class="bplab">Count it</span>${COUNTS.map(c => `<button type="button" class="bpchip" data-count="${c.k}">${c.n} <i>${c.total}</i></button>`).join('')}</div>
+        <div class="bpgroup"><span class="bplab">Cubit</span><button type="button" class="bpchip on" data-cubit="18">18 inches</button><button type="button" class="bpchip" data-cubit="20.6">20.6 inches (royal)</button></div>
+        <div class="bpinfo" id="bpInfo"><h4>Tap any part</h4><p>Every piece is built to scale from the numbers in Exodus 25–40. Turn it, take it apart, and fade any layer to see what is inside. Tap a board, a socket, a pillar or any piece of furniture for its size and its verse. The man in the court is 5 ft 8 in tall.</p><p class="tbnote">Sizes the Bible does not give (board thickness, the laver, the lampstand, the outer skins) are built as one common choice and marked so.</p></div>
+      </div>`;
+    const stageEl = $('#bp3d');
+    const go3 = () => {
+      try { B3 = window.TAB3D.mount(stageEl, {A, onPick: p => { info(p); hint(false); }, onSpin: on => { const b = $('#b3Spin'); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }}); }
+      catch (e) { el.dataset.built = ''; buildBlueSVG(); return; }
+      $('#bp3load').remove(); Object.entries(b3Op).forEach(([k, v]) => B3.setOpacity(k, v)); B3.setExplode(b3Explode);
+    };
+    if (window.TAB3D) go3(); else loadScript('tab3d.js?v=1').then(go3, () => { el.dataset.built = ''; buildBlueSVG(); });
+    const hint = on => { const h = $('#bp3hint'); if (h) h.classList.toggle('gone', !on); };
+    setTimeout(() => hint(false), 9000);
+    el.querySelectorAll('[data-view]').forEach(b => b.onclick = () => { el.querySelectorAll('[data-view]').forEach(x => x.classList.toggle('on', x === b)); if (b.dataset.view === 'inside') { ['badger', 'rams', 'goats', 'linen'].forEach(k => { if (b3Op[k] < 1) setOp(k, 1); }); } B3 && B3.view(b.dataset.view); });
+    $('#b3Spin').onclick = () => { const on = $('#b3Spin').getAttribute('aria-pressed') !== 'true'; B3 && B3.spin(on); $('#b3Spin').classList.toggle('on', on); $('#b3Spin').setAttribute('aria-pressed', on); };
+    const ex = $('#b3Ex');
+    const setEx = v => { b3Explode = v; ex.value = Math.round(v * 100); ex.style.setProperty('--p', ex.value + '%'); B3 && B3.setExplode(v); $('#b3Play').textContent = v > 0.5 ? 'Put it back together ‹' : 'Take it apart slowly ›'; };
+    ex.oninput = () => { cancelAnimationFrame(b3Play); setEx(ex.value / 100); };
+    $('#b3Play').onclick = () => {
+      cancelAnimationFrame(b3Play); const from = b3Explode, to = b3Explode > 0.5 ? 0 : 1, t0 = performance.now(), dur = rm() ? 1 : 7000 * Math.abs(to - from) + 1;
+      const tick = now => { const k = Math.min(1, (now - t0) / dur); setEx(from + (to - from) * k); if (k < 1) b3Play = requestAnimationFrame(tick); };
+      b3Play = requestAnimationFrame(tick);
+    };
+    function setOp(k, v) { b3Op[k] = v; const r = el.querySelector(`[data-op="${k}"]`); r.value = Math.round(v * 100); r.style.setProperty('--p', r.value + '%'); el.querySelector(`[data-opv="${k}"]`).textContent = Math.round(v * 100) + '%'; B3 && B3.setOpacity(k, v); }
+    el.querySelectorAll('[data-op]').forEach(r => { r.style.setProperty('--p', '100%'); r.oninput = () => setOp(r.dataset.op, r.value / 100); });
+    $('#b3All').onclick = () => B3LAYERS.forEach(([k]) => setOp(k, 1));
+    $('#b3Ghost').onclick = () => { ['badger', 'rams', 'goats'].forEach(k => setOp(k, 0)); setOp('linen', 0.25); setOp('walls', 0.3); setOp('hang', 0.5); setOp('furniture', 1); if (B3) { B3.view('tent'); el.querySelectorAll('[data-view]').forEach(x => x.classList.toggle('on', x.dataset.view === 'tent')); } };
+    el.querySelectorAll('[data-cubit]').forEach(b => b.onclick = () => { cubitIn = +b.dataset.cubit; el.querySelectorAll('[data-cubit]').forEach(x => x.classList.toggle('on', x === b)); const cur = el.querySelector('#bpInfo').dataset.part; if (cur) info(cur); });
+    el.querySelectorAll('[data-count]').forEach(b => b.onclick = () => {
+      if (!B3) return; const k = b.dataset.count, c = COUNTS.find(x => x.k === k);
+      el.querySelectorAll('[data-count]').forEach(x => x.classList.toggle('on', x === b));
+      if (k === 'pillar') { setOp('fence', 1); B3.view('court'); }
+      else { ['badger', 'rams', 'goats', 'linen'].forEach(l => setOp(l, 0)); setOp('walls', k === 'bar' ? 0.35 : 1); setOp('hang', k === 'socket' ? 0.3 : b3Op.hang); B3.view(k === 'bar' ? 'tent' : 'tent'); }
+      el.querySelectorAll('[data-view]').forEach(x => x.classList.toggle('on', x.dataset.view === (k === 'pillar' ? 'court' : 'tent')));
+      const box = $('#bpCount'), num = $('#bpNum'); box.hidden = false; $('#bpWhat').textContent = c.n.toLowerCase();
+      $('#bpInfo').innerHTML = `<h4>${esc(c.n)}: ${c.total}</h4><p>${esc(c.note.replace(' The 5 on the south wall face you here; the north and west walls’ bars are on their far sides.', ' The middle bar of each wall runs through the middle of the boards, so the boards are faded here to show it.'))}</p>`; $('#bpInfo').dataset.part = '';
+      B3.count(k, (n) => { num.textContent = n; }, () => { box.hidden = true; b.classList.remove('on'); });
+    });
+  }
   function bpApply() {
     const svg = $('#bpSvg'); if (!svg) return;
     svg.setAttribute('viewBox', bpView === 'tent' ? '260 230 560 440' : '0 0 1600 1060');
@@ -404,7 +469,7 @@
   }
   function info(part, g) {
     const p = PARTS[part]; if (!p) return; const el = $('#bpInfo'); el.dataset.part = part;
-    $('#bpSvg').querySelectorAll('.sel').forEach(x => x.classList.remove('sel')); if (g) g.classList.add('sel');
+    const sv = $('#bpSvg'); if (sv) { sv.querySelectorAll('.sel').forEach(x => x.classList.remove('sel')); if (g) g.classList.add('sel'); }
     const dims = p.c ? [['Length', p.c[0]], ['Width', p.c[1]], ['Height', p.c[2]]].filter(d => d[1] != null) : [];
     el.innerHTML = `<h4>${esc(p.n)}</h4>${dims.length ? `<table class="tbtab">${dims.map(([n, v]) => `<tr><th>${n}</th><td>${fmt(v)}</td></tr>`).join('')}</table>` : ''}<p>${esc(p.d)}</p>${p.r ? `<p class="tbrefs">${esc(p.r)} (KJV)</p>` : ''}`;
   }
@@ -538,6 +603,7 @@
     $('#tb').querySelectorAll('[data-mode]').forEach(b => { b.classList.toggle('on', b.dataset.mode === m); b.setAttribute('aria-selected', b.dataset.mode === m); });
     $('#tbWalk').hidden = m !== 'walk'; $('#tbBlue').hidden = m !== 'blueprint'; $('#tbYear').hidden = m !== 'year';
     if (m !== 'walk') animate(false);
+    if (m !== 'blueprint' && B3) B3.pause();
   }
   function show(sub) {
     build(); document.body.classList.add('tab-on'); $('#tb').hidden = false;
@@ -548,6 +614,6 @@
     const k = sub.startsWith('walk-') ? sub.slice(5) : ''; const i = ST.findIndex(s => s.id === k);
     go(i >= 0 ? i : load());
   }
-  function hide() { document.body.classList.remove('tab-on'); const t = $('#tb'); if (t) t.hidden = true; animate(false); clearInterval(counting); }
+  function hide() { document.body.classList.remove('tab-on'); const t = $('#tb'); if (t) t.hidden = true; animate(false); clearInterval(counting); if (B3) B3.pause(); }
   window.TAB = {show, hide};
 })();
