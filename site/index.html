@@ -928,7 +928,7 @@ footer #stats{display:none}
 .vt{position:relative;background:#2a1a0e}
 .vtscroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
 .vt .tst{min-width:1100px}
-body.vine-on #vgst,body.vine-on #vFruitList,body.vine-on #fpList,body.vine-on #vCardsList,body.armor-on #vgst,body.armor-on #vFruitList,body.armor-on #fpList,body.armor-on #vCardsList,body.armor-on .vverse{display:none!important}
+body.vine-on #vgst,body.vine-on #vFruitList,body.vine-on #fpList,body.vine-on #vCardsList,body.armor-on #vgst,body.armor-on #vFruitList,body.armor-on #fpList,body.armor-on #vCardsList,body.armor-on .vverse,body.tab-on #vgst,body.tab-on #vFruitList,body.tab-on #fpList,body.tab-on #vCardsList,body.tab-on .vverse{display:none!important}
 .vtphone{display:none;margin:0;padding:8px 14px;text-align:center;font-family:var(--town);font-style:italic;font-size:17px;color:#f3e4c2;background:#3a2716}
 @media(max-width:1100px){.vtphone{display:block}}
 .vtglow{opacity:0;mix-blend-mode:screen}
@@ -1091,6 +1091,130 @@ dialog.ltdlg.fruitdlg{max-width:min(760px,94vw)}
   .arsub,.artitle .crumb{display:none}.artitle .ttl{font-size:22px}
   .arstair span{display:none}
   .arlie{font-size:10px}
+}
+
+/* ---------- the Tabernacle ---------- */
+.tb{background:#2a1a0e}
+.tbmodes{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;padding:8px 10px;background:#3a2716}
+.tbmodes button{all:unset;cursor:pointer;font-family:var(--town);font-weight:700;font-size:17px;color:#f3e4c2;padding:5px 16px;border-radius:999px;border:1px solid rgba(243,228,194,.35)}
+.tbmodes button:hover{background:rgba(243,228,194,.12)}
+.tbmodes button.on{background:#f3e4c2;color:#3a2610}
+.tbwrap{position:relative;container-type:inline-size;width:min(100%,calc((100svh - 66px - 52px - 72px) * 16 / 9));margin:0 auto}
+.tbwrap .tst{width:100%}
+#tbBlue,#tbYear{width:100%;max-width:1700px}
+.tbscene{position:absolute;inset:0}
+.tbtitle{left:2.2%;top:2.4%;max-width:42%;z-index:6}
+.tbtitle .crumb a{color:inherit}
+.tbtitle .ttl{font-size:clamp(24px,3.3cqw,62px);color:#fff4dc;text-shadow:0 2px 3px rgba(30,16,4,.9),0 1px 8px rgba(30,16,4,.55);margin-top:.2em}
+.tbsub{font-family:var(--town);font-style:italic;font-weight:600;font-size:clamp(14px,1.3cqw,24px);color:#fff4dc;text-shadow:0 1px 2px rgba(30,16,4,.9),0 1px 4px rgba(30,16,4,.55);margin-top:.2em}
+.tbhot{all:unset;position:absolute;cursor:pointer;z-index:4;border-radius:16px}
+.tbhot:hover,.tbhot:focus-visible{background:radial-gradient(rgba(255,226,150,.25),rgba(255,226,150,0) 70%)}
+.tbhot:focus-visible{outline:3px solid #ffd76a}
+.tbhot.on{box-shadow:0 0 0 2px rgba(255,226,150,.85),0 0 1.8cqw rgba(255,214,120,.5);animation:tbPulse 2.6s ease-in-out infinite}
+@keyframes tbPulse{50%{box-shadow:0 0 0 2px rgba(255,226,150,.35),0 0 1cqw rgba(255,214,120,.2)}}
+.tbfire,.tbflame{opacity:0}
+#tbst[data-f="1"] .f1,#tbst[data-f="2"] .f2,#tbst[data-f="3"] .f3,#tbst[data-f="4"] .f4{opacity:1}
+.tbgo{opacity:0;transition:opacity .9s}.tbgc{transition:opacity .9s}
+#tbst.gateopen .tbgo{opacity:1}#tbst.gateopen .tbgc{opacity:0}
+.tbvl,.tbvr{opacity:0}
+.tbvw{transition:opacity .25s}
+#tbst.torn .tbvw{opacity:0}
+#tbst.torn .tbvl,#tbst.torn .tbvr{opacity:1}
+#tbst.tearing .tbvl{transform-origin:left center;animation:tbTear 1.5s cubic-bezier(.3,.1,.2,1) both}
+#tbst.tearing .tbvr{transform-origin:right center;animation:tbTear 1.5s cubic-bezier(.3,.1,.2,1) both}
+@keyframes tbTear{0%{transform:scaleX(1.68)}100%{transform:none}}
+.tbcloudin{opacity:0;transition:opacity 1.6s}
+#tbst.atone .tbcloudin{opacity:1}
+.tbglory{animation:tbGlory 5s ease-in-out infinite}
+@keyframes tbGlory{50%{opacity:.72}}
+.tbsmoke{animation:tbSmoke 6s ease-in-out infinite}
+@keyframes tbSmoke{50%{transform:translateY(-1.2%) scaleX(1.04);opacity:.85}}
+.tbcloud{animation:tbSmoke 9s ease-in-out infinite}
+.tbbar{display:flex;justify-content:center;flex-wrap:wrap;gap:4px;padding:6px 8px;background:#3a2716}
+.tbib{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;width:62px;opacity:.62;transition:opacity .2s,transform .15s}
+.tbib img{width:44px;height:44px}
+.tbib b{font-family:var(--town);font-weight:700;font-size:13px;color:#f3e4c2;margin-top:1px;white-space:nowrap}
+.tbib.camp{justify-content:center}.tbib.camp span{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;border:1px solid rgba(243,228,194,.5);font-family:var(--town);font-weight:700;font-size:13px;color:#f3e4c2}
+.tbib.done{opacity:.9}.tbib.cur{opacity:1}.tbib.cur img,.tbib.cur span{box-shadow:0 0 0 2px #ffd76a,0 0 12px rgba(255,214,120,.7);border-radius:50%}
+.tbib:hover,.tbib:focus-visible{opacity:1;transform:translateY(-2px)}
+.tbcard{position:absolute;z-index:8;right:1.4cqw;top:1.4cqw;width:34cqw;max-height:calc(56.25cqw * .5);overflow:auto;box-sizing:border-box;padding:14px 18px;border-radius:12px;background:linear-gradient(rgba(253,247,233,.97),rgba(243,229,198,.97));border:1px solid #c7a467;box-shadow:0 10px 30px rgba(40,20,5,.35);color:#2e1f0e;font-size:clamp(14px,1cqw,17px);line-height:1.4}
+.tbcard.l{right:auto;left:1.4cqw}
+.tbcard h3{font-family:var(--town);font-weight:700;font-size:clamp(20px,1.6cqw,30px);line-height:1.05;margin:.1em 0 .2em}
+.tbcard p{margin:.45em 0}
+.tbcard cite,.tbdlg cite{font-style:normal;font-size:.8em;color:#7a5a30;white-space:nowrap}
+.tbhead{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center}
+.tbhead img{width:clamp(44px,3.8cqw,64px);height:auto}
+.tbfacts{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:.5em 0;font-size:.95em}
+.tbfacts dt{font-weight:700;color:#6b3f12}.tbfacts dd{margin:0}
+.tbnt{background:rgba(255,250,236,.75);border-left:3px solid #c7a467;padding:4px 8px}
+.tbnote{font-size:.9em;color:#5c4424;font-style:italic}
+.tbtab{border-collapse:collapse;width:100%;margin:8px 0;font-size:15px}
+.tbtab th{text-align:left;vertical-align:top;padding:4px 10px 4px 0;color:#6b3f12;white-space:nowrap}
+.tbtab td{padding:4px 0;border-bottom:1px solid rgba(199,164,103,.35)}
+.tbtag{font-family:system-ui,sans-serif;font-size:12px;font-weight:600;color:#7a5a30;background:#f3e6c8;border:1px solid #d6bd8a;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:middle}
+.tbrefs{font-size:13px;color:#7a5a30}
+.tbdlg h4{font-family:var(--town);font-size:21px;margin:16px 0 4px;color:#6b3f12}
+.tbinside{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}
+.tbinside figure{margin:0;text-align:center}.tbinside img{width:100%;height:150px;object-fit:contain}
+.tbinside figcaption{font-size:14px;line-height:1.35}.tbinside figcaption b{display:block;font-family:var(--town);font-size:17px}
+dialog.ltdlg.tbdlg{max-width:min(760px,94vw)}
+#tbBlue:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) 340px;background:#f6ecd4}
+.bpstage{position:relative;background:radial-gradient(ellipse at 50% 40%,#fbf4e2,#eadcb8)}
+#bpSvg{display:block;width:100%;height:auto;max-height:calc(100svh - 140px)}
+#bpSvg polygon{stroke:rgba(70,40,10,.22);stroke-width:.4;stroke-linejoin:round}
+#bpSvg [data-part]{cursor:pointer}
+#bpSvg .off{opacity:0;pointer-events:none}
+#bpSvg [data-wall]{transition:opacity .5s}#bpSvg.cut [data-wall]{opacity:.18;pointer-events:none}
+#bpSvg .bpcov,#bpSvg .bpfence,#bpSvg .bphang{transition:opacity .5s}
+#bpSvg .hl polygon{fill:#ffd54a}#bpSvg .bpbar.hl{stroke:#ff7a1a}
+#bpSvg .sel{filter:drop-shadow(0 0 4px #ffcf4a)}
+.bpbar{stroke:#c9952f;stroke-width:2.6;stroke-linecap:round}.bpbar.mid{stroke-dasharray:6 4}
+.bpgrate{fill:none;stroke:#6a3f1c;stroke-width:2;stroke-dasharray:3 2}
+.bpfire{fill:#ff9a3c;opacity:.8}
+.bplamp line,.bplamp path{stroke:#d4a63a;stroke-width:2.4;fill:none}.bpflame{fill:#ffb43a}
+.bpstave{stroke:#d4a63a;stroke-width:3;stroke-linecap:round}
+.bpcherub{fill:#e2b64c;stroke:#a77c22;stroke-width:.6}
+.bpperson{fill:#3b2a1a}.bptache{fill:#ffd36a;stroke:#8a6514;stroke-width:.4}
+.bpcount{position:absolute;left:2%;top:3%;background:rgba(253,246,230,.94);border:1px solid #c9a86c;border-radius:12px;padding:6px 16px;font-family:var(--town);color:#3a2610;box-shadow:0 6px 18px rgba(60,30,5,.2)}
+.bpcount b{font-size:52px;line-height:1;display:block}.bpcount span{font-size:17px;font-weight:700}
+.bpside{padding:12px 14px;overflow:auto;max-height:calc(100svh - 140px);color:#2e1f0e;border-left:1px solid #d6bd8a}
+.bpgroup{margin-bottom:12px}.bplab{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:#8a5a22;margin-bottom:4px}
+.bpchip{all:unset;cursor:pointer;display:inline-block;margin:0 4px 5px 0;padding:4px 11px;border-radius:999px;border:1px solid #c9a86c;background:#fffaf0;font-size:14px;color:#5c3d16}
+.bpchip.on{background:#6b3f12;color:#fff4dc;border-color:#6b3f12}.bpchip i{font-style:normal;font-weight:700;margin-left:4px}
+.bpchip:focus-visible{outline:2px solid #ffd76a}
+.bpinfo{background:rgba(255,250,236,.85);border:1px solid #d6bd8a;border-radius:10px;padding:8px 12px;font-size:15px;line-height:1.4}
+.bpinfo h4{font-family:var(--town);font-size:21px;margin:2px 0 4px;color:#3a2610}
+#tbYear:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) 360px;grid-template-rows:auto 1fr;background:#3a2716}
+#tbYear .ychap{grid-column:1/-1}
+#tbYear .tst{grid-column:1;grid-row:2;align-self:start}
+#tbYear .tbcard.y{position:static;grid-column:2;grid-row:2;width:auto;max-height:none;border-radius:0;border:0;box-shadow:none}
+.ychap{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:8px}
+.ychap button{all:unset;cursor:pointer;font-size:14px;font-weight:600;color:#f3e4c2;padding:4px 12px;border-radius:999px;border:1px solid rgba(243,228,194,.35)}
+.ychap button.on{background:#f3e4c2;color:#3a2610}
+.plsvg{position:absolute;inset:0;width:100%;height:100%}
+.plring{fill:rgba(255,214,110,0);transition:fill .6s}
+#ystPlan[data-ring="court"] .r-court,#ystPlan[data-ring="all"] .r-court{fill:rgba(255,214,110,.28)}
+#ystPlan[data-ring="holy"] .r-holy,#ystPlan[data-ring="all"] .r-holy{fill:rgba(255,200,80,.5)}
+#ystPlan[data-ring="most"] .r-most,#ystPlan[data-ring="all"] .r-most{fill:rgba(255,236,170,.7)}
+#ystPlan[data-ring="all"] .plfence{stroke-dasharray:40 30}
+.plfence{fill:none;stroke:#f8f4ea;stroke-width:12}
+.plgate{stroke:#6e2a5e;stroke-width:18}
+.plpost{fill:#a86f3b;stroke:#c9cdd2;stroke-width:5}
+.plpath{fill:none;stroke:#b3222c;stroke-width:14;stroke-linecap:round;stroke-linejoin:round}
+.pldot{fill:#fff4dc;stroke:#b3222c;stroke-width:9}
+.pltext{font-family:var(--town);font-weight:700;font-size:60px;fill:#3a2610;paint-order:stroke;stroke:#fff4dc;stroke-width:10}
+#tbYear .ysprite{left:1.5%;top:auto;bottom:3%;height:44%;width:auto;filter:drop-shadow(0 4px 6px rgba(40,20,5,.35))}
+.ygarb{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:5%;background:#f3e6c8}
+.ygarb img{max-height:92%;max-width:44%}
+.ylist{padding-left:18px;margin:.4em 0}.ylist li{margin:.35em 0}
+@media(prefers-reduced-motion:reduce){.tbhot.on,.tbglory,.tbsmoke,.tbcloud{animation:none}}
+@media(max-width:900px){#tbBlue:not([hidden]),#tbYear:not([hidden]){grid-template-columns:1fr}#tbYear .tbcard.y{grid-column:1;grid-row:3}.bpside{border-left:0;max-height:none}}
+@media(max-width:760px){
+  .tbwrap{width:100%}
+  .tbcard{position:static;width:auto;max-height:none;border-radius:0;border-left:0;border-right:0;box-shadow:none}
+  .tbtitle .crumb,.tbsub{display:none}.tbtitle .ttl{font-size:21px}
+  .tbib{width:40px}.tbib img,.tbib.camp span{width:34px;height:34px}.tbib b{font-size:10px}
+  .tbinside{grid-template-columns:1fr}
 }
 /* top bar: site links and the gift button */
 .ltnav button{all:unset;cursor:pointer;position:relative;color:#eadfc6;font-family:var(--town);font-weight:600;font-size:clamp(16px,1.35vw,21px);padding:6px clamp(10px,1.4vw,24px);white-space:nowrap}
@@ -1387,6 +1511,7 @@ details.mirs.lbs summary::before{transform:none;border-radius:50%;background:#8a
       </div>
 
     <div class="ar bleed" id="ar" hidden></div>
+    <div class="tb bleed" id="tb" hidden></div>
     <div class="vt bleed" id="vt" hidden>
      <div class="vtscroll" id="vtScroll">
       <div class="tst" id="vtst">
@@ -1428,6 +1553,7 @@ details.mirs.lbs summary::before{transform:none;border-radius:50%;background:#8a
 <script src="family.js"></script>
 <script src="sites.js"></script>
 <script src="library_stories.js"></script>
+<script src="tabernacle.js"></script>
 <script>
 (() => {
 const E = window.ERAS, S = window.STORIES, PP = window.PEOPLE, F = window.FRUIT, L = window.LINKS, CH = window.CHAPTERS;
@@ -1888,6 +2014,7 @@ function journal() { const n = S.filter(s => seen.has(s.id)).length; $('#jCount'
 function showDoor(d, keep) {
   try { VINE.hide(); } catch (e) {}
   try { ARMOR.hide(); } catch (e) {}
+  try { window.TAB && TAB.hide(); } catch (e) {}
   document.querySelectorAll('.door').forEach(b => b.setAttribute('aria-selected', b.dataset.door === d));
   ['land', 'people', 'stories', 'garden'].forEach(k => { $('#v-' + k).hidden = k !== d; document.body.classList.toggle('door-' + k, k === d); });
   document.body.classList.toggle('scene-door', d === 'stories' || d === 'garden');
@@ -2873,7 +3000,7 @@ new MutationObserver(() => { $('#card').scrollTop = 0; }).observe($('#card'), {c
     <a class="vcard big" href="${lib}"><img src="town/garden/card_library.webp" alt=""><div><em>Open</em><b>The Library</b><span>All 66 books on one shelf. Take one down, see its stories, and remember what you learn.</span><span class="ltbtn">Open the Library <span aria-hidden="true">&rsaquo;</span></span></div></a>
     <a class="vcard big" href="#armor"><img src="town/garden/card_armor.webp" alt=""><div><em>Open</em><b>The Armor</b><span>Ephesians 6. Put on each piece, then stand on the wall against the fiery darts.</span><span class="ltbtn">Put on the armor <span aria-hidden="true">&rsaquo;</span></span></div></a>
     <div class="vcard"><img src="town/garden/card_night_sky.webp" alt=""><div><em>Planned</em><b>The Night Sky</b><span>The names of God as stars, like the sky Abraham was told to count.</span></div></div>
-    <div class="vcard"><img src="town/garden/card_tabernacle.webp" alt=""><div><em>Planned</em><b>The Tabernacle</b><span>Walk from the gate to the Holy of Holies.</span></div></div>`;
+    <a class="vcard big" href="#tabernacle"><img src="town/garden/card_tabernacle.webp" alt=""><div><em>Open</em><b>The Tabernacle</b><span>Walk from the gate to the mercy seat, take apart a model built to scale, and follow the priests through the year.</span><span class="ltbtn">Walk in <span aria-hidden="true">&rsaquo;</span></span></div></a>`;
   $('#vCards').innerHTML = cards; $('#vCardsList').innerHTML = cards;
   let tour = 0;
   document.querySelectorAll('[data-vine]').forEach(b => b.onclick = () => { clearInterval(tour); location.hash = '#vine'; });
@@ -3395,6 +3522,7 @@ function route(instant) {
   showDoor('land', true);
   if (h === 'stories') { setChapter(chIdx, {instant: true}); showDoor('stories'); return; }
   if (h === 'time') { setChapter(chIdx, {instant: true}); requestAnimationFrame(() => { if (target) { vb = fitBox(target); draw(); } }); return; }
+  if (h === 'tabernacle' || h.startsWith('tabernacle-')) { setChapter(chIdx, {instant: true}); showDoor('garden', true); TAB.show(h.slice(11)); return; }
   if (h === 'armor' || h === 'armor-wall') { setChapter(chIdx, {instant: true}); showDoor('garden', true); ARMOR.show(h === 'armor-wall' ? 'wall' : 'armory'); return; }
   if (h === 'vine' || h.startsWith('vine-')) { setChapter(chIdx, {instant: true}); showDoor('garden', true); VINE.show(h.slice(5)); return; }
   if (h === 'people' || h === 'garden') { setChapter(chIdx, {instant: true}); showDoor(h); return; }
@@ -3516,6 +3644,7 @@ requestAnimationFrame(() => { openDrawer(drawerOpen); tlD.build(); route(true); 
   </form>
   <div class="ideathanks" id="ideaThanks" hidden><h3>Thank you!</h3><p>Your message is on its way. If it needs a reply, someone from our family will write back to you.</p><p class="dlgbtns"><button type="button" class="ltbtn ghost" id="ideaAgain">Send another idea</button></p></div>
 </dialog>
+<dialog class="ltdlg tbdlg" id="dlg-tab" aria-label="The tabernacle"><button class="dlgx" type="button" aria-label="Close">&times;</button><div class="tbdbody"></div></dialog>
 <dialog class="ltdlg ardlg" id="dlg-armor" aria-label="The armor of God"><button class="dlgx" type="button" aria-label="Close">&times;</button><div class="ardbody"></div></dialog>
 <dialog class="ltdlg fruitdlg" id="dlg-fruit" aria-label="Fruit of the Spirit"><button class="dlgx" type="button" aria-label="Close">&times;</button><div class="fdbody"></div></dialog>
 <dialog class="ltdlg" id="dlg-give" aria-labelledby="dlgGiveT">
