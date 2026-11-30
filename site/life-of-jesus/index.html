@@ -79,6 +79,8 @@ h1{font-family:var(--display);font-weight:400;font-size:clamp(32px,4.6vw,48px);m
 @keyframes late{from{opacity:0}to{opacity:1}}
 .stage img.layer{object-fit:contain}
 .stage img.off{opacity:0}
+.stage video.vstep{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:60;opacity:0;transition:opacity .5s ease;pointer-events:none}
+.stage video.vstep.on{opacity:1}
 .ph{position:absolute;inset:0;z-index:0;pointer-events:none;display:flex;flex-direction:column;justify-content:flex-end;padding:14px;gap:8px;transition:background .7s}
 .ph .bgnote{position:absolute;top:10px;left:12px;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.65);background:rgba(0,0,0,.25);padding:3px 8px;border-radius:6px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
@@ -214,6 +216,7 @@ details.wonder summary{color:#7a4a1f!important}
 
 <script src="miracles.js"></script>
 <script src="miracles_more.js"></script>
+<script src="video-steps.js"></script>
 <script>
 (() => {
 const M = window.MIRACLES, K = window.KINDS, $ = s => document.querySelector(s);
@@ -344,9 +347,9 @@ map.addEventListener('pointerup', endPtr); map.addEventListener('pointercancel',
 addEventListener('resize', () => draw());
 
 // scene
-const stage = $('#stage'); let imgs = {}, missing = new Set();
+const stage = $('#stage'); let imgs = {}, missing = new Set(), vid = null, shown = null;
 function buildScene() {
-  const m = M[cur]; stage.innerHTML = ''; imgs = {}; missing = new Set();
+  const m = M[cur]; if (vid) vid.remove(); stage.innerHTML = ''; imgs = {}; missing = new Set(); shown = null;
   const ph = document.createElement('div'); ph.className = 'ph'; ph.id = 'ph'; ph.innerHTML = '<span class="bgnote" id="bgnote"></span><div class="chips" id="phChips"></div>'; stage.appendChild(ph);
   const bgs = [...new Set(m.steps.map(s => s.bg || 'background'))];
   const layers = [...new Set(m.steps.flatMap(s => s.show))];
@@ -362,6 +365,7 @@ function buildScene() {
   });
   if (m.baskets) { const b = document.createElement('div'); b.className = 'baskets'; b.id = 'baskets'; b.hidden = true;
     b.innerHTML = '<b id="bkN">Baskets 0</b>' + `<i style="background-image:url('miracles/${m.dir}/basket_fragments.png')"></i>`.repeat(12); stage.appendChild(b); }
+  vid = window.VideoSteps ? VideoSteps(stage, m) : null;
 }
 let basketTimer = null;
 function show() {
@@ -394,6 +398,7 @@ function baskets() {
 function render() {
   const m = M[cur], s = m.steps[step], last = step === m.steps.length - 1;
   show(); baskets();
+  if (vid) vid.go(step, shown); shown = step;
   $('#dots').innerHTML = m.steps.map((_, i) => `<i class="${i <= step ? 'on' : ''}"></i>`).join('');
   $('#back').disabled = step === 0;
   $('#act').textContent = last ? (cur < M.length - 1 ? 'Next miracle ›' : 'Start again') : s.btn;
