@@ -48,7 +48,7 @@
     '<label class="acctopt"><input type="checkbox" id="acctUpdates"><span><b>Email me when new things are added</b>New stories, new pieces of the village, and premium features when they arrive. A few emails a year at most, and you can stop them any time.</span></label>' +
     '<p class="dlgbtns"><button type="button" class="ltbtn" id="acctSave">Save &rsaquo;</button><span class="acctstat" id="acctStat" role="status"></span></p>' +
     '<p class="dlgbtns"><button type="button" class="ltbtn ghost" id="acctManage">Manage my account</button><button type="button" class="ltbtn ghost" id="acctOut">Sign out</button></p>' +
-    '<p class="dlgsmall">Accounts are for adults (parents, teachers and leaders). Everything in Lampertown stays free to explore without one. We never share or sell your email.</p>';
+    '<p class="dlgsmall">Accounts are for adults (parents, teachers and leaders). Everything in Lampertown stays free to explore without one. We never share or sell your email. <a href="privacy.html">Privacy</a></p>';
   document.body.appendChild(dlg);
   var $ = function (id) { return document.getElementById(id); };
   dlg.querySelector('.dlgx').addEventListener('click', function () { dlg.close(); });
