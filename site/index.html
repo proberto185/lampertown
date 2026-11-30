@@ -696,6 +696,23 @@ html{overflow-x:clip}
 }
 @media (min-width:761px) and (max-width:1100px) and (min-aspect-ratio:4/5){.hcards{grid-template-columns:repeat(2,1fr);width:min(760px,94vw)}}
 
+/* ----- Professor R. U. Wise-e-noff, standing in the Map Room doorway ----- */
+.prof{position:absolute;z-index:2;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.prof img,.prof canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.prof canvas{opacity:0;transition:opacity .2s}
+.prof.playing canvas{opacity:1}.prof.playing img{opacity:0}
+.prof::after{content:"";position:absolute;left:22%;right:22%;bottom:1.5%;height:4%;border-radius:50%;background:radial-gradient(closest-side,rgba(40,20,5,.45),transparent);z-index:-1}
+.prof.float::after{display:none}
+.profvid{position:absolute;width:2px;height:2px;opacity:0;pointer-events:none;left:0;top:0}
+.profbtn{position:absolute;z-index:4;transform:translate(-50%,0);display:inline-flex;align-items:center;gap:.4em;white-space:nowrap;font-family:var(--town);font-weight:700;font-size:clamp(15px,1.05vw,19px);color:#3d2710;background:linear-gradient(#f7ebcf,#e8d3a6);border:1px solid #b08b52;border-radius:999px;padding:.3em .9em;box-shadow:0 4px 14px rgba(50,25,5,.4);cursor:pointer}
+.profbtn:hover,.profbtn:focus-visible{box-shadow:0 4px 14px rgba(50,25,5,.4),0 0 0 2px var(--gold)}
+.profbtn.nudge{animation:profnudge 2.4s ease-in-out infinite}
+@keyframes profnudge{0%,100%{box-shadow:0 4px 14px rgba(50,25,5,.4)}50%{box-shadow:0 4px 14px rgba(50,25,5,.4),0 0 0 4px rgba(255,210,122,.8),0 0 22px rgba(255,190,90,.7)}}
+.profsay{position:absolute;z-index:4;width:min(360px,86vw);padding:.7em 1em;font-family:var(--town);font-weight:600;font-size:clamp(17px,1.25vw,22px);line-height:1.25;color:#2f1f0c;background:linear-gradient(#fdf6e6,#f1e2c0);border:1.5px solid #b08b52;border-radius:18px;box-shadow:0 8px 24px rgba(40,20,5,.45);opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s;pointer-events:none}
+.profsay.on{opacity:1;transform:none}
+.profsay::after{content:"";position:absolute;left:var(--tail,50%);bottom:-11px;width:20px;height:20px;margin-left:-10px;background:#f1e2c0;border-right:1.5px solid #b08b52;border-bottom:1.5px solid #b08b52;transform:rotate(45deg)}
+@media (prefers-reduced-motion:reduce){.profbtn.nudge{animation:none}.profsay{transition:none}}
+
 /* ----- section pages share the parchment look ----- */
 .sbar.slim{padding:10px 2px 6px;gap:10px;align-items:center}
 .sbar.slim .stitle h1{font-family:var(--town);font-weight:700;font-size:clamp(24px,2.2vw,34px)}
@@ -1431,6 +1448,13 @@ details.mirs.lbs summary::before{transform:none;border-radius:50%;background:#8a
     <a href="#time" data-k="map" aria-label="Walk through time: the Biblical Map Room"><path d="M2420 430 L3200 430 L3200 1290 L2420 1290 Z"/></a>
    </svg>
   </div>
+  <div class="prof" id="prof" role="button" tabindex="-1" aria-hidden="true">
+   <img src="town/home/professor/professor.webp" alt="" draggable="false">
+   <canvas width="704" height="1248"></canvas>
+  </div>
+  <video class="profvid" id="profVid" src="town/home/professor/professor.mp4" preload="metadata" playsinline webkit-playsinline crossorigin="anonymous"></video>
+  <div class="profsay" id="profSay" aria-live="polite"></div>
+  <button type="button" class="profbtn nudge" id="profBtn"><span aria-hidden="true">&#9654;</span> Meet the Professor</button>
  </div>
  <div class="hcopy">
   <div class="eyebrow">Welcome to Lampertown</div>
@@ -3764,6 +3788,131 @@ requestAnimationFrame(() => { openDrawer(drawerOpen); tlD.build(); route(true); 
       .catch(function () { st.textContent = 'Sorry, that didn\u2019t send. Please try again in a moment.'; st.className = 'ideastat err'; });
   });
   document.getElementById('ideaAgain').onclick = function () { th.hidden = true; f.hidden = false; };
+})();
+</script>
+<script>
+/* Professor R. U. Wise-e-noff: a talking guide in the Map Room doorway.
+   The video is stored "stacked": colour on top, transparency mask below, drawn with WebGL
+   so it works in every browser (including Safari and iPhones). */
+(function(){
+  var scene=document.querySelector('#home .hscene'), tst=document.getElementById('hst');
+  var prof=document.getElementById('prof'), vid=document.getElementById('profVid');
+  var say=document.getElementById('profSay'), btn=document.getElementById('profBtn');
+  if(!scene||!tst||!prof||!vid) return;
+  var cv=prof.querySelector('canvas');
+  // Spot in the 3200x1800 village painting (percent of the painting): the Map Room doorstep.
+  var SPOT={left:.8415,top:.544,w:.0397,h:.125};
+  var FIG_TOP=.046; // the Professor's head starts 4.6% down the frame
+  var LINES=[
+    [0,"Welcome to Lampertown, a place where you can grow deeper in God’s Word and explore fun new truths about the Bible!"],
+    [7.87,"My name is Professor R. U. Wise-e-noff, and I’m so excited you decided to join us."],
+    [13.85,"Step into my Map Room to travel through time and see where it all happened."],
+    [18.87,"Visit the Courtyard of Lives to meet the people of the Bible and their families."],
+    [23.67,"Walk through the Story Gallery, where you can part the Red Sea, watch Jesus calm the storm, and follow Paul all the way to Rome."],
+    [32.78,"Then climb up to the garden and the Library to discover the treasures hidden in every book."],
+    [38.86,"Every lantern you light is a new discovery."],
+    [41.94,"Now go discover God’s Word!"]
+  ];
+  var cur=-1, floatMode=false;
+
+  function place(){
+    var S=scene.getBoundingClientRect(), T=tst.getBoundingClientRect();
+    if(!S.width||!S.height) return;
+    var x=T.left-S.left+SPOT.left*T.width, y=T.top-S.top+SPOT.top*T.height,
+        w=SPOT.w*T.width, h=SPOT.h*T.height;
+    floatMode = (x<0 || x+w>S.width || y<0 || y+h>S.height) || h<110;
+    if(floatMode){ // phones: the Map Room is cropped off, so he steps into view at the right
+      h=Math.min(S.height*.62, 300); w=h*704/1248; x=S.width-w-6; y=S.height-h-4;
+    }
+    prof.classList.toggle('float',floatMode);
+    prof.style.cssText='left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px';
+    var bw=btn.offsetWidth||170, bx=x+w/2;
+    bx=Math.max(bw/2+8, Math.min(S.width-bw/2-8, bx));
+    var by=y+h*.97+6; if(by+40>S.height) by=y+h*.80;
+    if(floatMode){ bx=Math.max(bw/2+8, x-bw/2+10); by=y+h-48; }
+    btn.style.left=bx+'px'; btn.style.top=by+'px';
+    // speech bubble just above his head, kept inside the scene
+    var sw=say.offsetWidth||320, sh=say.offsetHeight||90, cx=x+w/2;
+    var sx=Math.max(8, Math.min(S.width-sw-8, cx-sw/2)), sy=y+FIG_TOP*h-sh-16;
+    if(sy<8) sy=8;
+    say.style.left=sx+'px'; say.style.top=sy+'px';
+    say.style.setProperty('--tail', Math.max(24,Math.min(sw-24,cx-sx))+'px');
+  }
+
+  // WebGL: rgb from the top half, alpha from the bottom half
+  var gl=null, tex=null;
+  function initGL(){
+    if(gl!==null) return !!gl;
+    try{ gl=cv.getContext('webgl',{premultipliedAlpha:true,alpha:true}); }catch(e){ gl=false; }
+    if(!gl){ gl=false; return false; }
+    function sh(t,src){var o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);return o;}
+    var pr=gl.createProgram();
+    gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 p;varying vec2 u;void main(){u=vec2((p.x+1.)/2.,(1.-p.y)/2.);gl_Position=vec4(p,0.,1.);}'));
+    gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,'precision mediump float;varying vec2 u;uniform sampler2D t;void main(){vec3 c=texture2D(t,vec2(u.x,u.y*.5)).rgb;float a=texture2D(t,vec2(u.x,.5+u.y*.5)).r;a=smoothstep(.06,.94,a);gl_FragColor=vec4(c*a,a);}'));
+    gl.linkProgram(pr); gl.useProgram(pr);
+    var b=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,b);
+    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+    var l=gl.getAttribLocation(pr,'p'); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
+    tex=gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D,tex);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+    return true;
+  }
+  function draw(){
+    if(!gl||vid.readyState<2) return;
+    try{
+      gl.viewport(0,0,cv.width,cv.height);
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,vid);
+      gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+      prof.classList.add('playing');
+    }catch(e){}
+  }
+  var loopOn=false;
+  function loop(){
+    if(!loopOn) return;
+    draw(); caption();
+    if(vid.requestVideoFrameCallback) vid.requestVideoFrameCallback(loop); else requestAnimationFrame(loop);
+  }
+  function caption(){
+    var t=vid.currentTime, i=-1;
+    for(var k=0;k<LINES.length;k++) if(t>=LINES[k][0]) i=k;
+    if(i!==cur){ cur=i; if(i>=0){ say.textContent=LINES[i][1]; say.classList.add('on'); place(); } }
+  }
+  function setBtn(state){
+    btn.classList.remove('nudge');
+    btn.innerHTML = state==='play' ? '<span aria-hidden="true">&#10074;&#10074;</span> Pause'
+      : state==='load' ? 'One moment…'
+      : state==='again' ? '<span aria-hidden="true">&#8635;</span> Hear him again'
+      : '<span aria-hidden="true">&#9654;</span> Keep listening';
+    place();
+  }
+  function start(){
+    initGL();
+    if(vid.ended || vid.currentTime>=vid.duration-0.2) vid.currentTime=0;
+    setBtn('load');
+    var p=vid.play(); if(p&&p.catch) p.catch(function(){ setBtn('pause'); });
+  }
+  function toggle(){ if(vid.paused) start(); else vid.pause(); }
+  btn.addEventListener('click',toggle);
+  prof.addEventListener('click',toggle);
+  vid.addEventListener('playing',function(){ setBtn('play'); if(!loopOn){loopOn=true;loop();} });
+  vid.addEventListener('pause',function(){ loopOn=false; if(!vid.ended) setBtn('pause'); });
+  vid.addEventListener('ended',function(){
+    loopOn=false; setBtn('again');
+    setTimeout(function(){ if(vid.paused){ say.classList.remove('on'); cur=-1; prof.classList.remove('playing'); } },1800);
+  });
+  // stop talking when the visitor leaves the village square
+  window.addEventListener('hashchange',function(){
+    var h=location.hash.replace('#','');
+    if(['','home','about','about-us','about-lampertown','support','give','contact','ideas'].indexOf(h)<0 && !vid.paused) vid.pause();
+  });
+  document.addEventListener('visibilitychange',function(){ if(document.hidden && !vid.paused) vid.pause(); });
+  if(window.ResizeObserver) new ResizeObserver(place).observe(scene);
+  window.addEventListener('resize',place);
+  place();
 })();
 </script>
 </body>
