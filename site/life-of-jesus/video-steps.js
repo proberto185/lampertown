@@ -10,7 +10,12 @@ window.VideoSteps = function (stage, m) {
   const v = document.createElement('video');
   v.className = 'vstep'; v.muted = true; v.playsInline = true; v.preload = 'auto';
   v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
-  v.src = `miracles/${m.dir}/${m.video.src}`;
+  // Load the whole file first: the host doesn't answer range requests, and without them
+  // a browser can't jump to a moment in the video. A blob copy can always be seeked.
+  const url = `miracles/${m.dir}/${m.video.src}`; let blobUrl = null, gone = false;
+  fetch(url).then(r => { if (!r.ok) throw 0; return r.blob(); })
+    .then(b => { if (gone) return; blobUrl = URL.createObjectURL(b); v.src = blobUrl; })
+    .catch(() => { if (!gone) v.src = url; });
   stage.appendChild(v);
   let ready = false, stopAt = null, want = 0, raf = 0;
   const cue = i => { const c = m.video.cues[i]; return c === 'end' ? Math.max(0, (v.duration || 0) - 0.04) : c; };
@@ -32,6 +37,6 @@ window.VideoSteps = function (stage, m) {
         raf = requestAnimationFrame(watch);
       } else seek(step);
     },
-    remove() { cancelAnimationFrame(raf); v.pause(); v.remove(); }
+    remove() { gone = true; cancelAnimationFrame(raf); v.pause(); v.removeAttribute('src'); v.remove(); if (blobUrl) URL.revokeObjectURL(blobUrl); }
   };
 };
