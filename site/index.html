@@ -3803,6 +3803,8 @@ requestAnimationFrame(() => { openDrawer(drawerOpen); tlD.build(); route(true); 
   // lamp post's stone base, so the Psalm 119:105 plaque stays in view.
   var SPOT={left:.5362,top:.5476,w:.0738,h:.2324};
   var FIG_TOP=.046; // the Professor's head starts 4.6% down the frame
+  // The lamp post's arm and lantern (fraction of the painting), which his speech bubble must not cover
+  var LAMP={l:.482,r:.548,t:.259,b:.467};
   var LINES=[
     [0,"Welcome to Lampertown, a place where you can grow deeper in God’s Word and explore fun new truths about the Bible!"],
     [7.87,"My name is Professor R. U. Wise-e-noff, and I’m so excited you decided to join us."],
@@ -3837,9 +3839,22 @@ requestAnimationFrame(() => { openDrawer(drawerOpen); tlD.build(); route(true); 
     if(floatMode){ bx=Math.max(bw/2+8, x-bw/2+10); by=y+h-48; }
     btn.style.left=bx+'px'; btn.style.top=by+'px';
     // speech bubble just above his head, kept inside the scene
+    say.style.width='';
     var sw=say.offsetWidth||320, sh=say.offsetHeight||90, cx=x+w/2;
     var sx=Math.max(8, Math.min(S.width-sw-8, cx-sw/2)), sy=y+FIG_TOP*h-sh-16;
     if(sy<8) sy=8;
+    // never cover the lamp beside his head: move to the right of it (narrowing the bubble if
+    // needed), else lift it above the lamp, else put it to the left of the lamp
+    var LL=T.left-S.left+LAMP.l*T.width-10, LR=T.left-S.left+LAMP.r*T.width+10,
+        LT=T.top-S.top+LAMP.t*T.height-10, LB=T.top-S.top+LAMP.b*T.height+10;
+    if(sx<LR && sx+sw>LL && sy<LB && sy+sh>LT){
+      var room=S.width-8-LR;
+      if(room>=230){
+        if(room<sw){ say.style.width=room+'px'; sw=say.offsetWidth; sh=say.offsetHeight; }
+        sx=LR; sy=Math.max(8, y+FIG_TOP*h-sh-16);
+      } else if(LT-sh>=8) sy=LT-sh;
+      else if(LL-sw>=8) sx=LL-sw;
+    }
     say.style.left=sx+'px'; say.style.top=sy+'px';
     say.style.setProperty('--tail', Math.max(24,Math.min(sw-24,cx-sx))+'px');
   }
