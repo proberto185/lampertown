@@ -181,7 +181,7 @@ document.addEventListener('keydown', e => {
 });
 
 // ——— a scene: background + layers that change per step ———
-function Scene(el, withVideo) {
+function Scene(el, withVideo, kidsScreen) {
   let imgs = {}, missing = new Set(), mi = -1, si = -1, timer = null, ph, vid = null;
   function load(i) {
     if (i === mi) return; mi = i; si = -1; const m = M[i];
@@ -200,7 +200,7 @@ function Scene(el, withVideo) {
     });
     if (m.baskets) { const b = document.createElement('div'); b.className = 'baskets'; b.hidden = true;
       b.innerHTML = '<b>Baskets 0</b>' + `<i style="background-image:url('miracles/${m.dir}/basket_fragments.png')"></i>`.repeat(12); el.appendChild(b); }
-    if (withVideo && window.VideoSteps) vid = VideoSteps(el, m);
+    if (withVideo && window.VideoSteps) vid = VideoSteps(el, m, kidsScreen ? {button: false} : {sound: false});
   }
   function paint(quiet) {
     const m = M[mi], s = m.steps[si]; if (!s) return; const bg = s.bg || 'background', fx = s.fx || {};
@@ -236,7 +236,7 @@ if (IS_SCREEN) {
     <div class="black" id="black"><div class="flame"></div></div>
     <div class="tapgo" id="tapgo"><b>Tap anywhere to fill this screen</b><span>This is the kids' screen. The lesson is run from the teacher's window.</span></div>
     <div class="hint">F full screen · → next · ← back · B blackout · C captions</div>`;
-  const sc = Scene($('#st'), true);
+  const sc = Scene($('#st'), true, true);
   let titleT = null, lastCur = -1;
   const fit = () => document.documentElement.style.setProperty('--cap', S.cap ? Math.round(Math.min(innerHeight * .2, innerWidth * .11)) + 'px' : '0px');
   onState = () => {

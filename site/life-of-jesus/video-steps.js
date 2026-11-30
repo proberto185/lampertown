@@ -14,12 +14,18 @@
    2) One file with pause points (older):
         video: {src: "all.mp4", cues: [0, 5.08, 10.17, "end"]}
 
+   Add `sound: true` to the video object when the clips carry sound worth hearing. The player
+   then plays them with sound (falling back to muted if the browser blocks it) and shows a small
+   sound button on the stage; the visitor's choice is remembered on this device ("lt-sound").
+   Third argument: {sound: false} keeps a player silent (the teacher's views in presenter mode),
+   {button: false} hides the button (the kids' screen, where the first tap unlocks sound).
+
    The still pictures stay underneath, so if a video can't load, nothing changes.
    The host doesn't answer range requests, and without them a browser can't jump to a moment
    in a video, so each file is fetched whole and played from a blob copy. */
-window.VideoSteps = function (stage, m) {
-  const V = m.video; if (!V) return null;
-  if (V.clips && V.clips.length) return clipSteps(stage, m, V.clips);
+window.VideoSteps = function (stage, m, opts) {
+  const V = m.video; if (!V) return null; opts = opts || {};
+  if (V.clips && V.clips.length) return clipSteps(stage, m, V.clips, !!V.sound && opts.sound !== false, opts.button !== false);
   if (V.src) return cueSteps(stage, m, V);
   return null;
 };
@@ -34,11 +40,28 @@ function vsLoad(url) {
   return fetch(url).then(r => { if (!r.ok) throw 0; return r.blob(); }).then(b => URL.createObjectURL(b));
 }
 
-function clipSteps(stage, m, clips) {
+function vsPref() { try { return localStorage.getItem('lt-sound') !== 'off'; } catch (e) { return true; } }
+
+function clipSteps(stage, m, clips, sound, withButton) {
   const urls = {}, blobs = [];
   const loadOnce = src => urls[src] || (urls[src] = vsLoad(/^https?:/.test(src) ? src : `miracles/${m.dir}/${src}`).then(u => { blobs.push(u); return u; }));
   let gone = false, cur = -1, playing = -1, want = {step: 0, play: true}, raf = 0;
   const C = clips.map(c => ({c, v: vsVideo(stage), url: null, ready: false, stopAt: null}));
+  // sound: wantSound is the visitor's choice; blocked means the browser refused sound until a tap
+  let wantSound = sound && vsPref(), blocked = false, btn = null;
+  const paintBtn = () => { if (!btn) return; const on = wantSound && !blocked;
+    btn.textContent = on ? '🔊 Sound on' : blocked ? '🔈 Tap for sound' : '🔇 Sound off';
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false'); };
+  if (sound && withButton) {
+    btn = document.createElement('button'); btn.type = 'button'; btn.className = 'vsnd';
+    btn.style.cssText = 'position:absolute;right:10px;bottom:10px;z-index:70;border:0;border-radius:999px;padding:6px 12px;background:rgba(0,0,0,.58);color:#fff;font:600 13px/1.2 system-ui,sans-serif;cursor:pointer;pointer-events:auto';
+    btn.addEventListener('click', e => { e.stopPropagation();
+      if (blocked) { blocked = false; wantSound = true; } else wantSound = !wantSound;
+      try { localStorage.setItem('lt-sound', wantSound ? 'on' : 'off'); } catch (err) {}
+      C.forEach(x => { x.v.muted = !wantSound; }); paintBtn(); });
+    stage.appendChild(btn); paintBtn();
+  }
+  C.forEach(x => { x.v.muted = !(wantSound && !blocked); });
   // stop a section at its end; checked every frame, with timeupdate as a backup
   // (frame callbacks pause in background windows, timeupdate keeps firing)
   const stopIfDone = x => { if (x.stopAt !== null && (x.v.currentTime >= x.stopAt - 0.02 || x.v.ended)) { x.v.pause(); x.v.currentTime = x.stopAt; x.stopAt = null; return true; } return false; };
@@ -57,7 +80,19 @@ function clipSteps(stage, m, clips) {
     stopAll();
     if (want.play) {
       want.play = false; playing = k; x.v.currentTime = startOf(k); x.stopAt = endOf(k);
-      const p = x.v.play(); if (p && p.catch) p.catch(() => { x.stopAt = null; x.v.currentTime = endOf(k); });
+      x.v.muted = !(wantSound && !blocked);
+      const fail = () => { x.stopAt = null; x.v.currentTime = endOf(k); };
+      const p = x.v.play();
+      if (p && p.catch) p.catch(() => {
+        if (x.v.muted) return fail();
+        // the browser refused sound without a tap: play muted and offer the tap
+        blocked = true; C.forEach(y => { y.v.muted = true; }); paintBtn();
+        // any later tap or key press on the page unlocks sound
+        const unblock = () => { if (!blocked || gone) return; blocked = false; C.forEach(y => { y.v.muted = !wantSound; }); paintBtn(); };
+        document.addEventListener('pointerdown', unblock, {once: true, capture: true});
+        document.addEventListener('keydown', unblock, {once: true, capture: true});
+        const q = x.v.play(); if (q && q.catch) q.catch(fail);
+      });
       const onPlaying = () => show(k); x.v.addEventListener('playing', onPlaying, {once: true});
       if (cur !== k && x.v.readyState >= 2) show(k);
       raf = requestAnimationFrame(watch);
@@ -80,7 +115,7 @@ function clipSteps(stage, m, clips) {
       const play = from === null || from === undefined ? step === 0 : step === from + 1;
       want = {step, play}; apply();
     },
-    remove() { gone = true; stopAll(); C.forEach(x => { x.v.removeAttribute('src'); x.v.remove(); }); blobs.forEach(u => URL.revokeObjectURL(u)); }
+    remove() { gone = true; stopAll(); if (btn) btn.remove(); C.forEach(x => { x.v.removeAttribute('src'); x.v.remove(); }); blobs.forEach(u => URL.revokeObjectURL(u)); }
   };
 }
 
