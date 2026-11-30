@@ -37,15 +37,18 @@ function vsLoad(url) {
 function clipSteps(stage, m, clips) {
   const urls = {}, blobs = [];
   const loadOnce = src => urls[src] || (urls[src] = vsLoad(/^https?:/.test(src) ? src : `miracles/${m.dir}/${src}`).then(u => { blobs.push(u); return u; }));
-  let gone = false, cur = -1, want = {step: 0, play: true}, raf = 0;
+  let gone = false, cur = -1, playing = -1, want = {step: 0, play: true}, raf = 0;
   const C = clips.map(c => ({c, v: vsVideo(stage), url: null, ready: false, stopAt: null}));
+  // stop a section at its end; checked every frame, with timeupdate as a backup
+  // (frame callbacks pause in background windows, timeupdate keeps firing)
+  const stopIfDone = x => { if (x.stopAt !== null && (x.v.currentTime >= x.stopAt - 0.02 || x.v.ended)) { x.v.pause(); x.v.currentTime = x.stopAt; x.stopAt = null; return true; } return false; };
+  C.forEach(x => x.v.addEventListener('timeupdate', () => stopIfDone(x)));
   const startOf = k => C[k].c.start || 0;
   const endOf = k => { const x = C[k]; return Math.min(x.c.end ?? Infinity, (x.v.duration || 0) - 0.04); };
-  function stopAll() { cancelAnimationFrame(raf); C.forEach(x => { x.stopAt = null; if (!x.v.paused) x.v.pause(); }); }
+  function stopAll() { cancelAnimationFrame(raf); playing = -1; C.forEach(x => { x.stopAt = null; if (!x.v.paused) x.v.pause(); }); }
   function show(k) { C.forEach((x, i) => x.v.classList.toggle('on', i === k)); cur = k; }
   function watch() {
-    const x = C[cur]; if (!x || x.stopAt === null) return;
-    if (x.v.currentTime >= x.stopAt - 0.02 || x.v.ended) { x.v.pause(); x.v.currentTime = x.stopAt; x.stopAt = null; return; }
+    const x = C[playing]; if (!x || x.stopAt === null || stopIfDone(x)) return;
     raf = requestAnimationFrame(watch);
   }
   function apply() {
@@ -53,7 +56,7 @@ function clipSteps(stage, m, clips) {
     if (!x.ready) { stopAll(); show(-1); return; }   // stills show until this clip has loaded
     stopAll();
     if (want.play) {
-      want.play = false; x.v.currentTime = startOf(k); x.stopAt = endOf(k);
+      want.play = false; playing = k; x.v.currentTime = startOf(k); x.stopAt = endOf(k);
       const p = x.v.play(); if (p && p.catch) p.catch(() => { x.stopAt = null; x.v.currentTime = endOf(k); });
       const onPlaying = () => show(k); x.v.addEventListener('playing', onPlaying, {once: true});
       if (cur !== k && x.v.readyState >= 2) show(k);
