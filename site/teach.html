@@ -45,19 +45,20 @@ li{margin:4px 0}
   <div class="card">
     <h2>How presenting works</h2>
     <ol>
-      <li>With teacher tools on, open a story and press <b>Present to a class</b>. (Right now that's the Miracles of Jesus; more stories are coming.)</li>
+      <li>With teacher tools on, open a story and press <b>Present to a class</b>. (Right now that's the Miracles of Jesus and the Armor of God; more stories are coming.)</li>
       <li>Plug your laptop into the TV or projector and set the display to <b>Extend</b>, not Duplicate.</li>
       <li>Press <b>Open kids' screen</b>. The class sees the scene; your laptop shows what to read, questions to ask and what's next.</li>
       <li>Move through the story with the arrow keys or a presentation clicker. <b>B</b> darkens the big screen when you want everyone's eyes on you.</li>
+      <li>In the Armor of God you can bring your own notes: upload a Word or text file, or paste them in, and add a note to any step. They're saved on this device, and you can save them to a file to move them to another computer.</li>
     </ol>
-    <a class="go" id="go" href="life-of-jesus/index.html" hidden>Go to the Miracles of Jesus ›</a>
+    <a class="go gol" href="life-of-jesus/index.html" hidden>Go to the Miracles of Jesus ›</a> <a class="go gol" href="index.html#armor" hidden>Go to the Armor of God ›</a>
   </div>
 </main>
 <script>
 {
-  const t = document.getElementById('tog'), st = document.getElementById('st'), go = document.getElementById('go');
+  const t = document.getElementById('tog'), st = document.getElementById('st'), gos = document.querySelectorAll('.gol');
   let on = false; try { on = localStorage.getItem('lt-teacher') === '1'; } catch (e) {}
-  const show = () => { t.setAttribute('aria-checked', on); go.hidden = !on;
+  const show = () => { t.setAttribute('aria-checked', on); gos.forEach(g => g.hidden = !on);
     st.textContent = on ? 'On. You\'ll see a Present to a class button on stories that have one.' : 'Off. Visitors on this device see Lampertown as usual.'; };
   t.onclick = () => { on = !on; try { localStorage.setItem('lt-teacher', on ? '1' : '0'); } catch (e) {} show(); };
   show();

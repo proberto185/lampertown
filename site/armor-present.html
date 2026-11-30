@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Present · The Armor of God · Lampertown</title>
+<link href="fonts.css" rel="stylesheet">
+<style>
+/* Presenter mode for The Armor of God (Ephesians 6:10-18).
+   armor-present.html          → the teacher's view (notes, my notes, controls, what's next)
+   armor-present.html?screen   → the kids' screen (the scene only, full size)
+   The two windows talk through a BroadcastChannel, so no server is needed.
+   The teacher's own notes are saved on this device only (localStorage key lt-notes-armor). */
+:root{
+  --night:#0d1424; --panel:#fbf4e4; --panel2:#f4e7cc; --line:#d8c299; --text:#2e1f0e; --muted:#6f5a3a;
+  --lamp:#c27a22; --glow:#f2c063;
+  --display:"Cormorant Garamond", Georgia, serif; --body:Nunito, system-ui, -apple-system, Segoe UI, sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:var(--body);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
+
+/* ——— the scene (shared by both views): the Armory and the Wall on 3200 × 1800 art ——— */
+.stage{position:relative;aspect-ratio:16/9;overflow:hidden;background:#2a1a0e;container-type:inline-size}
+.stage .L{position:absolute;display:block;pointer-events:none}
+.stage .scn{position:absolute;inset:0;transition:opacity .7s}
+.stage .scn.off{opacity:0}
+.arlit,.arflame{opacity:0;transition:opacity .9s}
+.stage.lit .arlit,.stage.lit .arflame{opacity:1}
+.arpeg{transition:opacity .35s}.arpeg.gone{opacity:0}
+.arworn{opacity:0;transform:translateY(-1.5%);transition:opacity .45s,transform .45s}
+.arworn.on{opacity:1;transform:none}
+.arsg,.arsoldier,.arglow,.arflare{opacity:0}
+.arsg{transition:opacity 1.1s}
+.stage.charge .arsg{opacity:.95}
+.arsoldier{transition:opacity .7s}
+.stage.done .arsoldier{opacity:1}
+.stage.done .arstand,.stage.done .arworn,.stage.done .arsg{opacity:0;transition:opacity .6s}
+.arglow{transition:opacity 1.4s}
+.stage.flare .arglow{opacity:1;transition:opacity .3s}
+.stage.done:not(.flare) .arglow{opacity:.32;animation:arPulse 5s ease-in-out infinite}
+@keyframes arPulse{50%{opacity:.45}}
+.arflare{background:radial-gradient(ellipse at 50% 45%,rgba(255,240,185,.95),rgba(255,214,120,.55) 35%,rgba(255,200,90,0) 70%);transition:opacity .6s}
+.stage.flare .arflare{opacity:1;transition:opacity .25s}
+.stage.nextpc .arpeg.nx{animation:pegGlow 1.8s ease-in-out infinite}
+@keyframes pegGlow{50%{filter:drop-shadow(0 0 1.2cqw rgba(255,214,120,.95))}}
+.ardawn{opacity:0;transition:opacity 2.5s}
+.stage.dawn .ardawn{opacity:1}
+.ardart{position:absolute;width:13%;z-index:6;pointer-events:none;display:none}
+.ardart img{display:block;width:100%}
+.arlie{position:absolute;right:15%;bottom:100%;margin-bottom:.4cqw;white-space:nowrap;font-family:var(--display);font-weight:700;font-style:italic;font-size:1.9cqw;color:#fff4dc;background:rgba(40,18,8,.82);border:1px solid rgba(255,190,110,.65);border-radius:999px;padding:.1em .75em;box-shadow:0 0 1cqw rgba(255,120,40,.45)}
+.stage.da .arlie{opacity:0;transition:opacity .25s}
+.live .badge{left:10%}
+.stage.dq .ardart,.stage.da .ardart{display:block}
+.stage.dq .ardart{animation:fly 4.2s cubic-bezier(.25,.6,.35,1) both,bob 1.6s ease-in-out 4.2s infinite}
+@keyframes fly{from{translate:var(--fx) var(--fy)}to{translate:0 0}}
+@keyframes bob{50%{transform:translateY(-6%) rotate(-1.5deg)}}
+.stage.da .ardart img{animation:fall .9s ease-in forwards}
+@keyframes fall{to{transform:translate(-10%,40%) rotate(-25deg);opacity:0}}
+.arflash{opacity:0}
+.stage.da .arflash{animation:flash .7s ease-out}
+@keyframes flash{0%{opacity:0;transform:scale(.4)}25%{opacity:1;transform:scale(1.1)}100%{opacity:0;transform:scale(1.6)}}
+.icons{position:absolute;left:50%;bottom:3%;transform:translateX(-50%);display:flex;gap:1.1cqw;z-index:7;opacity:0;transition:opacity .4s}
+.stage.dq .icons,.stage.da .icons{opacity:1}
+.icons span{display:flex;flex-direction:column;align-items:center;width:7cqw;transition:opacity .4s,transform .4s}
+.icons img{width:5.2cqw;height:5.2cqw;filter:drop-shadow(0 .15cqw .3cqw rgba(40,20,5,.45))}
+.icons b{font-family:var(--display);font-weight:700;font-size:1.25cqw;line-height:1.1;color:#3a2610;background:rgba(253,246,230,.92);border:1px solid #c9a86c;border-radius:999px;padding:.05em .6em;margin-top:.2cqw;white-space:nowrap}
+.stage.dq .icons img{animation:ico 2.2s ease-in-out infinite;border-radius:50%}
+@keyframes ico{50%{box-shadow:0 0 1.4cqw .3cqw rgba(255,214,120,.8)}}
+.stage.da .icons span{opacity:.3}
+.stage.da .icons span.yes{opacity:1;transform:translateY(-.8cqw) scale(1.25)}
+.badge{position:absolute;left:3%;top:4%;z-index:8;display:flex;align-items:center;gap:1cqw;background:rgba(253,246,230,.93);border:1px solid #c9a86c;border-radius:1.4cqw;padding:.6cqw 1.6cqw .6cqw .8cqw;color:#3a2610;font-family:var(--display);font-weight:700;font-size:2.2cqw;box-shadow:0 .4cqw 1.4cqw rgba(30,16,4,.35);opacity:0;transform:translateY(-20%);transition:opacity .5s,transform .5s}
+.badge img{width:4.6cqw;height:4.6cqw}
+.badge.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ——— the kids' screen ——— */
+body.screen{background:#000;color:#fff;overflow:hidden;cursor:none}
+body.screen.mouse{cursor:default}
+.scr{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.scr .stage{width:min(100vw,calc((100vh - var(--cap,0px)) * 16 / 9))}
+.scr .cap{width:min(100vw,calc((100vh - var(--cap,0px)) * 16 / 9));height:var(--cap,0px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 4vw;text-align:center;
+  font-family:var(--display);font-size:clamp(18px,2.6vw,46px);line-height:1.25;color:#f4e7c9;background:linear-gradient(#2a1a0e,#000);overflow:hidden}
+.cap cite{font-style:normal;font-family:var(--body);font-weight:800;font-size:.5em;letter-spacing:.08em;color:var(--glow);margin-top:.3em}
+body.nocap .cap{display:none}
+.title{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 42%,rgba(242,192,99,.2),rgba(0,0,0,.9) 60%);
+  opacity:0;pointer-events:none;transition:opacity .9s;text-align:center;z-index:80}
+.title.on{opacity:1}
+.title .k{font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--glow);font-size:clamp(12px,1.4vw,22px)}
+.title h1{font-family:var(--display);font-weight:500;font-size:clamp(40px,7vw,120px);margin:.15em 0;color:#fff6e0;text-shadow:0 0 40px rgba(242,192,99,.45)}
+.title .r{font-family:var(--display);font-style:italic;font-size:clamp(18px,2.4vw,40px);color:#e9d6ad}
+.black{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .6s;z-index:90;display:grid;place-items:center}
+.black.on{opacity:1}
+.black .flame{width:18px;height:30px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 50% 70%,#fff3c4,#f2c063 45%,#c27a22 75%,transparent 76%);box-shadow:0 0 50px 20px rgba(242,192,99,.18);animation:flick 2.4s ease-in-out infinite;opacity:.55}
+@keyframes flick{0%,100%{transform:scale(1) rotate(-2deg)}50%{transform:scale(1.08,1.14) rotate(2deg)}}
+.tapgo{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;background:rgba(5,8,16,.86);text-align:center;cursor:pointer}
+.tapgo[hidden]{display:none}
+.tapgo b{font-family:var(--display);font-weight:500;font-size:clamp(28px,4vw,60px);color:#fff6e0}
+.tapgo span{color:#cbb98f;font-size:clamp(14px,1.4vw,20px);max-width:40em}
+.hint{position:fixed;right:14px;bottom:12px;z-index:95;font-size:12.5px;color:rgba(255,255,255,.55);background:rgba(0,0,0,.4);padding:5px 10px;border-radius:8px;opacity:0;transition:opacity .4s}
+body.mouse .hint{opacity:1}
+
+/* ——— the teacher's view ——— */
+body.teacher{background:var(--night);color:#f4e7c9;min-height:100%}
+.tbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 16px;background:linear-gradient(#1c2c4d,#14213b);border-bottom:1px solid rgba(232,195,124,.4)}
+.tbar .brand{font-family:var(--display);font-size:22px;font-weight:600;color:#f4e7c9;text-decoration:none;white-space:nowrap}
+.tbar .brand small{font-family:var(--body);font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--glow);margin-left:8px}
+.tbar .ttl{font-family:var(--display);font-size:19px;color:#e9d6ad;white-space:nowrap}
+.sp{flex:1}
+.tb{border:1px solid #3a4d73;background:#0f1a30;border-radius:10px;padding:7px 12px;font-weight:800;font-size:13.5px;white-space:nowrap}
+.tb:hover{border-color:var(--glow)}
+.tb.on{background:var(--glow);color:#24180a;border-color:var(--glow)}
+.tb.big{background:linear-gradient(#e0a44a,#c27a22);color:#24180a;border-color:#e0a44a}
+.status{font-size:12.5px;font-weight:800;display:flex;align-items:center;gap:6px;white-space:nowrap;color:#cbb98f}
+.status i{width:9px;height:9px;border-radius:50%;background:#7a6a4e;display:block}
+.status.ok i{background:#6fd08c;box-shadow:0 0 8px #6fd08c}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;font-size:14px;color:#f4e7c9;background:#0f1a30;border:1px solid #3a4d73;border-radius:10px;padding:7px 10px;cursor:pointer}
+.tgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(320px,1fr);gap:16px;padding:16px;max-width:1700px;margin:0 auto}
+@media(max-width:980px){.tgrid{grid-template-columns:1fr}}
+.lab{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--glow);margin:0 0 6px;display:flex;align-items:center;gap:8px}
+.lab em{font-style:normal;color:#cbb98f;letter-spacing:.04em;text-transform:none;font-weight:700}
+.live{position:relative;border-radius:12px;overflow:hidden;border:2px solid #e0a44a;box-shadow:0 0 0 4px rgba(242,192,99,.12)}
+.live .tag{position:absolute;left:10px;top:10px;z-index:70;background:#c0392b;color:#fff;font-weight:800;font-size:11.5px;letter-spacing:.12em;padding:3px 8px;border-radius:6px}
+.live.dark .stage::after{content:"BLACKED OUT · kids see a dark screen";position:absolute;inset:0;z-index:75;display:grid;place-items:center;background:rgba(0,0,0,.72);color:#f2c063;font-weight:800;letter-spacing:.1em;font-size:13px}
+.capline{margin-top:8px;font-family:var(--display);font-size:20px;line-height:1.35;color:#e9d6ad;min-height:2.7em}
+.capline cite{font-style:normal;font-family:var(--body);font-size:12.5px;font-weight:800;color:var(--glow);margin-left:6px}
+.capline.offc{opacity:.4}
+.nav{display:flex;align-items:center;gap:10px;margin-top:12px}
+.nav .go{flex:1;border:none;border-radius:14px;padding:16px 18px;font-weight:800;font-size:18px;background:linear-gradient(#f2c063,#c27a22);color:#24180a;text-align:left}
+.nav .go small{display:block;font-size:12.5px;font-weight:700;opacity:.75}
+.nav .bk{border:1px solid #3a4d73;background:#0f1a30;border-radius:14px;padding:16px 18px;font-weight:800;font-size:16px}
+.nav .bk:disabled{opacity:.35;cursor:default}
+.steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-top:12px}
+.steps button{position:relative;text-align:left;border:1px solid #3a4d73;background:#0f1a30;border-radius:10px;padding:8px 10px;font-size:12.5px;line-height:1.35;color:#cbb98f}
+.steps button b{display:block;color:#f4e7c9;font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2px}
+.steps button.on{border-color:var(--glow);background:#1d2a44;color:#f4e7c9}
+.steps button.on b{color:var(--glow)}
+.steps button.hasnote::after{content:"✎";position:absolute;right:7px;top:6px;font-size:12px;color:var(--glow)}
+.side{display:flex;flex-direction:column;gap:14px}
+.next{border-radius:10px;overflow:hidden;border:1px solid #3a4d73;opacity:.92}
+.nextT{display:grid;place-items:center;aspect-ratio:16/9;background:radial-gradient(circle,#24324f,#0d1424);font-family:var(--display);font-size:24px;text-align:center;padding:10px}
+.note{background:var(--panel);color:var(--text);border-radius:12px;padding:14px 16px}
+.note h3{margin:0 0 6px;font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px}
+.note p{margin:0;font-size:16px;line-height:1.55}
+.note p+p{margin-top:8px}
+.note cite{font-style:normal;font-size:12.5px;color:var(--muted);white-space:nowrap}
+.note.read p{font-size:17px}
+.note.ask{background:#efe3fb}
+.note.ask h3{color:#6b4aa0}
+.note.ask .lvl{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#6b4aa0;margin-right:6px}
+.note.more{background:var(--panel2)}
+.note.more summary{cursor:pointer;font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.note.more h4{margin:10px 0 2px;font-size:13px;color:var(--muted)}
+.note.more p{font-size:15px}
+.note.mine{background:#fff8e2;border:2px solid #e0b860}
+.note.mine h3{color:#8a5a12}
+.note.mine textarea{width:100%;min-height:84px;resize:vertical;font:inherit;font-size:15.5px;line-height:1.5;color:var(--text);background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.saved{font-size:11px;font-weight:700;color:#3f7a4a;letter-spacing:.04em;text-transform:none;opacity:0;transition:opacity .4s}
+.saved.on{opacity:1}
+.lesson{max-height:340px;overflow:auto;white-space:pre-wrap;font-size:15px;line-height:1.55;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:6px}
+.lesson:empty{display:none}
+.lesson mark{background:#ffe08a;border-radius:3px}
+textarea.lesson{display:block;width:100%;min-height:240px;font:inherit;font-size:15px;color:var(--text);resize:vertical}
+.empty{font-size:14.5px;color:var(--muted);margin:2px 0 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.mb{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:9px;padding:6px 11px;font-weight:800;font-size:13px}
+.mb:hover{border-color:#c27a22}
+.mb.pri{background:linear-gradient(#f2c063,#c27a22);border-color:#c27a22}
+.fn{font-size:12px;color:var(--muted);margin-top:6px}
+.keys{font-size:12px;color:#8f8263;line-height:1.7}
+.keys kbd{font:inherit;font-weight:800;color:#cbb98f;border:1px solid #3a4d73;border-radius:5px;padding:0 5px;margin:0 2px}
+.setup{position:fixed;inset:0;z-index:200;background:rgba(5,8,16,.82);display:grid;place-items:center;padding:20px}
+.setup[hidden]{display:none}
+.setup .box{background:var(--panel);color:var(--text);border-radius:16px;max-width:560px;padding:22px 24px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.setup h2{font-family:var(--display);font-weight:500;font-size:32px;margin:0 0 8px}
+.setup ol{margin:0 0 14px;padding-left:20px;line-height:1.6}
+.setup .row button{border-radius:10px;padding:10px 14px;font-weight:800;border:1px solid var(--line);background:var(--panel2)}
+.setup .row button.pri{background:linear-gradient(#f2c063,#c27a22);border-color:#c27a22}
+.setup small{display:block;color:var(--muted);margin-top:10px;line-height:1.5}
+</style>
+</head>
+<body>
+<script src="armor_data.js"></script>
+<script>
+(() => {
+const {BX, ORDER, PC, DARTS} = window.ARMOR_DATA;
+const A = 'town/armor/', W = 3200, H = 1800;
+const IS_SCREEN = new URLSearchParams(location.search).has('screen');
+const $ = s => document.querySelector(s);
+const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const P = (v, t) => (v / t * 100).toFixed(3) + '%';
+const at = n => { const b = BX[n]; return `left:${P(b[0], W)};top:${P(b[1], H)};width:${P(b[2], W)};height:${P(b[3], H)}`; };
+const box = (x, y, w, h) => `left:${P(x, W)};top:${P(y, H)};width:${P(w, W)};height:${P(h, H)}`;
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ===================== the lesson, step by step =====================
+// Each step: id (stable, so the teacher's notes stay pinned to it), title, the scene state, the caption the kids see,
+// and the teacher's notes (read aloud, pause and ask, more to share).
+const STEPS = [];
+STEPS.push({id: 'intro', title: 'Put on the armor', sc: 'A', worn: 0, nx: 'belt',
+  cap: 'Put on the whole armour of God, that ye may be able to stand against the wiles of the devil.', ref: 'Ephesians 6:11',
+  read: 'Paul wrote these words in chains, “an ambassador in bonds” (Ephesians 6:20), probably with a Roman guard standing beside him. He looked at the guard’s armor and saw what God gives us. Let’s put it on, one piece at a time, in Paul’s order.',
+  ask: [['Simple', 'What do you see hanging on the wall?'], ['Deeper', 'Why would a soldier need armor? What might we need protecting from?']]});
+ORDER.forEach((id, i) => { const p = PC[id];
+  STEPS.push({id, title: p.name, sc: 'A', worn: i + 1, nx: ORDER[i + 1], badge: id, cap: p.verse, ref: p.ref,
+    read: `${p.roman} ${p.guards}`,
+    ask: [['Simple', p.ask], ['Deeper', `Who wore it: ${p.who.name}. “${p.who.quote}” (${p.who.ref}). ${p.who.note} How did ${p.who.name} use the ${p.short.toLowerCase()}?`]],
+    more: p}); });
+STEPS.push({id: 'prayer', title: 'Prayer lights the lantern', sc: 'A', worn: 6, lit: true, charge: true, badge: 'prayer', cap: PC.prayer.verse, ref: PC.prayer.ref,
+  read: `The whole armor is on, and now the lantern is lit. ${PC.prayer.guards} ${PC.prayer.who.note}`,
+  ask: [['Simple', PC.prayer.ask], ['Deeper', 'Why do you think Paul ends with prayer instead of another piece of armor?']], more: PC.prayer});
+STEPS.push({id: 'ready', title: 'Fully prepared', sc: 'A', worn: 6, lit: true, done: true, flare: true, cap: 'Be strong in the Lord, and in the power of his might.', ref: 'Ephesians 6:10',
+  read: 'Watch the stand: the light runs up the armor and it becomes a real soldier, fully prepared. That is what God does for us. We are not strong on our own; we are strong in the Lord.',
+  ask: [['Simple', 'What changed? Who made the soldier ready?'], ['Deeper', 'Which piece do you think you need most this week, and why?']]});
+STEPS.push({id: 'wall', title: 'Up to the wall', sc: 'W', cap: 'Wherefore take unto you the whole armour of God, that ye may be able to withstand in the evil day, and having done all, to stand.', ref: 'Ephesians 6:13',
+  read: 'Now the soldier climbs up to the city wall at dusk. Fiery darts are coming, and each one carries a lie. When a dart flies in, the class decides which piece of armor stops it.',
+  ask: [['Simple', 'What do you think the fiery darts are?'], ['Deeper', 'What lies do kids your age hear about themselves or about God?']]});
+DARTS.forEach((t, i) => {
+  STEPS.push({id: `dart-${i}-q`, title: `Dart ${i + 1}: the lie`, sc: 'W', dart: i, dq: true, cap: `“${t.lie}”`, ref: 'Which piece of armor stops this lie?',
+    read: `Read the lie on the dart, then let the class call out which piece stops it. The answer is the ${PC[t.p].name.toLowerCase()}.`,
+    ask: [['Hint', t.hint], ['Deeper', 'Where might someone hear this lie? What would it make them do?']], answer: t.p});
+  STEPS.push({id: `dart-${i}-a`, title: `Dart ${i + 1}: the answer`, sc: 'W', dart: i, da: true, badge: t.p, cap: t.v, ref: t.r,
+    read: `Quenched by the ${PC[t.p].name.toLowerCase()}. God’s Word answers the lie “${t.lie}” with ${t.r}.`,
+    ask: [['Simple', 'Can you say the verse together?'], ['Deeper', 'When could you use this verse this week?']]});
+});
+STEPS.push({id: 'dawn', title: 'Morning on the wall', sc: 'W', dawn: true, cap: '…and having done all, to stand.', ref: 'Ephesians 6:13',
+  read: `The night is over and the soldier is still standing. We answered ${DARTS.length} lies with the Word of God. Pick one verse to learn by heart this week.`,
+  ask: [['Simple', 'Which verse will you remember?'], ['Deeper', 'Who can you stand with, like soldiers locking their shields together?']]});
+
+// ——— shared state, kept in step between the two windows ———
+let S = {step: 0, black: false, cap: true};
+{ const h = (location.hash || '').slice(1); const i = STEPS.findIndex(s => s.id === h); if (i >= 0) S.step = i; }
+try { const c = localStorage.getItem('lt-present-cap'); if (c !== null) S.cap = c === '1'; } catch (e) {}
+const ch = 'BroadcastChannel' in window ? new BroadcastChannel('lampertown-present-armor') : null;
+const send = msg => { if (ch) ch.postMessage(msg); };
+let onState = () => {};
+function setState(patch, from) { const was = S; S = {...S, ...patch}; if (!from) send({type: 'state', S}); onState(was); }
+function next() { if (S.step < STEPS.length - 1) setState({step: S.step + 1}); }
+function back() { if (S.step > 0) setState({step: S.step - 1}); }
+document.addEventListener('keydown', e => {
+  if (e.target.closest('input,select,textarea,[contenteditable]')) return;
+  const k = e.key;
+  if (['ArrowRight', 'PageDown', ' ', 'Enter', 'ArrowDown'].includes(k)) { e.preventDefault(); next(); }
+  else if (['ArrowLeft', 'PageUp', 'ArrowUp', 'Backspace'].includes(k)) { e.preventDefault(); back(); }
+  else if (k === 'b' || k === 'B' || k === '.') setState({black: !S.black});
+  else if (k === 'c' || k === 'C') setState({cap: !S.cap});
+  else if ((k === 'f' || k === 'F') && IS_SCREEN) full();
+  else if (k === 'Home') setState({step: 0});
+});
+
+// ——— a scene: the Armory and the Wall, with state set per step ———
+function Scene(el) {
+  const pegs = ORDER.map(id => `<img class="L arpeg" data-p="${id}" src="${A}peg_${id}.webp" alt="" style="${at('peg_' + id)}">`).join('');
+  const worn = ORDER.map(id => `<img class="L arworn" data-p="${id}" src="${A}worn_${id}.webp" alt="" style="${at('worn_' + id)}">`).join('');
+  const icons = [...ORDER, 'prayer'].map(id => `<span data-p="${id}"><img src="${A}icon_${id}.webp" alt=""><b>${esc(PC[id].short)}</b></span>`).join('');
+  el.innerHTML = `
+    <div class="scn" data-s="A">
+      <img class="L" src="${A}armory_bg.webp" alt="" style="left:0;top:0;width:100%;height:100%">
+      <img class="L arlit" src="${A}lantern_lit.webp" alt="" style="${at('lantern_lit')}">
+      <img class="L arflame" src="${A}lantern_flame_1.webp" alt="" style="${box(654, 790, 60, 90)}">
+      <img class="L arstand" src="${A}stand.webp" alt="" style="${at('stand')}">
+      ${worn}
+      <img class="L arsg" src="${A}stand_glow.webp" alt="" style="${at('stand_glow')}">
+      <img class="L arsoldier" src="${A}soldier_ready.webp" alt="" style="${at('soldier_ready')}">
+      <img class="L arglow" src="${A}soldier_glow.webp" alt="" style="${at('soldier_glow')}">
+      <i class="L arflare" style="${box(820, 330, 840, 1300)}"></i>
+      ${pegs}
+    </div>
+    <div class="scn" data-s="W">
+      <img class="L" src="${A}wall_bg.webp" alt="" style="left:0;top:0;width:100%;height:100%">
+      <img class="L ardawn" src="${A}wall_dawn.webp" alt="" style="left:0;top:0;width:100%;height:100%">
+      <img class="L" src="${A}soldier_back.webp" alt="" style="${at('soldier_back')}">
+      <div class="ardart"><span class="arlie"></span><img src="${A}dart.webp" alt=""></div>
+      <img class="L arflash" src="${A}flash.webp" alt="" style="${box(1100, 870, 200, 200)}">
+      <div class="icons">${icons}</div>
+    </div>
+    <div class="badge"><img alt=""><span></span></div>`;
+  const flame = el.querySelector('.arflame'), dart = el.querySelector('.ardart'), dimg = dart.querySelector('img');
+  let flick = 0, last = -1, timers = [];
+  const later = (f, ms) => timers.push(setTimeout(f, ms));
+  function flicker(on) { clearInterval(flick); if (!on || RM) return; let k = 1; flick = setInterval(() => { k = k % 4 + 1; flame.src = `${A}lantern_flame_${k}.webp`; }, 130); }
+  function show(i) {
+    const s = STEPS[i], moved = i !== last, fwd = i === last + 1; last = i;
+    timers.forEach(clearTimeout); timers = [];
+    el.querySelectorAll('.scn').forEach(x => x.classList.toggle('off', x.dataset.s !== s.sc));
+    const c = el.classList, w = s.worn || 0;
+    ORDER.forEach((id, k) => {
+      el.querySelector(`.arpeg[data-p="${id}"]`).classList.toggle('gone', k < w);
+      el.querySelector(`.arpeg[data-p="${id}"]`).classList.toggle('nx', id === s.nx);
+      el.querySelector(`.arworn[data-p="${id}"]`).classList.toggle('on', k < w);
+    });
+    c.toggle('nextpc', !!s.nx); c.toggle('lit', !!s.lit); flicker(!!s.lit);
+    // the stand becomes a soldier: play the light when moving forward into the step, otherwise just show it
+    c.remove('charge', 'flare');
+    if (s.charge) c.add('charge');
+    if (s.done && fwd && !RM) { c.remove('done'); c.add('charge'); later(() => c.add('flare'), 900); later(() => { c.add('done'); c.remove('charge'); }, 1200); later(() => c.remove('flare'), 2100); }
+    else c.toggle('done', !!s.done);
+    c.toggle('dawn', !!s.dawn);
+    // darts
+    c.remove('dq', 'da');
+    if (s.dart != null) {
+      const from = [2940, 760], to = [1980, 880], hit = [1215, 990], p = s.dq ? to : hit;
+      dart.style.left = P(p[0], W); dart.style.top = P(p[1] - 55, H);
+      dart.style.setProperty('--fx', `${((from[0] - to[0]) / 416 * 100).toFixed(1)}%`); dart.style.setProperty('--fy', `${((from[1] - to[1]) / 139 * 100).toFixed(1)}%`);
+      dimg.src = `${A}${s.dq ? 'dart' : 'dart_out'}.webp`; dart.querySelector('.arlie').textContent = `“${DARTS[s.dart].lie}”`;
+      void el.offsetWidth; c.add(s.dq ? 'dq' : 'da');
+      el.querySelectorAll('.icons span').forEach(x => x.classList.toggle('yes', s.da && x.dataset.p === DARTS[s.dart].p));
+    }
+    const b = el.querySelector('.badge');
+    if (s.badge) { b.querySelector('img').src = `${A}icon_${s.badge}.webp`; b.querySelector('span').textContent = PC[s.badge].name; }
+    b.classList.toggle('on', !!s.badge);
+  }
+  return {show};
+}
+
+// ===================== the kids' screen =====================
+function full() { const d = document.documentElement; if (!document.fullscreenElement && d.requestFullscreen) d.requestFullscreen().catch(() => {}); }
+if (IS_SCREEN) {
+  document.body.className = 'screen';
+  document.body.innerHTML = `<div class="scr"><div class="stage" id="st"></div><div class="cap" id="cap"></div></div>
+    <div class="title" id="title"><div class="k">Ephesians 6:10–18</div><h1>The Armor of God</h1><div class="r">“Be strong in the Lord, and in the power of his might.”</div></div>
+    <div class="black" id="black"><div class="flame"></div></div>
+    <div class="tapgo" id="tapgo"><b>Tap anywhere to fill this screen</b><span>This is the kids' screen. The lesson is run from the teacher's window.</span></div>
+    <div class="hint">F full screen · → next · ← back · B blackout · C captions</div>`;
+  const sc = Scene($('#st'));
+  let first = true;
+  const fit = () => document.documentElement.style.setProperty('--cap', S.cap ? Math.round(Math.min(innerHeight * .2, innerWidth * .11)) + 'px' : '0px');
+  onState = () => {
+    const s = STEPS[S.step];
+    document.body.classList.toggle('nocap', !S.cap); fit();
+    sc.show(S.step);
+    $('#cap').innerHTML = `<span>${esc(s.cap)}</span><cite>${esc(s.ref)}</cite>`; shrink();
+    $('#black').classList.toggle('on', S.black);
+    if (first && S.step === 0) { $('#title').classList.add('on'); setTimeout(() => $('#title').classList.remove('on'), 3200); }
+    else $('#title').classList.remove('on');
+    first = false;
+  };
+  function shrink() { const c = $('#cap'); if (!S.cap) return; let f = Math.min(46, Math.max(18, innerWidth * .026)); c.style.fontSize = f + 'px';
+    while (c.scrollHeight > c.clientHeight + 1 && f > 14) { f -= 1; c.style.fontSize = f + 'px'; } }
+  addEventListener('resize', () => { fit(); shrink(); });
+  $('#tapgo').onclick = () => { full(); $('#tapgo').hidden = true; };
+  document.addEventListener('fullscreenchange', () => { if (document.fullscreenElement) $('#tapgo').hidden = true; });
+  document.addEventListener('click', e => { if (!e.target.closest('.tapgo') && document.fullscreenElement) next(); });
+  let mt = null; document.addEventListener('mousemove', () => { document.body.classList.add('mouse'); clearTimeout(mt); mt = setTimeout(() => document.body.classList.remove('mouse'), 2000); });
+  if (ch) ch.onmessage = e => { const d = e.data; if (d.type === 'state') setState(d.S, true); if (d.type === 'ping') send({type: 'pong'}); };
+  send({type: 'hello'});
+  onState({});
+  return;
+}
+
+// ===================== the teacher's view =====================
+document.body.className = 'teacher';
+document.body.innerHTML = `
+<div class="tbar">
+  <a class="brand" href="index.html#armor" title="Back to The Armory">Lampertown<small>Presenter</small></a>
+  <span class="ttl">The Armor of God</span>
+  <span class="sp"></span>
+  <span class="status" id="status"><i></i><span>Kids' screen not open</span></span>
+  <button class="tb big" id="openScr">Open kids' screen</button>
+  <button class="tb" id="blk" title="B">Blackout</button>
+  <button class="tb" id="capB" title="C">Captions</button>
+  <span class="timer" id="timer" title="Click to restart">0:00</span>
+</div>
+<div class="tgrid">
+  <section>
+    <div class="lab">On the big screen now <em id="where"></em></div>
+    <div class="live" id="live"><span class="tag">LIVE</span><div class="stage" id="cur"></div></div>
+    <div class="capline" id="capline"></div>
+    <div class="nav"><button class="bk" id="bk">‹ Back</button><button class="go" id="go"></button></div>
+    <div class="steps" id="steps"></div>
+    <div class="note mine" style="margin-top:16px">
+      <h3>My lesson notes <span class="saved" id="lSaved">Saved on this device</span></h3>
+      <p class="empty" id="lEmpty">Bring the notes you already teach from. Upload a Word file (.docx) or a text file, or paste them in. They stay on this device and sit here while you teach.</p>
+      <div class="lesson" id="lesson"></div>
+      <div class="fn" id="lFile"></div>
+      <div class="row">
+        <button class="mb pri" id="lUp">Upload notes</button>
+        <button class="mb" id="lEdit">Paste or edit</button>
+        <button class="mb" id="lFind" hidden>Find in notes</button>
+        <button class="mb" id="lExport">Save my notes to a file</button>
+        <button class="mb" id="lImport">Open a saved notes file</button>
+        <button class="mb" id="lClear" hidden>Clear</button>
+      </div>
+      <input type="file" id="fUp" accept=".docx,.txt,.md,text/plain" hidden>
+      <input type="file" id="fIn" accept=".json,application/json" hidden>
+    </div>
+  </section>
+  <aside class="side">
+    <div><div class="lab">Up next <em id="nextL"></em></div><div class="next" id="nextW"><div class="stage" id="nxt"></div></div></div>
+    <div class="note mine"><h3>My note for this step <span class="saved" id="sSaved">Saved</span></h3>
+      <textarea id="stepNote" placeholder="Anything you want to say or remember at this step: a story of your own, a name to call on, a question for your group."></textarea></div>
+    <div class="note read"><h3>Read aloud</h3><p id="read"></p></div>
+    <div class="note ask"><h3>Pause and ask</h3><div id="ask"></div></div>
+    <details class="note more" id="moreW"><summary>More to share</summary><div id="more"></div></details>
+    <div class="keys"><kbd>→</kbd> or clicker: next · <kbd>←</kbd> back · <kbd>B</kbd> blackout · <kbd>C</kbd> captions · <kbd>Home</kbd> first step</div>
+  </aside>
+</div>
+<div class="setup" id="setup" hidden><div class="box">
+  <h2>Two screens</h2>
+  <ol>
+    <li>Plug the laptop into the TV or projector.</li>
+    <li>Set the display to <b>Extend</b>, not Duplicate. On Windows press <b>Windows key + P</b> and choose Extend. On a Mac, open Displays settings and turn off mirroring.</li>
+    <li>Press <b>Open kids' screen</b>. If it opens on the laptop, drag that window to the TV, then click it once to fill the screen.</li>
+  </ol>
+  <div class="row"><button class="pri" id="sGo">Open kids' screen</button><button id="sNo">Not now</button></div>
+  <small>No TV handy? Open it anyway and the kids' screen appears as a second window, so you can try it on one laptop.</small>
+</div></div>`;
+
+const cur = Scene($('#cur')), nxt = Scene($('#nxt'));
+$('#go').onclick = next; $('#bk').onclick = back;
+$('#blk').onclick = () => setState({black: !S.black});
+$('#capB').onclick = () => setState({cap: !S.cap});
+
+// ——— the teacher's own notes, saved on this device ———
+const NKEY = 'lt-notes-armor';
+let N = {lesson: '', file: '', steps: {}};
+try { N = {...N, ...JSON.parse(localStorage.getItem(NKEY) || '{}')}; N.steps = N.steps || {}; } catch (e) {}
+const flash = el => { el.classList.add('on'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('on'), 1400); };
+function saveN(which) { N.updated = new Date().toISOString(); try { localStorage.setItem(NKEY, JSON.stringify(N)); if (which) flash(which); }
+  catch (e) { alert('These notes are too large to save on this device. Try a shorter file, or paste just the parts you need.'); } }
+let editing = false, findQ = '';
+function paintLesson() {
+  const has = !!N.lesson.trim();
+  $('#lEmpty').hidden = has || editing; $('#lClear').hidden = !has; $('#lFind').hidden = !has || editing;
+  $('#lFile').textContent = has && N.file ? `From ${N.file}` : '';
+  if (editing) return;
+  let h = esc(N.lesson);
+  if (findQ) { const q = esc(findQ).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); h = h.replace(new RegExp(q, 'gi'), m => `<mark>${m}</mark>`); }
+  $('#lesson').innerHTML = h;
+  const m = $('#lesson mark'); if (m) $('#lesson').scrollTop = m.offsetTop - 40;
+}
+$('#lEdit').onclick = () => {
+  if (editing) { N.lesson = $('#lesson textarea').value; saveN($('#lSaved')); editing = false; $('#lEdit').textContent = 'Paste or edit'; paintLesson(); return; }
+  editing = true; $('#lEdit').textContent = 'Done'; $('#lesson').innerHTML = '<textarea class="lesson" aria-label="My lesson notes"></textarea>';
+  const t = $('#lesson textarea'); t.value = N.lesson; t.oninput = () => { N.lesson = t.value; saveN(); }; t.focus(); paintLesson();
+};
+$('#lFind').onclick = () => { const q = prompt('Find in your notes:', findQ); if (q !== null) { findQ = q.trim(); paintLesson(); } };
+$('#lClear').onclick = () => { if (confirm('Clear your lesson notes from this device? Your notes for each step stay.')) { N.lesson = ''; N.file = ''; saveN($('#lSaved')); paintLesson(); } };
+$('#lUp').onclick = () => $('#fUp').click();
+$('#fUp').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  try {
+    const text = /\.docx$/i.test(f.name) ? await docxText(f) : await f.text();
+    if (!text.trim()) throw new Error('empty');
+    if (N.lesson.trim() && !confirm('Replace the lesson notes you already have here?')) return;
+    N.lesson = text.replace(/\r\n?/g, '\n').replace(/\n{3,}/g, '\n\n').trim(); N.file = f.name; editing = false; $('#lEdit').textContent = 'Paste or edit';
+    saveN($('#lSaved')); paintLesson();
+  } catch (err) { alert(/\.pdf$/i.test(f.name) ? 'PDFs can’t be read here yet. Open the PDF, copy the text, and use Paste or edit.' : 'That file couldn’t be read. Try a Word (.docx) or text file, or paste your notes in.'); }
+};
+// a Word file is a zip; pull the text out of word/document.xml (no outside library needed)
+async function docxText(file) {
+  const buf = new Uint8Array(await file.arrayBuffer()), dv = new DataView(buf.buffer);
+  let e = buf.length - 22; while (e >= 0 && dv.getUint32(e, true) !== 0x06054b50) e--;
+  if (e < 0) throw new Error('not a zip');
+  let p = dv.getUint32(e + 16, true); const n = dv.getUint16(e + 10, true);
+  for (let i = 0; i < n; i++) {
+    const method = dv.getUint16(p + 10, true), size = dv.getUint32(p + 20, true), nl = dv.getUint16(p + 28, true), xl = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true), off = dv.getUint32(p + 42, true);
+    const name = new TextDecoder().decode(buf.subarray(p + 46, p + 46 + nl)); p += 46 + nl + xl + cl;
+    if (name !== 'word/document.xml') continue;
+    const start = off + 30 + dv.getUint16(off + 26, true) + dv.getUint16(off + 28, true), raw = buf.subarray(start, start + size);
+    let xml;
+    if (method === 0) xml = new TextDecoder().decode(raw);
+    else xml = await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
+    const doc = new DOMParser().parseFromString(xml, 'application/xml'), WN = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main', out = [];
+    for (const para of doc.getElementsByTagNameNS(WN, 'p')) {
+      let line = ''; const isList = para.getElementsByTagNameNS(WN, 'numPr').length > 0;
+      for (const node of para.getElementsByTagNameNS('*', '*')) {
+        if (node.namespaceURI !== WN) continue;
+        if (node.localName === 't') line += node.textContent; else if (node.localName === 'tab') line += '\t'; else if (node.localName === 'br') line += '\n';
+      }
+      out.push((isList && line ? '• ' : '') + line);
+    }
+    return out.join('\n');
+  }
+  throw new Error('no document');
+}
+// moving notes to another computer: a small file the teacher keeps
+$('#lExport').onclick = () => {
+  const data = {kind: 'lampertown-notes', piece: 'armor', saved: new Date().toISOString(), lesson: N.lesson, file: N.file, steps: N.steps};
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'}));
+  a.download = 'Lampertown - Armor of God - my notes.json'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+};
+$('#lImport').onclick = () => $('#fIn').click();
+$('#fIn').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  try { const d = JSON.parse(await f.text()); if (d.kind !== 'lampertown-notes') throw 0;
+    if ((N.lesson.trim() || Object.keys(N.steps).length) && !confirm('Replace the notes on this device with the ones in this file?')) return;
+    N = {lesson: d.lesson || '', file: d.file || '', steps: d.steps || {}}; saveN($('#lSaved')); editing = false; paintLesson(); onTeacher();
+  } catch (err) { alert('That isn’t a Lampertown notes file. To bring in notes you wrote elsewhere, use Upload notes.'); }
+};
+$('#stepNote').oninput = e => { const id = STEPS[S.step].id, v = e.target.value; if (v.trim()) N.steps[id] = v; else delete N.steps[id]; saveN($('#sSaved')); markSteps(); };
+function markSteps() { $('#steps').querySelectorAll('button').forEach(b => b.classList.toggle('hasnote', !!N.steps[STEPS[+b.dataset.i].id])); }
+
+// ——— one step on the teacher's laptop ———
+function moreHTML(p) {
+  if (!p) return '';
+  return `<h4>Where Paul found it</h4>${p.roots.map(r => `<p>“${esc(r[1])}” <cite>${esc(r[0])}</cite></p>`).join('')}
+    <h4>For a Roman soldier</h4><p>${esc(p.roman)}</p>
+    <h4>Who wore it: ${esc(p.who.name)}</h4><p>“${esc(p.who.quote)}” <cite>${esc(p.who.ref)}</cite></p><p>${esc(p.who.note)}</p>`;
+}
+let nxtScene = nxt;
+function onTeacher() {
+  const s = STEPS[S.step], last = S.step === STEPS.length - 1;
+  cur.show(S.step);
+  $('#where').textContent = `${s.title} · step ${S.step + 1} of ${STEPS.length}`;
+  $('#capline').innerHTML = `${esc(s.cap)}<cite>${esc(s.ref)}</cite>`; $('#capline').classList.toggle('offc', !S.cap);
+  $('#read').textContent = s.read;
+  $('#ask').innerHTML = s.ask.map(([l, q]) => `<p><span class="lvl">${l}</span>${esc(q)}</p>`).join('') + (s.answer ? `<p><span class="lvl">Answer</span>${esc(PC[s.answer].name)}</p>` : '');
+  $('#more').innerHTML = moreHTML(s.more); $('#moreW').hidden = !s.more;
+  const ta = $('#stepNote'); if (document.activeElement !== ta || ta.dataset.step !== s.id) { ta.value = N.steps[s.id] || ''; ta.dataset.step = s.id; }
+  $('#bk').disabled = S.step === 0;
+  $('#go').innerHTML = last ? 'The end<small>That was the last step</small>' : `${esc(STEPS[S.step + 1].title)} ›<small>Next step</small>`;
+  $('#steps').innerHTML = STEPS.map((x, i) => `<button class="${i === S.step ? 'on' : ''}" data-i="${i}"><b>Step ${i + 1}</b>${esc(x.title)}</button>`).join('');
+  $('#steps').querySelectorAll('button').forEach(b => b.onclick = () => setState({step: +b.dataset.i}));
+  markSteps();
+  if (!last) { nxtScene.show(S.step + 1); $('#nextL').textContent = STEPS[S.step + 1].title; $('#nextW').hidden = false; }
+  else { $('#nextL').textContent = ''; $('#nextW').hidden = true; }
+  $('#blk').classList.toggle('on', S.black); $('#blk').textContent = S.black ? 'Blacked out' : 'Blackout';
+  $('#live').classList.toggle('dark', S.black);
+  $('#capB').classList.toggle('on', S.cap); $('#capB').textContent = S.cap ? 'Captions on' : 'Captions off';
+  try { localStorage.setItem('lt-present-cap', S.cap ? '1' : '0'); history.replaceState(null, '', '#' + s.id); } catch (e) {}
+}
+onState = onTeacher;
+
+// opening the kids' screen, on the second display when the browser can tell us about it
+let scrWin = null;
+async function openScreen() {
+  $('#setup').hidden = true;
+  const url = 'armor-present.html?screen#' + STEPS[S.step].id;
+  let feat = 'popup,width=1280,height=720';
+  try {
+    if ('getScreenDetails' in window) {
+      const sd = await window.getScreenDetails();
+      const other = sd.screens.find(x => x !== sd.currentScreen) || null;
+      if (other) feat = `popup,left=${other.availLeft},top=${other.availTop},width=${other.availWidth},height=${other.availHeight}`;
+    }
+  } catch (e) {}
+  scrWin = window.open(url, 'lampertown-armor-kids-screen', feat);
+  if (!scrWin) alert('Your browser blocked the new window. Allow pop-ups for this site, then try again.');
+}
+$('#openScr').onclick = () => { if (scrWin && !scrWin.closed) { scrWin.focus(); return; } $('#setup').hidden = false; };
+$('#sGo').onclick = openScreen; $('#sNo').onclick = () => $('#setup').hidden = true;
+
+let seen = 0;
+if (ch) ch.onmessage = e => { const d = e.data;
+  if (d.type === 'hello') { seen = Date.now(); send({type: 'state', S}); }
+  if (d.type === 'pong') seen = Date.now();
+  if (d.type === 'state') setState(d.S, true); };
+setInterval(() => { send({type: 'ping'}); const ok = Date.now() - seen < 3500; $('#status').classList.toggle('ok', ok);
+  $('#status span').textContent = ok ? "Kids' screen connected" : "Kids' screen not open"; $('#openScr').textContent = ok ? "Show kids' screen" : "Open kids' screen"; }, 1000);
+if (!ch) $('#status span').textContent = 'This browser cannot link two windows';
+
+let t0 = Date.now(); $('#timer').onclick = () => t0 = Date.now();
+setInterval(() => { const s = Math.floor((Date.now() - t0) / 1000); $('#timer').textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; }, 1000);
+
+paintLesson();
+onTeacher();
+})();
+</script>
+</body>
+</html>
