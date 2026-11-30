@@ -1429,10 +1429,10 @@ details.mirs.lbs summary::before{transform:none;border-radius:50%;background:#8a
    <img class="L lit" data-k="garden" src="town/home/lit_garden.webp" alt="" style="left:53.312%;top:15.889%;width:26.0%;height:12.222%">
    <img class="L lit" data-k="map" src="town/home/lit_map_room.webp" alt="" style="left:76.125%;top:32.611%;width:19.688%;height:34.389%">
    <svg class="hpath" viewBox="0 0 3200 1800" preserveAspectRatio="none" aria-hidden="true">
-    <path data-k="courtyard" d="M1490 1385 C1250 1420 980 1400 820 1330 S680 1200 640 1120"/>
-    <path data-k="gallery" d="M1530 1330 C1400 1300 1300 1230 1290 1130 S1360 1000 1520 950"/>
-    <path data-k="garden" d="M1710 1340 C1950 1330 2170 1290 2220 1150 S2130 930 2230 800 S2440 600 2380 470"/>
-    <path data-k="map" d="M1720 1380 C2000 1400 2330 1370 2480 1260 S2650 1190 2740 1180"/>
+    <path data-k="courtyard" d="M532 1356 C543 1361 569 1379 600 1384 C631 1389 684 1389 720 1386 C756 1383 806 1379 818 1366 C830 1353 804 1328 795 1310 C786 1292 781 1271 767 1255 C753 1239 732 1224 712 1212 C692 1200 665 1192 650 1182 C635 1172 628 1161 622 1150 C616 1139 616 1121 615 1115"/>
+    <path data-k="gallery" d="M1244 1356 C1245 1347 1250 1318 1252 1300 C1254 1282 1254 1261 1256 1245 C1258 1229 1260 1217 1265 1203 C1270 1189 1280 1175 1284 1160 C1288 1145 1290 1129 1290 1115 C1290 1101 1290 1087 1286 1075 C1282 1063 1276 1052 1268 1042 C1260 1032 1246 1023 1240 1015 C1234 1007 1226 1002 1230 995 C1234 988 1251 982 1265 976 C1279 970 1298 967 1315 962 C1332 957 1349 952 1365 948 C1381 944 1402 940 1410 938"/>
+    <path data-k="garden" d="M1956 1356 C1972 1361 2009 1378 2050 1384 C2091 1390 2155 1391 2200 1390 C2245 1389 2296 1386 2318 1376 C2340 1366 2330 1345 2333 1330 C2336 1315 2336 1300 2335 1285 C2334 1270 2334 1255 2328 1238 C2322 1221 2312 1198 2300 1182 C2288 1166 2268 1157 2258 1145 C2248 1133 2242 1122 2242 1110 C2242 1098 2250 1085 2258 1075 C2266 1065 2278 1058 2288 1050 C2298 1042 2312 1035 2320 1025 C2328 1015 2332 1004 2333 992 C2334 980 2330 964 2328 952 C2326 940 2321 934 2322 920 C2323 906 2331 886 2335 870 C2339 854 2343 841 2345 825 C2347 809 2343 791 2346 775 C2349 759 2353 742 2362 728 C2371 714 2395 704 2402 692 C2409 680 2410 666 2406 655 C2402 644 2391 634 2378 625 C2365 616 2342 608 2328 600 C2314 592 2298 583 2293 575 C2288 567 2293 558 2300 550 C2307 542 2324 533 2335 525 C2346 517 2356 508 2368 500 C2380 492 2398 484 2405 477 C2412 470 2409 459 2410 455"/>
+    <path data-k="map" d="M2668 1356 C2657 1362 2628 1384 2600 1390 C2572 1396 2525 1395 2500 1392 C2475 1389 2456 1381 2448 1370 C2440 1359 2448 1340 2450 1325 C2452 1310 2455 1295 2460 1282 C2465 1269 2469 1255 2482 1245 C2495 1235 2517 1229 2540 1222 C2563 1215 2593 1209 2620 1203 C2647 1197 2674 1194 2700 1188 C2726 1182 2762 1173 2775 1170"/>
    </svg>
    <img class="L" src="town/home/lamp_post.webp" alt="" style="left:44.344%;top:24.889%;width:10.688%;height:51.778%">
    <div class="flame" style="left:51.78%;top:38.04%;width:2.25%;height:6%"><img src="town/shared/flame_1.webp" alt=""><img src="town/shared/flame_2.webp" alt=""><img src="town/shared/flame_3.webp" alt=""><img src="town/shared/flame_4.webp" alt=""></div>
@@ -3627,12 +3627,11 @@ requestAnimationFrame(() => { openDrawer(drawerOpen); tlD.build(); route(true); 
 <script>
 /* Each dotted trail starts just above its card and climbs to its building. */
 (function(){
-  var END={
-    courtyard:function(x,y){return 'C'+x+' '+(y-170)+' 760 1270 640 1120';},
-    gallery:function(x,y){return 'C'+x+' '+(y-170)+' 1300 1250 1290 1130 S1360 1000 1520 950';},
-    garden:function(x,y){return 'C'+x+' '+(y-170)+' 2220 1270 2220 1150 S2130 930 2230 800 S2440 600 2380 470';},
-    map:function(x,y){return 'C'+x+' '+(y-90)+' 2430 1430 2405 1370 S2440 1240 2500 1215 S2650 1180 2750 1170';}
-  };
+  // each path walks the middle of its own staircase in the painting (3200 x 1800 canvas), from the card up to the door
+  var STAIR={"courtyard":[[600,1384],[720,1386],[818,1366],[795,1310],[767,1255],[712,1212],[650,1182],[622,1150],[615,1115]],"gallery":[[1252,1300],[1256,1245],[1265,1203],[1284,1160],[1290,1115],[1286,1075],[1268,1042],[1240,1015],[1230,995],[1265,976],[1315,962],[1365,948],[1410,938]],"garden":[[2050,1384],[2200,1390],[2318,1376],[2333,1330],[2335,1285],[2328,1238],[2300,1182],[2258,1145],[2242,1110],[2258,1075],[2288,1050],[2320,1025],[2333,992],[2328,952],[2322,920],[2335,870],[2345,825],[2346,775],[2362,728],[2402,692],[2406,655],[2378,625],[2328,600],[2293,575],[2300,550],[2335,525],[2368,500],[2405,477],[2410,455]],"map":[[2600,1390],[2500,1392],[2448,1370],[2450,1325],[2460,1282],[2482,1245],[2540,1222],[2620,1203],[2700,1188],[2775,1170]]};
+  function cr(P){var d='M'+P[0][0]+' '+P[0][1];for(var i=0;i<P.length-1;i++){var p0=P[i>0?i-1:i],p1=P[i],p2=P[i+1],p3=P[i+2<P.length?i+2:i+1];
+    d+=' C'+Math.round(p1[0]+(p2[0]-p0[0])/6)+' '+Math.round(p1[1]+(p2[1]-p0[1])/6)+' '+Math.round(p2[0]-(p3[0]-p1[0])/6)+' '+Math.round(p2[1]-(p3[1]-p1[1])/6)+' '+p2[0]+' '+p2[1];}return d;}
+  var END={};Object.keys(STAIR).forEach(function(k){END[k]=function(x,y){return cr([[x,y]].concat(STAIR[k]));};});
   var svg=document.querySelector('#home .hpath'); if(!svg) return;
   var orig={}; svg.querySelectorAll('path[data-k]').forEach(function(p){orig[p.dataset.k]=p.getAttribute('d');});
   function route(){
@@ -3644,7 +3643,7 @@ requestAnimationFrame(() => { openDrawer(drawerOpen); tlD.build(); route(true); 
       // only when the cards sit over the painting (not stacked below it on phones)
       if(b.top>r.bottom||b.bottom<r.top){p.setAttribute('d',orig[k]);return;}
       var x=Math.round((b.left+b.width/2-r.left)/r.width*3200), y=Math.round((b.top-6-r.top)/r.height*1800);
-      p.setAttribute('d','M'+x+' '+y+' '+END[k](x,y));
+      p.setAttribute('d',END[k](x,y));
     });
   }
   window.addEventListener('resize',route); window.addEventListener('hashchange',function(){setTimeout(route,60);});
