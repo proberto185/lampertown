@@ -34,6 +34,7 @@ window.MIRACLES = [
  {n:3, id:"roof", dir:"03_through_the_roof", title:"Through the Roof", kind:"healing", place:"A crowded house, Capernaum", lon:35.578, lat:32.879,
   refs:"Matthew 9:1–8 · Mark 2:1–12 · Luke 5:17–26", vref:"Mark 2:11", verse:"I say unto thee, Arise, and take up thy bed, and go thy way into thine house.",
   people:[], scene:"house", wonder:"Jesus saw *their* faith. Who are the friends who would carry you?",
+  video:{clips:[{src:"r8uf2UGJl2JDhei2AtWEX_merged_video.mp4", end:7.5}, {src:"r8uf2UGJl2JDhei2AtWEX_merged_video.mp4", start:7.5, end:16.583}, {src:"r8uf2UGJl2JDhei2AtWEX_merged_video.mp4", start:16.583, end:25.583}, {src:"r8uf2UGJl2JDhei2AtWEX_merged_video.mp4", start:25.583}]},
   steps:[
    {show:["roof_whole", "crowd_doorway_l", "scribes_back", "jesus_teaching_seated"], text:"So many people pack the house that there is no room, not even at the door. Four men arrive carrying a friend who is paralyzed, but they can't get near Jesus.", btn:"Climb onto the roof"},
    {show:["roof_open", "four_friends_on_roof", "crowd_doorway_l", "scribes_back", "jesus_teaching_seated", "man_on_mat_high"], text:"So they go up on the roof, uncover it right above where Jesus is, and break it up.", btn:"Lower the mat"},
