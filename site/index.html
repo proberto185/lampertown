@@ -3801,7 +3801,7 @@ requestAnimationFrame(() => { openDrawer(drawerOpen); tlD.build(); route(true); 
   var cv=prof.querySelector('canvas');
   // Spot in the village painting (fraction of the painting): on the plaza just right of the
   // lamp post's stone base, so the Psalm 119:105 plaque stays in view.
-  var SPOT={left:.5465,top:.6118,w:.0527,h:.166};
+  var SPOT={left:.5362,top:.5476,w:.0738,h:.2324};
   var FIG_TOP=.046; // the Professor's head starts 4.6% down the frame
   var LINES=[
     [0,"Welcome to Lampertown, a place where you can grow deeper in God’s Word and explore fun new truths about the Bible!"],
@@ -3820,7 +3820,7 @@ requestAnimationFrame(() => { openDrawer(drawerOpen); tlD.build(); route(true); 
     if(!S.width||!S.height) return;
     var x=T.left-S.left+SPOT.left*T.width, y=T.top-S.top+SPOT.top*T.height,
         w=SPOT.w*T.width, h=SPOT.h*T.height;
-    floatMode = (x<0 || x+w>S.width || y<0 || y+h>S.height) || h<110;
+    floatMode = (x<0 || x+w>S.width || y<0 || y+h>S.height) || h<150;
     if(floatMode){ // phones: the Map Room is cropped off, so he steps into view at the right
       h=Math.min(S.height*.62, 300); w=h*704/1248; x=S.width-w-6; y=S.height-h-4;
     }
