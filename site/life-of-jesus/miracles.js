@@ -22,7 +22,7 @@ window.MIRACLES = [
    {show:["far_net", "second_boat", "boat_empty_nets", "jesus_in_boat", "boat_empty_nets_front"], pose:{"second_boat":"translate(-4.4%,-20%) scale(.45)", "far_net":"translate(-4.4%,-20%) scale(.45)"}, text:"Out in the deep, the net fills with so many fish that it begins to break.", btn:"Haul it in"},
    {show:["second_boat", "second_boat_fish", "boat_empty_nets", "jesus_in_boat", "peter_kneeling", "boat_empty_nets_front"], fx:{"late": ["second_boat_fish"]}, text:"They haul in the catch and come back so full that the boat begins to sink. Peter falls at Jesus' knees: “Depart from me; for I am a sinful man, O Lord.” Jesus answers, “Fear not; from henceforth thou shalt catch men.” They leave everything and follow Him."}
   ]},
- {n:2, id:"motherinlaw", dir:"02_peters_mother_in_law", title:"Peter's Mother-in-Law", kind:"healing", place:"Peter's house, Capernaum", lon:35.575, lat:32.881,
+ {n:2, id:"motherinlaw", dir:"02_peters_mother_in_law", sizes:[{scale:0.82, origin:"49.8% 88.1%", layers:["jesus_after_healing"]}, {scale:0.88, origin:"28.3% 88.1%", layers:["woman_serving"]}, {scale:1.1, origin:"81.6% 87.5%", layers:["disciples_doorway"]}, {scale:1.05, origin:"80.6% 89.9%", layers:["sick_crowd_at_door"]}], title:"Peter's Mother-in-Law", kind:"healing", place:"Peter's house, Capernaum", lon:35.575, lat:32.881,
   refs:"Matthew 8:14–15 · Mark 1:29–31 · Luke 4:38–39", vref:"Mark 1:31", verse:"And he came and took her by the hand, and lifted her up; and immediately the fever left her, and she ministered unto them.",
   people:["peter","andrew","james-z","john-a"], scene:"house", wonder:"What was the first thing she did once she was well?",
   steps:[

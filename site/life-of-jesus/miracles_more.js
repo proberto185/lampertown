@@ -45,7 +45,7 @@ window.MIRACLES.push(
  people:[], scene:"synagogue", wonder:"Jesus asked, “Is it lawful to do good on the sabbath days?” Why do you think nobody answered Him?",
  steps:[
   S(["pharisees_watching", "man_withered_hand_seated", "jesus_teaching_scroll"], "It is the sabbath. A man with a withered hand is in the synagogue, and the Pharisees watch to see whether Jesus will heal him, so they can accuse Him.", "“Stand forth”"),
-  S(["pharisees_watching", "man_standing_center", "jesus_asking"], "Jesus calls the man to stand in the middle and asks, “Is it lawful to do good on the sabbath days, or to do evil? to save life, or to kill?” They hold their peace.", "“Stretch forth thine hand”"),
+  S(["pharisees_watching", "man_standing_center", "jesus_asking_right"], "Jesus calls the man to stand in the middle and asks, “Is it lawful to do good on the sabbath days, or to do evil? to save life, or to kill?” They hold their peace.", "“Stretch forth thine hand”"),
   S(["pharisees_watching", "man_stretching_hand", "jesus_pointing"], "He looks round on them with anger, grieved for the hardness of their hearts, and says to the man, “Stretch forth thine hand.” The man stretches it out…", "Look at his hand"),
   S(["pharisees_leaving", "man_hand_restored", "jesus_standing"], "…and his hand is restored whole as the other. The Pharisees go out and begin to plot against Jesus.")
  ]},
@@ -54,7 +54,7 @@ window.MIRACLES.push(
  people:[], scene:"house", wonder:"Jesus asked them, “Believe ye that I am able to do this?” If He asked you that question, what would you want Him to do?",
  steps:[
   S(["blind_men_following", "jesus_walking_away"], "As Jesus leaves, two blind men follow Him, crying, “Thou son of David, have mercy on us.”", "Follow Him inside", "background_street"),
-  S(["blind_men_before_jesus", "jesus_asking"], "They follow Him into the house. He asks, “Believe ye that I am able to do this?” They say, “Yea, Lord.”", "Touch their eyes"),
+  S(["blind_men_before_jesus", "jesus_asking_right"], "They follow Him into the house. He asks, “Believe ye that I am able to do this?” They say, “Yea, Lord.”", "Touch their eyes"),
   S(["blind_men_before_jesus", "jesus_touching_eyes"], "He touches their eyes: “According to your faith be it unto you.”", "Open their eyes"),
   S(["men_seeing", "jesus_standing"], "Their eyes are opened. Jesus strictly tells them to let no one know, but they go out and spread His fame through all that country.")
  ]},
@@ -74,7 +74,7 @@ window.MIRACLES.push(
   S(["friends_bringing_man", "man_blind_mute", "jesus_standing"], "Someone brings Jesus a man held by a devil, who can neither see nor speak.", "Heal him"),
   S(["friends_bringing_man", "man_blind_mute", "jesus_hands_on_man"], "Jesus heals him.", "He sees and speaks"),
   S(["crowd_amazed", "man_seeing_speaking", "jesus_standing"], "The man who was blind and mute both speaks and sees. All the people are amazed: “Is not this the son of David?”", "The Pharisees"),
-  S(["crowd_amazed", "pharisees_accusing", "man_seeing_speaking", "jesus_answering"], "The Pharisees say He casts out devils by Beelzebub. Jesus answers, “Every kingdom divided against itself is brought to desolation.”")
+  S(["crowd_amazed", "pharisees_accusing", "man_seeing_speaking", "jesus_answering_right"], "The Pharisees say He casts out devils by Beelzebub. Jesus answers, “Every kingdom divided against itself is brought to desolation.”")
  ]},
 {n:16, id:"coin-fish", dir:"16_coin_in_the_fish", region:"sea", title:"The Coin in the Fish", kind:"provision", place:"The shore at Capernaum", lon:35.5735, lat:32.8790,
  refs:"Matthew 17:24–27", vref:"Matthew 17:27", verse:"Thou shalt find a piece of money: that take, and give unto them for me and thee.",
