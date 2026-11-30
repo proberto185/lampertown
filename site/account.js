@@ -5,7 +5,7 @@
    To turn accounts on, paste the Clerk "Publishable key" below
    (Clerk Dashboard > Configure > API keys). Until it is set, nothing shows. */
 (function () {
-  var CLERK_KEY = '';
+  var CLERK_KEY = 'pk_live_Y2xlcmsubGFtcGVydG93bi5jb20k';
 
   if (!CLERK_KEY) return;
   var nav = document.querySelector('.ltnav');
