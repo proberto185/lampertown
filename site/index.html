@@ -696,6 +696,59 @@ html{overflow-x:clip}
 }
 @media (min-width:761px) and (max-width:1100px) and (min-aspect-ratio:4/5){.hcards{grid-template-columns:repeat(2,1fr);width:min(760px,94vw)}}
 
+
+/* ----- Study mode: the village dims and becomes a site map ----- */
+.ltmode{display:inline-flex;flex:none;padding:3px;border-radius:999px;background:rgba(0,0,0,.28);border:1px solid #4b5a7c}
+.ltmode button{border:0;background:transparent;color:#d9ccaa;font-family:var(--town);font-weight:700;font-size:clamp(14px,1.1vw,17px);padding:4px 14px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.ltmode button[aria-pressed="true"]{background:linear-gradient(#f0cf7e,#c9a14a);color:#2a1a08}
+.ltmode button:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.hscene{transition:filter .7s ease}
+.hstudy{display:none}
+body.study #home .hscene{filter:brightness(.26) saturate(.55);pointer-events:none}
+body.study #home .hcopy,body.study #home .hcards,body.study #home .profbtn,body.study #home .profsay{display:none}
+body.study #home .hverse{background:linear-gradient(rgba(10,14,26,0),rgba(10,14,26,.9) 35%)}
+body.study #home .hstudy{display:block;position:absolute;inset:0 0 48px 0;z-index:5;overflow-y:auto;padding:clamp(14px,3vh,40px) clamp(14px,3vw,60px) 24px}
+.hsin{width:min(1500px,100%);margin:0 auto}
+.hsrch{position:relative;max-width:820px;margin:0 auto clamp(16px,3.2vh,36px)}
+.hsrch input{width:100%;box-sizing:border-box;font:600 clamp(16px,1.2vw,19px) Nunito,system-ui,sans-serif;color:#f4e7c9;background:rgba(10,14,26,.82);border:1px solid #8a7140;border-radius:12px;padding:12px 16px 12px 44px}
+.hsrch input::placeholder{color:#a99c80}
+.hsrch input:focus{outline:2px solid var(--gold);outline-offset:1px}
+.hsrch>svg{position:absolute;left:15px;top:50%;width:18px;height:18px;transform:translateY(-50%);stroke:var(--gold);fill:none;stroke-width:2.2}
+.hsres{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:3;max-height:min(56vh,520px);overflow-y:auto;background:#141a2a;border:1px solid #8a7140;border-radius:12px;padding:6px;box-shadow:0 14px 34px rgba(0,0,0,.55)}
+.hsres[hidden]{display:none}
+.hsres a{display:flex;align-items:baseline;gap:10px;padding:8px 12px;border-radius:8px;text-decoration:none;color:#f4e7c9}
+.hsres a:hover,.hsres a.on{background:rgba(201,161,74,.2)}
+.hsres b{font-family:var(--town);font-weight:700;font-size:19px}
+.hsres small{margin-left:auto;flex:none;font:700 12px Nunito,system-ui,sans-serif;color:#c9a14a;letter-spacing:.03em}
+.hsres em{font:600 13px Nunito,system-ui,sans-serif;color:#a99c80;font-style:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.hsres .none{padding:10px 12px;color:#a99c80;font:600 14px Nunito,system-ui,sans-serif}
+.hsgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.4vw,24px)}
+.hscol{opacity:0;transform:translateY(46vh);transition:transform .75s cubic-bezier(.25,.85,.3,1),opacity .5s}
+body.study.st-in .hscol{opacity:1;transform:none}
+.hscol:nth-child(2){transition-delay:.06s}.hscol:nth-child(3){transition-delay:.12s}.hscol:nth-child(4){transition-delay:.18s}
+.hshead{display:flex;align-items:center;gap:10px;padding:8px 12px 8px 8px;border-radius:14px;background:linear-gradient(rgba(252,244,226,.96),rgba(240,224,190,.96));border:1px solid #c7a467;color:var(--ink);text-decoration:none}
+.hshead img{width:clamp(64px,5.6vw,104px);aspect-ratio:2/1;object-fit:cover;border-radius:9px;flex:none}
+.hshead b{display:block;font-family:var(--town);font-weight:700;font-size:clamp(18px,1.4vw,24px);line-height:1.05}
+.hshead small{display:block;font-family:var(--town);font-style:italic;font-size:clamp(13px,.95vw,16px);color:var(--ink2)}
+a.hshead i{margin-left:auto;font-style:normal;font-size:26px;color:var(--brown)}
+a.hshead:hover,a.hshead:focus-visible{box-shadow:0 0 0 2px var(--gold)}
+.hslist{list-style:none;margin:10px 0 0;padding:0;opacity:0;transition:opacity .4s .55s}
+body.study.st-in .hslist{opacity:1}
+.hslist a{display:block;padding:7px 12px;border-radius:8px;text-decoration:none;color:#f1e3c2;font-family:var(--town);font-weight:600;font-size:clamp(17px,1.2vw,21px);line-height:1.2}
+.hslist a span{display:block;font:600 clamp(12px,.82vw,14px) Nunito,system-ui,sans-serif;color:#b5a888;margin-top:2px}
+.hslist a:hover,.hslist a:focus-visible{background:rgba(201,161,74,.2);color:#fff;outline:none}
+.hsnote{margin:10px 0 0;padding:0 12px;color:#b5a888;font:600 clamp(13px,.9vw,15px)/1.45 Nunito,system-ui,sans-serif;opacity:0;transition:opacity .4s .55s}
+body.study.st-in .hsnote{opacity:1}
+@media (max-width:1100px){.hsgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px),(max-aspect-ratio:4/5){
+  body.study #home{background:#141a2a}
+  body.study #home .hscene{display:none}
+  body.study #home .hstudy{position:static;padding:16px 14px 20px}
+  body.study #home .hverse{position:static}
+  .hsgrid{grid-template-columns:1fr}
+  .ltmode button{padding:4px 10px}
+}
+@media (prefers-reduced-motion:reduce){.hscol,.hslist,.hsnote,.hscene{transition:none}}
 /* ----- Professor R. U. Wise-e-noff, standing beside the lamp post ----- */
 .prof{position:absolute;z-index:2;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .prof img,.prof canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -1411,6 +1464,7 @@ details.mirs.lbs summary::before{transform:none;border-radius:50%;background:#8a
 <header class="ltbar" id="ltbar">
   <a class="ltbrand" href="#home" title="Lampertown: back to the village square"><img src="town/shared/emblem_small.webp" alt=""><span>Lampertown</span></a>
   <nav class="ltnav" aria-label="Site"><a href="#home" data-door="home">Home</a><span class="ltabout"><button type="button" class="ltaboutbtn" aria-haspopup="true" aria-expanded="false">About <i aria-hidden="true">&#9662;</i></button><span class="ltmenu" role="menu"><button type="button" role="menuitem" data-dlg="about" data-tab="us"><b>About Us</b><small>The Roberto family</small></button><button type="button" role="menuitem" data-dlg="about" data-tab="town"><b>About Lampertown</b><small>How to explore the village</small></button></span></span><button type="button" data-dlg="idea" class="ltidea"><svg class="ibulb" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ilong">Share an idea</span><span class="ishort">Ideas</span></button><button type="button" class="ltgive" data-dlg="give"><span aria-hidden="true">&#9829;</span> Support<i class="lglong"> Lampertown</i></button></nav>
+  <div class="ltmode" role="group" aria-label="How the home page looks"><button type="button" data-mode="explore" aria-pressed="true" title="The painted village">Explore</button><button type="button" data-mode="study" aria-pressed="false" title="A plain map of everything in Lampertown, with search">Study</button></div>
   <div class="journal" title="Places you have opened are stamped in your journal on this device">
     <span class="seal" id="jCount">0</span>
     <span>Your lantern journal<small id="jText">0 of 0 places discovered</small></span>
@@ -1469,6 +1523,16 @@ details.mirs.lbs summary::before{transform:none;border-radius:50%;background:#8a
   <a class="hcard" href="#garden" data-k="garden"><img src="town/home/card_truth.webp" alt=""><span><b>Discover a truth</b><small>The Vine Study Garden &amp; the Library</small></span><i aria-hidden="true">&rsaquo;</i></a>
   <a class="hcard" href="#time" data-k="map"><img src="town/home/card_time.webp" alt=""><span><b>Walk through time</b><small>The Biblical Map Room</small></span><i aria-hidden="true">&rsaquo;</i></a>
  </nav>
+ <section class="hstudy" id="hstudy" aria-label="Study mode: everything in Lampertown">
+  <div class="hsin">
+   <div class="hsrch" role="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+    <input type="search" id="hsQ" placeholder="Search people, places, stories, books, or a verse like Acts 27" aria-label="Search Lampertown" aria-controls="hsRes" autocomplete="off">
+    <div class="hsres" id="hsRes" role="listbox" hidden></div>
+   </div>
+   <div class="hsgrid" id="hsGrid"></div>
+  </div>
+ </section>
  <div class="hverse">&ldquo;Thy word is a lamp unto my feet, and a light unto my path.&rdquo;<span>Psalm 119:105 &middot; KJV</span></div>
 </div>
 <div class="wrap">
@@ -3880,6 +3944,113 @@ requestAnimationFrame(() => { openDrawer(drawerOpen); tlD.build(); route(true); 
   if(window.ResizeObserver) new ResizeObserver(place).observe(scene);
   window.addEventListener('resize',place);
   place();
+})();
+</script>
+<script src="bible-refs.js"></script>
+<script>
+// ---------- Study mode: the home page as a plain site map with search ----------
+(() => {
+  const $ = x => document.querySelector(x), S = window.STORIES, L = window.LINKS, CH = window.CHAPTERS, PP = window.PEOPLE;
+  const pById = Object.fromEntries(PP.map(p => [p.id, p]));
+  const GLINE = {exodus: 'From Egypt into the wilderness.', parableVillage: 'Explore the parables of Jesus.', miracles: 'Discover the signs recorded in the Gospels.', passionWeek: 'Follow the journey to the empty tomb.', paulsJourneys: 'Follow the gospel across the ancient world.'};
+  const KEY = 'lt-home-mode', body = document.body, grid = $('#hsGrid'), q = $('#hsQ'), res = $('#hsRes');
+  const esc2 = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[c]);
+  const NEWTAB = ' target="_blank" rel="noopener"';
+  const pieces = S.filter(s => s.built && !s.mir && !s.part).sort((a, b) => a.y - b.y);
+  const COLS = [
+    {t: 'Meet the people', sub: 'The Courtyard of Lives', img: 'card_people', items: [
+      ['Family Trees', 'Everyone\'s family, joined to the line from Adam to Jesus', '#trees'],
+      ['Follow a Life', 'One person\'s life, step by step and place by place', '#lives'],
+      ['Women of Faith', 'Mothers, prophetesses, queens and followers', '#women'],
+      ['Jesus\' line', 'From Adam to Jesus, generation by generation', '#line']]},
+    {t: 'Step inside a story', sub: 'The Story Gallery', img: 'card_story', items: pieces.map(s => [s.title, GLINE[s.link] || s.place, L[s.link] + (s.hash || ''), 1])},
+    {t: 'Discover a truth', sub: 'The Vine Study Garden & the Library', img: 'card_truth', items: [
+      ['The Vine', 'The fruit of the Spirit in biblical lives', '#vine'],
+      ['The Library', 'All 66 books on one shelf, with their stories', L.library || 'library/index.html', 1],
+      ['The Scroll of Remembrance', 'Flashcards and a quiz on the Library', (L.library || 'library/index.html') + '#scroll', 1],
+      ['The Armor of God', 'Ephesians 6, piece by piece', '#armor'],
+      ['The Tabernacle', 'From the gate to the mercy seat', '#tabernacle']]},
+    {t: 'Walk through time', sub: 'The Biblical Map Room', img: 'card_time', href: '#time',
+      note: `The map of Bible places in ${CH.length} chapters, from Creation to the early church. Tap the card to open it.`}
+  ];
+  const link = (t, sub, h, nt) => `<a href="${esc2(h)}"${nt ? NEWTAB : ''}>${esc2(t)}${sub ? `<span>${esc2(sub)}</span>` : ''}</a>`;
+  grid.innerHTML = COLS.map(c => {
+    const head = `<img src="town/home/${c.img}.webp" alt=""><span><b>${esc2(c.t)}</b><small>${esc2(c.sub)}</small></span>`;
+    return `<div class="hscol">${c.href ? `<a class="hshead" href="${c.href}">${head}<i aria-hidden="true">&rsaquo;</i></a>` : `<div class="hshead" role="heading" aria-level="2">${head}</div>`}`
+      + (c.items ? `<ul class="hslist">${c.items.map(i => `<li>${link(i[0], i[1], i[2], i[3])}</li>`).join('')}</ul>` : '')
+      + (c.note ? `<p class="hsnote">${esc2(c.note)}</p>` : '') + '</div>';
+  }).join('');
+
+  // ----- search index -----
+  const IX = [];
+  const add = (t, kind, h, extra, nt, w) => IX.push({t, kind, h, nt, w: w || 0, lt: t.toLowerCase(), lx: (extra || '').toLowerCase()});
+  COLS.forEach(c => (c.items || []).forEach(i => add(i[0], c.t, i[2], i[1], i[3], 3)));
+  add('Walk through time', 'The Map Room', '#time', 'map biblical map room timeline chapters places', 0, 3);
+  const pName = id => (pById[id] || {}).name || '';
+  S.forEach(s => { if (pieces.includes(s)) return; add(s.title, 'Story on the map', '#story-' + s.id, [s.ref, s.place, (s.people || []).map(pName).join(' '), s.sum].join(' '), 0, 1); });
+  PP.forEach(p => add(p.name, 'Person', '#person-' + p.id, p.line, 0, 2));
+  CH.forEach(c => add(c.name, 'Map chapter', '#ch-' + c.id, c.intro, 0, 1));
+  const BK = (window.BibleRefs && BibleRefs.BOOKS) || [];
+  BK.forEach((b, i) => add(b, 'Book in the Library', (L.library || 'library/index.html') + '#book-' + i, 'book', 1, 2));
+  const refOf = s => { try { return s.ref ? BibleRefs.find(s.ref)[0] : null; } catch (e) { return null; } };
+  const refStories = S.map(s => ({s, r: window.BibleRefs ? refOf(s) : null})).filter(x => x.r);
+
+  let hits = [], sel = -1;
+  const search = v => {
+    v = v.trim().toLowerCase(); if (v.length < 2) return [];
+    let refHits = [];
+    if (window.BibleRefs && /\d/.test(v)) {
+      const r = (BibleRefs.find(v) || [])[0];
+      if (r) refHits = refStories.filter(x => BibleRefs.overlap(x.r, r)).map(x => ({t: x.s.title, kind: x.s.ref, h: pieces.includes(x.s) ? L[x.s.link] + (x.s.hash || '') : '#story-' + x.s.id, nt: pieces.includes(x.s), sc: 100}));
+      if (r && BK[r.b - 1]) refHits.push({t: BK[r.b - 1], kind: 'Book in the Library', h: (L.library || 'library/index.html') + '#book-' + (r.b - 1), nt: 1});
+    }
+    const words = v.split(/\s+/);
+    const scored = IX.map(e => {
+      let sc = 0;
+      if (e.lt === v) sc = 90; else if (e.lt.startsWith(v)) sc = 70; else if (e.lt.includes(v)) sc = 50;
+      else if (words.every(w => e.lt.includes(w) || e.lx.includes(w))) sc = 20;
+      return sc ? Object.assign({sc: sc + e.w}, e) : null;
+    }).filter(Boolean).sort((a, b) => b.sc - a.sc || a.t.length - b.t.length);
+    const seen = new Set(), out = [];
+    refHits.concat(scored).forEach(e => { if (!seen.has(e.h) && out.length < 14) { seen.add(e.h); out.push(e); } });
+    return out;
+  };
+  const paint = () => {
+    const v = q.value;
+    if (v.trim().length < 2) { res.hidden = true; res.innerHTML = ''; hits = []; return; }
+    hits = search(v); sel = -1;
+    res.innerHTML = hits.length ? hits.map((e, i) => `<a href="${esc2(e.h)}"${e.nt ? NEWTAB : ''} role="option" data-i="${i}"><b>${esc2(e.t)}</b><small>${esc2(e.kind)}</small></a>`).join('')
+      : `<div class="none">Nothing found for &ldquo;${esc2(v.trim())}&rdquo;. Try a name, a place, a book, or a reference like John 3.</div>`;
+    res.hidden = false;
+  };
+  q.addEventListener('input', paint);
+  q.addEventListener('keydown', e => {
+    const a = res.querySelectorAll('a'); if (!a.length) { if (e.key === 'Escape') { q.value = ''; paint(); } return; }
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); sel = (sel + (e.key === 'ArrowDown' ? 1 : -1) + a.length) % a.length; a.forEach((x, i) => x.classList.toggle('on', i === sel)); a[sel].scrollIntoView({block: 'nearest'}); }
+    else if (e.key === 'Enter') { e.preventDefault(); (a[sel >= 0 ? sel : 0]).click(); }
+    else if (e.key === 'Escape') { q.value = ''; paint(); }
+  });
+  document.addEventListener('click', e => { if (!e.target.closest('.hsrch')) res.hidden = true; });
+  q.addEventListener('focus', () => { if (q.value.trim().length > 1) paint(); });
+  res.addEventListener('click', e => { if (e.target.closest('a')) { res.hidden = true; } });
+
+  // ----- the switch -----
+  const btns = document.querySelectorAll('.ltmode button');
+  const apply = (m, animate) => {
+    const st = m === 'study';
+    btns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === m)));
+    if (st && !body.classList.contains('study')) {
+      body.classList.add('study'); body.classList.remove('st-in');
+      if (animate) { void grid.offsetWidth; requestAnimationFrame(() => requestAnimationFrame(() => body.classList.add('st-in'))); } else body.classList.add('st-in');
+    } else if (!st) body.classList.remove('study', 'st-in');
+  };
+  let mode = 'explore'; try { mode = localStorage.getItem(KEY) === 'study' ? 'study' : 'explore'; } catch (e) {}
+  apply(mode, false);
+  btns.forEach(b => b.addEventListener('click', () => {
+    const m = b.dataset.mode; try { localStorage.setItem(KEY, m); } catch (e) {}
+    const goHome = $('#home').hidden; apply(m, true);
+    if (goHome) location.hash = '#home';
+  }));
 })();
 </script>
 <script src="account.js" defer></script>
