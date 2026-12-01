@@ -1,10 +1,13 @@
 // Teacher's own notes for presenter mode: "My lesson notes" (upload a Word or text file, or paste) and "My note for this step".
-// Saved on this device only, in localStorage key lt-notes-<piece>:
-//   {lessons: {lessonId: {text, file}}, steps: {"lessonId/stepId": text}}
-// "Save my notes to a file" / "Open a saved notes file" move them to another computer.
+// Signed out: saved on this device, in localStorage key lt-notes-<piece>.
+// Signed in (Lampertown account): saved to the account through /api/notes (worker.js), so they follow the teacher
+//   to any computer; nothing is left on the device. Both hold {lessons: {lessonId: {text, file}}, steps: {"lessonId/stepId": text}, updated}.
+// "Save my notes to a file" / "Open a saved notes file" still work either way.
 // Usage: const notes = LTNotes.mount({piece, title, lessonBox, stepBox, onSteps});
 //        notes.set(lessonId, lessonTitle, stepId);   notes.has(lessonId, stepId) → bool
 (() => {
+  const BASE = (document.currentScript && document.currentScript.src || '').replace(/[^/]*$/, '');
+  if (!window.LTAccount && BASE) { const sc = document.createElement('script'); sc.src = BASE + 'clerk-session.js'; document.head.appendChild(sc); }
   const esc = t => String(t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
   const CSS = `
 .ltn{background:#fff8e2;color:#2e1f0e;border:2px solid #e0b860;border-radius:12px;padding:14px 16px;font-family:Nunito,system-ui,sans-serif}
@@ -23,7 +26,11 @@
 .ltn .mb:hover{border-color:#c27a22}
 .ltn .mb.pri{background:linear-gradient(#f2c063,#c27a22);border-color:#c27a22}
 .ltn .mb[hidden]{display:none}
-.ltn .fn{font-size:12px;color:#6f5a3a;margin-top:6px}`;
+.ltn .fn{font-size:12px;color:#6f5a3a;margin-top:6px}
+.ltn .acct{font-size:13px;line-height:1.45;color:#6f5a3a;background:#f4e7cc;border-radius:8px;padding:7px 10px;margin:4px 0 8px}
+.ltn .acct b{color:#3f7a4a}.ltn .acct.err b{color:#a33}
+.ltn .acct button{all:unset;cursor:pointer;color:#8a5a12;font-weight:800;text-decoration:underline}
+.ltn .acct:empty{display:none}`;
 
   // a Word file is a zip; pull the text out of word/document.xml (no outside library needed)
   async function docxText(file) {
@@ -54,13 +61,14 @@
   function mount({piece, title, lessonBox, stepBox, onSteps}) {
     if (!document.getElementById('ltn-css')) { const s = document.createElement('style'); s.id = 'ltn-css'; s.textContent = CSS; document.head.appendChild(s); }
     const KEY = 'lt-notes-' + piece;
-    let N = {lessons: {}, steps: {}};
-    try { const o = JSON.parse(localStorage.getItem(KEY) || '{}'); N.lessons = o.lessons || {}; N.steps = o.steps || {}; } catch (e) {}
+    const readLocal = () => { try { const o = JSON.parse(localStorage.getItem(KEY) || '{}'); return {lessons: o.lessons || {}, steps: o.steps || {}, updated: o.updated || 0}; } catch (e) { return {lessons: {}, steps: {}, updated: 0}; } };
+    const empty = o => !Object.keys(o.lessons).length && !Object.keys(o.steps).length;
+    let N = readLocal(), where = 'device', sendT = null, sending = false, again = false;
     let L = '', LT = '', S = '', editing = false, findQ = '';
     lessonBox.classList.add('ltn'); stepBox.classList.add('ltn');
-    lessonBox.innerHTML = `<h3>My lesson notes <em class="lt"></em> <span class="saved">Saved on this device</span></h3>
+    lessonBox.innerHTML = `<h3>My lesson notes <em class="lt"></em> <span class="saved">Saved</span></h3>
       <p class="empty">Bring the notes you already teach from. Upload a Word file (.docx) or a text file, or paste them in. They stay on this device and sit here while you teach this lesson.</p>
-      <div class="lesson"></div><div class="fn"></div>
+      <div class="acct"></div><div class="lesson"></div><div class="fn"></div>
       <div class="row"><button class="mb pri" data-a="up">Upload notes</button><button class="mb" data-a="edit">Paste or edit</button><button class="mb" data-a="find" hidden>Find in notes</button>
         <button class="mb" data-a="export">Save my notes to a file</button><button class="mb" data-a="import">Open a saved notes file</button><button class="mb" data-a="clear" hidden>Clear</button></div>
       <input type="file" class="fup" accept=".docx,.txt,.md,text/plain" hidden><input type="file" class="fin" accept=".json,application/json" hidden>`;
@@ -68,8 +76,51 @@
       <textarea placeholder="Anything you want to say or remember at this step: a story of your own, a name to call on, a question for your group."></textarea>`;
     const q = (box, s) => box.querySelector(s), btn = a => q(lessonBox, `[data-a="${a}"]`);
     const flash = el => { el.classList.add('on'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('on'), 1400); };
-    const save = which => { try { localStorage.setItem(KEY, JSON.stringify(N)); if (which) flash(q(which, '.saved')); }
+    const save = which => {
+      N.updated = Date.now();
+      if (where === 'account') { clearTimeout(sendT); sendT = setTimeout(push, 1200); if (which) flash(q(which, '.saved')); return; }
+      try { localStorage.setItem(KEY, JSON.stringify(N)); if (which) flash(q(which, '.saved')); }
       catch (e) { alert('These notes are too large to save on this device. Try a shorter file, or paste just the parts you need.'); } };
+    // ——— the teacher's Lampertown account ———
+    const acct = q(lessonBox, '.acct');
+    function status(kind, msg) {
+      const A = window.LTAccount, u = A && A.user();
+      acct.classList.toggle('err', kind === 'err');
+      if (kind === 'err') acct.innerHTML = `<b>Couldn’t reach your account.</b> ${esc(msg || 'Your notes will save when the connection is back.')}`;
+      else if (where === 'account') acct.innerHTML = `<b>☁ Saved to your account</b>${u ? ' · ' + esc(u.firstName || (u.primaryEmailAddress && u.primaryEmailAddress.emailAddress) || '') : ''}. Your notes follow you to any computer you sign in on.`;
+      else if (A && A.available()) acct.innerHTML = 'Saved on this device only. <button type="button" data-a="signin">Sign in</button> to keep your notes on every computer.';
+      else acct.innerHTML = '';
+      const b = acct.querySelector('[data-a="signin"]'); if (b) b.onclick = () => window.LTAccount.signIn();
+    }
+    async function call(method, body) {
+      const t = await window.LTAccount.token(); if (!t) throw new Error('signed out');
+      const r = await fetch(`${BASE}api/notes?piece=${encodeURIComponent(piece)}`, {method, headers: {Authorization: 'Bearer ' + t, 'content-type': 'application/json'}, body});
+      if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || 'HTTP ' + r.status);
+      return r.json();
+    }
+    async function push() {
+      if (where !== 'account') return;
+      if (sending) { again = true; return; } sending = true;
+      try { await call('PUT', JSON.stringify(N)); status('ok'); }
+      catch (e) { status('err', /large/.test(e.message) ? 'These notes are too large to save. Try a shorter file.' : ''); setTimeout(push, 8000); }
+      sending = false; if (again) { again = false; push(); }
+    }
+    async function sync() {
+      const A = window.LTAccount;
+      if (!A || !A.user()) { if (where === 'account') { where = 'device'; N = readLocal(); repaint(); } status(); return; }
+      try {
+        const r = await call('GET');
+        const local = readLocal(), mine = r.data ? {lessons: r.data.lessons || {}, steps: r.data.steps || {}, updated: r.updated} : {lessons: {}, steps: {}, updated: 0};
+        where = 'account'; N = mine;
+        // notes made on this device before signing in can move into the account, and then leave the device
+        if (!empty(local) && confirm(empty(mine) ? 'Move the notes saved on this device into your Lampertown account?' : 'You have notes saved on this device too. Add them to the notes in your account? (Where both have a note, this device’s note is kept.)')) {
+          N = {lessons: {...mine.lessons, ...local.lessons}, steps: {...mine.steps, ...local.steps}, updated: Date.now()};
+          await call('PUT', JSON.stringify(N)); try { localStorage.removeItem(KEY); } catch (e) {}
+        }
+        status('ok'); repaint();
+      } catch (e) { status('err', 'Showing the notes saved on this device for now.'); }
+    }
+    function repaint() { api.set(L, LT, S, true); if (onSteps) onSteps(); }
     const cur = () => N.lessons[L] || {text: '', file: ''};
     function paint() {
       const c = cur(), has = !!c.text.trim();
@@ -113,7 +164,7 @@
       try { const d = JSON.parse(await f.text()); if (d.kind !== 'lampertown-notes') throw 0;
         if (d.piece && d.piece !== piece && !confirm('This notes file is from a different Lampertown story. Open it here anyway?')) return;
         if ((Object.keys(N.lessons).length || Object.keys(N.steps).length) && !confirm('Replace the notes on this device with the ones in this file?')) return;
-        N = {lessons: d.lessons || {}, steps: d.steps || {}}; save(lessonBox); stopEdit(); api.set(L, LT, S, true); if (onSteps) onSteps();
+        N = {lessons: d.lessons || {}, steps: d.steps || {}}; save(lessonBox); stopEdit(); repaint();
       } catch (err) { alert('That isn’t a Lampertown notes file. To bring in notes you wrote elsewhere, use Upload notes.'); }
     };
     const ta = q(stepBox, 'textarea');
@@ -127,6 +178,8 @@
       },
       has: (lessonId, stepId) => !!N.steps[lessonId + '/' + stepId]
     };
+    const waitAcct = n => { if (window.LTAccount) { LTAccount.ready.then(() => { sync(); LTAccount.onChange(sync); }); } else if (n < 100) setTimeout(() => waitAcct(n + 1), 100); };
+    waitAcct(0);
     return api;
   }
   window.LTNotes = {mount};

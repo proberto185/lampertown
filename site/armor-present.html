@@ -183,6 +183,7 @@ textarea.lesson{display:block;width:100%;min-height:240px;font:inherit;font-size
 </head>
 <body>
 <script src="armor_data.js"></script>
+<script src="present-notes.js"></script>
 <script>
 (() => {
 const {BX, ORDER, PC, DARTS} = window.ARMOR_DATA;
@@ -370,27 +371,11 @@ document.body.innerHTML = `
     <div class="capline" id="capline"></div>
     <div class="nav"><button class="bk" id="bk">‹ Back</button><button class="go" id="go"></button></div>
     <div class="steps" id="steps"></div>
-    <div class="note mine" style="margin-top:16px">
-      <h3>My lesson notes <span class="saved" id="lSaved">Saved on this device</span></h3>
-      <p class="empty" id="lEmpty">Bring the notes you already teach from. Upload a Word file (.docx) or a text file, or paste them in. They stay on this device and sit here while you teach.</p>
-      <div class="lesson" id="lesson"></div>
-      <div class="fn" id="lFile"></div>
-      <div class="row">
-        <button class="mb pri" id="lUp">Upload notes</button>
-        <button class="mb" id="lEdit">Paste or edit</button>
-        <button class="mb" id="lFind" hidden>Find in notes</button>
-        <button class="mb" id="lExport">Save my notes to a file</button>
-        <button class="mb" id="lImport">Open a saved notes file</button>
-        <button class="mb" id="lClear" hidden>Clear</button>
-      </div>
-      <input type="file" id="fUp" accept=".docx,.txt,.md,text/plain" hidden>
-      <input type="file" id="fIn" accept=".json,application/json" hidden>
-    </div>
+    <div id="lessonNotes" style="margin-top:16px"></div>
   </section>
   <aside class="side">
     <div><div class="lab">Up next <em id="nextL"></em></div><div class="next" id="nextW"><div class="stage" id="nxt"></div></div></div>
-    <div class="note mine"><h3>My note for this step <span class="saved" id="sSaved">Saved</span></h3>
-      <textarea id="stepNote" placeholder="Anything you want to say or remember at this step: a story of your own, a name to call on, a question for your group."></textarea></div>
+    <div id="stepNote"></div>
     <div class="note read"><h3>Read aloud</h3><p id="read"></p></div>
     <div class="note ask"><h3>Pause and ask</h3><div id="ask"></div></div>
     <details class="note more" id="moreW"><summary>More to share</summary><div id="more"></div></details>
@@ -413,85 +398,13 @@ $('#go').onclick = next; $('#bk').onclick = back;
 $('#blk').onclick = () => setState({black: !S.black});
 $('#capB').onclick = () => setState({cap: !S.cap});
 
-// ——— the teacher's own notes, saved on this device ———
-const NKEY = 'lt-notes-armor';
-let N = {lesson: '', file: '', steps: {}};
-try { N = {...N, ...JSON.parse(localStorage.getItem(NKEY) || '{}')}; N.steps = N.steps || {}; } catch (e) {}
-const flash = el => { el.classList.add('on'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('on'), 1400); };
-function saveN(which) { N.updated = new Date().toISOString(); try { localStorage.setItem(NKEY, JSON.stringify(N)); if (which) flash(which); }
-  catch (e) { alert('These notes are too large to save on this device. Try a shorter file, or paste just the parts you need.'); } }
-let editing = false, findQ = '';
-function paintLesson() {
-  const has = !!N.lesson.trim();
-  $('#lEmpty').hidden = has || editing; $('#lClear').hidden = !has; $('#lFind').hidden = !has || editing;
-  $('#lFile').textContent = has && N.file ? `From ${N.file}` : '';
-  if (editing) return;
-  let h = esc(N.lesson);
-  if (findQ) { const q = esc(findQ).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); h = h.replace(new RegExp(q, 'gi'), m => `<mark>${m}</mark>`); }
-  $('#lesson').innerHTML = h;
-  const m = $('#lesson mark'); if (m) $('#lesson').scrollTop = m.offsetTop - 40;
-}
-$('#lEdit').onclick = () => {
-  if (editing) { N.lesson = $('#lesson textarea').value; saveN($('#lSaved')); editing = false; $('#lEdit').textContent = 'Paste or edit'; paintLesson(); return; }
-  editing = true; $('#lEdit').textContent = 'Done'; $('#lesson').innerHTML = '<textarea class="lesson" aria-label="My lesson notes"></textarea>';
-  const t = $('#lesson textarea'); t.value = N.lesson; t.oninput = () => { N.lesson = t.value; saveN(); }; t.focus(); paintLesson();
-};
-$('#lFind').onclick = () => { const q = prompt('Find in your notes:', findQ); if (q !== null) { findQ = q.trim(); paintLesson(); } };
-$('#lClear').onclick = () => { if (confirm('Clear your lesson notes from this device? Your notes for each step stay.')) { N.lesson = ''; N.file = ''; saveN($('#lSaved')); paintLesson(); } };
-$('#lUp').onclick = () => $('#fUp').click();
-$('#fUp').onchange = async e => {
-  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
-  try {
-    const text = /\.docx$/i.test(f.name) ? await docxText(f) : await f.text();
-    if (!text.trim()) throw new Error('empty');
-    if (N.lesson.trim() && !confirm('Replace the lesson notes you already have here?')) return;
-    N.lesson = text.replace(/\r\n?/g, '\n').replace(/\n{3,}/g, '\n\n').trim(); N.file = f.name; editing = false; $('#lEdit').textContent = 'Paste or edit';
-    saveN($('#lSaved')); paintLesson();
-  } catch (err) { alert(/\.pdf$/i.test(f.name) ? 'PDFs can’t be read here yet. Open the PDF, copy the text, and use Paste or edit.' : 'That file couldn’t be read. Try a Word (.docx) or text file, or paste your notes in.'); }
-};
-// a Word file is a zip; pull the text out of word/document.xml (no outside library needed)
-async function docxText(file) {
-  const buf = new Uint8Array(await file.arrayBuffer()), dv = new DataView(buf.buffer);
-  let e = buf.length - 22; while (e >= 0 && dv.getUint32(e, true) !== 0x06054b50) e--;
-  if (e < 0) throw new Error('not a zip');
-  let p = dv.getUint32(e + 16, true); const n = dv.getUint16(e + 10, true);
-  for (let i = 0; i < n; i++) {
-    const method = dv.getUint16(p + 10, true), size = dv.getUint32(p + 20, true), nl = dv.getUint16(p + 28, true), xl = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true), off = dv.getUint32(p + 42, true);
-    const name = new TextDecoder().decode(buf.subarray(p + 46, p + 46 + nl)); p += 46 + nl + xl + cl;
-    if (name !== 'word/document.xml') continue;
-    const start = off + 30 + dv.getUint16(off + 26, true) + dv.getUint16(off + 28, true), raw = buf.subarray(start, start + size);
-    let xml;
-    if (method === 0) xml = new TextDecoder().decode(raw);
-    else xml = await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
-    const doc = new DOMParser().parseFromString(xml, 'application/xml'), WN = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main', out = [];
-    for (const para of doc.getElementsByTagNameNS(WN, 'p')) {
-      let line = ''; const isList = para.getElementsByTagNameNS(WN, 'numPr').length > 0;
-      for (const node of para.getElementsByTagNameNS('*', '*')) {
-        if (node.namespaceURI !== WN) continue;
-        if (node.localName === 't') line += node.textContent; else if (node.localName === 'tab') line += '\t'; else if (node.localName === 'br') line += '\n';
-      }
-      out.push((isList && line ? '• ' : '') + line);
-    }
-    return out.join('\n');
-  }
-  throw new Error('no document');
-}
-// moving notes to another computer: a small file the teacher keeps
-$('#lExport').onclick = () => {
-  const data = {kind: 'lampertown-notes', piece: 'armor', saved: new Date().toISOString(), lesson: N.lesson, file: N.file, steps: N.steps};
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'}));
-  a.download = 'Lampertown - Armor of God - my notes.json'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-};
-$('#lImport').onclick = () => $('#fIn').click();
-$('#fIn').onchange = async e => {
-  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
-  try { const d = JSON.parse(await f.text()); if (d.kind !== 'lampertown-notes') throw 0;
-    if ((N.lesson.trim() || Object.keys(N.steps).length) && !confirm('Replace the notes on this device with the ones in this file?')) return;
-    N = {lesson: d.lesson || '', file: d.file || '', steps: d.steps || {}}; saveN($('#lSaved')); editing = false; paintLesson(); onTeacher();
-  } catch (err) { alert('That isn’t a Lampertown notes file. To bring in notes you wrote elsewhere, use Upload notes.'); }
-};
-$('#stepNote').oninput = e => { const id = STEPS[S.step].id, v = e.target.value; if (v.trim()) N.steps[id] = v; else delete N.steps[id]; saveN($('#sSaved')); markSteps(); };
-function markSteps() { $('#steps').querySelectorAll('button').forEach(b => b.classList.toggle('hasnote', !!N.steps[STEPS[+b.dataset.i].id])); }
+// ——— the teacher's own notes (present-notes.js): on this device, or in their Lampertown account when signed in ———
+// notes saved by the first version of this page ({lesson, file, steps: {stepId: text}}) move into the shared format
+try { const o = JSON.parse(localStorage.getItem('lt-notes-armor') || 'null');
+  if (o && !o.lessons) { const st = {}; Object.entries(o.steps || {}).forEach(([k, v]) => st['armor/' + k] = v);
+    localStorage.setItem('lt-notes-armor', JSON.stringify({lessons: o.lesson ? {armor: {text: o.lesson, file: o.file || ''}} : {}, steps: st, updated: Date.now()})); } } catch (e) {}
+const notes = LTNotes.mount({piece: 'armor', title: 'The Armor of God', lessonBox: $('#lessonNotes'), stepBox: $('#stepNote'), onSteps: () => markSteps()});
+function markSteps() { $('#steps').querySelectorAll('button').forEach(b => b.classList.toggle('hasnote', notes.has('armor', STEPS[+b.dataset.i].id))); }
 
 // ——— one step on the teacher's laptop ———
 function moreHTML(p) {
@@ -509,7 +422,7 @@ function onTeacher() {
   $('#read').textContent = s.read;
   $('#ask').innerHTML = s.ask.map(([l, q]) => `<p><span class="lvl">${l}</span>${esc(q)}</p>`).join('') + (s.answer ? `<p><span class="lvl">Answer</span>${esc(PC[s.answer].name)}</p>` : '');
   $('#more').innerHTML = moreHTML(s.more); $('#moreW').hidden = !s.more;
-  const ta = $('#stepNote'); if (document.activeElement !== ta || ta.dataset.step !== s.id) { ta.value = N.steps[s.id] || ''; ta.dataset.step = s.id; }
+  notes.set('armor', 'The Armor of God', s.id);
   $('#bk').disabled = S.step === 0;
   $('#go').innerHTML = last ? 'The end<small>That was the last step</small>' : `${esc(STEPS[S.step + 1].title)} ›<small>Next step</small>`;
   $('#steps').innerHTML = STEPS.map((x, i) => `<button class="${i === S.step ? 'on' : ''}" data-i="${i}"><b>Step ${i + 1}</b>${esc(x.title)}</button>`).join('');
@@ -555,7 +468,6 @@ if (!ch) $('#status span').textContent = 'This browser cannot link two windows';
 let t0 = Date.now(); $('#timer').onclick = () => t0 = Date.now();
 setInterval(() => { const s = Math.floor((Date.now() - t0) / 1000); $('#timer').textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; }, 1000);
 
-paintLesson();
 onTeacher();
 })();
 </script>

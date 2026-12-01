@@ -23,6 +23,7 @@
     '.acctopt{display:flex;gap:10px;align-items:flex-start;margin:14px 0;padding:12px 14px;border-radius:10px;background:#f7ead0;cursor:pointer}' +
     '.acctopt input{width:20px;height:20px;margin-top:2px;accent-color:#8a5a1e;flex:none}' +
     '.acctopt b{display:block}.acctstat{margin-left:8px;font-size:14px;color:#6b4b22}' +
+    '.acctdel{all:unset;cursor:pointer;color:#8c2f2a;font-weight:700;text-decoration:underline;margin-left:4px}' +
     '@media(max-width:720px){.ltnav .ltacct .alng{display:none}}';
   document.head.appendChild(css);
 
@@ -48,6 +49,7 @@
     '<label class="acctopt"><input type="checkbox" id="acctUpdates"><span><b>Email me when new things are added</b>New stories, new pieces of the village, and premium features when they arrive. A few emails a year at most, and you can stop them any time.</span></label>' +
     '<p class="dlgbtns"><button type="button" class="ltbtn" id="acctSave">Save &rsaquo;</button><span class="acctstat" id="acctStat" role="status"></span></p>' +
     '<p class="dlgbtns"><button type="button" class="ltbtn ghost" id="acctManage">Manage my account</button><button type="button" class="ltbtn ghost" id="acctOut">Sign out</button></p>' +
+    '<p class="dlgsmall" id="acctNotesRow" hidden>Teaching notes saved to your account: <span id="acctNotesN"></span> <button type="button" class="acctdel" id="acctNotesDel">Delete my saved teaching notes</button></p>' +
     '<p class="dlgsmall">Accounts are for adults (parents, teachers and leaders). Everything in Lampertown stays free to explore without one. We never share or sell your email. <a href="privacy.html">Privacy</a></p>';
   document.body.appendChild(dlg);
   var $ = function (id) { return document.getElementById(id); };
@@ -71,7 +73,29 @@
     $('acctStat').textContent = '';
     closeDialogs();
     dlg.showModal();
+    notesInfo();
   }
+
+  // Teaching notes saved from presenter mode (see present-notes.js and worker.js)
+  var NAMES = { miracles: 'Miracles', armor: 'Armor of God', exodus: 'Exodus', paul: "Paul's Journeys", passion: 'Passion Week', parables: 'Parable Village', library: 'Library' };
+  function notesApi(method) {
+    return window.Clerk.session.getToken().then(function (t) {
+      return fetch('/api/notes', { method: method, headers: { Authorization: 'Bearer ' + t } }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+    });
+  }
+  function notesInfo() {
+    $('acctNotesRow').hidden = true;
+    notesApi('GET').then(function (r) {
+      var ps = (r.pieces || []).map(function (p) { return NAMES[p.piece] || p.piece; });
+      if (!ps.length) return;
+      $('acctNotesN').textContent = ps.join(', ') + '.';
+      $('acctNotesRow').hidden = false;
+    }).catch(function () {});
+  }
+  $('acctNotesDel').addEventListener('click', function () {
+    if (!confirm('Delete every teaching note saved to your account? This cannot be undone. (Tip: in any presenter, Save my notes to a file keeps a copy first.)')) return;
+    notesApi('DELETE').then(function () { $('acctNotesN').textContent = 'none.'; $('acctNotesDel').hidden = true; }, function () { alert('Could not delete your notes. Please try again.'); });
+  });
 
   $('acctSave').addEventListener('click', function () {
     var u = window.Clerk.user; if (!u) return;

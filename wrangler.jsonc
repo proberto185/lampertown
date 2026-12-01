@@ -3,13 +3,17 @@
   // Every push to main redeploys it automatically.
   "name": "lampertown-site",
   "compatibility_date": "2026-11-28",
-  // worker.js only runs for videos (to support Safari's Range requests);
+  // worker.js runs for videos (Safari's Range requests) and for /api (teachers' notes saved to their account);
   // every other file is served straight from ./site.
   "main": "worker.js",
   "assets": {
     "directory": "./site",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/town/home/professor/*", "/life-of-jesus/miracles/*/*.mp4"]
-  }
+    "run_worker_first": ["/api/*", "/town/home/professor/*", "/life-of-jesus/miracles/*/*.mp4"]
+  },
+  // the notes database (Cloudflare D1). The Worker creates its own table on first use.
+  "d1_databases": [
+    {"binding": "DB", "database_name": "lampertown", "database_id": "db279132-c8f9-42b7-b07c-f8e2c730a602"}
+  ]
 }
