@@ -149,6 +149,7 @@ window.MIRACLES.push(
 {n:22, id:"boy-spirit", dir:"22_boy_below_the_mountain", region:"north", title:"The Boy Below the Mountain", kind:"deliverance", place:"Below the mount of transfiguration", lon:35.390, lat:32.687, approx:true, note:"The mountain isn't named; Mount Tabor is the traditional site and Mount Hermon another.",
  refs:"Matthew 17:14–21 · Mark 9:14–29 · Luke 9:37–43", vref:"Mark 9:24", verse:"Lord, I believe; help thou mine unbelief.",
  people:["peter","james-z","john-a"], scene:"mount", wonder:"The father said, “Lord, I believe; help thou mine unbelief.” Is it OK to have faith and doubts at the same time?",
+ photos:["step1.jpg","step2.jpg","step3.jpg","step4.jpg"],
  steps:[
   S(["crowd_arguing", "father_with_boy", "disciples_helpless", "jesus_coming_down"], "Coming down the mountain, Jesus finds a crowd arguing. A father's son has a spirit that throws him into fire and water, and the disciples couldn't cast it out.", "Hear the father"),
   S(["crowd_arguing", "father_pleading", "boy_on_ground", "jesus_speaking"], "“If thou canst believe, all things are possible to him that believeth.” The father cries out with tears, “Lord, I believe; help thou mine unbelief.”", "Rebuke the spirit"),
@@ -158,6 +159,7 @@ window.MIRACLES.push(
 {n:23, id:"syrophoenician", dir:"23_the_mothers_answer", region:"north", title:"The Mother's Answer", kind:"deliverance", place:"The borders of Tyre and Sidon", lon:35.205, lat:33.27,
  refs:"Matthew 15:21–28 · Mark 7:24–30", vref:"Matthew 15:28", verse:"O woman, great is thy faith: be it unto thee even as thou wilt.",
  people:[], scene:"coast", wonder:"She kept asking even when the answer seemed to be no. What did Jesus see in her?",
+ photos:["step1.jpg","step2.jpg","step3.jpg","step4.jpg"],
  steps:[
   S(["disciples_impatient", "woman_crying_out", "jesus_walking"], "Near Tyre, a Greek woman of Syrophoenician birth cries out, “Have mercy on me, O Lord, thou son of David; my daughter is grievously vexed with a devil.” He answers her not a word, and the disciples want Him to send her away.", "She kneels"),
   S(["disciples_impatient", "woman_kneeling", "jesus_standing"], "She comes and worships Him: “Lord, help me.” He answers, “It is not meet to take the children's bread, and to cast it to dogs.”", "Her answer"),
@@ -167,6 +169,7 @@ window.MIRACLES.push(
 {n:24, id:"ephphatha", dir:"24_be_opened", region:"north", title:"“Be Opened”", kind:"healing", place:"The coasts of Decapolis", lon:35.665, lat:32.778, approx:true, note:"Mark says only the region of Decapolis; it is shown near Hippos above the east shore.",
  refs:"Mark 7:31–37", vref:"Mark 7:34", verse:"Ephphatha, that is, Be opened.",
  people:[], scene:"hill", wonder:"Jesus took the man aside from the crowd first. Why might He have done that?",
+ photos:["step1.jpg","step2.jpg","step3.jpg","step4.jpg"],
  steps:[
   S(["crowd_watching", "friends_bringing_deaf_man", "jesus_standing"], "In Decapolis people bring a man who is deaf and can hardly speak, and beg Jesus to lay His hand on him.", "Take him aside"),
   S(["deaf_man_aside", "jesus_fingers_ears"], "Jesus takes him aside from the crowd, puts His fingers into his ears, and touches his tongue.", "Look up to heaven"),
@@ -176,6 +179,7 @@ window.MIRACLES.push(
 {n:25, id:"four-thousand", dir:"25_feeding_four_thousand", region:"north", title:"Seven Loaves for Four Thousand", kind:"provision", place:"A hillside in Decapolis", lon:35.672, lat:32.752, approx:true, note:"Mark places it after Jesus came through Decapolis; it is shown on the east side of the lake.",
  refs:"Matthew 15:32–39 · Mark 8:1–9", vref:"Mark 8:8", verse:"So they did eat, and were filled: and they took up of the broken meat that was left seven baskets.",
  people:[], scene:"hillside", wonder:"The disciples had already seen five thousand fed, yet they still asked where bread could come from. Why do we forget what God has already done?",
+ photos:["step1.jpg","step2.jpg","step3.jpg","step4.jpg"],
  steps:[
   S(["crowd_waiting", "jesus_with_disciples"], "A great crowd has been with Jesus three days with nothing to eat. “I have compassion on the multitude.” The disciples ask where anyone could find bread out here.", "“How many loaves?”"),
   S(["crowd_waiting", "disciples_holding_loaves", "jesus_asking"], "“How many loaves have ye?” They say, “Seven.”", "Sit down"),
