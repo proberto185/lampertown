@@ -20,10 +20,15 @@
    Third argument: {sound: false} keeps a player silent (the teacher's views in presenter mode),
    {button: false} hides the button (the kids' screen, where the first tap unlocks sound).
 
+   3) Photo steps (no video): photos: ["step1.jpg", "step2.jpg", ...] on the miracle, one
+      full-frame picture per step from its folder. Each one fades in and slowly zooms in
+      while the teacher talks. If photos is set, video is ignored.
+
    The still pictures stay underneath, so if a video can't load, nothing changes.
    The host doesn't answer range requests, and without them a browser can't jump to a moment
    in a video, so each file is fetched whole and played from a blob copy. */
 window.VideoSteps = function (stage, m, opts) {
+  if (m.photos && m.photos.length) return photoSteps(stage, m, m.photos);
   const V = m.video; if (!V) return null; opts = opts || {};
   if (V.clips && V.clips.length) return clipSteps(stage, m, V.clips, !!V.sound && opts.sound !== false, opts.button !== false);
   if (V.src) return cueSteps(stage, m, V);
@@ -144,4 +149,31 @@ function cueSteps(stage, m, V) {
     },
     remove() { gone = true; cancelAnimationFrame(raf); v.pause(); v.removeAttribute('src'); v.remove(); if (blobUrl) URL.revokeObjectURL(blobUrl); }
   };
+}
+
+function photoSteps(stage, m, photos) {
+  if (!document.getElementById('ps-style')) {
+    const st = document.createElement('style'); st.id = 'ps-style';
+    st.textContent = '.stage img.pstep{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:60;opacity:0;transform:scale(1);transition:opacity 1.1s ease;pointer-events:none}'
+      + '.stage img.pstep.on{opacity:1;animation:pszoom 16s ease-out forwards}'
+      + '@keyframes pszoom{from{transform:scale(1)}to{transform:scale(1.08)}}'
+      + '@media (prefers-reduced-motion:reduce){.stage img.pstep.on{animation:none}}';
+    document.head.appendChild(st);
+  }
+  let want = 0;
+  const P = photos.map(src => {
+    const im = document.createElement('img'); im.className = 'pstep'; im.alt = ''; im.setAttribute('aria-hidden', 'true');
+    im.decoding = 'async'; im.ok = false;
+    im.onload = () => { im.ok = true; if (P.indexOf(im) === want) show(want); };
+    im.onerror = () => im.remove();
+    im.src = /^https?:/.test(src) ? src : `miracles/${m.dir}/${src}`;
+    stage.appendChild(im); return im;
+  });
+  function show(k) {
+    P.forEach((im, i) => {
+      if (i === k && im.ok) { im.classList.remove('on'); void im.offsetWidth; im.classList.add('on'); }
+      else im.classList.remove('on');
+    });
+  }
+  return { go(step) { want = step; show(step); }, remove() { P.forEach(im => im.remove()); } };
 }
