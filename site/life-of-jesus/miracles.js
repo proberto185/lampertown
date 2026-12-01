@@ -16,6 +16,7 @@ window.MIRACLES = [
  {n:1, id:"catch", dir:"01_great_catch", origins:{second_boat:"82.5% 61%", far_net:"82.5% 61%"}, sizes:[{scale:0.9, origin:"54.5% 77.5%", layers:["jesus_in_boat"]}, {scale:0.9, origin:"39.2% 81.3%", layers:["peter_kneeling"]}], title:"The Great Catch of Fish", kind:"nature", place:"Lake of Gennesaret", lon:35.535, lat:32.858,
   refs:"Luke 5:1–11", vref:"Luke 5:5", verse:"Master, we have toiled all the night, and have taken nothing: nevertheless at thy word I will let down the net.",
   people:["peter","andrew","james-z","john-a"], scene:"dawn", wonder:"Why do you think Peter felt unworthy right after such a gift?",
+  photos:["step1.jpg","step2.jpg","step3.jpg","step4.jpg"],
   steps:[
    {show:["fishermen_washing_nets", "second_boat", "boat_empty_nets", "jesus_in_boat", "boat_empty_nets_front"], text:"Peter, James and John have fished all night and caught nothing, and now they are washing their nets. Jesus steps into Peter's boat and teaches the crowd from the water.", btn:"Launch out into the deep"},
    {show:["second_boat", "fishermen_washing_nets", "boat_empty_nets", "jesus_in_boat", "boat_empty_nets_front"], pose:{"second_boat":"translate(-4.4%,-20%) scale(.45)"}, text:"“Launch out into the deep, and let down your nets for a draught.” Peter answers, “Master, we have toiled all the night, and have taken nothing: nevertheless at thy word I will let down the net.”", btn:"Let down the net"},
@@ -25,6 +26,7 @@ window.MIRACLES = [
  {n:2, id:"motherinlaw", dir:"02_peters_mother_in_law", sizes:[{scale:0.82, origin:"49.8% 88.1%", layers:["jesus_after_healing"]}, {scale:0.88, origin:"28.3% 88.1%", layers:["woman_serving"]}, {scale:1.1, origin:"81.6% 87.5%", layers:["disciples_doorway"]}, {scale:1.05, origin:"80.6% 89.9%", layers:["sick_crowd_at_door"]}], title:"Peter's Mother-in-Law", kind:"healing", place:"Peter's house, Capernaum", lon:35.575, lat:32.881,
   refs:"Matthew 8:14–15 · Mark 1:29–31 · Luke 4:38–39", vref:"Mark 1:31", verse:"And he came and took her by the hand, and lifted her up; and immediately the fever left her, and she ministered unto them.",
   people:["peter","andrew","james-z","john-a"], scene:"house", wonder:"What was the first thing she did once she was well?",
+  photos:["step1.jpg","step2.jpg","step3.jpg","step4.jpg"],
   steps:[
    {"show": ["fever_glow", "woman_fever", "disciples_doorway", "jesus_arriving"], "fx": {"glow": ["fever_glow"]}, "text": "After the synagogue service, Jesus comes with James and John to the house of Simon and Andrew. Simon's wife's mother lies sick of a fever.", "btn": "They tell Him"},
    {"show": ["disciples_doorway", "fever_glow", "woman_fever", "jesus_lifting_hand"], "fx": {"glow": ["fever_glow"]}, "text": "Anon they tell Him of her. He comes and takes her by the hand, and lifts her up.", "btn": "The fever leaves"},
