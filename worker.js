@@ -12,6 +12,7 @@
 // Secrets (Cloudflare > Workers & Pages > lampertown-site > Settings > Variables and Secrets):
 //   STRIPE_SECRET_KEY      sk_test_... while testing, sk_live_... for real payments
 //   STRIPE_WEBHOOK_SECRET  whsec_... from the Stripe webhook pointing at https://lampertown.com/api/stripe/webhook
+//   CLERK_WEBHOOK_SECRET   whsec_... from the Clerk webhook (event user.deleted) pointing at https://lampertown.com/api/clerk/webhook
 // The paywall switches on by itself with a live key (or the variable PAYWALL=on). With a test key, the public site
 // stays open and only browsers that visited /teach?paywall-test=on see the paywall.
 
@@ -54,6 +55,7 @@ async function gateOn(request, env) {
 async function api(request, env, url) {
   const path = url.pathname;
   if (path === '/api/stripe/webhook' && request.method === 'POST') return webhook(request, env);
+  if (path === '/api/clerk/webhook' && request.method === 'POST') return clerkWebhook(request, env);
   if (path === '/api/billing/prices') return prices(env);
   if (!env.DB) return json({error: 'Storage is not set up'}, 503);
   const user = await signedInUser(request);
@@ -255,6 +257,33 @@ async function webhook(request, env) {
     let user = o.metadata && o.metadata.clerk_user;
     if (!user) { const row = await env.DB.prepare('SELECT user_id FROM subs WHERE sub = ?').bind(o.id).first(); user = row && row.user_id; }
     if (user) await saveSub(env, user, await stripe(env, 'GET', `/v1/subscriptions/${o.id}`), o.customer);
+  }
+  return json({received: true});
+}
+
+// ---------- Clerk webhook: when someone deletes their Lampertown account ----------
+// Their membership is canceled right away (so they are never billed again) and their saved notes are erased.
+// Clerk signs webhooks with Svix: base64 HMAC-SHA256 of "id.timestamp.body", key = base64 part of CLERK_WEBHOOK_SECRET.
+async function clerkWebhook(request, env) {
+  if (!env.CLERK_WEBHOOK_SECRET || !env.DB) return json({error: 'Webhook not set up'}, 503);
+  const body = await request.text();
+  const id = request.headers.get('svix-id'), ts = request.headers.get('svix-timestamp'), sigs = request.headers.get('svix-signature') || '';
+  if (!id || !ts || Math.abs(Date.now() / 1000 - Number(ts)) > 300) return json({error: 'Bad signature'}, 400);
+  const raw = Uint8Array.from(atob(env.CLERK_WEBHOOK_SECRET.replace(/^whsec_/, '')), c => c.charCodeAt(0));
+  const key = await crypto.subtle.importKey('raw', raw, {name: 'HMAC', hash: 'SHA-256'}, false, ['sign']);
+  const mac = new Uint8Array(await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(`${id}.${ts}.${body}`)));
+  const expected = btoa(String.fromCharCode(...mac));
+  if (!sigs.split(' ').some(p => p.startsWith('v1,') && safeEqual(p.slice(3), expected))) return json({error: 'Bad signature'}, 400);
+  const ev = JSON.parse(body);
+  if (ev.type === 'user.deleted' && ev.data && ev.data.id) {
+    await setup(env);
+    const user = ev.data.id;
+    const row = await env.DB.prepare('SELECT * FROM subs WHERE user_id = ?').bind(user).first();
+    if (row && row.sub && ACTIVE.includes(row.status) && env.STRIPE_SECRET_KEY && Number(row.livemode || 0) === (live(env) ? 1 : 0)) {
+      try { await stripe(env, 'DELETE', `/v1/subscriptions/${row.sub}`); } catch (e) { console.error('cancel on delete', user, e.message); return json({error: 'Could not cancel'}, 500); }
+    }
+    await env.DB.prepare('DELETE FROM subs WHERE user_id = ?').bind(user).run();
+    await env.DB.prepare('DELETE FROM notes WHERE user_id = ?').bind(user).run();
   }
   return json({received: true});
 }
