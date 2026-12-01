@@ -110,7 +110,11 @@ function json(o, status = 200, headers = {}) {
 // ---------- Teacher Portal billing ----------
 const ACTIVE = ['active', 'trialing', 'past_due'];
 const isActive = s => !!(s && ACTIVE.includes(s.status));
-const subOf = (env, user) => env.DB.prepare('SELECT * FROM subs WHERE user_id = ?').bind(user).first();
+// a membership only counts in the mode it was made in (sandbox test memberships are ignored once live keys are in)
+const subOf = async (env, user) => {
+  const r = await env.DB.prepare('SELECT * FROM subs WHERE user_id = ?').bind(user).first();
+  return r && Number(r.livemode || 0) === (live(env) ? 1 : 0) ? r : null;
+};
 
 async function billing(request, env, url, user) {
   if (!env.STRIPE_SECRET_KEY) return json({error: 'Payments are not set up yet'}, 503);
@@ -195,7 +199,7 @@ async function saveSub(env, user, sub, customer) {
       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
       ON CONFLICT(user_id) DO UPDATE SET customer = excluded.customer, sub = excluded.sub, status = excluded.status, plan = excluded.plan,
         period_end = excluded.period_end, trial_end = excluded.trial_end, cancel_at_end = excluded.cancel_at_end,
-        had_trial = MAX(subs.had_trial, excluded.had_trial), livemode = excluded.livemode, checked = excluded.checked`)
+        had_trial = CASE WHEN subs.livemode = excluded.livemode THEN MAX(subs.had_trial, excluded.had_trial) ELSE excluded.had_trial END, livemode = excluded.livemode, checked = excluded.checked`)
     .bind(user, row.customer, row.sub, row.status, row.plan, row.period_end, row.trial_end, row.cancel_at_end, row.had_trial, row.livemode, row.checked).run();
   return subOf(env, user);
 }
