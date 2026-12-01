@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Present · Lampertown</title>
+<link href="fonts.css" rel="stylesheet">
+<style>
+/* Presenter mode for Lampertown's step-by-step stories.
+   present.html?p=<piece>            → the teacher's view (story, notes, my notes, controls)
+   present.html?p=<piece>&screen     → the kids' screen (the story only, full size, with captions)
+   Both load the story page itself with ?present (see present-kit.js), so the big screen shows the real scene.
+   The two windows talk through a BroadcastChannel, so no server is needed. */
+:root{--night:#0d1424;--panel:#fbf4e4;--panel2:#f4e7cc;--line:#d8c299;--text:#2e1f0e;--muted:#6f5a3a;--lamp:#c27a22;--glow:#f2c063;
+  --display:"Cormorant Garamond",Georgia,serif;--body:Nunito,system-ui,-apple-system,Segoe UI,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:var(--body);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
+.frame{position:relative;background:#000;overflow:hidden}
+.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#000}
+.frame .shield{position:absolute;inset:0;z-index:2}
+.frame .wait{position:absolute;inset:0;display:grid;place-items:center;color:#cbb98f;font-weight:800;letter-spacing:.1em;font-size:12px;text-transform:uppercase;z-index:1;pointer-events:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ——— the kids' screen ——— */
+body.screen{background:#000;color:#fff;overflow:hidden;cursor:none}
+body.screen.mouse{cursor:default}
+.scr{position:fixed;inset:0;display:flex;flex-direction:column}
+.scr .frame{flex:1}
+.scr .cap{height:var(--cap,0px);flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 5vw;text-align:center;
+  font-family:var(--display);font-size:clamp(18px,2.6vw,46px);line-height:1.25;color:#f4e7c9;background:linear-gradient(#1a1208,#000);overflow:hidden}
+.cap cite{font-style:normal;font-family:var(--body);font-weight:800;font-size:.5em;letter-spacing:.08em;color:var(--glow);margin-top:.3em}
+body.nocap .cap{display:none}
+.title{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 42%,rgba(242,192,99,.2),rgba(0,0,0,.92) 60%);
+  opacity:0;pointer-events:none;transition:opacity .9s;text-align:center;z-index:80;padding:0 6vw}
+.title.on{opacity:1}
+.title .k{font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--glow);font-size:clamp(12px,1.4vw,22px)}
+.title h1{font-family:var(--display);font-weight:500;font-size:clamp(40px,6.5vw,110px);margin:.15em 0;color:#fff6e0;text-shadow:0 0 40px rgba(242,192,99,.45);line-height:1.05}
+.title .r{font-family:var(--display);font-style:italic;font-size:clamp(18px,2.4vw,40px);color:#e9d6ad}
+.black{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .6s;z-index:90;display:grid;place-items:center}
+.black.on{opacity:1}
+.black .flame{width:18px;height:30px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 50% 70%,#fff3c4,#f2c063 45%,#c27a22 75%,transparent 76%);box-shadow:0 0 50px 20px rgba(242,192,99,.18);animation:flick 2.4s ease-in-out infinite;opacity:.55}
+@keyframes flick{0%,100%{transform:scale(1) rotate(-2deg)}50%{transform:scale(1.08,1.14) rotate(2deg)}}
+.tapgo{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;background:rgba(5,8,16,.86);text-align:center;cursor:pointer}
+.tapgo[hidden]{display:none}
+.tapgo b{font-family:var(--display);font-weight:500;font-size:clamp(28px,4vw,60px);color:#fff6e0}
+.tapgo span{color:#cbb98f;font-size:clamp(14px,1.4vw,20px);max-width:40em}
+.hint{position:fixed;right:14px;bottom:12px;z-index:95;font-size:12.5px;color:rgba(255,255,255,.55);background:rgba(0,0,0,.4);padding:5px 10px;border-radius:8px;opacity:0;transition:opacity .4s}
+body.mouse .hint{opacity:1}
+
+/* ——— the teacher's view ——— */
+body.teacher{background:var(--night);color:#f4e7c9;min-height:100%}
+.tbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 16px;background:linear-gradient(#1c2c4d,#14213b);border-bottom:1px solid rgba(232,195,124,.4)}
+.tbar .brand{font-family:var(--display);font-size:22px;font-weight:600;color:#f4e7c9;text-decoration:none;white-space:nowrap}
+.tbar .brand small{font-family:var(--body);font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--glow);margin-left:8px}
+.tbar .ttl{font-family:var(--display);font-size:19px;color:#e9d6ad;white-space:nowrap}
+.tbar select{font:inherit;font-weight:700;background:#0f1a30;color:#f4e7c9;border:1px solid #3a4d73;border-radius:10px;padding:7px 10px;max-width:min(380px,60vw)}
+.sp{flex:1}
+.tb{border:1px solid #3a4d73;background:#0f1a30;border-radius:10px;padding:7px 12px;font-weight:800;font-size:13.5px;white-space:nowrap}
+.tb:hover{border-color:var(--glow)}
+.tb.on{background:var(--glow);color:#24180a;border-color:var(--glow)}
+.tb.big{background:linear-gradient(#e0a44a,#c27a22);color:#24180a;border-color:#e0a44a}
+.status{font-size:12.5px;font-weight:800;display:flex;align-items:center;gap:6px;white-space:nowrap;color:#cbb98f}
+.status i{width:9px;height:9px;border-radius:50%;background:#7a6a4e;display:block}
+.status.ok i{background:#6fd08c;box-shadow:0 0 8px #6fd08c}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;font-size:14px;color:#f4e7c9;background:#0f1a30;border:1px solid #3a4d73;border-radius:10px;padding:7px 10px;cursor:pointer}
+.tgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(320px,1fr);gap:16px;padding:16px;max-width:1700px;margin:0 auto}
+@media(max-width:980px){.tgrid{grid-template-columns:1fr}}
+.lab{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--glow);margin:0 0 6px;display:flex;align-items:center;gap:8px}
+.lab em{font-style:normal;color:#cbb98f;letter-spacing:.04em;text-transform:none;font-weight:700}
+.live{position:relative;border-radius:12px;overflow:hidden;border:2px solid #e0a44a;box-shadow:0 0 0 4px rgba(242,192,99,.12)}
+.live .frame{aspect-ratio:16/9}
+.live .tag{position:absolute;right:10px;top:10px;z-index:70;background:#c0392b;color:#fff;font-weight:800;font-size:11.5px;letter-spacing:.12em;padding:3px 8px;border-radius:6px}
+.live.dark .frame::after{content:"BLACKED OUT · kids see a dark screen";position:absolute;inset:0;z-index:75;display:grid;place-items:center;background:rgba(0,0,0,.72);color:#f2c063;font-weight:800;letter-spacing:.1em;font-size:13px}
+.capline{margin-top:8px;font-family:var(--display);font-size:20px;line-height:1.35;color:#e9d6ad;min-height:2.7em}
+.capline cite{font-style:normal;font-family:var(--body);font-size:12.5px;font-weight:800;color:var(--glow);margin-left:6px}
+.capline.offc{opacity:.4}
+.nav{display:flex;align-items:center;gap:10px;margin-top:12px}
+.nav .go{flex:1;border:none;border-radius:14px;padding:16px 18px;font-weight:800;font-size:18px;background:linear-gradient(#f2c063,#c27a22);color:#24180a;text-align:left}
+.nav .go small{display:block;font-size:12.5px;font-weight:700;opacity:.75}
+.nav .bk{border:1px solid #3a4d73;background:#0f1a30;border-radius:14px;padding:16px 18px;font-weight:800;font-size:16px}
+.nav .bk:disabled{opacity:.35;cursor:default}
+.steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:12px}
+.steps button{position:relative;text-align:left;border:1px solid #3a4d73;background:#0f1a30;border-radius:10px;padding:8px 10px;font-size:12.5px;line-height:1.35;color:#cbb98f}
+.steps button b{display:block;color:#f4e7c9;font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2px}
+.steps button.on{border-color:var(--glow);background:#1d2a44;color:#f4e7c9}
+.steps button.on b{color:var(--glow)}
+.steps button.hasnote::after{content:"✎";position:absolute;right:7px;top:6px;font-size:12px;color:var(--glow)}
+.side{display:flex;flex-direction:column;gap:14px}
+.nextT{border-radius:10px;border:1px solid #3a4d73;background:radial-gradient(circle at 30% 20%,#24324f,#0d1424);padding:12px 14px}
+.nextT b{display:block;font-family:var(--display);font-size:22px;font-weight:600;color:#fff6e0;line-height:1.15}
+.nextT span{display:block;font-size:13.5px;color:#cbb98f;margin-top:4px;line-height:1.45}
+.note{background:var(--panel);color:var(--text);border-radius:12px;padding:14px 16px}
+.note h3{margin:0 0 6px;font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.note p{margin:0;font-size:16px;line-height:1.55}
+.note p+p{margin-top:8px}
+.note cite{font-style:normal;font-size:12.5px;color:var(--muted)}
+.note.read p{font-size:17px}
+.note.ask{background:#efe3fb}
+.note.ask h3{color:#6b4aa0}
+.note.ask .lvl{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#6b4aa0;margin-right:6px}
+.note.more{background:var(--panel2)}
+.note.more summary{cursor:pointer;font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.note.more h4{margin:10px 0 2px;font-size:13px;color:var(--muted)}
+.note.more p{font-size:15px}
+.note[hidden]{display:none}
+#lessonNotes{margin-top:16px}
+.keys{font-size:12px;color:#8f8263;line-height:1.7}
+.keys kbd{font:inherit;font-weight:800;color:#cbb98f;border:1px solid #3a4d73;border-radius:5px;padding:0 5px;margin:0 2px}
+.setup{position:fixed;inset:0;z-index:200;background:rgba(5,8,16,.82);display:grid;place-items:center;padding:20px}
+.setup[hidden]{display:none}
+.setup .box{background:var(--panel);color:var(--text);border-radius:16px;max-width:560px;padding:22px 24px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.setup h2{font-family:var(--display);font-weight:500;font-size:32px;margin:0 0 8px}
+.setup ol{margin:0 0 14px;padding-left:20px;line-height:1.6}
+.setup .row{display:flex;gap:10px;flex-wrap:wrap}
+.setup .row button{border-radius:10px;padding:10px 14px;font-weight:800;border:1px solid var(--line);background:var(--panel2)}
+.setup .row button.pri{background:linear-gradient(#f2c063,#c27a22);border-color:#c27a22}
+.setup small{display:block;color:var(--muted);margin-top:10px;line-height:1.5}
+.oops{max-width:640px;margin:60px auto;padding:24px;font-size:18px;line-height:1.6}
+.oops a{color:var(--glow)}
+</style>
+</head>
+<body>
+<script src="present-notes.js"></script>
+<script>
+(() => {
+// the stories that can be presented: their page, and where "back" goes
+const PIECES = {
+  exodus: {name: 'The Exodus', url: 'exodus/index.html'},
+  paul: {name: "Paul's Journeys", url: 'pauls-journeys/index.html'},
+  passion: {name: 'Passion Week', url: 'passion-week/index.html'},
+  parables: {name: 'Parable Village', url: 'parable-village/index.html'},
+  library: {name: 'The Library', url: 'library/present-stage.html', back: 'library/index.html'}
+};
+const QS = new URLSearchParams(location.search), PK = QS.get('p'), PIECE = PIECES[PK], IS_SCREEN = QS.has('screen');
+const $ = s => document.querySelector(s);
+const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+if (!PIECE) { document.body.className = 'teacher'; document.body.innerHTML = `<div class="oops"><h1>Nothing to present</h1><p>Open a story on <a href="index.html">Lampertown</a> and press <b>Present to a class</b>. (Turn on teacher tools at <a href="teach.html">lampertown.com/teach</a> first.)</p></div>`; return; }
+document.title = `Present · ${PIECE.name} · Lampertown`;
+
+// ——— shared state between the two windows: lesson, step, blackout, captions ———
+let S = {l: null, s: 0, black: false, cap: true};
+{ const h = decodeURIComponent((location.hash || '').slice(1)); if (h) { const [l, s] = h.split('/'); S.l = l; S.s = +s || 0; } }
+try { const c = localStorage.getItem('lt-present-cap'); if (c !== null) S.cap = c === '1'; } catch (e) {}
+const ch = 'BroadcastChannel' in window ? new BroadcastChannel('lampertown-present-' + PK) : null;
+const send = msg => { if (ch) ch.postMessage(msg); };
+let onState = () => {}, AD = null, LESSONS = [], STEPS = [];
+const stepsCache = {};
+const stepsOf = l => stepsCache[l] || (stepsCache[l] = AD.steps(l) || []);
+const li = () => LESSONS.findIndex(x => x.id === S.l);
+function setState(patch, from) {
+  const was = S; S = {...S, ...patch};
+  if (S.l !== was.l && patch.s === undefined) S.s = 0;
+  if (!from) send({type: 'state', S});
+  if (!AD) return;
+  STEPS = stepsOf(S.l); S.s = Math.max(0, Math.min(STEPS.length - 1, S.s));
+  onState(was);
+}
+function next() { if (S.s < STEPS.length - 1) setState({s: S.s + 1}); else { const i = li(); if (i < LESSONS.length - 1) setState({l: LESSONS[i + 1].id, s: 0}); } }
+function back() { if (S.s > 0) setState({s: S.s - 1}); else { const i = li(); if (i > 0) { const p = LESSONS[i - 1].id; setState({l: p, s: stepsOf(p).length - 1}); } } }
+document.addEventListener('keydown', e => {
+  if (e.target.closest('input,select,textarea,[contenteditable]')) return;
+  const k = e.key;
+  if (['ArrowRight', 'PageDown', ' ', 'Enter', 'ArrowDown'].includes(k)) { e.preventDefault(); next(); }
+  else if (['ArrowLeft', 'PageUp', 'ArrowUp', 'Backspace'].includes(k)) { e.preventDefault(); back(); }
+  else if (k === 'b' || k === 'B' || k === '.') setState({black: !S.black});
+  else if (k === 'c' || k === 'C') setState({cap: !S.cap});
+  else if ((k === 'f' || k === 'F') && IS_SCREEN) full();
+  else if (k === 'Home') setState({s: 0});
+});
+
+// ——— the story page itself, in present mode, inside a frame ———
+function Story(box, onReady) {
+  box.classList.add('frame');
+  box.innerHTML = `<div class="wait">Loading the story…</div><iframe title="${esc(PIECE.name)}" src="${PIECE.url}?present${IS_SCREEN ? '&screen' : ''}"></iframe><div class="shield"></div>`;
+  const fr = box.querySelector('iframe'); let ad = null, lastL = null, lastS = -1;
+  fr.addEventListener('load', () => {
+    let n = 0; const t = setInterval(() => {
+      try { ad = fr.contentWindow.LTP && fr.contentWindow.LTP.adapter; } catch (e) {}
+      if (ad || ++n > 100) { clearInterval(t); box.querySelector('.wait').remove(); if (ad) onReady(ad); else box.innerHTML = '<div class="wait">This story could not be loaded</div>'; }
+    }, 50);
+  });
+  return {
+    show(l, s) { if (!ad) return; const fwd = l === lastL && s === lastS + 1; if (l === lastL && s === lastS) return; lastL = l; lastS = s;
+      try { ad.go(l, s, {forward: fwd}); } catch (e) { console.error(e); } }
+  };
+}
+
+// ===================== the kids' screen =====================
+function full() { const d = document.documentElement; if (!document.fullscreenElement && d.requestFullscreen) d.requestFullscreen().catch(() => {}); }
+if (IS_SCREEN) {
+  document.body.className = 'screen';
+  document.body.innerHTML = `<div class="scr"><div id="st"></div><div class="cap" id="cap"></div></div>
+    <div class="title" id="title"><div class="k" id="tK"></div><h1 id="tH"></h1><div class="r" id="tR"></div></div>
+    <div class="black" id="black"><div class="flame"></div></div>
+    <div class="tapgo" id="tapgo"><b>Tap anywhere to fill this screen</b><span>This is the kids' screen. The lesson is run from the teacher's window.</span></div>
+    <div class="hint">F full screen · → next · ← back · B blackout · C captions</div>`;
+  let titleT = null, lastL = null;
+  const fit = () => document.documentElement.style.setProperty('--cap', S.cap ? Math.round(Math.min(innerHeight * .2, innerWidth * .11)) + 'px' : '0px');
+  const story = Story($('#st'), ad => {
+    AD = ad; LESSONS = ad.lessons(); if (!S.l || !LESSONS.some(x => x.id === S.l)) S.l = LESSONS[0].id; STEPS = stepsOf(S.l);
+    onState = () => {
+      const L = LESSONS[li()], st = STEPS[S.s] || {};
+      document.body.classList.toggle('nocap', !S.cap); fit();
+      story.show(S.l, S.s);
+      $('#cap').innerHTML = `<span>${esc(st.cap)}</span>${st.ref ? `<cite>${esc(st.ref)}</cite>` : ''}`; shrink();
+      $('#black').classList.toggle('on', S.black);
+      if (S.l !== lastL && S.s === 0) { // a title card at the start of each lesson
+        $('#tK').textContent = PIECE.name; $('#tH').textContent = L.title.replace(/^\d+\.\s*/, ''); $('#tR').textContent = L.sub || '';
+        $('#title').classList.add('on'); clearTimeout(titleT); titleT = setTimeout(() => $('#title').classList.remove('on'), 3200);
+      } else if (S.l !== lastL || S.s !== 0) { clearTimeout(titleT); $('#title').classList.remove('on'); }
+      lastL = S.l;
+    };
+    if (ch) ch.onmessage = e => { const d = e.data; if (d.type === 'state') setState(d.S, true); if (d.type === 'ping') send({type: 'pong'}); };
+    send({type: 'hello'});
+    onState({});
+  });
+  function shrink() { const c = $('#cap'); if (!S.cap) return; let f = Math.min(46, Math.max(18, innerWidth * .026)); c.style.fontSize = f + 'px';
+    while (c.scrollHeight > c.clientHeight + 1 && f > 13) { f -= 1; c.style.fontSize = f + 'px'; } }
+  addEventListener('resize', () => { fit(); shrink(); });
+  $('#tapgo').onclick = () => { full(); $('#tapgo').hidden = true; };
+  document.addEventListener('fullscreenchange', () => { if (document.fullscreenElement) $('#tapgo').hidden = true; });
+  document.addEventListener('click', e => { if (!e.target.closest('.tapgo') && document.fullscreenElement) next(); });
+  let mt = null; document.addEventListener('mousemove', () => { document.body.classList.add('mouse'); clearTimeout(mt); mt = setTimeout(() => document.body.classList.remove('mouse'), 2000); });
+  return;
+}
+
+// ===================== the teacher's view =====================
+document.body.className = 'teacher';
+document.body.innerHTML = `
+<div class="tbar">
+  <a class="brand" href="${PIECE.back || PIECE.url}" title="Back to ${esc(PIECE.name)}">Lampertown<small>Presenter</small></a>
+  <span class="ttl">${esc(PIECE.name)}</span>
+  <select id="pick" aria-label="Choose a lesson"></select>
+  <span class="sp"></span>
+  <span class="status" id="status"><i></i><span>Kids' screen not open</span></span>
+  <button class="tb big" id="openScr">Open kids' screen</button>
+  <button class="tb" id="blk" title="B">Blackout</button>
+  <button class="tb" id="capB" title="C">Captions</button>
+  <span class="timer" id="timer" title="Click to restart">0:00</span>
+</div>
+<div class="tgrid">
+  <section>
+    <div class="lab">On the big screen now <em id="where"></em></div>
+    <div class="live" id="live"><span class="tag">LIVE</span><div id="cur"></div></div>
+    <div class="capline" id="capline"></div>
+    <div class="nav"><button class="bk" id="bk">‹ Back</button><button class="go" id="go"></button></div>
+    <div class="steps" id="steps"></div>
+    <div id="lessonNotes"></div>
+  </section>
+  <aside class="side">
+    <div><div class="lab">Up next</div><div class="nextT" id="nextT"></div></div>
+    <div id="stepNote"></div>
+    <div class="note read"><h3>Read aloud</h3><p id="read"></p></div>
+    <div class="note ask" id="askW"><h3>Pause and ask</h3><div id="ask"></div></div>
+    <details class="note more" id="moreW"><summary>More to share</summary><div id="more"></div></details>
+    <div class="keys"><kbd>→</kbd> or clicker: next · <kbd>←</kbd> back · <kbd>B</kbd> blackout · <kbd>C</kbd> captions · <kbd>Home</kbd> first step</div>
+  </aside>
+</div>
+<div class="setup" id="setup" hidden><div class="box">
+  <h2>Two screens</h2>
+  <ol>
+    <li>Plug the laptop into the TV or projector.</li>
+    <li>Set the display to <b>Extend</b>, not Duplicate. On Windows press <b>Windows key + P</b> and choose Extend. On a Mac, open Displays settings and turn off mirroring.</li>
+    <li>Press <b>Open kids' screen</b>. If it opens on the laptop, drag that window to the TV, then click it once to fill the screen.</li>
+  </ol>
+  <div class="row"><button class="pri" id="sGo">Open kids' screen</button><button id="sNo">Not now</button></div>
+  <small>No TV handy? Open it anyway and the kids' screen appears as a second window, so you can try it on one laptop.</small>
+</div></div>`;
+
+const notes = LTNotes.mount({piece: PK, title: PIECE.name, lessonBox: $('#lessonNotes'), stepBox: $('#stepNote'), onSteps: () => markSteps()});
+function markSteps() { $('#steps').querySelectorAll('button').forEach(b => b.classList.toggle('hasnote', notes.has(S.l, STEPS[+b.dataset.i].id))); }
+$('#go').onclick = next; $('#bk').onclick = back;
+$('#blk').onclick = () => setState({black: !S.black});
+$('#capB').onclick = () => setState({cap: !S.cap});
+$('#pick').onchange = e => { setState({l: e.target.value, s: 0}); e.target.blur(); };
+
+const story = Story($('#cur'), ad => {
+  AD = ad; LESSONS = ad.lessons();
+  if (!S.l || !LESSONS.some(x => x.id === S.l)) S.l = LESSONS[0].id;
+  STEPS = stepsOf(S.l);
+  $('#pick').innerHTML = LESSONS.map(x => `<option value="${esc(x.id)}">${esc(x.title)}</option>`).join('');
+  onState = onTeacher; onTeacher();
+});
+function onTeacher() {
+  const i = li(), L = LESSONS[i], st = STEPS[S.s], last = S.s === STEPS.length - 1;
+  story.show(S.l, S.s);
+  $('#pick').value = S.l;
+  $('#where').textContent = `${L.title} · step ${S.s + 1} of ${STEPS.length}`;
+  $('#capline').innerHTML = `${esc(st.cap)}${st.ref ? `<cite>${esc(st.ref)}</cite>` : ''}`; $('#capline').classList.toggle('offc', !S.cap);
+  $('#read').textContent = st.read || st.cap;
+  $('#askW').hidden = !(st.ask && st.ask.length);
+  $('#ask').innerHTML = (st.ask || []).map(([l, q]) => `<p><span class="lvl">${esc(l)}</span>${esc(q)}</p>`).join('');
+  $('#moreW').hidden = !st.more; $('#more').innerHTML = st.more || '';
+  notes.set(S.l, L.title, st.id);
+  $('#bk').disabled = i === 0 && S.s === 0;
+  const nl = LESSONS[i + 1];
+  $('#go').innerHTML = !last ? `${esc(STEPS[S.s + 1].title)} ›<small>Next step</small>` : nl ? `Next: ${esc(nl.title)} ›<small>The kids see a title card first</small>` : 'The end<small>That was the last step</small>';
+  const ns = !last ? STEPS[S.s + 1] : null;
+  $('#nextT').innerHTML = ns ? `<b>${esc(ns.title)}</b><span>${esc(String(ns.cap).slice(0, 160))}${String(ns.cap).length > 160 ? '…' : ''}</span>` : nl ? `<b>${esc(nl.title)}</b><span>${esc(nl.sub || 'The next lesson')}</span>` : '<b>The end</b>';
+  $('#steps').innerHTML = STEPS.map((x, k) => `<button class="${k === S.s ? 'on' : ''}" data-i="${k}"><b>Step ${k + 1}</b>${esc(x.title)}</button>`).join('');
+  $('#steps').querySelectorAll('button').forEach(b => b.onclick = () => setState({s: +b.dataset.i}));
+  markSteps();
+  $('#blk').classList.toggle('on', S.black); $('#blk').textContent = S.black ? 'Blacked out' : 'Blackout';
+  $('#live').classList.toggle('dark', S.black);
+  $('#capB').classList.toggle('on', S.cap); $('#capB').textContent = S.cap ? 'Captions on' : 'Captions off';
+  try { localStorage.setItem('lt-present-cap', S.cap ? '1' : '0'); history.replaceState(null, '', `?p=${PK}#${encodeURIComponent(S.l)}/${S.s}`); } catch (e) {}
+}
+
+// opening the kids' screen, on the second display when the browser can tell us about it
+let scrWin = null;
+async function openScreen() {
+  $('#setup').hidden = true;
+  const url = `present.html?p=${PK}&screen#${encodeURIComponent(S.l || '')}/${S.s}`;
+  let feat = 'popup,width=1280,height=720';
+  try {
+    if ('getScreenDetails' in window) {
+      const sd = await window.getScreenDetails();
+      const other = sd.screens.find(x => x !== sd.currentScreen) || null;
+      if (other) feat = `popup,left=${other.availLeft},top=${other.availTop},width=${other.availWidth},height=${other.availHeight}`;
+    }
+  } catch (e) {}
+  scrWin = window.open(url, 'lampertown-kids-screen-' + PK, feat);
+  if (!scrWin) alert('Your browser blocked the new window. Allow pop-ups for this site, then try again.');
+}
+$('#openScr').onclick = () => { if (scrWin && !scrWin.closed) { scrWin.focus(); return; } $('#setup').hidden = false; };
+$('#sGo').onclick = openScreen; $('#sNo').onclick = () => $('#setup').hidden = true;
+
+let seen = 0;
+if (ch) ch.onmessage = e => { const d = e.data;
+  if (d.type === 'hello') { seen = Date.now(); send({type: 'state', S}); }
+  if (d.type === 'pong') seen = Date.now();
+  if (d.type === 'state') setState(d.S, true); };
+setInterval(() => { send({type: 'ping'}); const ok = Date.now() - seen < 3500; $('#status').classList.toggle('ok', ok);
+  $('#status span').textContent = ok ? "Kids' screen connected" : "Kids' screen not open"; $('#openScr').textContent = ok ? "Show kids' screen" : "Open kids' screen"; }, 1000);
+if (!ch) $('#status span').textContent = 'This browser cannot link two windows';
+
+let t0 = Date.now(); $('#timer').onclick = () => t0 = Date.now();
+setInterval(() => { const s = Math.floor((Date.now() - t0) / 1000); $('#timer').textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; }, 1000);
+})();
+</script>
+</body>
+</html>

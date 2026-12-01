@@ -214,6 +214,7 @@ h1{font-family:"Cormorant Garamond",Georgia,serif!important;font-weight:700;lett
  <aside class="side" id="side"></aside>
 </div>
 <div class="sheet hide" id="sheet"><div class="in" id="sheetIn"></div></div>
+<script src="../present-kit.js"></script>
 <script>
 const CITIES={
 antiochS:["Antioch (Syria)",36.16,36.20],seleucia:["Seleucia",35.93,36.12],salamis:["Salamis",33.90,35.18],paphos:["Paphos",32.41,34.76],
@@ -784,6 +785,16 @@ window.addEventListener('resize',()=>{if(J){if(follow)camForStop(cur,0)}else cam
 function route(){const h=location.hash.slice(1);selectJourney(JOURNEYS.some(j=>j.id===h)?h:'overview')}
 window.addEventListener('hashchange',route);
 requestAnimationFrame(route);
+
+// ——— presenter mode (present.html?p=paul): lessons are the journeys, steps are their stops ———
+if(window.LTP){const cn=s=>CITIES[s.c][0].replace(/ \(.*/,''),esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ LTP.register({piece:'paul',stage:'#mapbox',aspect:null,hide:['.mapctl','#bubble'],
+  current:()=>J?J.id:'',
+  lessons:()=>JOURNEYS.map(j=>({id:j.id,title:j.name,sub:`${j.years} · ${j.acts}`})),
+  steps:id=>{const j=JOURNEYS.find(x=>x.id===id);return j.stops.map((s,i)=>({id:'s'+(i+1),title:`${cn(s)}: ${s.t}`,cap:`${cn(s)} · ${s.t}. ${s.s}`,ref:s.r,read:s.s,
+   ask:[['Simple',i===0?'Where does the journey begin? Who is going?':`Where is Paul now? How did he get here${s.mode==='sea'?', by sea':s.mode==='land'?', on foot':''}?`],...(s.q?[['Deeper',s.q]]:[])],
+   more:(s.why?`<h4>Why it matters</h4><p>${esc(s.why)}</p>`:'')+(s.kv?`<h4>Key verse</h4><p>“${esc(s.kv[1])}” <cite>${esc(s.kv[0])}</cite></p>`:'')+`<h4>Who was there</h4><p>Paul${(s.w||[]).map(p=>', '+esc((PEOPLE[p]||[p])[0])).join('')}${(s.m||[]).length?'; met '+s.m.map(p=>esc((PEOPLE[p]||[p])[0])).join(', '):''}</p>`}))},
+  go:(id,i,o)=>{follow=true;if(!J||J.id!==id){selectJourney(id);if(i>0)go(i,false,true)}else go(i,!!(o&&o.forward))}});}
 </script>
 <a id="l2pCompass" href="../index.html#story-pauls-journeys" aria-label="Back to the Lampertown map" style="position:fixed;left:12px;bottom:12px;z-index:45;display:flex;align-items:center;gap:6px;background:#1f1b2b;color:#f2e8d2;border:1px solid #f2c063;border-radius:999px;padding:6px 13px 6px 9px;font:700 13px Nunito,system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.35)"><svg width="18" height="18" viewBox="0 0 64 64" aria-hidden="true"><path d="M33 6c5 7 6 11 0 18-6-7-5-11 0-18z" fill="#f2c063"/><path d="M8 34c6-6 40-6 48 0 0 9-10 15-24 15S8 43 8 34z" fill="#b9773f"/></svg>Lampertown</a>
 </body>

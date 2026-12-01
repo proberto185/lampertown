@@ -317,6 +317,7 @@ header .brand,header .clock{color:#2e1f0e}
   </div>
 </div>
 
+<script src="../present-kit.js"></script>
 <script>
 'use strict';
 /* =========================================================
@@ -1015,6 +1016,18 @@ resize();setVB();cam.x=cam.tx=EV[0].loc[0];cam.y=cam.ty=EV[0].loc[1];
 showEvent(0);refreshStates();
 requestAnimationFrame(frame);
 if('speechSynthesis'in window)speechSynthesis.getVoices();
+
+// ——— presenter mode (present.html?p=passion): lessons are the days, steps are the moments of each day ———
+if(window.LTP){const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const DAYNAME=['Saturday, six days before Passover','Palm Sunday','Monday','Tuesday','Wednesday','Thursday','Good Friday','Saturday, the Sabbath','Easter Sunday'];
+ const days=[...new Set(EV.map(e=>e.day))],of=d=>EV.filter(e=>e.day===d);
+ LTP.register({piece:'passion',stage:'#viewport',aspect:null,hide:['.legend','.walkhint','#disc'],
+  current:()=>'d'+EV[curIdx>=0?curIdx:0].day,
+  lessons:()=>days.map(d=>({id:'d'+d,title:DAYNAME[d],sub:of(d).map(e=>e.title).join(' · ')})),
+  steps:id=>of(+id.slice(1)).map(e=>({id:e.id,title:e.title,cap:e.story,ref:e.refs,read:e.story,
+   ask:[['Simple','Where is Jesus now? Who is with him?'],['Deeper','Why do you think Jesus did this? What does it show us about him?']],
+   more:(e.verse?`<h4>Key verse</h4><p>“${esc(e.verse.t)}” <cite>${esc(e.verse.r)}</cite></p>`:'')+(e.echo?`<h4>Old Testament echo</h4><p>“${esc(e.echo.t)}” <cite>${esc(e.echo.r)}${e.echo.n?' · '+esc(e.echo.n):''}</cite></p>`:'')+`<h4>Where</h4><p>${esc(PLACENAME[e.pinPlace]||'')}</p>`})),
+  go:(id,i)=>{const e=of(+id.slice(1))[i];if(e)goTo(e.i)}});}
 </script>
 
 </body>

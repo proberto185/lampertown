@@ -109,6 +109,8 @@ body.teacher{background:var(--night);color:#f4e7c9;min-height:100%}
 .steps button b{display:block;color:#f4e7c9;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2px}
 .steps button.on{border-color:var(--glow);background:#1d2a44;color:#f4e7c9}
 .steps button.on b{color:var(--glow)}
+.steps button{position:relative}
+.steps button.hasnote::after{content:"✎";position:absolute;right:7px;top:6px;font-size:12px;color:var(--glow)}
 .side{display:flex;flex-direction:column;gap:14px}
 .next{border-radius:10px;overflow:hidden;border:1px solid #3a4d73;opacity:.92}
 .nextT{display:grid;place-items:center;aspect-ratio:2/1;background:radial-gradient(circle,#24324f,#0d1424);font-family:var(--display);font-size:24px;text-align:center;padding:10px}
@@ -139,6 +141,7 @@ body.teacher{background:var(--night);color:#f4e7c9;min-height:100%}
 <script src="miracles.js"></script>
 <script src="miracles_more.js"></script>
 <script src="video-steps.js"></script>
+<script src="../present-notes.js"></script>
 <script>
 (() => {
 const M = window.MIRACLES, K = window.KINDS;
@@ -288,9 +291,11 @@ document.body.innerHTML = `
     <div class="capline" id="capline"></div>
     <div class="nav"><button class="bk" id="bk">‹ Back</button><button class="go" id="go"></button></div>
     <div class="steps" id="steps"></div>
+    <div id="lessonNotes" style="margin-top:16px"></div>
   </section>
   <aside class="side">
     <div><div class="lab">Up next <em id="nextL"></em></div><div class="next" id="nextW"><div class="stage" id="nxt"></div></div></div>
+    <div id="stepNote"></div>
     <div class="note read"><h3>Read aloud</h3><p id="read"></p></div>
     <div class="note ask"><h3>Pause and ask</h3><div id="ask"></div></div>
     <div class="note verse"><h3>Key verse</h3><p id="verse"></p></div>
@@ -309,6 +314,9 @@ document.body.innerHTML = `
 </div></div>`;
 
 const cur = Scene($('#cur'), true), nxt = Scene($('#nxt'));
+// the teacher's own notes: a lesson's notes per miracle, and a note on any step (saved on this device; see present-notes.js)
+const notes = LTNotes.mount({piece: 'miracles', title: 'The Miracles of Jesus', lessonBox: $('#lessonNotes'), stepBox: $('#stepNote'), onSteps: () => markSteps()});
+function markSteps() { const m = M[S.cur]; $('#steps').querySelectorAll('button').forEach(b => b.classList.toggle('hasnote', notes.has(m.id, 's' + (+b.dataset.i + 1)))); }
 $('#pick').innerHTML = M.map((m, i) => `<option value="${i}">${m.n}. ${esc(m.title)}</option>`).join('');
 $('#pick').onchange = e => { setState({cur: +e.target.value, step: 0}); e.target.blur(); };
 $('#go').onclick = next; $('#bk').onclick = back;
@@ -336,6 +344,7 @@ function onTeacher() {
   $('#go').innerHTML = !last ? `${esc(s.btn || 'Next')} ›<small>Next step</small>` : nm ? `Next miracle: ${esc(nm.title)} ›<small>The kids see a title card first</small>` : `The end<small>That was the last miracle</small>`;
   $('#steps').innerHTML = m.steps.map((x, i) => `<button class="${i === S.step ? 'on' : ''}" data-i="${i}"><b>Step ${i + 1}</b>${esc(x.text.split(/(?<=[.!?”])\s/)[0].slice(0, 90))}</button>`).join('');
   $('#steps').querySelectorAll('button').forEach(b => b.onclick = () => setState({step: +b.dataset.i}));
+  markSteps(); notes.set(m.id, m.title, 's' + (S.step + 1));
   if (!last) { $('#nextW').innerHTML = '<div class="stage" id="nxt2"></div>'; nxtScene = Scene($('#nxt2')); nxtScene.show(S.cur, S.step + 1); $('#nextL').textContent = `step ${S.step + 2}`; }
   else { $('#nextW').innerHTML = `<div class="nextT">${nm ? esc(nm.title) : 'The end'}</div>`; $('#nextL').textContent = nm ? 'next miracle' : ''; }
   $('#blk').classList.toggle('on', S.black); $('#blk').textContent = S.black ? 'Blacked out' : 'Blackout';

@@ -235,6 +235,7 @@ details.wonder summary{color:#7a4a1f!important}
   <footer><span>15 moments from Exodus 2–40 · Scripture: King James Version · Places marked “traditional” or “debated” follow one common view.</span><span>Map base: Natural Earth (public domain), with terrain shading.</span></footer>
 </div>
 
+<script src="../present-kit.js"></script>
 <script src="exodus.js"></script>
 <script>
 (() => {
@@ -499,6 +500,30 @@ document.addEventListener('keydown', e => { if (e.target.closest('input,select,t
 function journal() { const n = M.filter(m => stamps.has(m.id)).length; $('#jN').textContent = n; $('#jT').textContent = `${n} of ${M.length} lanterns lit`; }
 const fromHash = () => { const h = (location.hash || '').replace('#s-', ''); const i = M.findIndex(m => m.id === h); V = clamp(boxView(...VIEWS.road)); open(i >= 0 ? i : 0, false, true); };
 addEventListener('hashchange', () => { const h = (location.hash || '').replace('#s-', ''); const i = M.findIndex(m => m.id === h); if (i >= 0 && i !== cur) open(i); });
+// ——— presenter mode (present.html?p=exodus): lessons are the 15 moments, steps are their scenes ———
+const first = t => { const x = String(t).split(/(?<=[.!?”])\s/)[0]; return x.length > 70 ? x.slice(0, 68) + '…' : x; };
+LTP.register({
+  piece: 'exodus', stage: stage, aspect: '2/1',
+  current: () => M[cur].id,
+  lessons: () => M.map(m => ({id: m.id, title: `${m.n}. ${m.title}`, sub: `${m.place} · ${m.refs}`})),
+  steps: id => { const m = M.find(x => x.id === id), n = m.steps.length;
+    return m.steps.map((s, i) => { const p = m.plagues ? m.panels[i] : null, text = ((p ? `${i + 1}. ${p.name}. ` : '') + s.text + (s.done ? ' ' + s.done : '')).replace(/\s*[^.!?”]*\b(Drag|Tap|tap the|press the|Press the|Click)\b[^.!?]*[.!?]/g, '');
+      return {id: 's' + (i + 1), title: p ? `${i + 1}. ${p.name}` : first(s.text), cap: text, ref: p ? p.ref : m.refs, read: text,
+        ask: i === n - 1 ? [['Simple', 'What did God do? How did the people feel?'], ['Deeper', m.wonder]]
+          : i === 0 ? [['Simple', 'Who do you see in the picture? Where are they?'], ['Deeper', s.btn ? `What do you think will happen next: “${s.btn}”?` : 'What do you think will happen next?']]
+          : [['Simple', 'What changed in the picture?'], ['Deeper', 'What do you think happens next? Why?']],
+        more: i === 0 ? `<h4>Key verse</h4><p>“${esc(m.verse)}” <cite>${esc(m.vref)} (KJV)</cite></p><h4>Wonder together</h4><p>${esc(m.wonder)}</p>` : `<h4>Key verse</h4><p>“${esc(m.verse)}” <cite>${esc(m.vref)} (KJV)</cite></p>`}; }); },
+  go: (id, i) => {
+    const k = M.findIndex(x => x.id === id); if (k < 0) return;
+    if (k !== cur) open(k, false, true);
+    const m = M[cur]; step = Math.max(0, Math.min(m.steps.length - 1, i)); if (m.part) partP = step >= 2 ? 1 : 0;
+    render(); const s = m.steps[step], here = () => M[cur] === m && step === i;
+    // the moments you do with your hands on the site happen by themselves on the big screen
+    if (s.partStep) setTimeout(() => { if (here()) animatePart(); }, 1400);
+    if (s.tabletStep) { const more = () => { if (here() && tabN < s.tabletStep[1]) { revealNext(); setTimeout(more, 1100); } }; setTimeout(more, 1100); }
+    if (s.gatherStep) setTimeout(() => { if (here() && imgs.omer_jar) { imgs.omer_jar.classList.remove('off'); imgs.omer_jar.style.zIndex = 40; } }, 3500);
+  }
+});
 fromHash();
 })();
 </script>

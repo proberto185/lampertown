@@ -166,6 +166,7 @@ details.wonder p{margin:8px 0 2px;font-size:15.5px}
 </style>
 <a id="pwBack" href="../passion-week/index.html" style="display:none;position:fixed;left:12px;bottom:54px;z-index:8;align-items:center;background:#b8572f;color:#fff;border-radius:999px;padding:7px 14px;font:800 13px Nunito,system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.3)">‹ Back to Passion Week</a>
 <a id="l2pCompass" href="../index.html#story-parable-village" aria-label="Back to the Lampertown map" style="position:fixed;left:12px;bottom:12px;z-index:8;display:flex;align-items:center;gap:6px;background:#1f1b2b;color:#f2e8d2;border:1px solid #f2c063;border-radius:999px;padding:6px 13px 6px 9px;font:700 13px Nunito,system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.35)"><svg width="18" height="18" viewBox="0 0 64 64" aria-hidden="true"><path d="M33 6c5 7 6 11 0 18-6-7-5-11 0-18z" fill="#f2c063"/><path d="M8 34c6-6 40-6 48 0 0 9-10 15-24 15S8 43 8 34z" fill="#b9773f"/></svg>Lampertown</a>
+<script src="../present-kit.js"></script>
 <script src="data.js"></script>
 <script>
 const A = window.AREAS, P = window.PARABLES;
@@ -300,6 +301,32 @@ function fromHash() {
 }
 window.addEventListener('hashchange', fromHash);
 fromHash();
+
+// ——— presenter mode (present.html?p=parables): lessons are the village areas, steps are each parable's story and meaning ———
+if (window.LTP) {
+  const css = document.createElement('style');
+  css.textContent = `html.ltp .hot{opacity:.25;transition:opacity .5s}html.ltp .hot.ltp-on{opacity:1}html.ltp .hot.ltp-on .halo,html.ltp .hot.ltp-on .ring{animation:ltpPick 1.8s ease-in-out infinite}
+    @keyframes ltpPick{50%{stroke-width:9px;opacity:1}}html.ltp .hot .check{display:none}html.ltp #scene{width:100%;height:auto}`;
+  document.head.appendChild(css);
+  const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+  LTP.register({
+    piece: 'parables', stage: '#scene', aspect: '2/1',
+    current: () => A[ai].key,
+    lessons: () => A.map(a => ({id: a.key, title: a.key === 'homes' ? 'The Homes' : a.name, sub: a.blurb})),
+    steps: key => { const a = A.find(x => x.key === key), out = [{id: 'intro', title: 'Look around', cap: a.blurb, ref: '', read: a.blurb + ' Can you spot the things that glow? Each one is a parable Jesus told.',
+        ask: [['Simple', 'What do you see in this picture?'], ['Deeper', 'Why do you think Jesus told stories about ordinary things like these?']]}];
+      areaIds(a).forEach(id => { const p = P[id];
+        out.push({id: 'p' + id, title: p.title, cap: p.story, ref: p.refs, read: `${p.title}. ${p.story}`, pick: id,
+          ask: [['Simple', `Can you find the ${p.object.toLowerCase()} in the picture?`], ['Deeper', p.wonder || 'What do you think Jesus wanted people to learn from this story?']],
+          more: `<h4>Look closer</h4><p>${esc(p.look)}</p><h4>When Jesus told it</h4><p>${esc(p.told)}</p>`});
+        out.push({id: 'p' + id + 'm', title: 'What it means', cap: p.means, ref: p.title, read: p.means, pick: id,
+          ask: [['Simple', 'What does this story teach us about God?'], ['Deeper', p.wonder || 'How could we live this out this week?']], more: `<h4>Theme</h4><p>${esc(p.theme)}</p>`}); });
+      return out; },
+    go: (key, i) => { const k = A.findIndex(x => x.key === key); if (k < 0) return; if (k !== ai) go(k);
+      const st = LTP.adapter.steps(key)[i] || {};
+      document.querySelectorAll('#hots .hot').forEach(h => h.classList.toggle('ltp-on', !st.pick || +h.dataset.id === st.pick)); }
+  });
+}
 </script>
 </body>
 </html>
