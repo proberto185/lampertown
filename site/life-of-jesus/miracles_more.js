@@ -47,6 +47,7 @@ window.MIRACLES.push(
 {n:12, id:"withered-hand", dir:"12_withered_hand", sizes:[{scale:0.76, origin:"54.4% 92.4%", layers:["man_withered_hand_seated"]}, {scale:0.76, origin:"54.4% 92.5%", layers:["man_hand_restored"]}], region:"sea", title:"The Withered Hand", kind:"healing", place:"A synagogue in Galilee", lon:35.5745, lat:32.8813, approx:true, note:"Mark says only “the synagogue”; it is shown at Capernaum.",
  refs:"Matthew 12:9–14 · Mark 3:1–6 · Luke 6:6–11", vref:"Mark 3:5", verse:"Stretch forth thine hand. And he stretched it out: and his hand was restored whole as the other.",
  people:[], scene:"synagogue", wonder:"Jesus asked, “Is it lawful to do good on the sabbath days?” Why do you think nobody answered Him?",
+ photos:["step1.jpg","step2.jpg","step3.jpg","step4.jpg"],
  steps:[
   S(["pharisees_watching", "man_withered_hand_seated", "jesus_teaching_scroll"], "It is the sabbath. A man with a withered hand is in the synagogue, and the Pharisees watch to see whether Jesus will heal him, so they can accuse Him.", "“Stand forth”"),
   S(["pharisees_watching", "man_standing_center", "jesus_asking_right"], "Jesus calls the man to stand in the middle and asks, “Is it lawful to do good on the sabbath days, or to do evil? to save life, or to kill?” They hold their peace.", "“Stretch forth thine hand”"),
@@ -56,6 +57,7 @@ window.MIRACLES.push(
 {n:13, id:"two-blind", dir:"13_two_blind_men", region:"sea", title:"Two Blind Men", kind:"healing", place:"A house in Capernaum", lon:35.5765, lat:32.8826,
  refs:"Matthew 9:27–31", vref:"Matthew 9:29", verse:"According to your faith be it unto you.",
  people:[], scene:"house", wonder:"Jesus asked them, “Believe ye that I am able to do this?” If He asked you that question, what would you want Him to do?",
+ photos:["step1.jpg","step2.jpg","step3.jpg","step4.jpg"],
  steps:[
   S(["blind_men_following", "jesus_walking_away"], "As Jesus leaves, two blind men follow Him, crying, “Thou son of David, have mercy on us.”", "Follow Him inside", "background_street"),
   S(["blind_men_before_jesus", "jesus_asking_right"], "They follow Him into the house. He asks, “Believe ye that I am able to do this?” They say, “Yea, Lord.”", "Touch their eyes"),
@@ -65,6 +67,7 @@ window.MIRACLES.push(
 {n:14, id:"mute-spoke", dir:"14_the_mute_man_speaks", sizes:[{scale:1.25, origin:"80.3% 88.8%", layers:["crowd_marvelling"]}], region:"sea", title:"The Mute Man Speaks", kind:"deliverance", place:"Capernaum", lon:35.5738, lat:32.8818,
  refs:"Matthew 9:32–34", vref:"Matthew 9:33", verse:"And when the devil was cast out, the dumb spake: and the multitudes marvelled, saying, It was never so seen in Israel.",
  people:[], scene:"street", wonder:"The crowd said, “It was never so seen in Israel,” while the Pharisees found a way to criticize. Why do people see the same thing so differently?",
+ photos:["step1.jpg","step2.jpg","step3.jpg","step4.jpg"],
  steps:[
   S(["friends_bringing_man", "man_silent", "jesus_standing"], "As the blind men leave, people bring Jesus a man who cannot speak, held by a devil.", "Cast it out"),
   S(["friends_bringing_man", "man_silent", "jesus_commanding"], "Jesus casts out the devil.", "Listen"),
@@ -74,6 +77,7 @@ window.MIRACLES.push(
 {n:15, id:"blind-mute", dir:"15_blind_and_mute", sizes:[{scale:1.22, origin:"80.3% 88.8%", layers:["crowd_amazed"]}, {scale:1.15, origin:"82.5% 92.5%", layers:["pharisees_accusing"]}], region:"sea", title:"Blind and Mute", kind:"deliverance", place:"In Galilee", lon:35.5770, lat:32.8800, approx:true, note:"Matthew doesn't name the town; it is shown near Capernaum.",
  refs:"Matthew 12:22–23 · Luke 11:14", vref:"Matthew 12:22", verse:"And he healed him, insomuch that the blind and dumb both spake and saw.",
  people:[], scene:"street", wonder:"The people began asking, “Is not this the son of David?” What does that title tell you about who they hoped Jesus was?",
+ photos:["step1.jpg","step2.jpg","step3.jpg","step4.jpg"],
  steps:[
   S(["friends_bringing_man", "man_blind_mute", "jesus_standing"], "Someone brings Jesus a man held by a devil, who can neither see nor speak.", "Heal him"),
   S(["friends_bringing_man", "man_blind_mute", "jesus_hands_on_man"], "Jesus heals him.", "He sees and speaks"),
