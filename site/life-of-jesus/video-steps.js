@@ -21,8 +21,8 @@
    {button: false} hides the button (the kids' screen, where the first tap unlocks sound).
 
    3) Photo steps (no video): photos: ["step1.jpg", "step2.jpg", ...] on the miracle, one
-      full-frame picture per step from its folder. Each one fades in and slowly zooms in
-      while the teacher talks. If photos is set, video is ignored.
+      full-frame 16:9 picture per step from its folder. The stage becomes 16:9 so nothing is
+      cropped. Each one fades in and slowly zooms in while the teacher talks. If photos is set, video is ignored.
 
    The still pictures stay underneath, so if a video can't load, nothing changes.
    The host doesn't answer range requests, and without them a browser can't jump to a moment
@@ -157,9 +157,13 @@ function photoSteps(stage, m, photos) {
     st.textContent = '.stage img.pstep{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:60;opacity:0;transform:scale(1);transition:opacity 1.1s ease;pointer-events:none}'
       + '.stage img.pstep.on{opacity:1;animation:pszoom 16s ease-out forwards}'
       + '@keyframes pszoom{from{transform:scale(1)}to{transform:scale(1.08)}}'
+      + '.stage.photo{aspect-ratio:16/9}'
+      + '.scr .stage.photo{width:min(100vw,calc((100vh - var(--cap,0px)) * 16 / 9))}'
       + '@media (prefers-reduced-motion:reduce){.stage img.pstep.on{animation:none}}';
     document.head.appendChild(st);
   }
+  // photo miracles use a taller 16:9 stage so the whole picture shows, nothing cropped
+  stage.classList.add('photo');
   let want = 0;
   const P = photos.map(src => {
     const im = document.createElement('img'); im.className = 'pstep'; im.alt = ''; im.setAttribute('aria-hidden', 'true');
@@ -175,5 +179,5 @@ function photoSteps(stage, m, photos) {
       else im.classList.remove('on');
     });
   }
-  return { go(step) { want = step; show(step); }, remove() { P.forEach(im => im.remove()); } };
+  return { go(step) { want = step; show(step); }, remove() { stage.classList.remove('photo'); P.forEach(im => im.remove()); } };
 }
