@@ -87,6 +87,7 @@ window.MIRACLES.push(
 {n:16, id:"coin-fish", dir:"16_coin_in_the_fish", region:"sea", title:"The Coin in the Fish", kind:"provision", place:"The shore at Capernaum", lon:35.5735, lat:32.8790,
  refs:"Matthew 17:24–27", vref:"Matthew 17:27", verse:"Thou shalt find a piece of money: that take, and give unto them for me and thee.",
  people:["peter"], scene:"shore", wonder:"Jesus didn't owe the tax, but He paid it so as not to offend. When is it right to give up something you have a right to?",
+ photos:["step1.jpg","step2.jpg","step3.jpg","step4.jpg"],
  steps:[
   S(["tax_collectors", "peter_listening"], "At Capernaum the collectors of the temple tax ask Peter, “Doth not your master pay tribute?” “Yes,” Peter says.", "Go into the house", "background_street"),
   S(["jesus_seated_house", "peter_seated_house"], "Before Peter can speak, Jesus asks, “Of whom do the kings of the earth take custom?… Then are the children free. Notwithstanding, lest we should offend them…”", "Go to the sea", "background_house"),
@@ -96,6 +97,7 @@ window.MIRACLES.push(
 {n:17, id:"second-catch", dir:"17_breakfast_by_the_sea", region:"sea", title:"Breakfast by the Sea", kind:"nature", place:"The shore of the Sea of Tiberias", lon:35.549, lat:32.873,
  refs:"John 21:1–14", vref:"John 21:6", verse:"Cast the net on the right side of the ship, and ye shall find.",
  people:["peter","thomas","james-z","john-a"], scene:"dawn", wonder:"This happened after the resurrection, and it echoes the first great catch. Why might Jesus repeat something Peter had seen at the very beginning?",
+ photos:["step1.jpg","step2.jpg","step3.jpg","step4.jpg"],
  steps:[
   S(["boat_empty_dawn", "jesus_on_shore"], "After the resurrection, seven disciples fish all night and catch nothing. At dawn a man on the shore calls, “Children, have ye any meat?” “No.”", "“Cast on the right side”"),
   S(["boat_net_full", "disciples_hauling", "jesus_on_shore"], "“Cast the net on the right side of the ship.” Now they can't draw it in for the multitude of fishes. John says, “It is the Lord.”", "Peter jumps in"),
@@ -179,10 +181,12 @@ window.MIRACLES.push(
 {n:26, id:"bethsaida-blind", dir:"26_men_as_trees", region:"sea", title:"“Men as Trees, Walking”", kind:"healing", place:"Outside Bethsaida", lon:35.632, lat:32.912,
  refs:"Mark 8:22–26", vref:"Mark 8:24", verse:"I see men as trees, walking.",
  people:[], scene:"road", wonder:"This is the only healing that happens in two steps. What might that teach about how people come to see clearly?",
+ photos:["step1.jpg","step2.jpg","step3.jpg","step4.jpg","step5.jpg"],
  steps:[
   S(["friends_bringing_blind_man", "jesus_standing"], "At Bethsaida people bring a blind man and beg Jesus to touch him.", "Lead him out"),
   S(["jesus_leading_blind_man"], "Jesus takes the blind man by the hand and leads him out of the town.", "Touch his eyes", "background_road"),
-  S(["jesus_hands_on_eyes", "blind_man_blurry_view"], "He spits on his eyes, puts His hands on him, and asks if he sees anything. The man looks up: “I see men as trees, walking.”", "Touch again", "background_road"),
+  S(["jesus_hands_on_eyes"], "He spits on his eyes, puts His hands upon him, and asks him if he sees ought.", "What does he see?", "background_road"),
+  S(["jesus_hands_on_eyes", "blind_man_blurry_view"], "He looks up and says, “I see men as trees, walking.”", "Touch again", "background_road"),
   S(["man_seeing_clearly", "jesus_standing_road"], "Jesus puts His hands on his eyes again, and he is restored and sees every man clearly.", null, "background_road")
  ]},
 {n:27, id:"ten-lepers", dir:"27_ten_lepers", region:"north", title:"Ten Lepers", kind:"healing", place:"Between Samaria and Galilee", lon:35.40, lat:32.52, approx:true, note:"Luke gives only the border region; it is shown near the edge of Samaria and Galilee.",
