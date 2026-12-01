@@ -16,15 +16,18 @@ window.MIRACLES.push(
 {n:9, id:"jairus", dir:"09_jairus_daughter", region:"sea", title:"Jairus' Daughter", kind:"raising", place:"Jairus' house, Capernaum", lon:35.578, lat:32.884,
  refs:"Matthew 9:18–26 · Mark 5:22–43 · Luke 8:41–56", vref:"Mark 5:41", verse:"Talitha cumi; which is, being interpreted, Damsel, I say unto thee, arise.",
  people:["peter","james-z","john-a"], scene:"house", wonder:"Jesus said, “Be not afraid, only believe” after the worst news had already come. What do you think Jairus was feeling on that walk home?",
+ photos:["step1.jpg","step2.jpg","step3.jpg","step4.jpg","step5.jpg"],
  steps:[
   S(["crowd_shore", "jairus_kneeling", "jesus_standing"], "Jairus, a ruler of the synagogue, falls at Jesus' feet: “My little daughter lieth at the point of death: I pray thee, come and lay thy hands on her.”", "Go with him", "background_shore"),
-  S(["mourners_wailing", "jairus_worried", "jesus_standing"], "Before they arrive, word comes: “Thy daughter is dead.” Jesus tells Jairus, “Be not afraid, only believe.” At the house the mourners weep and wail, and they laugh when He says, “The damsel is not dead, but sleepeth.”", "Go inside", "background_outside"),
+  S(["jairus_worried", "jesus_standing"], "While He yet speaks, word comes from the ruler's house: “Thy daughter is dead: why troublest thou the Master any further?” Jesus tells Jairus, “Be not afraid, only believe.”", "Go to the house", "background_outside"),
+  S(["mourners_wailing", "jairus_worried", "jesus_standing"], "At the house the mourners weep and wail greatly. Jesus says, “Why make ye this ado, and weep? the damsel is not dead, but sleepeth.” And they laugh Him to scorn.", "Go inside", "background_outside"),
   S(["girl_lying", "parents_bedside", "peter_james_john", "jesus_taking_hand"], "He puts them all out, and takes only her father, her mother, Peter, James and John into the room. He takes her by the hand: “Talitha cumi.”", "“Arise”"),
   S(["girl_standing", "parents_amazed", "peter_james_john", "jesus_after_raising"], "Straightway the twelve-year-old girl gets up and walks. Her parents are astonished. Jesus tells them to give her something to eat.")
  ]},
 {n:10, id:"touched-hem", dir:"10_touched_his_garment", region:"sea", title:"She Touched His Garment", kind:"healing", place:"A crowded street, Capernaum", lon:35.574, lat:32.879,
  refs:"Matthew 9:20–22 · Mark 5:25–34 · Luke 8:43–48", vref:"Mark 5:34", verse:"Daughter, thy faith hath made thee whole; go in peace, and be whole of thy plague.",
  people:["peter"], scene:"street", wonder:"She wanted to slip away unseen, but Jesus stopped to find her. Why do you think He wanted to speak with her face to face?",
+ photos:["step1.jpg","step2.jpg","step3.jpg","step4.jpg"],
  steps:[
   S(["crowd_pressing", "jesus_walking", "woman_hanging_back"], "On the way to Jairus' house the crowd presses in. A woman who has been sick for twelve years, and spent all she had on doctors, says to herself, “If I may touch but his clothes, I shall be whole.”", "Reach for His garment"),
   S(["crowd_pressing", "jesus_walking", "woman_reaching"], "She comes up behind Him in the crowd and touches His garment. Straightway she feels in her body that she is healed.", "“Who touched my clothes?”"),
@@ -34,6 +37,7 @@ window.MIRACLES.push(
 {n:11, id:"synagogue-spirit", dir:"11_unclean_spirit_synagogue", region:"sea", title:"A Spirit in the Synagogue", kind:"deliverance", place:"The synagogue, Capernaum", lon:35.5753, lat:32.8807,
  refs:"Mark 1:21–28 · Luke 4:31–37", vref:"Mark 1:27", verse:"For with authority commandeth he even the unclean spirits, and they do obey him.",
  people:["peter","andrew","james-z","john-a"], scene:"synagogue", wonder:"The people noticed that Jesus taught “as one that had authority.” What's the difference between knowing about something and having authority over it?",
+ photos:["step1.jpg","step2.jpg","step3.jpg","step4.jpg"],
  steps:[
   S(["listeners_seated", "jesus_teaching_scroll"], "On the sabbath Jesus teaches in the synagogue at Capernaum. The people are astonished, because He teaches as one that had authority, and not as the scribes.", "A man cries out"),
   S(["listeners_startled", "jesus_teaching_scroll", "man_crying_out"], "A man with an unclean spirit cries out, “Let us alone; what have we to do with thee, thou Jesus of Nazareth?… I know thee who thou art, the Holy One of God.”", "Rebuke the spirit"),
