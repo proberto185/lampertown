@@ -252,15 +252,18 @@ window.MIRACLES.push(
 {n:32, id:"lazarus", dir:"32_lazarus_come_forth", sizes:[{scale:1.35, origin:"85.0% 90.0%", layers:["lazarus_in_graveclothes"]}], region:"judea", title:"Lazarus, Come Forth", kind:"raising", place:"The tomb at Bethany", lon:35.2614, lat:31.7714,
  refs:"John 11:1–44", vref:"John 11:43", verse:"Lazarus, come forth.",
  people:["lazarus","martha"], scene:"tomb", wonder:"Jesus knew He would raise Lazarus, and still He wept. What does that tell you about how He feels when we hurt?",
+ photos:["step1.jpg","step2.jpg","step3.jpg","step4.jpg","step5.jpg"],
  steps:[
   S(["mourners", "martha_meeting_jesus", "jesus_standing"], "Lazarus has been in the tomb four days. Martha meets Jesus: “Lord, if thou hadst been here, my brother had not died.” He answers, “I am the resurrection, and the life.”", "Go to the tomb", "background_road"),
   S(["mourners", "tomb_closed", "mary_weeping", "jesus_weeping"], "Mary falls at His feet weeping, and the mourners weep with her. Jesus weeps.", "“Take ye away the stone”"),
-  S(["tomb_open", "men_rolling_stone", "sisters_watching", "jesus_praying"], "“Take ye away the stone.” Jesus lifts up His eyes and thanks the Father, then cries with a loud voice, “Lazarus, come forth.”", "“Loose him”"),
-  S(["tomb_open", "lazarus_in_graveclothes", "sisters_rejoicing", "jesus_standing"], "He that was dead comes out, bound hand and foot in graveclothes. “Loose him, and let him go.” Many believe on Him.")
+  S(["tomb_open", "men_rolling_stone", "sisters_watching", "jesus_praying"], "“Take ye away the stone.” Martha says, “Lord, by this time he stinketh: for he hath been dead four days.” They take away the stone, and Jesus lifts up His eyes: “Father, I thank thee that thou hast heard me.”", "“Lazarus, come forth”"),
+  S(["tomb_open", "lazarus_in_graveclothes", "sisters_watching", "jesus_praying"], "He cries with a loud voice, “Lazarus, come forth.” And he that was dead comes out, bound hand and foot with graveclothes, his face bound about with a napkin.", "“Loose him”"),
+  S(["tomb_open", "lazarus_in_graveclothes", "sisters_rejoicing", "jesus_standing"], "Jesus says, “Loose him, and let him go.” Many of the Jews which had seen the things which Jesus did believe on Him.")
  ]},
 {n:33, id:"bartimaeus", dir:"33_bartimaeus", region:"judea", title:"Blind Bartimaeus", kind:"healing", place:"The road out of Jericho", lon:35.444, lat:31.858,
  refs:"Matthew 20:29–34 · Mark 10:46–52 · Luke 18:35–43", vref:"Mark 10:52", verse:"Go thy way; thy faith hath made thee whole. And immediately he received his sight, and followed Jesus in the way.",
  people:[], scene:"road", wonder:"Bartimaeus threw off his cloak, maybe the only thing he owned, to come to Jesus. What would you leave behind?",
+ photos:["step1.jpg","step2.jpg","step3.jpg","step4.jpg"],
  steps:[
   S(["crowd_passing", "bartimaeus_begging"], "As Jesus leaves Jericho with a great crowd, blind Bartimaeus sits by the road begging. He hears that it is Jesus of Nazareth.", "Cry out"),
   S(["crowd_hushing", "bartimaeus_shouting", "jesus_passing"], "He cries out, “Jesus, thou son of David, have mercy on me.” Many tell him to hold his peace, but he cries out all the more.", "Jesus stops"),
@@ -270,6 +273,7 @@ window.MIRACLES.push(
 {n:34, id:"fig-tree", dir:"34_the_fig_tree", region:"judea", title:"The Fig Tree", kind:"nature", place:"The road from Bethany", lon:35.250, lat:31.779, approx:true, note:"Shown between Bethany and Jerusalem near Bethphage.",
  refs:"Matthew 21:18–22 · Mark 11:12–14, 20–25", vref:"Mark 11:22", verse:"Have faith in God.",
  people:["peter"], scene:"road", wonder:"The tree had leaves but no fruit. What does it mean for a life to look good on the outside but bear no fruit?",
+ photos:["step1.jpg","step2.jpg","step3.jpg","step4.jpg"],
  steps:[
   S(["fig_tree_leafy", "disciples_walking", "jesus_walking"], "Coming from Bethany in the morning, Jesus is hungry. He sees a fig tree in leaf far off.", "Look for fruit"),
   S(["fig_tree_leafy", "disciples_walking", "jesus_reaching_for_fruit"], "He comes to it, but finds nothing but leaves.", "His word"),
@@ -279,6 +283,7 @@ window.MIRACLES.push(
 {n:35, id:"malchus", dir:"35_the_servants_ear", region:"judea", title:"The Servant's Ear", kind:"healing", place:"The garden of Gethsemane", lon:35.2394, lat:31.7794,
  refs:"Luke 22:47–53 · John 18:10–11", vref:"Luke 22:51", verse:"And he touched his ear, and healed him.",
  people:["peter"], scene:"garden", wonder:"Jesus' last healing before the cross was for one of the men who came to arrest Him. What does that say about loving your enemies?",
+ photos:["step1.jpg","step2.jpg","step3.jpg","step4.jpg"],
  steps:[
   S(["soldiers_torches", "judas_kissing_jesus"], "At night in the garden, a crowd with swords and torches comes, led by Judas. He comes near to kiss Jesus. “Judas, betrayest thou the Son of man with a kiss?”", "Peter draws his sword"),
   S(["soldiers_torches", "malchus_struck", "peter_with_sword", "jesus_standing"], "Peter draws a sword and strikes Malchus, the high priest's servant, cutting off his right ear.", "“Put up thy sword”"),
