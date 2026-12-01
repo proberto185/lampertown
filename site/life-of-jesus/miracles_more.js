@@ -109,6 +109,7 @@ window.MIRACLES.push(
 {n:18, id:"cana", dir:"18_water_into_wine", sizes:[{scale:0.8, origin:"66.5% 86.2%", layers:["servants_filling_jars"]}], region:"north", title:"Water into Wine", kind:"provision", place:"A wedding at Cana of Galilee", lon:35.342, lat:32.747, approx:true, note:"Shown at the traditional site of Cana; Khirbet Qana to the north is another candidate.",
  refs:"John 2:1–11", vref:"John 2:10", verse:"Thou hast kept the good wine until now.",
  people:["mary"], scene:"wedding", wonder:"Mary told the servants, “Whatsoever he saith unto you, do it.” Why is that good advice?",
+ photos:["step1.jpg","step2.jpg","step3.jpg","step4.jpg"],
  steps:[
   S(["guests_feasting", "empty_wine_jars", "mary_speaking", "jesus_seated"], "Jesus, His mother and His disciples are at a wedding in Cana. The wine runs out. Mary tells Jesus, “They have no wine.”", "Mary speaks to the servants"),
   S(["guests_feasting", "mary_with_servants", "jesus_seated"], "His mother says to the servants, “Whatsoever he saith unto you, do it.”", "Fill the waterpots"),
@@ -118,6 +119,7 @@ window.MIRACLES.push(
 {n:19, id:"nobleman", dir:"19_noblemans_son", region:"north", title:"The Nobleman's Son", kind:"healing", place:"Cana, for a boy in Capernaum", lon:35.338, lat:32.751, approx:true, note:"Jesus spoke the word in Cana; the boy was healed at the same hour in Capernaum.",
  refs:"John 4:46–54", vref:"John 4:50", verse:"Go thy way; thy son liveth. And the man believed the word that Jesus had spoken unto him.",
  people:[], scene:"town", wonder:"The father had to walk home without seeing any proof. What does it look like to believe a promise before you see it?",
+ photos:["step1.jpg","step2.jpg","step3.jpg","step4.jpg"],
  steps:[
   S(["nobleman_arriving", "jesus_standing"], "A nobleman from Capernaum hears that Jesus has come back to Galilee, and travels to Cana to find Him. His son is at the point of death.", "Plead for his son"),
   S(["nobleman_pleading", "jesus_standing"], "Jesus says, “Except ye see signs and wonders, ye will not believe.” The father begs, “Sir, come down ere my child die.”", "“Go thy way”"),
@@ -127,6 +129,7 @@ window.MIRACLES.push(
 {n:20, id:"nain", dir:"20_widows_son_at_nain", region:"north", title:"The Widow's Son at Nain", kind:"raising", place:"The gate of Nain", lon:35.348, lat:32.631,
  refs:"Luke 7:11–17", vref:"Luke 7:14", verse:"Young man, I say unto thee, Arise.",
  people:[], scene:"town", wonder:"No one asked Jesus for help here. He saw her and had compassion. What does that tell you about Him?",
+ photos:["step1.jpg","step2.jpg","step3.jpg","step4.jpg"],
  steps:[
   S(["mourners_following", "bier_carried", "widow_weeping", "jesus_approaching"], "At the gate of Nain a funeral comes out: the only son of a widow, with many from the town walking behind.", "Jesus sees her"),
   S(["mourners_following", "bier_carried", "widow_weeping", "jesus_comforting_widow"], "When Jesus sees her, He has compassion on her and says, “Weep not.”", "Touch the bier"),
@@ -136,6 +139,7 @@ window.MIRACLES.push(
 {n:21, id:"leper", dir:"21_a_leper_cleansed", region:"north", title:"A Leper Cleansed", kind:"healing", place:"A town in Galilee", lon:35.47, lat:32.84, approx:true, note:"Luke says only “a certain city”; it is shown in Galilee west of the lake.",
  refs:"Matthew 8:2–4 · Mark 1:40–45 · Luke 5:12–16", vref:"Mark 1:41", verse:"I will; be thou clean.",
  people:[], scene:"road", wonder:"Jesus touched a man no one else would touch. Who might feel left out or untouchable today?",
+ photos:["step1.jpg","step2.jpg","step3.jpg","step4.jpg"],
  steps:[
   S(["onlookers_backing_away", "leper_approaching", "jesus_standing"], "A man full of leprosy sees Jesus and comes to Him. People step back.", "He kneels"),
   S(["onlookers_backing_away", "leper_kneeling", "jesus_standing"], "He kneels down: “If thou wilt, thou canst make me clean.”", "Reach out"),
