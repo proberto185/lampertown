@@ -3,14 +3,16 @@
   // Every push to main redeploys it automatically.
   "name": "lampertown-site",
   "compatibility_date": "2026-11-28",
-  // worker.js runs for videos (Safari's Range requests) and for /api (teachers' notes saved to their account);
-  // every other file is served straight from ./site.
+  // worker.js runs for videos (Safari's Range requests), for /api (teachers' notes, Teacher Portal billing)
+  // and for the presenter pages and Lesson Builder (Teacher Portal members only); every other file is served straight from ./site.
   "main": "worker.js",
   "assets": {
     "directory": "./site",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/api/*", "/town/home/professor/*", "/life-of-jesus/miracles/*/*.mp4"]
+    "run_worker_first": ["/api/*", "/town/home/professor/*", "/life-of-jesus/miracles/*/*.mp4",
+      "/present", "/present.html", "/armor-present", "/armor-present.html", "/life-of-jesus/present", "/life-of-jesus/present.html",
+      "/library/present-stage", "/library/present-stage.html", "/lesson-builder", "/lesson-builder.html"]
   },
   // the notes database (Cloudflare D1). The Worker creates its own table on first use.
   "d1_databases": [

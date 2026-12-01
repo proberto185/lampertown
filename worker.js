@@ -1,13 +1,29 @@
 // Lampertown.com: serves the static site from ./site.
-// This script does two jobs:
+// This script does four jobs:
 //  1. /api/notes: teachers' presenter notes, saved to their Lampertown account (Cloudflare D1 database "lampertown").
 //     Every request must carry the teacher's Clerk sign-in token; we check it against Clerk's public keys,
 //     so nobody can read or change anyone else's notes.
-//  2. Videos: answer "Range" requests, which Safari and iPhones need before they will play a video.
+//  2. /api/billing/* and /api/stripe/webhook: the Teacher Portal subscription (Stripe Checkout with Managed Payments,
+//     so Stripe is the seller of record and handles sales tax). Subscriptions are kept in the D1 table "subs".
+//  3. The paywall: presenter pages and the Lesson Builder are only served to teachers with an active subscription.
+//     After /api/billing/status confirms one, the browser gets a signed "lt_teach" cookie that opens those pages.
+//  4. Videos: answer "Range" requests, which Safari and iPhones need before they will play a video.
+//
+// Secrets (Cloudflare > Workers & Pages > lampertown-site > Settings > Variables and Secrets):
+//   STRIPE_SECRET_KEY      sk_test_... while testing, sk_live_... for real payments
+//   STRIPE_WEBHOOK_SECRET  whsec_... from the Stripe webhook pointing at https://lampertown.com/api/stripe/webhook
+// The paywall switches on by itself with a live key (or the variable PAYWALL=on). With a test key, the public site
+// stays open and only browsers that visited /teach?paywall-test=on see the paywall.
 
 const CLERK_ISSUER = 'https://clerk.lampertown.com';
 const ORIGINS = ['https://lampertown.com', 'https://www.lampertown.com'];
+const SITE = 'https://lampertown.com';
 const MAX_NOTES = 1_500_000; // bytes of notes per story
+const PLANS = {monthly: 'teacher_monthly', yearly: 'teacher_yearly'}; // Stripe price lookup keys
+const TRIAL_DAYS = 7;          // free trial, yearly plan only
+const PASS_HOURS = 12;         // how long the lt_teach cookie lasts before the subscription is checked again
+const RECHECK_MS = 3600_000;   // re-read a subscription from Stripe when our copy is older than this
+const GATED = ['/present', '/armor-present', '/life-of-jesus/present', '/library/present-stage', '/lesson-builder'];
 
 export default {
   async fetch(request, env) {
@@ -16,20 +32,43 @@ export default {
       try { return await api(request, env, url); }
       catch (e) { console.error(e); return json({error: 'Something went wrong'}, 500); }
     }
+    if (isGated(url.pathname) && await gateOn(request, env)) {
+      const uid = await passUser(request, env);
+      if (!uid) {
+        const next = url.pathname + url.search;
+        return Response.redirect(`${url.origin}/teach?need=1&next=${encodeURIComponent(next)}`, 302);
+      }
+    }
     return serveFile(request, env);
   }
 };
 
+const isGated = p => GATED.some(g => p === g || p === g + '.html');
+const live = env => (env.STRIPE_SECRET_KEY || '').startsWith('sk_live_');
+async function gateOn(request, env) {
+  if (live(env) || env.PAYWALL === 'on') return true;
+  return /(?:^|;\s*)lt_gate_test=1/.test(request.headers.get('Cookie') || '');
+}
+
 // ---------- /api ----------
 async function api(request, env, url) {
-  if (!env.DB) return json({error: 'Notes storage is not set up'}, 503);
+  const path = url.pathname;
+  if (path === '/api/stripe/webhook' && request.method === 'POST') return webhook(request, env);
+  if (path === '/api/billing/prices') return prices(env);
+  if (!env.DB) return json({error: 'Storage is not set up'}, 503);
   const user = await signedInUser(request);
   if (!user) return json({error: 'Please sign in'}, 401);
   await setup(env);
+
+  if (path.startsWith('/api/billing/')) return billing(request, env, url, user);
+
   const piece = url.searchParams.get('piece');
   if (piece !== null && !/^[a-z0-9-]{1,32}$/.test(piece)) return json({error: 'Unknown story'}, 400);
 
-  if (url.pathname === '/api/notes') {
+  if (path === '/api/notes') {
+    // saving and reading notes is a Teacher Portal feature; deleting them is always allowed
+    if (request.method !== 'DELETE' && await gateOn(request, env) && !isActive(await subOf(env, user)))
+      return json({error: 'Teacher Portal membership needed'}, 402);
     if (request.method === 'GET') {
       if (!piece) { // which stories have notes (for the account window)
         const {results} = await env.DB.prepare('SELECT piece, updated FROM notes WHERE user_id = ?').bind(user).all();
@@ -60,11 +99,194 @@ let tablesReady = false;
 async function setup(env) {
   if (tablesReady) return;
   await env.DB.prepare('CREATE TABLE IF NOT EXISTS notes (user_id TEXT NOT NULL, piece TEXT NOT NULL, data TEXT NOT NULL, updated INTEGER NOT NULL, PRIMARY KEY (user_id, piece))').run();
+  await env.DB.prepare('CREATE TABLE IF NOT EXISTS subs (user_id TEXT PRIMARY KEY, customer TEXT, sub TEXT, status TEXT, plan TEXT, period_end INTEGER, trial_end INTEGER, cancel_at_end INTEGER, had_trial INTEGER DEFAULT 0, livemode INTEGER, checked INTEGER)').run();
   tablesReady = true;
 }
 
-function json(o, status = 200) {
-  return new Response(JSON.stringify(o), {status, headers: {'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store'}});
+function json(o, status = 200, headers = {}) {
+  return new Response(JSON.stringify(o), {status, headers: {'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...headers}});
+}
+
+// ---------- Teacher Portal billing ----------
+const ACTIVE = ['active', 'trialing', 'past_due'];
+const isActive = s => !!(s && ACTIVE.includes(s.status));
+const subOf = (env, user) => env.DB.prepare('SELECT * FROM subs WHERE user_id = ?').bind(user).first();
+
+async function billing(request, env, url, user) {
+  if (!env.STRIPE_SECRET_KEY) return json({error: 'Payments are not set up yet'}, 503);
+  const path = url.pathname, POST = request.method === 'POST';
+  let s = await subOf(env, user);
+
+  if (path === '/api/billing/status') {
+    const sid = url.searchParams.get('session_id');
+    if (sid && /^cs_[A-Za-z0-9_]+$/.test(sid)) { // just back from Checkout: read the session so access starts right away
+      const cs = await stripe(env, 'GET', `/v1/checkout/sessions/${sid}`);
+      if (cs.client_reference_id === user && cs.subscription) {
+        s = await saveSub(env, user, await stripe(env, 'GET', `/v1/subscriptions/${cs.subscription}`), cs.customer);
+      }
+    } else if (s && s.sub && (Date.now() - (s.checked || 0) > RECHECK_MS || url.searchParams.has('fresh'))) {
+      s = await saveSub(env, user, await stripe(env, 'GET', `/v1/subscriptions/${s.sub}`), s.customer);
+    }
+    const active = isActive(s);
+    const headers = {};
+    if (active) headers['Set-Cookie'] = await passCookie(env, user, s);
+    else headers['Set-Cookie'] = 'lt_teach=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax';
+    return json({
+      active, status: s ? s.status : null, plan: s ? s.plan : null,
+      period_end: s ? s.period_end : null, trial_end: s ? s.trial_end : null, cancel_at_end: !!(s && s.cancel_at_end),
+      trial_available: !(s && s.had_trial), test: !live(env)
+    }, 200, headers);
+  }
+
+  if (path === '/api/billing/checkout' && POST) {
+    if (isActive(s)) return json({error: 'You already have the Teacher Portal', active: true}, 409);
+    let body = {}; try { body = await request.json(); } catch (e) {}
+    const plan = body.plan === 'monthly' ? 'monthly' : 'yearly';
+    const price = (await priceList(env))[plan];
+    if (!price) return json({error: 'That plan is not available'}, 503);
+    const params = {
+      mode: 'subscription',
+      'line_items[0][price]': price.id, 'line_items[0][quantity]': 1,
+      client_reference_id: user,
+      'subscription_data[metadata][clerk_user]': user,
+      'metadata[clerk_user]': user,
+      'managed_payments[enabled]': 'true',
+      allow_promotion_codes: 'true',
+      success_url: `${SITE}/teach?welcome=1&session_id={CHECKOUT_SESSION_ID}`,
+      cancel_url: `${SITE}/teach?canceled=1`
+    };
+    if (plan === 'yearly' && !(s && s.had_trial)) params['subscription_data[trial_period_days]'] = TRIAL_DAYS;
+    if (s && s.customer) params.customer = s.customer;
+    else if (body.email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.email)) params.customer_email = body.email;
+    const cs = await stripe(env, 'POST', '/v1/checkout/sessions', params);
+    return json({url: cs.url});
+  }
+
+  if ((path === '/api/billing/cancel' || path === '/api/billing/resume') && POST) {
+    if (!s || !s.sub || !isActive(s)) return json({error: 'No active membership'}, 404);
+    const sub = await stripe(env, 'POST', `/v1/subscriptions/${s.sub}`, {cancel_at_period_end: path.endsWith('cancel') ? 'true' : 'false'});
+    s = await saveSub(env, user, sub, s.customer);
+    return json({ok: true, cancel_at_end: !!s.cancel_at_end, period_end: s.period_end, trial_end: s.trial_end});
+  }
+
+  if (path === '/api/billing/manage' && POST) { // card, receipts: Stripe's billing page when it is available
+    if (!s || !s.customer) return json({error: 'No membership yet'}, 404);
+    try {
+      const ps = await stripe(env, 'POST', '/v1/billing_portal/sessions', {customer: s.customer, return_url: `${SITE}/teach`});
+      return json({url: ps.url});
+    } catch (e) {
+      return json({url: 'https://link.com', link: true}); // with Managed Payments, Link also manages the subscription
+    }
+  }
+  return json({error: 'Not found'}, 404);
+}
+
+async function saveSub(env, user, sub, customer) {
+  const item = sub.items && sub.items.data && sub.items.data[0];
+  const look = item && item.price && item.price.lookup_key;
+  const plan = look === PLANS.monthly ? 'monthly' : look === PLANS.yearly ? 'yearly' : (item && item.price && item.price.recurring && item.price.recurring.interval === 'month' ? 'monthly' : 'yearly');
+  const periodEnd = sub.current_period_end || (item && item.current_period_end) || null;
+  const row = {
+    customer: typeof sub.customer === 'string' ? sub.customer : (customer || null), sub: sub.id, status: sub.status, plan,
+    period_end: periodEnd, trial_end: sub.trial_end || null, cancel_at_end: sub.cancel_at_period_end || sub.cancel_at ? 1 : 0,
+    had_trial: sub.trial_start || sub.trial_end ? 1 : 0, livemode: sub.livemode ? 1 : 0, checked: Date.now()
+  };
+  await env.DB.prepare(`INSERT INTO subs (user_id, customer, sub, status, plan, period_end, trial_end, cancel_at_end, had_trial, livemode, checked)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      ON CONFLICT(user_id) DO UPDATE SET customer = excluded.customer, sub = excluded.sub, status = excluded.status, plan = excluded.plan,
+        period_end = excluded.period_end, trial_end = excluded.trial_end, cancel_at_end = excluded.cancel_at_end,
+        had_trial = MAX(subs.had_trial, excluded.had_trial), livemode = excluded.livemode, checked = excluded.checked`)
+    .bind(user, row.customer, row.sub, row.status, row.plan, row.period_end, row.trial_end, row.cancel_at_end, row.had_trial, row.livemode, row.checked).run();
+  return subOf(env, user);
+}
+
+// Prices are read from Stripe by lookup key, so a price change in Stripe shows on the site without a code change.
+let priceCache = null, priceAt = 0;
+async function priceList(env) {
+  if (priceCache && Date.now() - priceAt < 300_000) return priceCache;
+  const r = await stripe(env, 'GET', `/v1/prices?active=true&lookup_keys[]=${PLANS.monthly}&lookup_keys[]=${PLANS.yearly}`);
+  const out = {};
+  for (const p of r.data || []) {
+    const k = p.lookup_key === PLANS.monthly ? 'monthly' : p.lookup_key === PLANS.yearly ? 'yearly' : null;
+    if (k) out[k] = {id: p.id, amount: p.unit_amount, currency: p.currency};
+  }
+  priceCache = out; priceAt = Date.now();
+  return out;
+}
+async function prices(env) {
+  if (!env.STRIPE_SECRET_KEY) return json({ready: false});
+  const p = await priceList(env);
+  return json({ready: true, monthly: p.monthly ? p.monthly.amount : null, yearly: p.yearly ? p.yearly.amount : null, trial_days: TRIAL_DAYS, test: !live(env)});
+}
+
+// Stripe's API takes form-encoded parameters.
+async function stripe(env, method, path, params) {
+  const init = {method, headers: {Authorization: `Bearer ${env.STRIPE_SECRET_KEY}`, 'Stripe-Version': '2025-03-31.basil'}};
+  if (params) {
+    init.headers['Content-Type'] = 'application/x-www-form-urlencoded';
+    init.body = new URLSearchParams(Object.entries(params).map(([k, v]) => [k, String(v)])).toString();
+  }
+  const r = await fetch('https://api.stripe.com' + path, init);
+  const o = await r.json();
+  if (!r.ok) { const e = new Error((o.error && o.error.message) || `Stripe ${r.status}`); e.stripe = o.error; throw e; }
+  return o;
+}
+
+// ---------- Stripe webhook: keeps "subs" up to date (renewals, cancellations, failed payments) ----------
+async function webhook(request, env) {
+  if (!env.STRIPE_WEBHOOK_SECRET || !env.DB) return json({error: 'Webhook not set up'}, 503);
+  const body = await request.text();
+  const sig = request.headers.get('Stripe-Signature') || '';
+  const parts = Object.fromEntries(sig.split(',').map(kv => { const i = kv.indexOf('='); return [kv.slice(0, i), kv.slice(i + 1)]; }).filter(([k]) => k !== 'v1'));
+  const v1s = sig.split(',').filter(kv => kv.startsWith('v1=')).map(kv => kv.slice(3));
+  const t = Number(parts.t);
+  if (!t || !v1s.length || Math.abs(Date.now() / 1000 - t) > 300) return json({error: 'Bad signature'}, 400);
+  const expected = await hmacHex(env.STRIPE_WEBHOOK_SECRET, `${t}.${body}`);
+  if (!v1s.some(v => safeEqual(v, expected))) return json({error: 'Bad signature'}, 400);
+  await setup(env);
+  const ev = JSON.parse(body), o = ev.data && ev.data.object;
+  if (ev.type === 'checkout.session.completed' && o.mode === 'subscription' && o.client_reference_id && o.subscription) {
+    await saveSub(env, o.client_reference_id, await stripe(env, 'GET', `/v1/subscriptions/${o.subscription}`), o.customer);
+  } else if (ev.type && ev.type.startsWith('customer.subscription.') && o && o.id) {
+    let user = o.metadata && o.metadata.clerk_user;
+    if (!user) { const row = await env.DB.prepare('SELECT user_id FROM subs WHERE sub = ?').bind(o.id).first(); user = row && row.user_id; }
+    if (user) await saveSub(env, user, await stripe(env, 'GET', `/v1/subscriptions/${o.id}`), o.customer);
+  }
+  return json({received: true});
+}
+
+// ---------- the signed pass cookie that opens presenter pages ----------
+async function hmacKey(secret) {
+  return crypto.subtle.importKey('raw', new TextEncoder().encode(secret), {name: 'HMAC', hash: 'SHA-256'}, false, ['sign']);
+}
+async function hmacHex(secret, msg) {
+  const sig = await crypto.subtle.sign('HMAC', await hmacKey(secret), new TextEncoder().encode(msg));
+  return [...new Uint8Array(sig)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+function safeEqual(a, b) {
+  if (a.length !== b.length) return false;
+  let d = 0; for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return d === 0;
+}
+const passSecret = env => 'lt-pass:' + (env.PASS_SECRET || env.STRIPE_SECRET_KEY || '');
+async function passCookie(env, user, s) {
+  let exp = Math.floor(Date.now() / 1000) + PASS_HOURS * 3600;
+  const end = s && (s.status === 'trialing' ? s.trial_end : s.period_end);
+  if (end && s.cancel_at_end) exp = Math.min(exp, end + 3600);
+  const val = `${user}.${exp}`;
+  const sig = await hmacHex(passSecret(env), val);
+  return `lt_teach=${val}.${sig}; Path=/; Max-Age=${Math.max(60, exp - Math.floor(Date.now() / 1000))}; HttpOnly; Secure; SameSite=Lax`;
+}
+async function passUser(request, env) {
+  if (!env.STRIPE_SECRET_KEY) return null;
+  const m = /(?:^|;\s*)lt_teach=([^;]+)/.exec(request.headers.get('Cookie') || '');
+  if (!m) return null;
+  const v = m[1], i = v.lastIndexOf('.');
+  if (i < 0) return null;
+  const val = v.slice(0, i), sig = v.slice(i + 1), j = val.lastIndexOf('.');
+  const user = val.slice(0, j), exp = Number(val.slice(j + 1));
+  if (!user || !exp || exp < Date.now() / 1000) return null;
+  return safeEqual(sig, await hmacHex(passSecret(env), val)) ? user : null;
 }
 
 // ---------- checking the Clerk sign-in token ----------
