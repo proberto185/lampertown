@@ -77,6 +77,7 @@ window.MIRACLES = [
  {n:7, id:"five-thousand", dir:"07_five_loaves_two_fishes", title:"Five Loaves and Two Fishes", kind:"provision", place:"A grassy hillside near Bethsaida", lon:35.640, lat:32.890,
   refs:"Matthew 14:13–21 · Mark 6:30–44 · Luke 9:10–17 · John 6:1–14", vref:"John 6:9", verse:"There is a lad here, which hath five barley loaves, and two small fishes: but what are they among so many?",
   people:["andrew","peter"], scene:"hillside", wonder:"The boy gave all he had. What small thing could you give?", baskets:true,
+  photos:["step1.jpg","step2.jpg","step3.jpg","step4.jpg"],
   steps:[
    {show:["crowd_far","crowd_seated_groups", "boy_with_basket", "jesus_blessing", "loaves_fishes"], text:"A great crowd has followed Jesus. Philip says two hundred pennyworth of bread would not be enough. Andrew finds a boy with five barley loaves and two small fishes: “but what are they among so many?”", btn:"Give thanks"},
    {show:["crowd_far","crowd_seated_groups", "jesus_blessing"], text:"Jesus has the people sit down on the green grass in groups. He takes the boy's loaves and fishes, looks up to heaven, gives thanks, and breaks them.", btn:"Hand it out"},
@@ -86,9 +87,11 @@ window.MIRACLES = [
  {n:8, id:"water", dir:"08_walking_on_water", title:"Walking on the Water", kind:"nature", place:"On the lake, the fourth watch", lon:35.600, lat:32.860,
   refs:"Matthew 14:22–33 · Mark 6:45–52 · John 6:16–21", vref:"Matthew 14:27", verse:"Be of good cheer; it is I; be not afraid.",
   people:["peter"], scene:"night", wonder:"What made Peter begin to sink? What helps you keep your eyes on Jesus?",
+  photos:["step1.jpg","step2.jpg","step3.jpg","step4.jpg","step5.jpg"],
   steps:[
    {show:["boat_rowing", "waves_front"], fx:{"bob": ["boat_rowing"], "surge": ["waves_front"]}, text:"After feeding the crowd, Jesus sends the disciples across the lake and goes up a mountain alone to pray. In the fourth watch of the night they are still rowing hard, and the wind is against them.", btn:"Look across the water"},
-   {show:["boat_after_peter_exits", "jesus_on_water", "peter_stepping_out", "waves_front"], fx:{"surge": ["waves_front"]}, text:"They see Jesus walking on the sea and cry out in fear. “Be of good cheer; it is I; be not afraid.” Peter answers, “Lord, if it be thou, bid me come unto thee on the water.” Jesus says, “Come,” and Peter walks on the water toward Him.", btn:"The wind"},
+   {show:["boat_after_peter_exits", "jesus_on_water", "peter_stepping_out", "waves_front"], fx:{"surge": ["waves_front"]}, text:"They see Jesus walking on the sea and are troubled, saying, “It is a spirit,” and they cry out for fear. Straightway Jesus speaks to them: “Be of good cheer; it is I; be not afraid.”", btn:"Bid me come"},
+   {show:["boat_after_peter_exits", "jesus_on_water", "peter_stepping_out", "waves_front"], fx:{"surge": ["waves_front"]}, text:"Peter answers, “Lord, if it be thou, bid me come unto thee on the water.” Jesus says, “Come.” Peter climbs down out of the boat and walks on the water to go to Jesus.", btn:"The wind"},
    {show:["boat_after_peter_exits", "jesus_on_water", "peter_sinking", "waves_front"], fx:{"surge": ["waves_front"]}, text:"But when he sees the wind boisterous, he is afraid and begins to sink, crying, “Lord, save me.”", btn:"Reach out"},
    {show:["boat_after_peter_exits", "jesus_catching_peter", "waves_front"], text:"Immediately Jesus stretches out His hand and catches him: “O thou of little faith, wherefore didst thou doubt?” When they come into the boat the wind ceases, and those in the boat worship Him: “Of a truth thou art the Son of God.”"}
   ]}
