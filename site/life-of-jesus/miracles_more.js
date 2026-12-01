@@ -200,6 +200,7 @@ window.MIRACLES.push(
 {n:27, id:"ten-lepers", dir:"27_ten_lepers", region:"north", title:"Ten Lepers", kind:"healing", place:"Between Samaria and Galilee", lon:35.40, lat:32.52, approx:true, note:"Luke gives only the border region; it is shown near the edge of Samaria and Galilee.",
  refs:"Luke 17:11–19", vref:"Luke 17:17", verse:"Were there not ten cleansed? but where are the nine?",
  people:[], scene:"road", wonder:"Only one came back to say thank you. What's something you've never thanked God for?",
+ photos:["step1.jpg","step2.jpg","step3.jpg","step4.jpg"],
  steps:[
   S(["ten_lepers_far_off", "jesus_with_disciples"], "Entering a village, Jesus meets ten men with leprosy. They stand far off and call, “Jesus, Master, have mercy on us.”", "“Go shew yourselves”"),
   S(["ten_lepers_walking_away", "jesus_with_disciples"], "“Go shew yourselves unto the priests.” They turn and go.", "As they went"),
@@ -209,6 +210,7 @@ window.MIRACLES.push(
 {n:28, id:"bent-woman", dir:"28_woman_bent_over", region:"judea", title:"The Woman Bent Over", kind:"healing", place:"A synagogue on the road to Jerusalem", lon:35.60, lat:32.12, approx:true, note:"Luke doesn't name the town; it falls in his account of the journey toward Jerusalem.",
  refs:"Luke 13:10–17", vref:"Luke 13:12", verse:"Woman, thou art loosed from thine infirmity.",
  people:[], scene:"synagogue", wonder:"She had been bent over for eighteen years. What is it like to finally stand up straight and look people in the face?",
+ photos:["step1.jpg","step2.jpg","step3.jpg","step4.jpg"],
  steps:[
   S(["listeners_seated", "woman_bent", "jesus_teaching_scroll"], "On a sabbath Jesus is teaching in a synagogue. A woman has been bent over for eighteen years and cannot straighten herself at all.", "Call her over"),
   S(["listeners_seated", "woman_bent_before_jesus", "jesus_calling"], "Jesus sees her and calls her to Him: “Woman, thou art loosed from thine infirmity.”", "Lay hands on her"),
@@ -218,6 +220,7 @@ window.MIRACLES.push(
 {n:29, id:"dropsy", dir:"29_sabbath_dinner", region:"judea", title:"Healing at a Sabbath Dinner", kind:"healing", place:"A Pharisee's house", lon:35.57, lat:32.02, approx:true, note:"Luke doesn't name the town; it falls in his account of the journey toward Jerusalem.",
  refs:"Luke 14:1–6", vref:"Luke 14:5", verse:"Which of you shall have an ass or an ox fallen into a pit, and will not straightway pull him out on the sabbath day?",
  people:[], scene:"house", wonder:"Jesus asked a question and “they held their peace.” Why is it sometimes hard to answer an honest question?",
+ photos:["step1.jpg","step2.jpg","step3.jpg","step4.jpg"],
  steps:[
   S(["pharisees_at_table", "jesus_reclining"], "Jesus is eating at the house of a chief Pharisee on the sabbath, and they are watching Him.", "A man appears"),
   S(["pharisees_at_table", "sick_man_swollen", "jesus_reclining"], "A man with dropsy is there before Him. Jesus asks the lawyers and Pharisees, “Is it lawful to heal on the sabbath day?” They hold their peace.", "Heal him"),
@@ -229,6 +232,7 @@ window.MIRACLES.push(
 {n:30, id:"bethesda", dir:"30_pool_of_bethesda", region:"judea", title:"The Pool of Bethesda", kind:"healing", place:"The pool of Bethesda, Jerusalem", lon:35.2357, lat:31.7815,
  refs:"John 5:1–15", vref:"John 5:8", verse:"Rise, take up thy bed, and walk.",
  people:[], scene:"pool", wonder:"Jesus asked, “Wilt thou be made whole?” Why would He ask a question with such an obvious answer?",
+ photos:["step1.jpg","step2.jpg","step3.jpg","step4.jpg"],
  steps:[
   S(["sick_crowd_porches", "man_on_mat_38yrs"], "At the pool of Bethesda, with its five porches, lie a great many sick people, waiting for the water to move. One man has been ill for thirty-eight years.", "Jesus comes"),
   S(["sick_crowd_porches", "man_on_mat_38yrs", "jesus_approaching"], "Jesus asks him, “Wilt thou be made whole?” “Sir, I have no man, when the water is troubled, to put me into the pool.”", "“Rise”"),
@@ -238,6 +242,7 @@ window.MIRACLES.push(
 {n:31, id:"born-blind", dir:"31_man_born_blind", region:"judea", title:"The Man Born Blind", kind:"healing", place:"The pool of Siloam, Jerusalem", lon:35.2353, lat:31.7706,
  refs:"John 9:1–41", vref:"John 9:25", verse:"One thing I know, that, whereas I was blind, now I see.",
  people:[], scene:"pool", wonder:"He didn't have every answer, but he told what he knew: “I was blind, now I see.” What is one thing you know God has done?",
+ photos:["step1.jpg","step2.jpg","step3.jpg","step4.jpg"],
  steps:[
   S(["blind_man_begging", "disciples_asking", "jesus_standing"], "Jesus sees a man blind from birth. The disciples ask, “Master, who did sin, this man, or his parents, that he was born blind?” Jesus answers that it is so the works of God can be shown in him.", "Make clay", "background_street"),
   S(["blind_man_begging", "disciples_asking", "jesus_kneeling_clay"], "“I am the light of the world.” He spits on the ground, makes clay, and anoints the man's eyes.", "“Go, wash”", "background_street"),
