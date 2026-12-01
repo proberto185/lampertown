@@ -46,6 +46,7 @@ window.MIRACLES = [
  {n:4, id:"centurion", dir:"04_centurions_servant", sizes:[{scale:0.86, origin:"20.2% 92.5%", layers:["disciples_listening"]}, {scale:0.86, origin:"40.6% 92.4%", layers:["jesus_marvelling"]}, {scale:0.93, origin:"55.0% 92.5%", layers:["friends_with_message"]}], title:"The Centurion's Servant", kind:"healing", place:"Near the synagogue, Capernaum", lon:35.573, lat:32.883,
   refs:"Matthew 8:5–13 · Luke 7:1–10", vref:"Luke 7:7", verse:"…but say in a word, and my servant shall be healed.",
   people:[], scene:"street", wonder:"The centurion believed Jesus could heal from a distance. What made his faith so great?",
+  photos:["step1.jpg","step2.jpg","step3.jpg","step4.jpg"],
   steps:[
    {"show": ["servant_sick_in", "centurion_in", "jewish_elders", "jesus_with_crowd"], "text": "A Roman centurion's servant, dear to him, lies near death. Jewish elders come and plead with Jesus: he loves our nation and has built us a synagogue. Jesus goes with them.", "btn": "A message arrives"},
    {"show": ["servant_sick_in", "centurion_in", "friends_with_message", "jesus_with_crowd"], "text": "As Jesus nears the house, the centurion sends friends: “Lord, trouble not thyself: for I am not worthy that thou shouldest enter under my roof… but say in a word, and my servant shall be healed.”", "btn": "Jesus marvels"},
@@ -65,10 +66,12 @@ window.MIRACLES = [
  {n:6, id:"gadara", dir:"06_man_among_tombs", sizes:[{scale:0.92, origin:"45.9% 91.8%", layers:["man_wild_chains"]}], title:"The Man Among the Tombs", kind:"deliverance", place:"The country of the Gadarenes", lon:35.650, lat:32.826,
   refs:"Matthew 8:28–34 · Mark 5:1–20 · Luke 8:26–39", vref:"Mark 5:19", verse:"Go home to thy friends, and tell them how great things the Lord hath done for thee, and hath had compassion on thee.",
   people:[], scene:"hill", wonder:"Jesus sent him home to tell his story. Who could you tell?",
+  photos:["step1.jpg","step2.jpg","step3.jpg","step4.jpg","step5.jpg"],
   steps:[
    {"show": ["swine_grazing", "jesus_and_disciples", "man_wild_chains", "chains_broken"], "text": "On the far shore, a man with an unclean spirit lives among the tombs. No chains can hold him; he has broken them all. Night and day he cries out and cuts himself with stones.", "btn": "He sees Jesus"},
-   {"show": ["swine_grazing", "jesus_and_disciples", "man_running_to_jesus"], "text": "When he sees Jesus afar off, he runs and worships Him. Jesus asks, “What is thy name?” “My name is Legion: for we are many.”", "btn": "The swine"},
-   {"show": ["jesus_and_disciples", "swineherds_fleeing", "swine_running", "man_wild_chains"], "fx": {"rush": ["swine_running"]}, "text": "Jesus gives the spirits leave, and they enter the swine. About two thousand rush down the steep place into the sea, and the herdsmen run to tell the town.", "btn": "See the man"},
+   {"show": ["swine_grazing", "jesus_and_disciples", "man_running_to_jesus"], "text": "When he sees Jesus afar off, he runs and worships Him. Jesus asks, “What is thy name?” “My name is Legion: for we are many.”", "btn": "Come out!"},
+   {"show": ["swine_grazing", "jesus_and_disciples", "man_running_to_jesus"], "text": "Jesus commands, “Come out of the man, thou unclean spirit.” The spirits beseech Him, “Send us into the swine, that we may enter into them.”", "btn": "The swine"},
+   {"show": ["jesus_and_disciples", "swineherds_fleeing", "swine_running", "man_wild_chains"], "fx": {"rush": ["swine_running"]}, "text": "Jesus gives them leave, and the unclean spirits go out and enter the swine. About two thousand rush violently down the steep place into the sea, and the herdsmen run to tell the town.", "btn": "See the man"},
    {"show": ["jesus_and_disciples", "man_clothed_seated", "chains_broken"], "text": "The people come and find him sitting, clothed, and in his right mind. Jesus sends him home to tell how great things the Lord has done for him. (Matthew tells of two men.)"}
   ]},
  {n:7, id:"five-thousand", dir:"07_five_loaves_two_fishes", title:"Five Loaves and Two Fishes", kind:"provision", place:"A grassy hillside near Bethsaida", lon:35.640, lat:32.890,
