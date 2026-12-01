@@ -62,12 +62,13 @@ button:disabled{opacity:.6;cursor:wait}
 <main>
   <div class="test" id="testBanner" hidden>Test mode: payments use Stripe's sandbox. Use card 4242 4242 4242 4242, any future date, any CVC.</div>
   <h1>Teacher Portal</h1>
-  <p class="lead">For Sunday school classes, youth groups, homeschool co-ops and family Bible time. Lampertown stays free to explore; the Teacher Portal adds everything for leading a class.</p>
+  <p class="lead">Lampertown is free, and it always will be. Every story, every map and every picture is open to every family, with nothing held back. The Teacher Portal is something extra for the people who stand in front of a room full of kids every week: Sunday school teachers, youth leaders and homeschool co-ops. It gives you the tools to bring Scripture to life on the big screen, so a whole class can see it together.</p>
   <div class="note" id="needNote" hidden><b>Presenter mode is part of the Teacher Portal.</b> Join below, or sign in if you're already a member.</div>
   <div class="note" id="welcomeNote" hidden></div>
   <div class="note" id="cancelNote" hidden>No problem. Nothing was charged. You can join whenever you're ready.</div>
 
   <div class="card"><h2>What teachers get</h2>
+    <p style="margin:0 0 6px">You give your time to teach God&rsquo;s Word. We want to make that easier, and to help your class lean in and see it for themselves.</p>
     <ul class="feats">
       <li><b>Presenter mode</b> for every step-by-step story: the Miracles of Jesus, the Exodus, Paul's Journeys, Passion Week, Parable Village, the Library's books and the Armor of God. The class sees the scene on the TV; you see what to read, what to ask and what's next.</li>
       <li><b>Your own lesson notes</b> beside every step, saved to your account and waiting on any computer you sign in on.</li>
@@ -88,6 +89,7 @@ button:disabled{opacity:.6;cursor:wait}
         <p>Billed each month. Cancel anytime.</p>
         <button type="button" id="joinMonth">Choose monthly</button></div>
     </div>
+    <p style="margin:0 0 10px">Every membership also helps keep Lampertown free for every family who comes to explore. Thank you for being part of that.</p>
     <p class="small">Prices are in US dollars, plus sales tax where it applies. Payments are handled securely by Stripe; Lampertown never sees your card. Promo code? You can enter it on the payment page.</p>
     <p class="err" id="joinErr" role="alert"></p>
   </section>
@@ -192,7 +194,7 @@ button:disabled{opacity:.6;cursor:wait}
       if (s.active && next) { location.replace(next); return; }
       if (s.active && q.has('welcome')) {
         $('welcomeNote').hidden = false;
-        $('welcomeNote').innerHTML = '<b>Welcome to the Teacher Portal!</b> Teacher tools are now on for this device. Open any story below and press <b>Present to a class</b>.';
+        $('welcomeNote').innerHTML = '<b>Welcome to the Teacher Portal!</b> Thank you for joining us, and for the work you do teaching God&rsquo;s Word. Teacher tools are now on for this device. Open any story below and press <b>Present to a class</b>.';
       }
       render();
     }).catch(e => { S = null; render(); if (e.message !== 'signin') $('joinErr').textContent = 'Could not check your membership. Please refresh.'; }));
