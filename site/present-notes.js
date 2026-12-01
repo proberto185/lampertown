@@ -69,7 +69,7 @@
     lessonBox.innerHTML = `<h3>My lesson notes <em class="lt"></em> <span class="saved">Saved</span></h3>
       <p class="empty">Bring the notes you already teach from. Upload a Word file (.docx) or a text file, or paste them in. They stay on this device and sit here while you teach this lesson.</p>
       <div class="acct"></div><div class="lesson"></div><div class="fn"></div>
-      <div class="row"><button class="mb pri" data-a="up">Upload notes</button><button class="mb" data-a="edit">Paste or edit</button><button class="mb" data-a="find" hidden>Find in notes</button>
+      <div class="row"><button class="mb pri" data-a="up">Upload notes</button><button class="mb" data-a="edit">Paste or edit</button><button class="mb" data-a="find" hidden>Find in notes</button><button class="mb" data-a="links" hidden>Find Lampertown links ›</button>
         <button class="mb" data-a="export">Save my notes to a file</button><button class="mb" data-a="import">Open a saved notes file</button><button class="mb" data-a="clear" hidden>Clear</button></div>
       <input type="file" class="fup" accept=".docx,.txt,.md,text/plain" hidden><input type="file" class="fin" accept=".json,application/json" hidden>`;
     stepBox.innerHTML = `<h3>My note for this step <span class="saved">Saved</span></h3>
@@ -125,7 +125,7 @@
     function paint() {
       const c = cur(), has = !!c.text.trim();
       q(lessonBox, '.lt').textContent = LT ? `· ${LT}` : '';
-      q(lessonBox, '.empty').hidden = has || editing; btn('clear').hidden = !has; btn('find').hidden = !has || editing;
+      q(lessonBox, '.empty').hidden = has || editing; btn('clear').hidden = !has; btn('find').hidden = !has || editing; btn('links').hidden = !has || editing;
       q(lessonBox, '.fn').textContent = has && c.file ? `From ${c.file}` : '';
       if (editing) return;
       let h = esc(c.text);
@@ -142,6 +142,10 @@
       const t = q(lessonBox, '.lesson textarea'); t.value = cur().text; t.oninput = () => { setText(t.value, cur().file); save(); }; t.focus(); paint();
     };
     btn('find').onclick = () => { const v = prompt('Find in your notes:', findQ); if (v !== null) { findQ = v.trim(); paint(); } };
+    btn('links').onclick = () => {
+      try { localStorage.setItem('lt-builder-incoming', JSON.stringify({text: cur().text, from: `${title}${LT ? ' · ' + LT : ''}`})); } catch (e) {}
+      window.open(BASE + 'lesson-builder.html', '_blank', 'noopener');
+    };
     btn('clear').onclick = () => { if (confirm('Clear your notes for this lesson from this device? Your notes on each step stay.')) { setText(''); save(lessonBox); paint(); } };
     btn('up').onclick = () => q(lessonBox, '.fup').click();
     q(lessonBox, '.fup').onchange = async e => {
@@ -182,5 +186,5 @@
     waitAcct(0);
     return api;
   }
-  window.LTNotes = {mount};
+  window.LTNotes = {mount, docxText};
 })();
