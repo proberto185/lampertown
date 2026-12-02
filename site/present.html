@@ -132,7 +132,8 @@ const PIECES = {
   paul: {name: "Paul's Journeys", url: 'pauls-journeys/index.html'},
   passion: {name: 'Passion Week', url: 'passion-week/index.html'},
   parables: {name: 'Parable Village', url: 'parable-village/index.html'},
-  library: {name: 'The Library', url: 'library/present-stage.html', back: 'library/index.html'}
+  library: {name: 'The Library', url: 'library/present-stage.html', back: 'library/index.html'},
+  well: {name: 'The Well', url: 'well/index.html'}
 };
 const QS = new URLSearchParams(location.search), PK = QS.get('p'), PIECE = PIECES[PK], IS_SCREEN = QS.has('screen');
 const $ = s => document.querySelector(s);

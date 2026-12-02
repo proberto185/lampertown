@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Well · Lampertown</title>
+<meta name="description" content="Bible stories that happened at wells, from Hagar to Jesus at Jacob's well, with then-and-now photos of the real sites.">
+<link href="../fonts.css" rel="stylesheet">
+<style>
+:root{--parch:#f4e7c9;--panel:#fbf4e4;--ink:#2e1f0e;--muted:#6f5a3a;--line:#d8c299;--lamp:#a9661a;--brown:#7a4a1f;--gold:#e8c37c;--night:#14213b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--parch);color:var(--ink);font:17px/1.55 Alegreya,Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:600;line-height:1.1;text-wrap:balance;margin:0 0 .35em}
+h2{font-size:clamp(24px,3.2vw,34px)}h3{font-size:20px}
+a{color:var(--brown)}
+.ltown-bar{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:16px;height:48px;padding:0 16px;background:linear-gradient(#1c2c4d,#14213b);border-bottom:1px solid rgba(232,195,124,.4);font-family:"Cormorant Garamond",Georgia,serif;color:#f4e7c9}
+.ltown-bar a{color:#f4e7c9;text-decoration:none}
+.ltb-brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:22px}
+.ltb-brand img{width:30px;height:30px}
+.ltb-here{font-style:italic;font-size:18px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ltb-sp{flex:1}
+.ltb-back{font-size:17px;font-weight:700;white-space:nowrap;padding:5px 14px;border-radius:8px;background:linear-gradient(#8d5726,#5c3313);border:1px solid #b07c43;color:#fbefd5!important}
+@media(max-width:720px){.ltb-here{display:none}.ltb-back{font-size:15px;padding:4px 10px}.ltb-brand{font-size:19px}}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(3vw,14px)}
+.top{padding:18px 0 6px}
+.crumb{font:15px 'Alegreya Sans',sans-serif;color:var(--muted)}.crumb a{color:inherit}
+.top h1{font-size:clamp(30px,4.4vw,46px);margin:2px 0}
+.sub{color:var(--muted);margin:0 0 12px;max-width:70ch}
+/* the stage (also what the presenter shows) */
+#stage{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#2b1d10;box-shadow:0 12px 30px #0004;user-select:none}
+.view{position:absolute;inset:0;transition:opacity .6s}
+.view.off{opacity:0;pointer-events:none}
+/* well view: drawn placeholder until Chip's art arrives (body.art) */
+#vWell{background:linear-gradient(#f3c983 0%,#e9b46d 14%,#c98f52 22%,#5c3d22 22.4%)}
+.sky{position:absolute;left:0;right:0;top:0;height:22.4%;background:radial-gradient(60% 120% at 12% 100%,#ffe6a8 0%,transparent 60%),linear-gradient(#f6d79b,#e7a961)}
+.hills{position:absolute;left:0;right:0;top:12%;height:10.6%;background:radial-gradient(40% 90% at 20% 100%,#8a7a45 0 60%,transparent 61%),radial-gradient(45% 100% at 75% 100%,#7b6c3c 0 60%,transparent 61%),radial-gradient(30% 80% at 50% 100%,#94844e 0 60%,transparent 61%)}
+.band{position:absolute;left:0;right:0;height:8.4%;border:0;padding:0;cursor:pointer;font:inherit;color:inherit;background:var(--b);box-shadow:inset 0 1px 0 #ffffff22,inset 0 -1px 0 #00000033}
+.band::after{content:"";position:absolute;inset:0;background:repeating-radial-gradient(circle at 30% 40%,#0000 0 3px,#00000010 3px 4px);pointer-events:none}
+.band:hover,.band:focus-visible,.band.lit{filter:brightness(1.12) saturate(1.1);outline:none}
+.band.seen .med::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid #ffe19a;box-shadow:0 0 12px #ffd77a}
+.band .med{position:absolute;left:4%;top:50%;transform:translateY(-50%);width:clamp(26px,3.6vw,44px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f2cf86,#a8742e 70%,#6d4515);color:#3a2408;display:grid;place-items:center;font:700 clamp(12px,1.5vw,18px) Cinzel,serif;box-shadow:0 2px 6px #0007}
+.band .lbl{position:absolute;left:calc(4% + clamp(34px,4.6vw,56px));top:50%;transform:translateY(-50%);font:700 clamp(12px,1.55vw,19px) 'Alegreya Sans',sans-serif;color:#fff8e6;text-shadow:0 1px 3px #000c;white-space:nowrap;background:#00000059;padding:1px 9px;border-radius:7px}
+.band .lbl small{font-weight:400;opacity:.85;margin-left:8px}
+.shaft{position:absolute;left:58%;width:13%;top:22.4%;bottom:0;background:linear-gradient(90deg,#00000088,#1a120bdd 18%,#120c07 50%,#1a120bdd 82%,#00000088);border-left:6px solid #8d7a5e;border-right:6px solid #8d7a5e;box-shadow:inset 0 0 30px #000;pointer-events:none}
+.shaft::before{content:"";position:absolute;left:-6px;right:-6px;top:0;bottom:0;background:repeating-linear-gradient(#0000 0 18px,#00000044 18px 20px);pointer-events:none}
+.pool{position:absolute;left:0;right:0;bottom:0;height:4%;background:linear-gradient(#3e6f86,#163646);box-shadow:inset 0 2px 6px #9fd3ea88}
+.curb{position:absolute;left:55.4%;width:18.2%;top:15.5%;height:7.5%;border-radius:10px 10px 4px 4px;background:linear-gradient(#e6cd9b,#b8975e);box-shadow:0 4px 8px #0006,inset 0 -6px 0 #9d7e4a;pointer-events:none}
+.post{position:absolute;top:3.5%;width:1.4%;height:13%;background:linear-gradient(90deg,#6b4a26,#9a6d3c,#5d3f1f);border-radius:3px;pointer-events:none}
+.drum{position:absolute;left:56.6%;width:16%;top:5%;height:3.6%;border-radius:999px;background:repeating-linear-gradient(90deg,#c9a46a 0 6px,#a9844d 6px 8px);box-shadow:0 2px 4px #0006;pointer-events:none}
+#crank{position:absolute;left:73.5%;top:6.8%;width:3.6%;height:0;pointer-events:none;transform-origin:0 0;transition:transform 1.4s ease}
+#crank::before{content:"";position:absolute;left:0;top:-3px;width:100%;height:6px;background:#5d3f1f;border-radius:3px}
+#crank::after{content:"";position:absolute;right:-4px;top:-10px;width:8px;height:20px;background:#3e2a14;border-radius:4px}
+#rope{position:absolute;left:64.4%;width:3px;top:8.2%;height:10%;background:#d8c08a;transition:height 1.4s ease;pointer-events:none}
+#bucket{position:absolute;left:62.4%;width:4.4%;aspect-ratio:1/1;top:18%;transition:top 1.4s ease;pointer-events:none;border-radius:4px 4px 10px 10px;background:linear-gradient(90deg,#5a3418,#8a5427 45%,#5a3418);box-shadow:0 3px 6px #0008}
+#bucket::before{content:"";position:absolute;left:-6%;right:-6%;top:-14%;height:16%;border:2px solid #3a2410;border-bottom:0;border-radius:50% 50% 0 0}
+.wellTitle{position:absolute;left:4%;top:4%;font:700 clamp(18px,3vw,38px) Cinzel,serif;color:#3a2408;text-shadow:0 1px 0 #ffe9b8}
+.wellHint{position:absolute;left:4%;top:calc(4% + clamp(26px,4.2vw,52px));font:clamp(12px,1.4vw,17px) 'Alegreya Sans',sans-serif;color:#4a3210;max-width:44%}
+#topBtn{position:absolute;left:78%;top:12%;transform:translateY(-50%);border:0;border-radius:999px;padding:6px 14px;font:700 clamp(12px,1.4vw,16px) 'Alegreya Sans',sans-serif;background:linear-gradient(#f2c063,#c27a22);color:#24180a;cursor:pointer;box-shadow:0 3px 8px #0006}
+#artBg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+body.art #artBg{display:block}
+body.art .sky,body.art .hills,body.art .shaft,body.art .curb,body.art .post,body.art .drum{display:none}
+body.art .band{background:transparent;box-shadow:none}
+body.art .band::after{display:none}
+/* story view */
+#vStory{background:#000}
+#vStory img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.1s}
+#vStory img.on{opacity:1;animation:pz 16s ease-out forwards}
+@keyframes pz{from{transform:scale(1)}to{transform:scale(1.08)}}
+@media(prefers-reduced-motion:reduce){#vStory img.on{animation:none}#rope,#bucket,#crank{transition:none}}
+.badge{position:absolute;left:14px;top:12px;background:#0009;color:#fff;border-radius:999px;padding:3px 12px;font:700 14px 'Alegreya Sans',sans-serif}
+/* card view (presenter Hook/Look/Took) */
+#vCard{background:radial-gradient(120% 90% at 50% 0%,#fbf0d6,#ecd7a8);display:grid;place-items:center;text-align:center;padding:6%}
+#vCard .k{font:700 clamp(13px,1.7vw,20px) 'Alegreya Sans',sans-serif;letter-spacing:.08em;color:var(--lamp);text-transform:uppercase}
+#vCard h2{font-size:clamp(28px,5vw,64px);margin:.2em 0}
+#vCard p{font-size:clamp(18px,2.6vw,34px);margin:.2em 0;max-width:30ch}
+#vCard cite{display:block;font:700 clamp(13px,1.6vw,20px) 'Alegreya Sans',sans-serif;color:var(--brown);font-style:normal;margin-top:.4em}
+/* story panel */
+#panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-top:12px;padding:14px 16px}
+#panel[hidden]{display:none}
+.ph{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.ph .ref{font:15px 'Alegreya Sans',sans-serif;color:var(--muted)}
+.dots{display:flex;gap:6px;margin:6px 0}
+.dots button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff;font:700 13px 'Alegreya Sans',sans-serif;cursor:pointer;color:var(--ink)}
+.dots button[aria-current=true]{background:var(--lamp);color:#fff;border-color:var(--lamp)}
+#say{font-size:18px;margin:6px 0}
+#verse{margin:8px 0;padding:8px 14px;border-left:3px solid var(--gold);font-style:italic;color:#4a3420}
+#verse cite{font-style:normal;font:700 14px 'Alegreya Sans',sans-serif;color:var(--brown);margin-left:8px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #a9661a;background:linear-gradient(#f2c063,#c27a22);color:#24180a;font:700 15px 'Alegreya Sans',sans-serif;cursor:pointer;text-decoration:none}
+.btn.ghost{background:var(--panel);border-color:var(--line);color:var(--ink)}
+.btn:focus-visible,.dots button:focus-visible,.band:focus-visible{outline:3px solid #1c2c4d;outline-offset:2px}
+#big{font:700 16px 'Alegreya Sans',sans-serif;color:var(--lamp)}
+section.s{padding:clamp(26px,4vw,48px) 0;border-top:1px solid var(--line)}
+.lede{color:var(--muted);max-width:68ch}
+/* then and now */
+.pairs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.tn{position:relative;overflow:hidden;border-radius:8px;background:#000;touch-action:pan-y}
+.tn img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.tn .th{clip-path:inset(0 calc(100% - var(--x,50%)) 0 0)}
+.tn .bar{position:absolute;top:0;bottom:0;left:var(--x,50%);width:3px;margin-left:-1.5px;background:var(--gold)}
+.tn .knob{position:absolute;top:50%;left:var(--x,50%);width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:var(--gold);display:grid;place-items:center;font:700 18px sans-serif;color:#3a2814;box-shadow:0 2px 10px #0008}
+.tn .tag{position:absolute;bottom:8px;padding:2px 9px;border-radius:999px;background:#000a;color:#fff;font:700 13px 'Alegreya Sans',sans-serif}
+.tn .tl{left:8px}.tn .tr{right:8px}
+.tn input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.tn:focus-within .knob{outline:3px solid #fff}
+.sure{display:inline-flex;gap:6px;align-items:center;font:700 13px 'Alegreya Sans',sans-serif;padding:3px 10px;border-radius:999px;background:var(--parch);color:var(--brown);width:max-content}
+.dot{width:13px;height:13px;border-radius:50%;flex:none}
+.d-exact{background:#e0a92e;border:2px solid #5a3a10}.d-close{background:#e0a92e;border:2px dashed #5a3a10}.d-region{background:#c0692c55;border:1px solid #c0692c;width:20px}
+.cred{font:13px 'Alegreya Sans',sans-serif;color:var(--muted)}
+.card p{margin:0;font-size:16px}
+.extra{display:flex;gap:10px;align-items:center;font:14px 'Alegreya Sans',sans-serif;color:var(--muted)}
+.extra img{width:76px;height:54px;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
+/* map */
+.mapbox{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:820px){.mapbox{grid-template-columns:1fr}}
+.fig{border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.fig svg{display:block;width:100%;height:auto}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-bottom:10px;background:var(--panel)}
+.seg button{font:700 15px 'Alegreya Sans',sans-serif;border:0;background:none;color:var(--ink);padding:0 16px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--lamp);color:#fff}
+.key{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:10px}
+.key li{display:grid;grid-template-columns:28px 1fr;gap:8px}
+.key b{font-family:'Alegreya Sans',sans-serif}.key span{display:block;color:var(--muted);font-size:15px}
+.places{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.places button{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:22px 1fr auto;gap:8px;align-items:center;padding:8px 4px;min-height:44px;cursor:pointer;border-bottom:1px solid var(--line)}
+.places button:hover,.places button:focus-visible{background:var(--panel)}
+.places small{color:var(--muted);font:14px 'Alegreya Sans',sans-serif}
+/* wells through time */
+.lane{margin:18px 0}
+.lane h3 span{font:15px 'Alegreya Sans',sans-serif;color:var(--muted);margin-left:8px}
+.boxes{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x mandatory}
+.box{flex:0 0 min(70vw,230px);scroll-snap-align:start;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;position:relative}
+.box b{display:block;font-family:'Alegreya Sans',sans-serif;font-size:16px}
+.box span{display:block;font:14px 'Alegreya Sans',sans-serif;color:var(--muted)}
+.box.hi{border:2px solid var(--lamp);background:#fff6df}
+.box button,.box a{margin-top:6px;font:700 14px 'Alegreya Sans',sans-serif;background:none;border:0;padding:6px 0;color:var(--brown);cursor:pointer;text-decoration:underline}
+.box:not(:last-child)::after{content:"›";position:absolute;right:-10px;top:50%;transform:translateY(-50%);font:700 18px sans-serif;color:var(--lamp)}
+footer{padding:26px 0 40px;font:14px 'Alegreya Sans',sans-serif;color:var(--muted)}
+@media(max-width:600px){.band .lbl small{display:none}.wellHint{display:none}#topBtn{left:auto;right:3%}}
+</style>
+</head>
+<body>
+<nav class="ltown-bar" aria-label="Lampertown"><a class="ltb-brand" href="../index.html#home"><img src="data:image/webp;base64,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" alt="">Lampertown</a><span class="ltb-here">The Well</span><span class="ltb-sp"></span><a class="ltb-back" href="../index.html#garden">&lsaquo; Back to the Seeker's Garden</a></nav>
+<main class="wrap">
+ <div class="top">
+  <div class="crumb"><a href="../index.html#home">Home</a> › <a href="../index.html#garden">Uncover a treasure</a> › The Well</div>
+  <h1>The Well</h1>
+  <p class="sub">God met His people at wells, and the wells He gave kept blessing people for generations. Tap a layer to lower the bucket into a story, from Hagar at the bottom to Jesus at the top.</p>
+ </div>
+
+ <div id="stage">
+  <div class="view" id="vWell">
+   <img id="artBg" alt="">
+   <div class="sky"></div><div class="hills"></div>
+   <div class="wellTitle">The Well</div>
+   <div class="wellHint">“With joy shall ye draw water out of the wells of salvation.” Isaiah 12:3</div>
+   <div id="bands"></div>
+   <div class="shaft"><div class="pool"></div></div>
+   <div class="post" style="left:55.8%"></div><div class="post" style="left:71.8%"></div>
+   <div class="drum"></div><div id="crank"></div><div id="rope"></div><div id="bucket"></div>
+   <div class="curb"></div>
+   <button id="topBtn" type="button">The River of Life ›</button>
+  </div>
+  <div class="view off" id="vStory" aria-live="polite"><span class="badge" id="badge"></span></div>
+  <div class="view off" id="vCard"><div><div class="k" id="cK"></div><h2 id="cT"></h2><p id="cP"></p><cite id="cC"></cite></div></div>
+ </div>
+
+ <div id="panel" hidden>
+  <div class="ph"><h2 id="pT" style="margin:0"></h2><span class="ref" id="pR"></span></div>
+  <div id="big"></div>
+  <div class="dots" id="dots"></div>
+  <p id="say"></p>
+  <blockquote id="verse"></blockquote>
+  <div class="row">
+   <button class="btn ghost" id="prev" type="button">‹ Back</button>
+   <button class="btn" id="next" type="button">Next ›</button>
+   <button class="btn ghost" id="up" type="button">Back up the well</button>
+   <a class="btn ghost" id="pairLink" href="#pairs">Then and now ›</a>
+   <a class="btn ghost" id="libLink" target="_blank" rel="noopener">Open in the Library ›</a>
+  </div>
+ </div>
+
+ <section class="s" id="through">
+  <h2>Wells through time</h2>
+  <p class="lede">Some wells don't stay in one story. They are dug, stopped up, dug out again and handed down, and each time they bless someone new.</p>
+  <div id="lanes"></div>
+ </section>
+
+ <section class="s" id="pairs">
+  <h2>Then and now</h2>
+  <p class="lede">Each pair starts with a real photograph, from today or about a hundred years ago. The Bible-times picture was made from that same photo, keeping the camera, the horizon and the hills, so you can drag between them. The Bible-times pictures are careful reconstructions, not photographs.</p>
+  <div class="pairs" id="pairGrid"></div>
+ </section>
+
+ <section class="s" id="map">
+  <h2>How sure are we where each well was?</h2>
+  <p class="lede">Three wells can be placed within a mile. Others are close only if an old identification is right, and some are known only by region.</p>
+  <div class="mapbox">
+   <div>
+    <div class="seg" role="group" aria-label="Map view"><button id="vRegion" aria-pressed="true" type="button">Whole journey</button><button id="vLand" aria-pressed="false" type="button">Land of Canaan</button></div>
+    <div class="fig" id="mapFig"></div>
+   </div>
+   <div>
+    <ul class="key">
+     <li><i class="dot d-exact"></i><div><b>You can stand here</b><span>Placed within a mile.</span></div></li>
+     <li><i class="dot d-close"></i><div><b>Close, if the old identification is right</b><span>Within a few miles.</span></div></li>
+     <li><i class="dot d-region"></i><div><b>Somewhere in this region</b><span>Known only by region.</span></div></li>
+    </ul>
+    <ul class="places" id="places"></ul>
+   </div>
+  </div>
+ </section>
+
+ <footer id="credits"></footer>
+</main>
+<script src="well-data.js"></script>
+<script src="../present-kit.js"></script>
+<script>
+{
+const W = window.WELL, ST = W.stations, $ = s => document.querySelector(s);
+const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const IMG = id => `img/${id}.webp`;
+const LIB = '../library/index.html';
+// Chip's art: use it when it exists, keep the drawn well when it doesn't
+const art = new Image(); art.onload = () => { $('#artBg').src = art.src; document.body.classList.add('art'); }; art.src = '../town/well/well_bg.webp';
+
+// the layers of the well: station 1 at the bottom, 9 at the top; 10 is the river above
+const TOP = 22.4, BH = 8.4, bandTop = n => TOP + (9 - n) * BH + 0.3;
+$('#bands').innerHTML = ST.filter(s => s.n <= 9).map(s => `<button class="band" type="button" data-st="${s.id}" style="top:${bandTop(s.n)}%;--b:linear-gradient(${s.band[0]},${s.band[1]})" aria-label="Station ${s.n}: ${esc(s.title)}"><span class="med">${s.n}</span><span class="lbl">${esc(s.title)}<small>${esc(s.ref)}</small></span></button>`).join('');
+let seen = new Set(); try { seen = new Set(JSON.parse(localStorage.getItem('lt-well-seen') || '[]')); } catch (e) {}
+const markSeen = () => document.querySelectorAll('.band').forEach(b => b.classList.toggle('seen', seen.has(b.dataset.st)));
+markSeen();
+
+let cur = null, step = 0, timer = 0;
+function view(v) { ['#vWell', '#vStory', '#vCard'].forEach(id => $(id).classList.toggle('off', id !== v)); }
+function lower(s, then) {
+  clearTimeout(timer);
+  const y = s.n <= 9 ? bandTop(s.n) + BH / 2 - 3.5 : 12;
+  $('#bucket').style.top = y + '%'; $('#rope').style.height = Math.max(4, y - 8.2 + 1) + '%';
+  $('#crank').style.transform = `rotate(${(s.n || 1) * 300}deg)`;
+  document.querySelectorAll('.band').forEach(b => b.classList.toggle('lit', b.dataset.st === s.id));
+  timer = setTimeout(then, matchMedia('(prefers-reduced-motion: reduce)').matches ? 50 : 1500);
+}
+function raise() { $('#bucket').style.top = '18%'; $('#rope').style.height = '10%'; $('#crank').style.transform = 'rotate(0deg)'; document.querySelectorAll('.band.lit').forEach(b => b.classList.remove('lit')); }
+function showStep() {
+  const s = cur, st = s.steps[step];
+  const box = $('#vStory'); let img = box.querySelector('img.next');
+  if (!img) { img = document.createElement('img'); box.appendChild(img); }
+  const old = box.querySelector('img.on');
+  img.className = ''; img.alt = `${s.title}: ${st.t}`; img.src = IMG(`${s.id}_${step + 1}`);
+  img.onload = () => { void img.offsetWidth; img.className = 'on'; if (old) { old.className = 'next'; } };
+  if (img.complete && img.naturalWidth) img.onload();
+  $('#badge').textContent = `${s.n}.${step + 1}  ${st.t}`;
+  $('#pT').textContent = `${s.n}. ${s.title}`; $('#pR').textContent = s.ref; $('#big').textContent = s.big;
+  $('#dots').innerHTML = s.steps.map((x, i) => `<button type="button" data-i="${i}" aria-label="Scene ${i + 1}: ${esc(x.t)}" aria-current="${i === step}">${i + 1}</button>`).join('');
+  $('#say').textContent = st.say;
+  $('#verse').innerHTML = `“${esc(st.v)}”<cite>${esc(st.r)} (KJV)</cite>`;
+  $('#prev').disabled = step === 0; $('#next').textContent = step === s.steps.length - 1 ? (s.n < 10 ? 'Next story ›' : 'Back to the well ›') : 'Next ›';
+  $('#pairLink').hidden = !s.pair; if (s.pair) $('#pairLink').href = '#pair-' + s.pair;
+  $('#libLink').href = `${LIB}#book-${s.lib}`;
+  seen.add(s.id); try { localStorage.setItem('lt-well-seen', JSON.stringify([...seen])); } catch (e) {} markSeen();
+  try { history.replaceState(null, '', `#${s.id}/${step + 1}`); } catch (e) {}
+}
+function openStation(id, i = 0, instant) {
+  const s = ST.find(x => x.id === id); if (!s) return;
+  const go = () => { cur = s; step = Math.max(0, Math.min(s.steps.length - 1, i)); view('#vStory'); $('#panel').hidden = false; showStep(); };
+  if (instant) { lower(s, () => {}); clearTimeout(timer); go(); } else { view('#vWell'); lower(s, go); }
+}
+function backToWell() { cur = null; view('#vWell'); raise(); $('#panel').hidden = true; try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
+$('#bands').addEventListener('click', e => { const b = e.target.closest('.band'); if (b) { openStation(b.dataset.st); $('#stage').scrollIntoView({behavior: 'smooth', block: 'nearest'}); } });
+$('#topBtn').onclick = () => openStation('river');
+$('#dots').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { step = +b.dataset.i; showStep(); } });
+$('#prev').onclick = () => { if (step > 0) { step--; showStep(); } };
+$('#next').onclick = () => { if (step < cur.steps.length - 1) { step++; showStep(); } else if (cur.n < 10) { openStation(ST[cur.n].id); } else backToWell(); };
+$('#up').onclick = backToWell;
+addEventListener('keydown', e => { if (!cur || e.target.closest('input,textarea')) return; if (e.key === 'ArrowRight') $('#next').click(); if (e.key === 'ArrowLeft') $('#prev').click(); if (e.key === 'Escape') backToWell(); });
+function fromHash() { const h = decodeURIComponent(location.hash.slice(1)); const [id, n] = h.split('/'); if (ST.find(x => x.id === id)) openStation(id, (+n || 1) - 1, true); }
+addEventListener('hashchange', fromHash);
+
+// wells through time
+$('#lanes').innerHTML = W.lanes.map(l => `<div class="lane"><h3>${esc(l.t)}<span>${esc(l.s)}</span></h3><div class="boxes">${l.boxes.map(b => {
+  const go = b[2].startsWith('pair:') ? `<a href="#pair-${b[2].slice(5)}">See it then and now ›</a>` : b[2] ? `<button type="button" data-go="${b[2]}">Open the story ›</button>` : '';
+  return `<div class="box${b[2] === 'living' ? ' hi' : ''}"><b>${esc(b[0])}</b><span>${esc(b[1])}</span>${go}</div>`; }).join('')}</div></div>`).join('');
+$('#lanes').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) { openStation(b.dataset.go); $('#stage').scrollIntoView({behavior: 'smooth'}); } });
+
+// then and now
+const SURE = {exact: 'You can stand here', close: 'Close, if the identification is right', region: 'Region only'};
+$('#pairGrid').innerHTML = W.pairs.map(p => `<article class="card" id="pair-${p.id}">
+ <div class="tn" style="aspect-ratio:${p.ar}"><img src="${IMG(p.now)}" alt="${esc(p.t)}, ${esc(p.when)}" loading="lazy"><img class="th" src="${IMG(p.thn)}" alt="${esc(p.t)} in Bible times (reconstruction)" loading="lazy"><div class="bar"></div><div class="knob" aria-hidden="true">⇆</div><span class="tag tl">Bible times</span><span class="tag tr">${esc(p.when)}</span><input type="range" min="0" max="100" value="50" aria-label="Compare Bible times with ${esc(p.when)}: ${esc(p.t)}"></div>
+ <span class="sure"><i class="dot d-${p.c}"></i>${SURE[p.c]}</span>
+ <h3 style="margin:0">${esc(p.t)}</h3><p>${esc(p.x)} <span class="cred">${esc(p.r)}</span></p>
+ ${p.extra ? `<div class="extra"><img src="${IMG(p.extra)}" alt="${esc(p.exT)}" loading="lazy"><span>${esc(p.exT)}</span></div>` : ''}
+ <div class="cred">Photo: <a href="${p.cr[3]}" target="_blank" rel="noopener">${esc(p.cr[0])}</a>, ${esc(p.cr[1])}, ${esc(p.cr[2])}</div></article>`).join('');
+document.querySelectorAll('.tn').forEach(t => { const r = t.querySelector('input'); const set = () => t.style.setProperty('--x', r.value + '%'); r.addEventListener('input', set); set(); });
+
+// the map
+const V = {region: {img: 'img/map_region.webp', w: 1000, h: 1039, lon0: 31, lon1: 41, lat0: 38, lat1: 27.6, pin: 9, font: 20},
+           land: {img: 'img/map_land.webp', w: 2000, h: 2301, lon0: 34.2, lon1: 36.2, lat0: 32.701, lat1: 30.4, pin: 22, font: 44}};
+const OFF = {jw: [1, -1], bs: [1, 1], bl: [1, 0], gr: [-1, -1], rh: [1, 0], bh: [1, -1], blr: [-1, 0], beer: [1, 1], hr: [-1, 1], el: [1, 0], md: [1, 0]};
+function drawMap(k) {
+  const v = V[k], X = lon => (lon - v.lon0) / (v.lon1 - v.lon0) * v.w, Y = lat => (v.lat0 - lat) / (v.lat0 - v.lat1) * v.h;
+  const pins = W.pins.filter(p => p.lon >= v.lon0 && p.lon <= v.lon1 && p.lat <= v.lat0 && p.lat >= v.lat1);
+  let s = `<svg viewBox="0 0 ${v.w} ${v.h}" role="img" aria-label="Map of the well sites"><image href="${v.img}" width="${v.w}" height="${v.h}"/>`;
+  for (const p of pins.filter(p => p.c === 'region')) s += `<a href="#${p.st}/1" aria-label="${esc(p.n)}"><ellipse cx="${X(p.lon)}" cy="${Y(p.lat)}" rx="${p.rx / (v.lon1 - v.lon0) * v.w}" ry="${p.ry / (v.lat0 - v.lat1) * v.h}" fill="#c0692c" fill-opacity=".28" stroke="#9a4b16" stroke-width="${v.pin / 4}" stroke-dasharray="${v.pin / 1.5} ${v.pin / 2}"/></a>`;
+  for (const p of pins.filter(p => p.c !== 'region')) { const x = X(p.lon), y = Y(p.lat);
+    s += `<a href="${p.st ? '#' + p.st + '/1' : '#map'}" aria-label="${esc(p.n)}">${p.c === 'close' ? `<circle cx="${x}" cy="${y}" r="${v.pin * 2.4}" fill="#e0a92e" fill-opacity=".18" stroke="#5a3a10" stroke-width="${v.pin / 5}" stroke-dasharray="${v.pin / 2} ${v.pin / 2.5}"/>` : ''}<circle cx="${x}" cy="${y}" r="${v.pin}" fill="#e0a92e" stroke="#5a3a10" stroke-width="${v.pin / 4}"/></a>`; }
+  for (const p of pins.filter(p => k === 'land' || ['hr', 'el', 'md'].includes(p.id))) { const [dx, dy] = OFF[p.id] || [1, 0];
+    s += `<text x="${X(p.lon) + dx * v.pin * 1.8}" y="${Y(p.lat) + dy * v.pin * 1.6 + v.font * .35}" text-anchor="${dx < 0 ? 'end' : 'start'}" font-family="'Alegreya Sans',sans-serif" font-weight="700" font-size="${v.font}" fill="#2e1f0e" stroke="#f4e7c9" stroke-width="${v.font / 4}" paint-order="stroke">${esc(p.n)}</text>`; }
+  if (k === 'region') { const x0 = X(34.2), x1 = X(36.2), y0 = Y(32.701), y1 = Y(30.4);
+    s += `<rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}" fill="none" stroke="#5a3a10" stroke-width="2.5" stroke-dasharray="8 6"/><text x="${x1 + 8}" y="${y0 + 18}" font-family="'Alegreya Sans',sans-serif" font-weight="700" font-size="19" fill="#2e1f0e" stroke="#f4e7c9" stroke-width="5" paint-order="stroke">7 wells here</text>`; }
+  $('#mapFig').innerHTML = s + '</svg>';
+  $('#vRegion').setAttribute('aria-pressed', k === 'region'); $('#vLand').setAttribute('aria-pressed', k === 'land');
+}
+$('#vRegion').onclick = () => drawMap('region'); $('#vLand').onclick = () => drawMap('land'); drawMap('region');
+const stName = id => { const s = ST.find(x => x.id === id); return s ? `Story ${s.n}` : 'Hiding well'; };
+$('#places').innerHTML = W.pins.map(p => `<li><button type="button" data-st="${p.st}"><i class="dot d-${p.c}"></i><span>${esc(p.n)}</span><small>${stName(p.st)}</small></button></li>`).join('');
+$('#places').addEventListener('click', e => { const b = e.target.closest('button'); if (b && b.dataset.st) { openStation(b.dataset.st); $('#stage').scrollIntoView({behavior: 'smooth'}); } });
+
+// credits
+const cr = [...W.pairs.map(p => [p.t, p.cr]), ...Object.entries(W.extras).map(([k, c]) => [W.pairs.find(p => p.extra === k).exT, c])];
+$('#credits').innerHTML = `<p><b>About the pictures.</b> The story scenes and the Bible-times views are reconstructions made for Lampertown. The real photographs come from Wikimedia Commons:</p><p>${cr.map(([t, c]) => `${esc(t)}: <a href="${c[3]}" target="_blank" rel="noopener">${esc(c[0])}</a>, ${esc(c[1])}, ${esc(c[2])}`).join(' · ')}.</p><p>Map art: Lampertown. Scripture: King James Version.</p>`;
+
+fromHash();
+
+// presenter mode (Teacher Portal): Hook, the ten stories, then Look and Took
+const card = (k, t, p, c) => { $('#cK').textContent = k; $('#cT').textContent = t; $('#cP').textContent = p; $('#cC').textContent = c || ''; view('#vCard'); $('#panel').hidden = true; };
+const LESSONS = [{id: 'hook', title: 'Opening: The Well', sub: 'Hook · Isaiah 12:3'}, ...ST.map(s => ({id: s.id, title: `${s.n}. ${s.title}`, sub: s.ref})), {id: 'look', title: 'What the wells show us', sub: 'Look and Took · John 4:14'}];
+LTP.register({
+  piece: 'well', stage: '#stage', aspect: '16/9', hide: ['.ltown-bar', '.top', '#panel', 'section.s', 'footer'],
+  current: () => cur ? cur.id : 'hook',
+  lessons: () => LESSONS,
+  steps: id => {
+    if (id === 'hook') return [
+      {id: 'title', title: 'The Well', cap: W.hook, ref: 'Isaiah 12:3', read: `Big Idea: ${W.bigIdea} Memory verse: “${W.verse.t}” (${W.verse.r})`, ask: [['Hook', W.hook]], more: `<h4>Big Idea</h4><p>${esc(W.bigIdea)}</p><h4>Memory verse</h4><p>“${esc(W.verse.t)}” <cite>${W.verse.r}</cite></p>`},
+      {id: 'well', title: 'Into the well', cap: 'Each layer of this well holds a story that happened at a real well. We start at the bottom, with the oldest.', ref: '', read: 'In a dry land, a well meant life. Today we will lower the bucket into nine stories where God met people at a well.', ask: [['Wonder', 'Why do you think so many Bible stories happen at wells?']]}];
+    if (id === 'look') return [
+      {id: 'look', title: 'What the wells show us', cap: 'God sees. God provides. His blessings get handed down. And Jesus is the well that never runs dry.', ref: 'John 4:13–14', read: 'Every other well in this study ran dry, was stopped up, or had to be dug again. The water Jesus gives never runs out.', ask: [['Connect', 'Which story showed you the most about who God is? Why?'], ['Connect', 'What "well" did someone else dig that you drink from today?']]},
+      {id: 'took', title: 'Take it home', cap: `“${W.verse.t}”`, ref: W.verse.r, read: `Take-home: ${W.takeHome} Prayer: ${W.prayer}`, ask: [['Live', W.takeHome]], more: `<h4>Prayer</h4><p>${esc(W.prayer)}</p>`}];
+    const s = ST.find(x => x.id === id);
+    return s.steps.map((x, i) => ({id: 's' + (i + 1), title: `${s.n}.${i + 1} ${x.t}`, cap: x.say, ref: x.r, read: `“${x.v}” (${x.r}, KJV)  ${x.say}`,
+      ask: [['Point', x.point], ...x.ask, ...(i === s.steps.length - 1 ? [['Big Idea', s.big]] : [])],
+      more: `<h4>What this story shows</h4><p>${esc(s.big)}</p>`}));
+  },
+  go: (id, i) => {
+    if (id === 'hook') { if (i === 0) card('Lampertown', 'The Well', W.hook); else { backToWell(); view('#vWell'); } return; }
+    if (id === 'look') { if (i === 0) card('What the wells show us', 'Jesus is the well that never runs dry', '“Whosoever drinketh of the water that I shall give him shall never thirst.”', 'John 4:14'); else card('Memory verse', W.verse.t, '', W.verse.r); return; }
+    if (!cur || cur.id !== id) openStation(id, i, true); else { step = i; view('#vStory'); showStep(); }
+  }
+});
+}
+</script>
+</body>
+</html>

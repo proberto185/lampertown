@@ -3139,6 +3139,7 @@ new MutationObserver(() => { $('#card').scrollTop = 0; }).observe($('#card'), {c
     <a class="vcard big" href="${lib}"><img src="town/garden/card_library.webp" alt=""><div><em>Open</em><b>The Library</b><span>All 66 books on one shelf. Take one down, see its stories, and remember what you learn.</span><span class="ltbtn">Open the Library <span aria-hidden="true">&rsaquo;</span></span></div></a>
     <a class="vcard big" href="#armor"><img src="town/garden/card_armor.webp" alt=""><div><em>Open</em><b>The Armor</b><span>Ephesians 6. Put on each piece, then stand on the wall against the fiery darts.</span><span class="ltbtn">Put on the armor <span aria-hidden="true">&rsaquo;</span></span></div></a>
     <div class="vcard"><img src="town/garden/card_night_sky.webp" alt=""><div><em>Planned</em><b>The Night Sky</b><span>The names of God as stars, like the sky Abraham was told to count.</span></div></div>
+    <a class="vcard big" href="well/index.html"><img src="town/garden/card_well.webp" alt=""><div><em>Open</em><b>The Well</b><span>Lower the bucket into nine stories where God met His people at a well, from Hagar to Jesus, with then-and-now photos of the real sites.</span><span class="ltbtn">Draw from the well <span aria-hidden="true">&rsaquo;</span></span></div></a>
     <a class="vcard big" href="#tabernacle"><img src="town/garden/card_tabernacle.webp" alt=""><div><em>Open</em><b>The Tabernacle</b><span>Walk from the gate to the mercy seat, take apart a model built to scale, and follow the priests through the year.</span><span class="ltbtn">Walk in <span aria-hidden="true">&rsaquo;</span></span></div></a>`;
   $('#vCards').innerHTML = cards; $('#vCardsList').innerHTML = cards;
   let tour = 0;
@@ -3967,7 +3968,8 @@ requestAnimationFrame(() => { openDrawer(drawerOpen); tlD.build(); route(true); 
       ['The Library', 'All 66 books on one shelf, with their stories', L.library || 'library/index.html', 1],
       ['The Scroll of Remembrance', 'Flashcards and a quiz on the Library', (L.library || 'library/index.html') + '#scroll', 1],
       ['The Armor of God', 'Ephesians 6, piece by piece', '#armor'],
-      ['The Tabernacle', 'From the gate to the mercy seat', '#tabernacle']]},
+      ['The Tabernacle', 'From the gate to the mercy seat', '#tabernacle'],
+      ['The Well', 'Bible stories at wells, then and now', 'well/index.html']]},
     {t: 'Walk through time', sub: 'The Biblical Map Room', img: 'card_time', href: '#time',
       note: `The map of Bible places in ${CH.length} chapters, from Creation to the early church. Tap the card to open it.`}
   ];
