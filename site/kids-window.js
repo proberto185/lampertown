@@ -34,11 +34,17 @@
     clearTimeout(n._t); n._t = setTimeout(() => n.remove(), ms);
   }
   const DRAG = '<b>Drag the kids’ screen onto the TV.</b> It opened on this screen. Drag that window onto the TV or projector, then click it once to fill the screen.';
-  const feats = t => `popup,left=${t.availLeft},top=${t.availTop},width=${t.availWidth},height=${t.availHeight}`;
+  // the usable area of a display. Chrome on a Mac can report the wrong "avail" area for an external display
+  // (the laptop's), so when it doesn't sit inside that display, use the display's full bounds instead.
+  const area = t => {
+    const ok = t.availLeft >= t.left && t.availTop >= t.top && t.availLeft + t.availWidth <= t.left + t.width && t.availTop + t.availHeight <= t.top + t.height;
+    return ok ? {x: t.availLeft, y: t.availTop, w: t.availWidth, h: t.availHeight} : {x: t.left, y: t.top, w: t.width, h: t.height};
+  };
+  const onIt = (w, t) => { let x = null, y = null; try { x = w.screenX; y = w.screenY; } catch (e) {} return x === null || (x >= t.left - 40 && x < t.left + t.width && y >= t.top - 40 && y < t.top + t.height); };
+  const feats = t => { const a = area(t); return `popup,left=${a.x},top=${a.y},width=${a.w},height=${a.h}`; };
   function landed(w, t) {
     setTimeout(() => {
-      let x = null; try { x = w.screenX; } catch (e) {}
-      if (x !== null && (x < t.left - 40 || x > t.left + t.width)) note(DRAG + '<br><small>If your displays are set to separate Spaces (Mac), try again once the TV shows a desktop.</small>');
+      if (!onIt(w, t)) note(DRAG + '<br><small>If your displays are set to separate Spaces (Mac), try again once the TV shows a desktop.</small>');
       else note('<b>The kids’ screen is on your TV.</b> Click it once there to fill the whole screen.', 8000);
     }, 900);
   }
@@ -48,10 +54,9 @@
     catch (e) { note('<b>Lampertown wasn’t allowed to use your other display.</b> Drag the kids’ screen onto the TV for now. To let Lampertown place it for you, click the icon at the left of the address bar, turn on <b>Window management</b>, reload this page and press Open kids’ screen again.', 22000); return; }
     const t = tv(sd);
     if (!t) { note('<b>Only one display found.</b> Connect the TV or projector and set it to <b>extend</b> your desktop (not mirror), then press Open kids’ screen again. Or drag the kids’ screen over by hand.', 18000); return; }
-    try { w.moveTo(t.availLeft, t.availTop); w.resizeTo(t.availWidth, t.availHeight); } catch (e) {}
+    try { const a = area(t); w.moveTo(a.x, a.y); w.resizeTo(a.w, a.h); } catch (e) {}
     setTimeout(() => {
-      let x = null; try { x = w.screenX; } catch (e) {}
-      if (x !== null && x >= t.left - 40 && x <= t.left + t.width) { note('<b>The kids’ screen is on your TV.</b> Click it once there to fill the whole screen.', 8000); return; }
+      if (onIt(w, t)) { note('<b>The kids’ screen is on your TV.</b> Click it once there to fill the whole screen.', 8000); return; }
       note('<b>Almost there.</b> Lampertown can now use your TV. Press <b>Open kids’ screen</b> once more and it will open there.', 16000);
       try { w.close(); } catch (e) {}
     }, 900);
