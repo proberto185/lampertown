@@ -54,6 +54,22 @@ button:disabled{opacity:.6;cursor:wait}
 .small{font-size:13.5px;color:var(--muted)}
 .err{color:#8c2f2a;font-weight:700}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+/* photos: the classroom beside the intro, the living room with two screens under "What teachers get" */
+main{max-width:1040px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:center;margin:0 0 22px}
+.hero .lead{margin:0}
+.photo{margin:0;position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 10px 30px rgba(46,31,14,.18);background:#d9c7a2}
+.photo img{display:block;width:100%;height:auto}
+.photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 16px 10px;color:#fbf4e4;font-size:14px;line-height:1.4;background:linear-gradient(transparent,rgba(20,14,6,.78))}
+.photo figcaption b{font-weight:800}
+.twoscreens{margin:0 0 16px}
+.twoscreens .photo{border-radius:14px 14px 0 0;border-bottom:0;box-shadow:none}
+.screens{display:grid;grid-template-columns:1fr 1fr;gap:0;background:var(--panel);border:1px solid var(--line);border-radius:0 0 14px 14px}
+.screens div{padding:14px 20px}
+.screens div+div{border-left:1px solid var(--line)}
+.screens h3{font-family:var(--display);font-weight:600;font-size:22px;margin:0 0 2px}
+.screens p{margin:0;color:var(--muted);font-size:15px}
+@media(max-width:780px){.hero{grid-template-columns:1fr;gap:18px}.screens{grid-template-columns:1fr}.screens div+div{border-left:0;border-top:1px solid var(--line)}}
 .test{background:#fde8d8;border:1px dashed #c0662a;color:#7a3a12;border-radius:10px;padding:6px 12px;font:700 13px var(--body);margin-bottom:14px}
 </style>
 </head>
@@ -61,8 +77,16 @@ button:disabled{opacity:.6;cursor:wait}
 <nav class="ltown-bar" aria-label="Lampertown"><a href="index.html#home"><img src="data:image/webp;base64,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" alt="">Lampertown</a><button type="button" class="acct" id="acctBtn" hidden>Sign in</button></nav>
 <main>
   <div class="test" id="testBanner" hidden>Test mode: payments use Stripe's sandbox. Use card 4242 4242 4242 4242, any future date, any CVC.</div>
-  <h1>Teacher Portal</h1>
-  <p class="lead">Exploring Lampertown is free for everyone. Every story, every map and every picture is open to every family, with nothing held back. The Teacher Portal is something extra for the people who stand in front of a room full of kids every week: Sunday school teachers, youth leaders and homeschool co-ops. It gives you the tools to bring Scripture to life on the big screen, so a whole class can see it together.</p>
+  <div class="hero">
+    <div>
+      <h1>Teacher Portal</h1>
+      <p class="lead">Exploring Lampertown is free for everyone. Every story, every map and every picture is open to every family, with nothing held back. The Teacher Portal is something extra for the people who stand in front of a room full of kids every week: Sunday school teachers, youth leaders and homeschool co-ops. It gives you the tools to bring Scripture to life on the big screen, so a whole class can see it together.</p>
+    </div>
+    <figure class="photo">
+      <img src="art/teach/classroom.webp" srcset="art/teach/classroom_sm.webp 900w, art/teach/classroom.webp 1600w" sizes="(max-width:780px) 100vw, 560px" width="1600" height="1007" alt="A Sunday school teacher with a Bible stands beside a classroom TV showing the Red Sea crossing from Lampertown's Exodus, as children raise their hands.">
+      <figcaption><b>Sunday school:</b> the Red Sea parts on the classroom TV.</figcaption>
+    </figure>
+  </div>
   <div class="note" id="needNote" hidden><b>Presenter mode is part of the Teacher Portal.</b> Join below, or sign in if you're already a member.</div>
   <div class="note" id="welcomeNote" hidden></div>
   <div class="note" id="cancelNote" hidden>No problem. Nothing was charged. You can join whenever you're ready.</div>
@@ -76,6 +100,17 @@ button:disabled{opacity:.6;cursor:wait}
       <li><b>Every new teaching tool</b> as it's added, including printable lesson packs.</li>
     </ul>
   </div>
+
+  <section class="twoscreens" aria-label="Two screens, one lesson">
+    <figure class="photo">
+      <img src="art/teach/homeschool.webp" srcset="art/teach/homeschool_sm.webp 900w, art/teach/homeschool.webp 1800w" sizes="(max-width:1076px) 100vw, 1040px" width="1800" height="1005" alt="A homeschool group in a living room: a mother on the sofa runs the Armor of God lesson from her laptop while three children on floor cushions watch the soldier on the TV.">
+      <figcaption><b>Homeschool co-op:</b> the Armor of God, taught from the couch.</figcaption>
+    </figure>
+    <div class="screens">
+      <div><h3>On your laptop</h3><p>The teacher view: the scene that's live, what to read aloud, questions to ask, your own notes, and what's next.</p></div>
+      <div><h3>On the TV</h3><p>The kids' screen: just the story and the verse, big and clear, moving along as you teach.</p></div>
+    </div>
+  </section>
 
   <section class="view" id="joinView" hidden>
     <div class="plans">
