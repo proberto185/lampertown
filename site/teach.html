@@ -60,8 +60,9 @@ main{max-width:1040px}
 .hero .lead{margin:0}
 .photo{margin:0;position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 10px 30px rgba(46,31,14,.18);background:#d9c7a2}
 .photo img{display:block;width:100%;height:auto}
-.photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 16px 10px;color:#fbf4e4;font-size:14px;line-height:1.4;background:linear-gradient(transparent,rgba(20,14,6,.78))}
-.photo figcaption b{font-weight:800}
+.kicker{font:800 12px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--lamp);margin:0 0 2px}
+.use{margin:0 0 10px}
+.use .line{font-family:var(--display);font-weight:500;font-size:23px;line-height:1.2;margin:0}
 .twoscreens{margin:0 0 16px}
 .twoscreens .photo{border-radius:14px 14px 0 0;border-bottom:0;box-shadow:none}
 .screens{display:grid;grid-template-columns:1fr 1fr;gap:0;background:var(--panel);border:1px solid var(--line);border-radius:0 0 14px 14px}
@@ -73,7 +74,6 @@ main{max-width:1040px}
 .adults .photo{border:0;border-radius:0;box-shadow:none}
 .adults .photo img{height:100%;object-fit:cover}
 .adults .txt{padding:20px 22px;align-self:center}
-.adults .kicker{font:800 12px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--lamp);margin:0 0 4px}
 .adults p{margin:8px 0 0;color:var(--muted);font-size:15.5px}
 @media(max-width:780px){.adults{grid-template-columns:1fr}}
 @media(max-width:780px){.hero{grid-template-columns:1fr;gap:18px}.screens{grid-template-columns:1fr}.screens div+div{border-left:0;border-top:1px solid var(--line)}}
@@ -89,10 +89,12 @@ main{max-width:1040px}
       <h1>Teacher Portal</h1>
       <p class="lead">Exploring Lampertown is free for everyone. Every story, every map and every picture is open to every family, with nothing held back. The Teacher Portal is something extra for the people who lead a group through God&rsquo;s Word every week: Sunday school teachers, youth leaders, homeschool co-ops and adult Bible study leaders. It gives you the tools to bring Scripture to life on the big screen, so the whole group can see it together.</p>
     </div>
+    <div>
+    <div class="use"><p class="kicker">For the classroom</p><p class="line">Watch Moses part the Red Sea together on the big screen.</p></div>
     <figure class="photo">
       <img src="art/teach/classroom.webp" srcset="art/teach/classroom_sm.webp 900w, art/teach/classroom.webp 1600w" sizes="(max-width:780px) 100vw, 560px" width="1600" height="1007" alt="A Sunday school teacher with a Bible stands beside a classroom TV showing the Red Sea crossing from Lampertown's Exodus, as children raise their hands.">
-      <figcaption><b>Sunday school:</b> the Red Sea parts on the classroom TV.</figcaption>
     </figure>
+    </div>
   </div>
   <div class="note" id="needNote" hidden><b>Presenter mode is part of the Teacher Portal.</b> Join below, or sign in if you're already a member.</div>
   <div class="note" id="welcomeNote" hidden></div>
@@ -108,10 +110,10 @@ main{max-width:1040px}
     </ul>
   </div>
 
+  <div class="use"><p class="kicker">For homeschool groups</p><p class="line">Put on the armor of God, one piece at a time, right from the couch.</p></div>
   <section class="twoscreens" aria-label="Two screens, one lesson">
     <figure class="photo">
       <img src="art/teach/homeschool.webp" srcset="art/teach/homeschool_sm.webp 900w, art/teach/homeschool.webp 1800w" sizes="(max-width:1076px) 100vw, 1040px" width="1800" height="1005" alt="A homeschool group in a living room: a mother on the sofa runs the Armor of God lesson from her laptop while three children on floor cushions watch the soldier on the TV.">
-      <figcaption><b>Homeschool co-op:</b> the Armor of God, taught from the couch.</figcaption>
     </figure>
     <div class="screens">
       <div><h3>On your laptop</h3><p>The teacher view: the scene that's live, what to read aloud, questions to ask, your own notes, and what's next.</p></div>
@@ -119,15 +121,14 @@ main{max-width:1040px}
     </div>
   </section>
 
+  <div class="use"><p class="kicker">For adult Bible studies</p><p class="line">Walk with Paul through every stop of his missionary journeys.</p></div>
   <section class="adults" aria-label="Adult Bible studies">
     <figure class="photo">
       <img src="art/teach/adults.webp" srcset="art/teach/adults_sm.webp 900w, art/teach/adults.webp 1600w" sizes="(max-width:780px) 100vw, 590px" width="1600" height="893" alt="An adult Bible study sitting in a circle of chairs; the leader points to a TV showing Paul's first missionary journey on the map, stopped at Lystra." loading="lazy">
-      <figcaption><b>Adult Bible study:</b> following Paul to Lystra.</figcaption>
     </figure>
     <div class="txt">
-      <p class="kicker">Not just for kids</p>
-      <h2>Bring it to your adult Bible study</h2>
-      <p>Walk Paul's journeys stop by stop, with his route drawn across the map as you read Acts together. Step through the Exodus, Passion Week or the Library's books the same way.</p>
+      <h2>Not just for kids</h2>
+      <p>Read Acts together while Paul's route is drawn across the map, city by city. The Exodus, Passion Week and the Library's books work the same way.</p>
       <p>Every step has Scripture to read, questions to talk through, and room for your own notes, so the group can see where it happened and dig into what it means.</p>
     </div>
   </section>
@@ -167,7 +168,7 @@ main{max-width:1040px}
       <ol>
         <li>With teacher tools on, open a story and press <b>Present to a class</b>.</li>
         <li>Plug your laptop into the TV or projector and set the display to <b>Extend</b>, not Duplicate.</li>
-        <li>Press <b>Open kids' screen</b>. The class sees the scene; your laptop shows what to read, questions to ask and what's next.</li>
+        <li>Press <b>Open presenter view</b>. The class sees the scene; your laptop shows what to read, questions to ask and what's next.</li>
         <li>Move through the story with the arrow keys or a presentation clicker. <b>B</b> darkens the big screen when you want everyone's eyes on you.</li>
         <li>Bring your own notes: upload a Word or text file, or paste them in, and add a note to any step. They're saved to your account.</li>
       </ol>

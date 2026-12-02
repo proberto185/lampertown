@@ -247,7 +247,7 @@ document.body.innerHTML = `
   <select id="pick" aria-label="Choose a lesson"></select>
   <span class="sp"></span>
   <span class="status" id="status"><i></i><span>Kids' screen not open</span></span>
-  <button class="tb big" id="openScr">Open kids' screen</button>
+  <button class="tb big" id="openScr">Open presenter view</button>
   <button class="tb" id="blk" title="B">Blackout</button>
   <button class="tb" id="capB" title="C">Captions</button>
   <span class="timer" id="timer" title="Click to restart">0:00</span>
@@ -276,9 +276,9 @@ document.body.innerHTML = `
   <ol>
     <li>Plug the laptop into the TV or projector.</li>
     <li>Set the display to <b>Extend</b>, not Duplicate. On Windows press <b>Windows key + P</b> and choose Extend. On a Mac, open Displays settings and turn off mirroring.</li>
-    <li>Press <b>Open kids' screen</b>. In Chrome or Edge, choose <b>Allow</b> when asked to use your other displays, and it opens right on the TV. Then click it once there to fill the screen. (In other browsers, drag the window to the TV.)</li>
+    <li>Press <b>Open presenter view</b>. In Chrome or Edge, choose <b>Allow</b> when asked to use your other displays, and it opens right on the TV. Then click it once there to fill the screen. (In other browsers, drag the window to the TV.)</li>
   </ol>
-  <div class="row"><button class="pri" id="sGo">Open kids' screen</button><button id="sNo">Not now</button></div>
+  <div class="row"><button class="pri" id="sGo">Open presenter view</button><button id="sNo">Not now</button></div>
   <small>No TV handy? Open it anyway and the kids' screen appears as a second window, so you can try it on one laptop.</small>
 </div></div>`;
 
@@ -343,7 +343,7 @@ if (ch) ch.onmessage = e => { const d = e.data;
   if (d.type === 'pong') seen = Date.now();
   if (d.type === 'state') setState(d.S, true); };
 setInterval(() => { send({type: 'ping'}); const ok = Date.now() - seen < 3500; $('#status').classList.toggle('ok', ok);
-  $('#status span').textContent = ok ? "Kids' screen connected" : "Kids' screen not open"; $('#openScr').textContent = ok ? "Show kids' screen" : "Open kids' screen"; }, 1000);
+  $('#status span').textContent = ok ? "Kids' screen connected" : "Kids' screen not open"; $('#openScr').textContent = ok ? "Show presenter view" : "Open presenter view"; }, 1000);
 if (!ch) $('#status span').textContent = 'This browser cannot link two windows';
 
 let t0 = Date.now(); $('#timer').onclick = () => t0 = Date.now();

@@ -51,17 +51,17 @@
   async function later(w) { // first time: ask, then move the window that is already open
     if (!('getScreenDetails' in window)) { note(DRAG + '<br><small>Chrome and Edge can put it on the TV for you.</small>'); return; }
     let sd; try { sd = await ready(); }
-    catch (e) { note('<b>Lampertown wasn’t allowed to use your other display.</b> Drag the kids’ screen onto the TV for now. To let Lampertown place it for you, click the icon at the left of the address bar, turn on <b>Window management</b>, reload this page and press Open kids’ screen again.', 22000); return; }
+    catch (e) { note('<b>Lampertown wasn’t allowed to use your other display.</b> Drag the kids’ screen onto the TV for now. To let Lampertown place it for you, click the icon at the left of the address bar, turn on <b>Window management</b>, reload this page and press Open presenter view again.', 22000); return; }
     const t = tv(sd);
-    if (!t) { note('<b>Only one display found.</b> Connect the TV or projector and set it to <b>extend</b> your desktop (not mirror), then press Open kids’ screen again. Or drag the kids’ screen over by hand.', 18000); return; }
+    if (!t) { note('<b>Only one display found.</b> Connect the TV or projector and set it to <b>extend</b> your desktop (not mirror), then press Open presenter view again. Or drag the kids’ screen over by hand.', 18000); return; }
     try { const a = area(t); w.moveTo(a.x, a.y); w.resizeTo(a.w, a.h); } catch (e) {}
     setTimeout(() => {
       if (onIt(w, t)) { note('<b>The kids’ screen is on your TV.</b> Click it once there to fill the whole screen.', 8000); return; }
-      note('<b>Almost there.</b> Lampertown can now use your TV. Press <b>Open kids’ screen</b> once more and it will open there.', 16000);
+      note('<b>Almost there.</b> Lampertown can now use your TV. Press <b>Open presenter view</b> once more and it will open there.', 16000);
       try { w.close(); } catch (e) {}
     }, 900);
   }
-  // called by the toolbar's "Open kids' screen" (a click, before the setup box): Chrome can only ask for
+  // called by the toolbar's "Open presenter view" (a click, before the setup box): Chrome can only ask for
   // "Window management" during a click, and not once the kids' window has opened over this one
   let asked = false;
   function prepare() {
@@ -76,7 +76,7 @@
       // not asked yet: ask now (this click), and open on the next press, straight onto the TV
       if (!SD && !asked && 'getScreenDetails' in window) {
         prepare();
-        note('<b>One moment:</b> Chrome is asking to use your other displays. Choose <b>Allow</b>, then press <b>Open kids’ screen</b> again and it will open on your TV.', 20000);
+        note('<b>One moment:</b> Chrome is asking to use your other displays. Choose <b>Allow</b>, then press <b>Open presenter view</b> again and it will open on your TV.', 20000);
         return null;
       }
       const t = SD && tv(SD);
