@@ -442,16 +442,8 @@ let scrWin = null;
 async function openScreen() {
   $('#setup').hidden = true;
   const url = 'armor-present.html?screen#' + STEPS[S.step].id;
-  let feat = 'popup,width=1280,height=720';
-  try {
-    if ('getScreenDetails' in window) {
-      const sd = await window.getScreenDetails();
-      const other = sd.screens.find(x => x !== sd.currentScreen) || null;
-      if (other) feat = `popup,left=${other.availLeft},top=${other.availTop},width=${other.availWidth},height=${other.availHeight}`;
-    }
-  } catch (e) {}
-  scrWin = window.open(url, 'lampertown-armor-kids-screen', feat);
-  if (!scrWin) alert('Your browser blocked the new window. Allow pop-ups for this site, then try again.');
+  // opens inside the click, then moves to the TV (kids-window.js)
+  scrWin = LTKids.open(url, 'lampertown-armor-kids-screen');
 }
 $('#openScr').onclick = () => { if (scrWin && !scrWin.closed) { scrWin.focus(); return; } $('#setup').hidden = false; };
 $('#sGo').onclick = openScreen; $('#sNo').onclick = () => $('#setup').hidden = true;
@@ -472,5 +464,6 @@ onTeacher();
 })();
 </script>
 <script src="lesson-plan.js"></script>
+<script src="kids-window.js"></script>
 </body>
 </html>
