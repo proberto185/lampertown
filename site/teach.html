@@ -69,6 +69,13 @@ main{max-width:1040px}
 .screens div+div{border-left:1px solid var(--line)}
 .screens h3{font-family:var(--display);font-weight:600;font-size:22px;margin:0 0 2px}
 .screens p{margin:0;color:var(--muted);font-size:15px}
+.adults{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:0;align-items:stretch;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:0 0 16px}
+.adults .photo{border:0;border-radius:0;box-shadow:none}
+.adults .photo img{height:100%;object-fit:cover}
+.adults .txt{padding:20px 22px;align-self:center}
+.adults .kicker{font:800 12px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--lamp);margin:0 0 4px}
+.adults p{margin:8px 0 0;color:var(--muted);font-size:15.5px}
+@media(max-width:780px){.adults{grid-template-columns:1fr}}
 @media(max-width:780px){.hero{grid-template-columns:1fr;gap:18px}.screens{grid-template-columns:1fr}.screens div+div{border-left:0;border-top:1px solid var(--line)}}
 .test{background:#fde8d8;border:1px dashed #c0662a;color:#7a3a12;border-radius:10px;padding:6px 12px;font:700 13px var(--body);margin-bottom:14px}
 </style>
@@ -80,7 +87,7 @@ main{max-width:1040px}
   <div class="hero">
     <div>
       <h1>Teacher Portal</h1>
-      <p class="lead">Exploring Lampertown is free for everyone. Every story, every map and every picture is open to every family, with nothing held back. The Teacher Portal is something extra for the people who stand in front of a room full of kids every week: Sunday school teachers, youth leaders and homeschool co-ops. It gives you the tools to bring Scripture to life on the big screen, so a whole class can see it together.</p>
+      <p class="lead">Exploring Lampertown is free for everyone. Every story, every map and every picture is open to every family, with nothing held back. The Teacher Portal is something extra for the people who lead a group through God&rsquo;s Word every week: Sunday school teachers, youth leaders, homeschool co-ops and adult Bible study leaders. It gives you the tools to bring Scripture to life on the big screen, so the whole group can see it together.</p>
     </div>
     <figure class="photo">
       <img src="art/teach/classroom.webp" srcset="art/teach/classroom_sm.webp 900w, art/teach/classroom.webp 1600w" sizes="(max-width:780px) 100vw, 560px" width="1600" height="1007" alt="A Sunday school teacher with a Bible stands beside a classroom TV showing the Red Sea crossing from Lampertown's Exodus, as children raise their hands.">
@@ -109,6 +116,19 @@ main{max-width:1040px}
     <div class="screens">
       <div><h3>On your laptop</h3><p>The teacher view: the scene that's live, what to read aloud, questions to ask, your own notes, and what's next.</p></div>
       <div><h3>On the TV</h3><p>The kids' screen: just the story and the verse, big and clear, moving along as you teach.</p></div>
+    </div>
+  </section>
+
+  <section class="adults" aria-label="Adult Bible studies">
+    <figure class="photo">
+      <img src="art/teach/adults.webp" srcset="art/teach/adults_sm.webp 900w, art/teach/adults.webp 1600w" sizes="(max-width:780px) 100vw, 590px" width="1600" height="893" alt="An adult Bible study sitting in a circle of chairs; the leader points to a TV showing Paul's first missionary journey on the map, stopped at Lystra." loading="lazy">
+      <figcaption><b>Adult Bible study:</b> following Paul to Lystra.</figcaption>
+    </figure>
+    <div class="txt">
+      <p class="kicker">Not just for kids</p>
+      <h2>Bring it to your adult Bible study</h2>
+      <p>Walk Paul's journeys stop by stop, with his route drawn across the map as you read Acts together. Step through the Exodus, Passion Week or the Library's books the same way.</p>
+      <p>Every step has Scripture to read, questions to talk through, and room for your own notes, so the group can see where it happened and dig into what it means.</p>
     </div>
   </section>
 
