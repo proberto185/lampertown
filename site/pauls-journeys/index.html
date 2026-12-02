@@ -558,7 +558,7 @@ const NS="http://www.w3.org/2000/svg";
 const el=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
 const svg=$('map'),mapbox=$('mapbox');
 const ICON={paul:"P"};
-let VER="NIV";try{VER=localStorage.getItem('pj_ver')||"NIV"}catch(e){}
+const VER="KJV"; // Lampertown uses the King James Version only
 
 /* ---------- geometry ---------- */
 function hav(a,b){const r=3958.8,dLa=(b[1]-a[1])*R,dLo=(b[0]-a[0])*R;const h=Math.sin(dLa/2)**2+Math.cos(a[1]*R)*Math.cos(b[1]*R)*Math.sin(dLo/2)**2;return 2*r*Math.asin(Math.sqrt(h))}
@@ -656,7 +656,7 @@ function overview(){$('controls').style.display='none';$('strip').style.display=
  $('side').innerHTML=`<div class="card"><h4>Choose a journey</h4><div class="ov">${JOURNEYS.map(j=>`<div class="ovc" style="--c:${j.color}" onclick="location.hash='${j.id}'"><h5>${j.name}</h5><div class="s"><b style="color:${j.color}">${j.years}</b> · ${j.acts} · ${j.stops.length} stops · ≈${j.total.toLocaleString()} mi<br>${blurbs[j.id]}</div></div>`).join('')}</div></div>
  <div class="card"><h4>How to use it</h4><div class="s" style="color:var(--mute);font-size:13px;line-height:1.55">Pick a journey, then press ▶ or drag the slider. The route draws itself, the cities light up, and a story pops up at each stop. Tap a city on the map or a person's name to learn more. Each stop has a City guide (what the place is called today, what made it special, who was in charge) and a “Talk about it” question for family discussion. The 🎥 button makes the camera follow Paul. 👻 shows the other journeys faintly for comparison.</div>
  <div class="legend"><span>━ by land</span><span>┈ by sea</span><span>📜 letter written here</span></div></div>
- <div class="foot">Distances are approximate, measured along the drawn routes. Dates follow a common chronology; scholars vary by a year or two. Key verses are quoted from the King James Version (public domain). Tap a reference to read it in your preferred translation on BibleGateway.</div>`;
+ <div class="foot">Distances are approximate, measured along the drawn routes. Dates follow a common chronology; scholars vary by a year or two. Key verses are quoted from the King James Version (public domain). Tap a reference to read the whole passage in the KJV on BibleGateway.</div>`;
  camFit(900)}
 
 /* ---------- stepping ---------- */
@@ -718,7 +718,7 @@ function personChip(id,isNew){if(id==='paul')return `<button class="p paul" oncl
  return `<button class="p${isNew?' new':''}" onclick="person('${id}')"><span class="av" style="background:hsl(${hue} 60% 70%)">${ini}</span>${p[0]}</button>`}
 function renderSide(i,prev){const s=J.stops[i];const CI=CITYINFO[s.c]||{};const cn=CITIES[s.c][0];const prevW=(prev>=0&&J.stops[prev]&&J.stops[prev].w)||[];
  const w=s.w||[],m=s.m||[];
- let h=`<div class="card"><h4>Scripture <span style="flex:1"></span><select id="ver" aria-label="Translation">${['NIV','ESV','KJV','NKJV','NASB','CSB','NLT'].map(v=>`<option ${v===VER?'selected':''}>${v}</option>`).join('')}</select></h4>
+ let h=`<div class="card"><h4>Scripture <span style="flex:1"></span><span class="pill">KJV</span></h4>
  <div class="ref"><a href="${bgUrl(s.r)}" target="_blank" rel="noopener">${s.r}</a><span class="pill">${J.acts}</span></div>
  ${s.kv?`<div class="kv">“${s.kv[1]}”<span>${s.kv[0]} · KJV</span></div>`:''}</div>`;
  h+=`<div class="card ctx"><h4>🏛️ City guide · ${cn.replace(/ \(.*/,'')}<button class="ctxrd" onclick="speakCtx()">🔊 Read</button></h4>
@@ -735,7 +735,7 @@ function renderSide(i,prev){const s=J.stops[i];const CI=CITYINFO[s.c]||{};const 
  h+=`<div class="card"><h4>Trip so far</h4><div class="meta"><span class="pill">Stop <b>${i+1}</b> of ${J.stops.length}</span><span class="pill"><b>${s.cum.toLocaleString()}</b> of ≈${J.total.toLocaleString()} mi</span><span class="pill">Cities lit <b>${new Set(J.stops.slice(0,i+1).map(t=>t.c)).size}</b></span>${writtenSoFar.length?`<span class="pill">Letters <b>${writtenSoFar.length}</b></span>`:''}</div>
  ${!bubbleOpen?`<button class="chip" style="margin-top:10px" onclick="bubbleOpen=true;showBubble(cur)">💬 Show story bubble</button>`:''}</div>
  <div class="kbd">Keyboard: <b>←</b> <b>→</b> step · <b>Space</b> play/pause · drag or two-finger swipe to move · pinch or scroll wheel to zoom · double-click to zoom in</div><div class="foot">Key verses are from the KJV (public domain). Distances are approximate, measured along the drawn route. Some stop locations, like “Phrygia & Galatia,” mark a region, not a city.</div>`;
- $('side').innerHTML=h;$('ver').onchange=e=>{VER=e.target.value;try{localStorage.setItem('pj_ver',VER)}catch(_){};renderSide(cur,prev)}}
+ $('side').innerHTML=h}
 
 function person(id){const sh=$('sheet'),inn=$('sheetIn');
  let p=id==='paul'?["Paul (Saul of Tarsus)","Apostle to the Gentiles","A Pharisee from Tarsus and a Roman citizen. He persecuted the church until the risen Jesus met him on the Damascus road. He became the church's great missionary and wrote 13 New Testament letters.","Acts 9; 22; 26; Phil 3:4-8"]:PEOPLE[id];
