@@ -1346,6 +1346,13 @@ dialog.ltdlg.tbdlg{max-width:min(760px,94vw)}
 .ltnav > * + *::before{content:"";position:absolute;left:0;top:22%;bottom:22%;border-left:1px solid #4b5a7c}
 .ltnav .ltgive{margin-left:clamp(6px,1vw,16px);padding:4px 13px;font-size:clamp(14px,1.15vw,18px);border-radius:999px;background:linear-gradient(#f2c97a,#d9a24a);color:#3a2208;font-weight:700;box-shadow:0 0 12px rgba(242,192,99,.45)}
 .ltnav .ltgive::before{display:none}
+.ltnav .ltstart{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:7px;margin:0 clamp(4px,.8vw,12px);padding:4px 14px;border-radius:999px;border:1.5px solid #e3b766;color:#f6dc9e;font-family:var(--town);font-weight:600;font-size:clamp(15px,1.25vw,19px);white-space:nowrap;box-shadow:0 0 10px rgba(242,192,99,.25)}
+.ltnav .ltstart span{font-size:.72em}
+.ltnav .ltstart:hover,.ltnav .ltstart:focus-visible{background:rgba(242,192,99,.14);color:#ffe7b0}
+dialog.ltdlg.startdlg{max-width:min(900px,95vw);padding:24px 26px 20px}
+.startdlg .startvid{display:block;width:100%;aspect-ratio:16/9;border-radius:12px;background:#141a2c;box-shadow:0 8px 26px rgba(30,18,6,.35);margin:6px 0 4px}
+.startdlg .dlgways{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:620px){.startdlg .dlgways{grid-template-columns:1fr}dialog.ltdlg.startdlg{padding:20px 14px 16px}}
 .giveverse{margin:4px 0 14px;padding:10px 14px;border-left:3px solid #c9a14a;background:rgba(201,161,74,.1);border-radius:0 8px 8px 0;font-style:italic}.giveverse span{display:block;font-style:normal;font-size:13px;color:#6b4e2c;margin-top:2px}
 .ltnav .ltgive:hover,.ltnav .ltgive:focus-visible{color:#2a1604;filter:brightness(1.06)}
 .ltnav .ltgive span{color:#a3261e}
@@ -1477,7 +1484,7 @@ details.mirs.lbs summary::before{transform:none;border-radius:50%;background:#8a
 <body>
 <header class="ltbar" id="ltbar">
   <a class="ltbrand" href="#home" title="Lampertown: back to the village square"><img src="town/shared/emblem_small.webp" alt=""><span>Lampertown</span></a>
-  <nav class="ltnav" aria-label="Site"><a href="#home" data-door="home">Home</a><span class="ltabout"><button type="button" class="ltaboutbtn" aria-haspopup="true" aria-expanded="false">About <i aria-hidden="true">&#9662;</i></button><span class="ltmenu" role="menu"><button type="button" role="menuitem" data-dlg="about" data-tab="us"><b>About Us</b><small>The Roberto family</small></button><button type="button" role="menuitem" data-dlg="about" data-tab="town"><b>About Lampertown</b><small>How to explore the village</small></button><button type="button" role="menuitem" data-dlg="idea"><b>Share an idea</b><small>Suggest a story or an improvement</small></button></span></span><a href="teach.html" class="ltteachm" title="Teacher Portal: presenter mode and tools for leading a class">Teacher Portal</a><button type="button" class="ltgive" data-dlg="give"><span aria-hidden="true">&#9829;</span> Support<i class="lglong"> Lampertown</i></button></nav>
+  <nav class="ltnav" aria-label="Site"><a href="#home" data-door="home">Home</a><button type="button" class="ltstart" data-dlg="start" title="A short tour of Lampertown with Professor R. U. Wise-e-noff"><span aria-hidden="true">&#9654;</span> Start here</button><span class="ltabout"><button type="button" class="ltaboutbtn" aria-haspopup="true" aria-expanded="false">About <i aria-hidden="true">&#9662;</i></button><span class="ltmenu" role="menu"><button type="button" role="menuitem" data-dlg="about" data-tab="us"><b>About Us</b><small>The Roberto family</small></button><button type="button" role="menuitem" data-dlg="about" data-tab="town"><b>About Lampertown</b><small>How to explore the village</small></button><button type="button" role="menuitem" data-dlg="idea"><b>Share an idea</b><small>Suggest a story or an improvement</small></button></span></span><a href="teach.html" class="ltteachm" title="Teacher Portal: presenter mode and tools for leading a class">Teacher Portal</a><button type="button" class="ltgive" data-dlg="give"><span aria-hidden="true">&#9829;</span> Support<i class="lglong"> Lampertown</i></button></nav>
   <a href="teach.html" class="ltteach" title="Teacher Portal: presenter mode and tools for leading a class">Teacher Portal</a>
   <div class="ltmode" role="group" aria-label="How the home page looks"><button type="button" data-mode="explore" aria-pressed="true" title="The painted village">Explore</button><button type="button" data-mode="study" aria-pressed="false" title="A plain map of everything in Lampertown, with search">Study</button></div>
 </header>
@@ -3616,7 +3623,7 @@ let hashLock = false;
 function setHash(h) { try { hashLock = true; history.replaceState(null, '', '#' + h); } catch (e) {} setTimeout(() => hashLock = false, 0); }
 function route(instant) {
   const h = (location.hash || '').slice(1);
-  if (h === '' || h === 'home' || h === 'about' || h === 'about-us' || h === 'about-lampertown' || h === 'support' || h === 'give' || h === 'contact' || h === 'ideas') { setChapter(chIdx, {instant: true}); showDoor('land', true); setTimeout(() => { try { hashLock = true; history.replaceState(null, '', h ? '#home' : location.pathname + location.search); } catch (e) {} setTimeout(() => hashLock = false, 0); }, 0); FRONT.show(); return; }
+  if (h === '' || h === 'home' || h === 'about' || h === 'about-us' || h === 'about-lampertown' || h === 'support' || h === 'give' || h === 'contact' || h === 'ideas' || h === 'start' || h === 'start-here' || h === 'get-started') { setChapter(chIdx, {instant: true}); showDoor('land', true); setTimeout(() => { try { hashLock = true; history.replaceState(null, '', h ? '#home' : location.pathname + location.search); } catch (e) {} setTimeout(() => hashLock = false, 0); }, 0); FRONT.show(); return; }
   FRONT.hide();
   showDoor('land', true);
   if (h === 'stories') { setChapter(chIdx, {instant: true}); showDoor('stories'); return; }
@@ -3758,6 +3765,20 @@ requestAnimationFrame(() => { openDrawer(drawerOpen); tlD.build(); route(true); 
   </div>
   <p class="dlgsmall">From our family to yours, thank you for walking the path with us.</p>
 </dialog>
+<dialog class="ltdlg startdlg" id="dlg-start" aria-labelledby="dlgStartT">
+  <button class="dlgx" type="button" aria-label="Close">&times;</button>
+  <img class="dlgemb" src="town/shared/emblem_small.webp" alt="">
+  <h2 id="dlgStartT">Start here</h2>
+  <p class="dlgv">Take a one-minute tour of Lampertown with Professor R. U. Wise-e-noff.</p>
+  <video class="startvid" id="startVid" src="town/home/start-here/start-here.mp4" poster="town/home/start-here/poster.webp" controls playsinline preload="none"></video>
+  <p class="dlgsmall">Then pick a path and begin. Exploring Lampertown is always free.</p>
+  <ul class="dlgways">
+    <li><a href="#people" data-close><b>Meet the people</b><span>The Courtyard of Lives: family trees and whole lives</span></a></li>
+    <li><a href="#stories" data-close><b>Step inside a story</b><span>The Story Gallery: the Exodus, miracles, Paul&rsquo;s journeys</span></a></li>
+    <li><a href="#garden" data-close><b>Uncover a treasure</b><span>The Seeker&rsquo;s Garden: the Library, the Vine, the Well</span></a></li>
+    <li><a href="#time" data-close><b>Walk through time</b><span>The Biblical Map Room, from Creation to the early church</span></a></li>
+  </ul>
+</dialog>
 <script>
 (function () {
   // Venmo username for gifts (without the @). Leave empty until it is set.
@@ -3784,8 +3805,10 @@ requestAnimationFrame(() => { openDrawer(drawerOpen); tlD.build(); route(true); 
     d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
     d.querySelectorAll('[data-close]').forEach(function (a) { a.addEventListener('click', function () { d.close(); }); });
   });
+  var sd = document.getElementById('dlg-start'), sv = document.getElementById('startVid');
+  if (sd && sv) sd.addEventListener('close', function () { sv.pause(); });
   // deep links: lampertown.com/#about and #support open the panels
-  function fromHash() { var h = location.hash; if (h === '#about' || h === '#about-us') open('about', 'us'); else if (h === '#about-lampertown') open('about', 'town'); else if (h === '#support' || h === '#give') open('give'); else if (h === '#contact' || h === '#ideas') open('idea'); }
+  function fromHash() { var h = location.hash; if (h === '#about' || h === '#about-us') open('about', 'us'); else if (h === '#about-lampertown') open('about', 'town'); else if (h === '#support' || h === '#give') open('give'); else if (h === '#start' || h === '#start-here' || h === '#get-started') open('start'); else if (h === '#contact' || h === '#ideas') open('idea'); }
   fromHash(); window.addEventListener('hashchange', fromHash);
 })();
 </script>
@@ -3951,7 +3974,7 @@ requestAnimationFrame(() => { openDrawer(drawerOpen); tlD.build(); route(true); 
   // stop talking when the visitor leaves the village square
   window.addEventListener('hashchange',function(){
     var h=location.hash.replace('#','');
-    if(['','home','about','about-us','about-lampertown','support','give','contact','ideas'].indexOf(h)<0 && !vid.paused) vid.pause();
+    if(['','home','about','about-us','about-lampertown','support','give','contact','ideas','start','start-here','get-started'].indexOf(h)<0 && !vid.paused) vid.pause();
   });
   document.addEventListener('visibilitychange',function(){ if(document.hidden && !vid.paused) vid.pause(); });
   if(window.ResizeObserver) new ResizeObserver(place).observe(scene);
