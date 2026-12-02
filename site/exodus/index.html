@@ -354,7 +354,7 @@ function buildScene() {
   stage.classList.toggle('photo', !!(m.photos && m.photos.length)); PH = [];
   if (m.photos) PH = m.photos.map(src => { const im = new Image(); im.alt = ''; im.className = 'pstep'; im.decoding = 'async'; im.draggable = false; im.ok = false;
     im.onload = () => { im.ok = true; if (PH.indexOf(im) === step) photoShow(step); }; im.onerror = () => im.remove();
-    im.src = `exodus/${m.dir}/photos/${src}`; stage.appendChild(im); return im; });
+    im.src = `exodus/${m.dir}/photos/${src}?v=2`; stage.appendChild(im); return im; });
   [...names].forEach(n => {
     const im = new Image(); im.alt = ''; im.className = 'off'; im.decoding = 'async'; im.draggable = false;
     im.src = `exodus/${m.dir}/${n}.webp`; im.onerror = () => im.remove();
