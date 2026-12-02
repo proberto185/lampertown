@@ -1352,6 +1352,7 @@ dialog.ltdlg.tbdlg{max-width:min(760px,94vw)}
 dialog.ltdlg.startdlg{max-width:min(900px,95vw);padding:24px 26px 20px}
 .startdlg .startvid{display:block;width:100%;aspect-ratio:16/9;border-radius:12px;background:#141a2c;box-shadow:0 8px 26px rgba(30,18,6,.35);margin:6px 0 4px}
 .startdlg .dlgways{grid-template-columns:repeat(2,minmax(0,1fr))}
+.startvid::cue{font-family:'Crimson Text',Georgia,serif;font-size:1.05em;color:#fbefd5;background:rgba(18,24,44,.86)}
 @media(max-width:620px){.startdlg .dlgways{grid-template-columns:1fr}dialog.ltdlg.startdlg{padding:20px 14px 16px}}
 .giveverse{margin:4px 0 14px;padding:10px 14px;border-left:3px solid #c9a14a;background:rgba(201,161,74,.1);border-radius:0 8px 8px 0;font-style:italic}.giveverse span{display:block;font-style:normal;font-size:13px;color:#6b4e2c;margin-top:2px}
 .ltnav .ltgive:hover,.ltnav .ltgive:focus-visible{color:#2a1604;filter:brightness(1.06)}
@@ -3770,7 +3771,7 @@ requestAnimationFrame(() => { openDrawer(drawerOpen); tlD.build(); route(true); 
   <img class="dlgemb" src="town/shared/emblem_small.webp" alt="">
   <h2 id="dlgStartT">Start here</h2>
   <p class="dlgv">Take a one-minute tour of Lampertown with Professor R. U. Wise-e-noff.</p>
-  <video class="startvid" id="startVid" src="town/home/start-here/start-here.mp4" poster="town/home/start-here/poster.webp" controls playsinline preload="none"></video>
+  <video class="startvid" id="startVid" poster="town/home/start-here/poster.webp" controls playsinline preload="none"><source src="town/home/start-here/start-here.mp4?v=2" type="video/mp4"><track kind="captions" src="town/home/start-here/captions.vtt?v=2" srclang="en" label="English"></video>
   <p class="dlgsmall">Then pick a path and begin. Exploring Lampertown is always free.</p>
   <ul class="dlgways">
     <li><a href="#people" data-close><b>Meet the people</b><span>The Courtyard of Lives: family trees and whole lives</span></a></li>
