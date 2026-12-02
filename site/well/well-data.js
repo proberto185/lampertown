@@ -75,13 +75,14 @@ window.WELL = {
  {id: 'river', n: 10, title: 'The River of Life', ref: 'Revelation 22:1, 17', place: '', band: ['#6fa7c4', '#4f8db0'], pair: '', lib: 65,
   big: 'One day God\'s people will drink freely from the river of life.',
   steps: [
-  {t: 'The water of life, freely', say: 'At the very end of the Bible, John sees a pure river of the water of life, flowing from the throne of God. And everyone who is thirsty is invited to come and drink, for free.', v: 'And whosoever will, let him take the water of life freely.', r: 'Revelation 22:17', point: 'People from everywhere are drinking from the river.', ask: [['Live', 'Who is invited to drink? What does "freely" mean?']]}]}
+  {t: 'The well overflows', img: '../town/well/well_finale.webp', say: 'At the very end of the Bible, John is shown a river that never runs dry. It is as if every well in this study were overflowing at once.', v: 'And he shewed me a pure river of water of life, clear as crystal, proceeding out of the throne of God and of the Lamb.', r: 'Revelation 22:1', point: 'The water spills over the top of the well and runs through the whole garden.', ask: [['Wonder', 'What do you think it will be like when no one is ever thirsty again?']]},
+  {t: 'The water of life, freely', img: 'img/river_1.webp', say: 'The river flows from the throne of God. And everyone who is thirsty is invited to come and drink, for free.', v: 'And whosoever will, let him take the water of life freely.', r: 'Revelation 22:17', point: 'People from everywhere are drinking from the river.', ask: [['Live', 'Who is invited to drink? What does "freely" mean?']]}]}
  ],
  // the three wells followed through time
  lanes: [
-  {t: 'Beer-lahai-roi', s: 'The well of the God who sees', boxes: [['Hagar is seen', 'Genesis 16:7–14', 'hagar'], ['Rebekah arrives as Isaac comes from it', 'Genesis 24:62', 'prayer'], ['Isaac\'s home, where God blesses him', 'Genesis 25:11', '']]},
-  {t: 'Beersheba', s: 'The well of the oath', boxes: [['Abraham\'s oath', 'Genesis 21:22–33', 'oath'], ['Stopped up by the Philistines', 'Genesis 26:15', 'digging'], ['Dug out again; God appears to Isaac', 'Genesis 26:18–33', 'digging'], ['Jacob\'s send-off: "Fear not to go down"', 'Genesis 46:1–4', '']]},
-  {t: 'Jacob\'s well', s: 'At Sychar, near Shechem', boxes: [['Jacob buys land near Shechem', 'Genesis 33:18–20', ''], ['Given to Joseph', 'Genesis 48:22; Joshua 24:32', ''], ['Jesus sits on it', 'John 4:5–14', 'living'], ['Still there today, in a church crypt', 'Nablus', 'pair:jw']]}
+  {t: 'Beer-lahai-roi', v: 'vignette_hagar', s: 'The well of the God who sees', boxes: [['Hagar is seen', 'Genesis 16:7–14', 'hagar'], ['Rebekah arrives as Isaac comes from it', 'Genesis 24:62', 'prayer'], ['Isaac\'s home, where God blesses him', 'Genesis 25:11', '']]},
+  {t: 'Beersheba', v: 'vignette_beersheba', s: 'The well of the oath', boxes: [['Abraham\'s oath', 'Genesis 21:22–33', 'oath'], ['Stopped up by the Philistines', 'Genesis 26:15', 'digging'], ['Dug out again; God appears to Isaac', 'Genesis 26:18–33', 'digging'], ['Jacob\'s send-off: "Fear not to go down"', 'Genesis 46:1–4', '']]},
+  {t: 'Jacob\'s well', v: 'vignette_jacob', s: 'At Sychar, near Shechem', boxes: [['Jacob buys land near Shechem', 'Genesis 33:18–20', ''], ['Given to Joseph', 'Genesis 48:22; Joshua 24:32', ''], ['Jesus sits on it', 'John 4:5–14', 'living'], ['Still there today, in a church crypt', 'Nablus', 'pair:jw']]}
  ],
  // then-and-now pairs: thn = Bible-times image, now = real photo
  pairs: [
