@@ -305,7 +305,7 @@ async function savePlan() {
 }
 $('#printPlan').onclick = () => print();
 $('#teach').onclick = () => {
-  const d = {...planData(), id: AI.id, i: 0};
+  const d = {...planData(), id: AI.id, i: 0, fresh: true};
   try { localStorage.setItem('lt-plan', JSON.stringify(d)); } catch (e) {}
   window.open(d.items[0].u, '_blank', 'noopener');
 };

@@ -23,10 +23,12 @@
     const k = j >= 0 ? j : P.items.findIndex(it => samePage(abs(it)));
     if (k >= 0) { P.i = k; store(); }
   }
-  let open = false;
+  // opened straight from "Teach this plan": show the plan right away
+  let open = !!P.fresh;
+  if (P.fresh) { delete P.fresh; store(); }
   const css = document.createElement('style');
   css.textContent = `
-.ltplan-b{position:fixed;left:14px;bottom:14px;z-index:2147483600;display:inline-flex;align-items:center;gap:8px;background:linear-gradient(#f2c063,#c27a22);color:#24180a;border:1px solid #a9661a;border-radius:999px;padding:9px 16px;font:800 14px Nunito,system-ui,sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.ltplan-b{position:fixed;left:14px;bottom:14px;z-index:2147483600;display:inline-flex;align-items:center;gap:8px;background:linear-gradient(#f2c063,#c27a22);color:#24180a;border:1px solid #a9661a;border-radius:999px;padding:9px 16px;font:800 14px Nunito,system-ui,sans-serif;cursor:pointer;box-shadow:0 0 0 3px rgba(242,192,99,.35),0 6px 18px rgba(0,0,0,.45)}
 .ltplan{position:fixed;left:14px;bottom:62px;z-index:2147483600;width:min(380px,calc(100vw - 28px));max-height:min(72vh,640px);overflow:auto;background:#fbf4e4;color:#2e1f0e;border:2px solid #e0b860;border-radius:14px;padding:14px 16px;font:15px/1.5 Nunito,system-ui,sans-serif;box-shadow:0 14px 40px rgba(0,0,0,.45)}
 .ltplan[hidden]{display:none}
 .ltplan h4{margin:0 0 2px;font:600 22px/1.15 "Cormorant Garamond",Georgia,serif}
@@ -59,7 +61,7 @@
   }
   function paint() {
     const i = P.i || 0, n = P.items.length;
-    b.textContent = `${open ? '✕' : '☰'}  Lesson plan · ${Math.min(i + 1, n)} of ${n}`;
+    b.textContent = open ? `✕  Hide lesson plan` : `☰  My lesson plan · ${Math.min(i + 1, n)} of ${n}`;
     pan.hidden = !open; if (!open) return;
     pan.innerHTML = `<h4>${esc(P.title || 'Lesson plan')}</h4>`
       + (P.hook ? `<h5>Opening hook</h5><p>${esc(P.hook)}</p>` : '')
