@@ -390,7 +390,7 @@ document.body.innerHTML = `
   <ol>
     <li>Plug the laptop into the TV or projector.</li>
     <li>Set the display to <b>Extend</b>, not Duplicate. On Windows press <b>Windows key + P</b> and choose Extend. On a Mac, open Displays settings and turn off mirroring.</li>
-    <li>Press <b>Open kids' screen</b>. If it opens on the laptop, drag that window to the TV, then click it once to fill the screen.</li>
+    <li>Press <b>Open kids' screen</b>. In Chrome or Edge, choose <b>Allow</b> when asked to use your other displays, and it opens right on the TV. Then click it once there to fill the screen. (In other browsers, drag the window to the TV.)</li>
   </ol>
   <div class="row"><button class="pri" id="sGo">Open kids' screen</button><button id="sNo">Not now</button></div>
   <small>No TV handy? Open it anyway and the kids' screen appears as a second window, so you can try it on one laptop.</small>
@@ -496,13 +496,13 @@ onState = onTeacher;
 // opening the kids' screen, on the second display when the browser can tell us about it
 let scrWin = null;
 async function openScreen() {
-  $('#setup').hidden = true;
   const url = 'present.html?screen#m-' + M[S.cur].id;
   // opens inside the click, then moves to the TV (kids-window.js)
-  scrWin = LTKids.open(url, 'lampertown-kids-screen');
+  const w = LTKids.open(url, 'lampertown-kids-screen');
+  if (w) { scrWin = w; $('#setup').hidden = true; }
 }
 $('#endP').onclick = () => { LTKids.closeAll(scrWin); location.href = 'index.html'; };
-$('#openScr').onclick = () => { if (scrWin && !scrWin.closed) { scrWin.focus(); return; } $('#setup').hidden = false; };
+$('#openScr').onclick = () => { if (scrWin && !scrWin.closed) { scrWin.focus(); return; } LTKids.prepare(); $('#setup').hidden = false; };
 $('#sGo').onclick = openScreen; $('#sNo').onclick = () => $('#setup').hidden = true;
 
 // is the kids' screen there?

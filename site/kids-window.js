@@ -56,8 +56,24 @@
       try { w.close(); } catch (e) {}
     }, 900);
   }
+  // called by the toolbar's "Open kids' screen" (a click, before the setup box): Chrome can only ask for
+  // "Window management" during a click, and not once the kids' window has opened over this one
+  let asked = false;
+  function prepare() {
+    if (SD || !('getScreenDetails' in window)) return;
+    asked = true;
+    ready().then(sd => { if (!tv(sd)) note('<b>Only one display found.</b> Connect the TV or projector and set it to <b>extend</b> your desktop (not mirror), then try again.', 18000); })
+      .catch(() => note('<b>Lampertown wasn’t allowed to use your other display.</b> To let it put the kids’ screen on your TV, click the icon at the left of the address bar, turn on <b>Window management</b>, and reload this page. Or drag the kids’ screen over by hand.', 22000));
+  }
   window.LTKids = {
+    prepare,
     open(url, name) {
+      // not asked yet: ask now (this click), and open on the next press, straight onto the TV
+      if (!SD && !asked && 'getScreenDetails' in window) {
+        prepare();
+        note('<b>One moment:</b> Chrome is asking to use your other displays. Choose <b>Allow</b>, then press <b>Open kids’ screen</b> again and it will open on your TV.', 20000);
+        return null;
+      }
       const t = SD && tv(SD);
       let w;
       // a fresh window each time, so the browser places it where we ask (an old kids' screen is closed first)
