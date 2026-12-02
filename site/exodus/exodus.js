@@ -84,7 +84,7 @@ window.SCENES = [
    {bg:"background_inside", show:["night_wind","family_eating_in_haste","lamp_flame_a"], text:"They eat the lamb roast with fire, with unleavened bread and bitter herbs: loins girded, shoes on their feet, staff in hand, eating in haste. “It is the LORD's passover.” At midnight the LORD passes through the land, and where He sees the blood, He passes over the door.", btn:"Morning"},
    {bg:"background_dawn", show:["israel_leaving"], text:"Before the dough is leavened, Israel goes out, with their kneading troughs bound up in their clothes. The Egyptians give them jewels of silver and gold. Six hundred thousand men on foot, besides children, and a mixed multitude, journey from Rameses to Succoth. It is a night much to be observed unto the LORD."}
   ]},
- {n:6, id:"pillar", dir:"06_pillar", stop:"etham", place:"Etham, in the edge of the wilderness", title:"The Pillar of Cloud and Fire",
+ {n:6, id:"pillar", dir:"06_pillar", photos:["1.jpg","2.jpg","3.jpg","4.jpg"], stop:"etham", place:"Etham, in the edge of the wilderness", title:"The Pillar of Cloud and Fire",
   refs:"Exodus 13:17–22", vref:"Exodus 13:21", verse:"And the LORD went before them by day in a pillar of a cloud, to lead them the way; and by night in a pillar of fire, to give them light.",
   people:["moses"], wonder:"God did not lead them by the short road (Exodus 13:17). Have you ever been led the long way for a reason?",
   frames:[["pillar_cloud_a","pillar_cloud_b"],["pillar_fire_a","pillar_fire_b","pillar_fire_c"],["campfires_a","campfires_b"]], fx:{pulse:["pillar_glow_night"]},
@@ -95,7 +95,7 @@ window.SCENES = [
    {bg:"background_night", show:["pillar_glow_night","pillar_fire_a","israel_marching"], text:"By night He goes before them in a pillar of fire, to give them light, so that they can go by day and night.", btn:"Make camp"},
    {bg:"background_night", show:["pillar_glow_night","pillar_fire_a","camp_night","campfires_a"], text:"“He took not away the pillar of the cloud by day, nor the pillar of fire by night, from before the people.” Wherever they camp, God's presence is in plain sight."}
   ]},
- {n:7, id:"red-sea", dir:"07_red_sea", stop:"crossing", place:"The Red Sea, by Pi-hahiroth", title:"Crossing the Red Sea",
+ {n:7, id:"red-sea", dir:"07_red_sea", photos:["1.jpg","2.jpg","3.jpg","4.jpg","5.jpg"], stop:"crossing", place:"The Red Sea, by Pi-hahiroth", title:"Crossing the Red Sea",
   refs:"Exodus 14–15", vref:"Exodus 14:21", verse:"And Moses stretched out his hand over the sea; and the LORD caused the sea to go back by a strong east wind all that night, and made the sea dry land, and the waters were divided.",
   people:["moses","miriam","pharaoh"], wonder:"“The LORD shall fight for you, and ye shall hold your peace.” What does it look like to stand still and trust?",
   part:true, frames:[], fx:{drift:["sea_closed","east_wind"], surge:["sea_waves_front"], spray:["wall_spray_left","wall_spray_right"], sway:["pillar_cloud_between"]},
@@ -104,9 +104,10 @@ window.SCENES = [
    {show:["sea_closed","sea_waves_front","egyptian_army_far","pillar_cloud_between","israel_trapped","moses_rod_over_sea"], text:"Pharaoh changes his mind and chases them with six hundred chosen chariots. Israel is camped by the sea, and they see the Egyptians coming. They are sore afraid. Moses says, “Fear ye not, stand still, and see the salvation of the LORD… The LORD shall fight for you.” The pillar of cloud moves behind them, darkness to the Egyptians and light to Israel.", btn:"Stretch out the rod"},
    {show:["sea_closed","water_wall_left","water_wall_right","wall_spray_left","wall_spray_right","east_wind","pillar_cloud_between","israel_trapped","moses_rod_over_sea"], partStep:true, text:"Moses stretches out his hand over the sea, and the LORD causes the sea to go back by a strong east wind all that night. Drag across the sea, or press the button, to part the waters.", done:"The waters are divided. The floods stand upright as an heap, and the depths are congealed in the heart of the sea.", btn:"Walk through"},
    {show:["water_wall_left","water_wall_right","wall_spray_left","wall_spray_right","israel_crossing","chariots_in_path","moses_rod_over_sea"], text:"The children of Israel go into the midst of the sea upon the dry ground, and the waters are a wall unto them on their right hand and on their left. The Egyptians pursue them into the midst of the sea. In the morning watch the LORD troubles their host and takes off their chariot wheels.", btn:"The waters return"},
-   {bg:"background_far_shore", show:["israel_on_far_shore","women_dancing","miriam_with_timbrel"], text:"Moses stretches his hand over the sea again, and it returns to its strength. Not so much as one of Pharaoh's host remains. Israel sees the great work of the LORD and believes. Miriam the prophetess takes a timbrel, all the women go out after her with timbrels and dances, and she sings: “Sing ye to the LORD, for he hath triumphed gloriously.”"}
+   {show:["water_wall_left","water_wall_right","chariots_in_path","moses_rod_over_sea"], text:"Moses stretches his hand over the sea again, and at the break of day the sea returns to its strength. The Egyptians flee against it, and the waters cover the chariots and the horsemen and all the host of Pharaoh that came into the sea after them. Not so much as one of them remains.", btn:"Sing to the LORD"},
+   {bg:"background_far_shore", show:["israel_on_far_shore","women_dancing","miriam_with_timbrel"], text:"Thus the LORD saves Israel that day. Israel sees the great work of the LORD, fears the LORD, and believes. Miriam the prophetess takes a timbrel, all the women go out after her with timbrels and dances, and she sings: “Sing ye to the LORD, for he hath triumphed gloriously.”"}
   ]},
- {n:8, id:"marah", dir:"08_marah_elim", stop:"marah", place:"Marah, then Elim", title:"Bitter Water Made Sweet",
+ {n:8, id:"marah", dir:"08_marah_elim", photos:["1.jpg","2.jpg","3.jpg","4.jpg"], stop:"marah", place:"Marah, then Elim", title:"Bitter Water Made Sweet",
   refs:"Exodus 15:22–27", vref:"Exodus 15:26", verse:"…for I am the LORD that healeth thee.",
   people:["moses"], wonder:"Three days after singing by the sea, the people were complaining. Why do we forget so fast?",
   fx:{shimmer:["water_sweet"], sway:["palm_fronds"]}, css:{},
@@ -116,7 +117,7 @@ window.SCENES = [
    {bg:"background_marah", show:["water_sweet","moses_casting_tree","people_drinking"], text:"When he casts the tree into the waters, the waters are made sweet. There the LORD makes a promise: if you will diligently hearken to my voice, “I am the LORD that healeth thee.”", btn:"Journey on to Elim"},
    {bg:"background_elim", show:["elim_camp","palm_fronds"], text:"They come to Elim, where there are twelve wells of water and threescore and ten palm trees, and they encamp there by the waters."}
   ]},
- {n:9, id:"manna", dir:"09_manna", stop:"sin", place:"The wilderness of Sin", title:"Manna and Quail",
+ {n:9, id:"manna", dir:"09_manna", photos:["1.jpg","2.jpg","3.jpg","4.jpg"], stop:"sin", place:"The wilderness of Sin", title:"Manna and Quail",
   refs:"Exodus 16", vref:"Exodus 16:15", verse:"This is the bread which the LORD hath given you to eat.",
   people:["moses","aaron"], wonder:"Manna came one day at a time and could not be stored. What might God have been teaching them? (Matthew 6:11)",
   gather:true, fx:{fly:["quail_flying"], mist:["morning_dew"]},
@@ -126,7 +127,7 @@ window.SCENES = [
    {bg:"background_dawn", show:["morning_dew","manna_ground"], text:"In the morning the dew lies round about the camp. When the dew is gone up, there on the face of the wilderness lies a small round thing, as small as the hoar frost. They say to one another, “Manna” (What is it?), for they know not what it is.", btn:"Gather it"},
    {bg:"background_dawn", show:["manna_ground","people_gathering","manna_basket"], gatherStep:true, text:"“Gather of it every man according to his eating, an omer for every man.” Tap the scene to gather. On the sixth day they gather twice as much, for the seventh is a sabbath. It is like coriander seed, white, and the taste of it like wafers made with honey. They eat manna forty years."}
   ]},
- {n:10, id:"rock", dir:"10_water_from_rock", stop:"rephidim", place:"Rephidim, at the rock in Horeb", title:"Water from the Rock",
+ {n:10, id:"rock", dir:"10_water_from_rock", photos:["1.jpg","2.jpg","3.jpg","4.jpg"], stop:"rephidim", place:"Rephidim, at the rock in Horeb", title:"Water from the Rock",
   refs:"Exodus 17:1–7", vref:"Exodus 17:6", verse:"…thou shalt smite the rock, and there shall come water out of it, that the people may drink.",
   people:["moses"], wonder:"Paul says the rock was a picture of Christ (1 Corinthians 10:4). What did the people need, and where did it come from?",
   frames:[["water_gushing_a","water_gushing_b"]], fx:{flow:["water_stream"]},
@@ -137,7 +138,7 @@ window.SCENES = [
    {show:["water_stream","water_gushing_a","elders_with_moses","moses_striking"], text:"Moses does so in the sight of the elders of Israel, and water comes out of the rock.", btn:"Let them drink"},
    {show:["water_stream","water_gushing_a","people_drinking"], text:"The people and their cattle drink. Moses calls the place Massah and Meribah, because they tempted the LORD, saying, “Is the LORD among us, or not?”"}
   ]},
- {n:11, id:"amalek", dir:"11_arms_raised", stop:"rephidim", place:"Rephidim, the hilltop and the valley", title:"Moses' Raised Arms",
+ {n:11, id:"amalek", dir:"11_arms_raised", photos:["1.jpg","2.jpg","3.jpg","4.jpg"], stop:"rephidim", place:"Rephidim, the hilltop and the valley", title:"Moses' Raised Arms",
   refs:"Exodus 17:8–16", vref:"Exodus 17:12", verse:"…and Aaron and Hur stayed up his hands, the one on the one side, and the other on the other side; and his hands were steady until the going down of the sun.",
   people:["moses","aaron","joshua"], wonder:"Even Moses could not hold his arms up alone. Who holds your arms up, and whose arms do you hold?",
   fx:{drift:["dust_cloud"]}, css:{joshua_leading:"scale:.6;transform-origin:30% 100%;translate:0 4%"},
@@ -147,7 +148,7 @@ window.SCENES = [
    {show:["battle_israel_winning","dust_cloud","joshua_leading","aaron_hur_holding"], text:"They take a stone and put it under him, and he sits on it. Aaron and Hur stay up his hands, one on each side, and his hands are steady until the going down of the sun. Joshua discomfits Amalek.", btn:"Sunset"},
    {bg:"background_sunset", show:["altar_banner","aaron_hur_holding"], text:"Moses builds an altar and calls the name of it Jehovah-nissi: “The LORD is my banner.”"}
   ]},
- {n:12, id:"sinai", dir:"12_sinai", stop:"sinai", place:"The wilderness of Sinai, before the mount", title:"The Mountain in Smoke and Thunder",
+ {n:12, id:"sinai", dir:"12_sinai", photos:["1.jpg","2.jpg","3.jpg","4.jpg"], stop:"sinai", place:"The wilderness of Sinai, before the mount", title:"The Mountain in Smoke and Thunder",
   refs:"Exodus 19", vref:"Exodus 19:18", verse:"And mount Sinai was altogether on a smoke, because the LORD descended upon it in fire.",
   people:["moses"], wonder:"God told them, “Ye have seen… how I bare you on eagles' wings, and brought you unto myself.” Why did He bring them to Himself first, before giving the law?",
   frames:[["smoke_a","smoke_b"],["fire_summit_a","fire_summit_b"],["lightning_a","lightning_b"]], fx:{drift:["cloud_summit"], flash:["lightning_a","lightning_b"]},
@@ -157,7 +158,7 @@ window.SCENES = [
    {show:["cloud_summit","smoke_a","fire_summit_a","lightning_a","boundary_line","people_at_boundary"], text:"Mount Sinai is altogether on a smoke, because the LORD descends upon it in fire. The smoke ascends as the smoke of a furnace, and the whole mount quakes greatly. The trumpet sounds long, and waxes louder and louder.", btn:"Moses goes up"},
    {show:["cloud_summit","smoke_a","fire_summit_a","moses_ascending","boundary_line","people_at_boundary"], text:"Moses speaks, and God answers him by a voice. The LORD calls Moses up to the top of the mount, and Moses goes up."}
   ]},
- {n:13, id:"commandments", dir:"13_ten_commandments", stop:"sinai", place:"The top of Mount Sinai", title:"The Ten Commandments",
+ {n:13, id:"commandments", dir:"13_ten_commandments", photos:["1.jpg","2.jpg","3.jpg","4.jpg"], stop:"sinai", place:"The top of Mount Sinai", title:"The Ten Commandments",
   refs:"Exodus 20; 24:18; 31:18; 34:29", vref:"Exodus 20:2", verse:"I am the LORD thy God, which have brought thee out of the land of Egypt, out of the house of bondage.",
   people:["moses","joshua"], wonder:"The commandments begin with what God has already done: “which have brought thee out.” Why does that order matter?",
   tablets:true, fx:{drift:["glory_cloud"], turn:["glory_rays"]},
@@ -167,7 +168,7 @@ window.SCENES = [
    {bg:"background_summit", show:["glory_rays","glory_cloud","tablets_blank"], tabletStep:[5,10], text:"Tap again for the last five. Jesus summed them up: love the Lord thy God with all thy heart, and thy neighbour as thyself (Matthew 22:37–39).", btn:"Come down the mountain"},
    {bg:"background_descent", show:["joshua_waiting","moses_holding_tablets"], text:"Moses turns and goes down from the mount, with the two tables of the testimony in his hand, written on both their sides. Joshua, who has waited partway up the mountain, meets him on the way. (When Moses later comes down with the second tables, the skin of his face shines.)"}
   ]},
- {n:14, id:"calf", dir:"14_golden_calf", stop:"sinai", place:"The camp at the foot of Sinai", title:"The Golden Calf",
+ {n:14, id:"calf", dir:"14_golden_calf", photos:["1.jpg","2.jpg","3.jpg","4.jpg"], stop:"sinai", place:"The camp at the foot of Sinai", title:"The Golden Calf",
   refs:"Exodus 32", vref:"Exodus 32:26", verse:"Who is on the LORD's side? let him come unto me.",
   people:["aaron","moses","joshua"], wonder:"The people wanted a god they could see. Moses went back up and prayed for them (Exodus 32:31–32). What does that show about him?",
   frames:[["calf_burning_a","calf_burning_b"]], fx:{gleam:["calf_gleam"]},
@@ -177,7 +178,7 @@ window.SCENES = [
    {show:["altar_and_calf","people_stopped","broken_tablets","moses_breaking_tablets"], text:"As soon as he comes near and sees the calf and the dancing, Moses' anger waxes hot. He casts the tables out of his hands and breaks them beneath the mount.", btn:"Burn the calf"},
    {show:["altar_and_calf","calf_burning_a","gold_dust_water","people_stopped"], text:"He takes the calf, burns it in the fire, grinds it to powder, strews it on the water, and makes the children of Israel drink of it. Then Moses returns to the LORD and pleads for the people: “Yet now, if thou wilt forgive their sin.” God later writes the law again on two new tables of stone (Exodus 34)."}
   ]},
- {n:15, id:"tabernacle", dir:"15_tabernacle", stop:"sinai", place:"The camp at Sinai", title:"The Tabernacle and the Glory",
+ {n:15, id:"tabernacle", dir:"15_tabernacle", photos:["1.jpg","2.jpg","3.jpg","4.jpg"], stop:"sinai", place:"The camp at Sinai", title:"The Tabernacle and the Glory",
   refs:"Exodus 35–40", vref:"Exodus 40:34", verse:"Then a cloud covered the tent of the congregation, and the glory of the LORD filled the tabernacle.",
   people:["moses"], wonder:"“Let them make me a sanctuary; that I may dwell among them” (Exodus 25:8). Where does God dwell among His people now? (John 1:14)",
   fx:{drift:["glory_cloud_tent"], pulse:["glory_light"]},

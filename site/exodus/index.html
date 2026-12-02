@@ -130,6 +130,7 @@ h1{font-family:var(--display);font-weight:400;font-size:clamp(32px,4.6vw,48px);m
 @keyframes plus{from{opacity:1;transform:translate(-50%,0)}to{opacity:0;transform:translate(-50%,-40px)}}
 .tab{position:absolute;z-index:60;top:23%;height:58%;display:flex;flex-direction:column;justify-content:center;gap:2%;padding:2% 2.2%;cursor:pointer;color:#2a221a;font-family:var(--display);text-align:center;font-size:1.16cqw;line-height:1.18;font-weight:600;text-shadow:0 1px 0 rgba(255,255,255,.35)}
 .tab.l{left:27.5%;width:20%}.tab.r{left:51.6%;width:20.5%}
+.stage.photo .tab{top:36%;height:46%;font-size:1.06cqw;color:#1d1813}.stage.photo .tab.l{left:31.2%;width:16.6%}.stage.photo .tab.r{left:52.2%;width:16.6%}
 .tab p{margin:0;opacity:0;transform:scale(.96);transition:opacity .6s,transform .6s}
 .tab p.on{opacity:1;transform:none}
 .tab p b{display:block;font-family:var(--sc);font-weight:400;color:#5b4a35;font-size:.9em}
@@ -367,7 +368,14 @@ function buildScene() {
   }
 }
 let PH = [];
-function photoShow(k) { PH.forEach((im, i) => { if (i === k && im.ok) { im.classList.remove('on'); void im.offsetWidth; im.classList.add('on'); } else im.classList.remove('on'); }); }
+function photoShow(k) {
+  const s = M[cur].steps[k], under = s && s.partStep ? k - 1 : -1;
+  PH.forEach((im, i) => { im.style.opacity = ''; im.style.zIndex = '';
+    if ((i === k || i === under) && im.ok) { if (!im.classList.contains('on') || i === k) { im.classList.remove('on'); void im.offsetWidth; im.classList.add('on'); } }
+    else im.classList.remove('on'); });
+  if (s && s.tabletStep && PH[k]) PH[k].style.animation = 'none'; else if (PH[k]) PH[k].style.animation = '';
+  if (under >= 0 && PH[k]) { PH[k].style.zIndex = 51; PH[k].style.opacity = String(partP); }
+}
 function layerShow(list, bg, m, panel, hardened) {
   const fr = framesOf(m, panel), fx = fxOf(m, panel), css = cssOf(m, panel);
   let show = list.slice();
@@ -439,6 +447,7 @@ function setPart(p) {
   WALL.forEach((n, i) => { const im = imgs[n]; if (!im) return; im.style.opacity = String(Math.min(1, partP * 1.3)); im.style.transform = `translateY(${(1 - partP) * 45}%) scaleY(${0.3 + 0.7 * partP})`; im.style.transformOrigin = '50% 90%'; });
   if (imgs.east_wind) imgs.east_wind.style.opacity = String(.3 + .7 * Math.min(1, partP * 2));
   const b = stage.querySelector('.parthint b'); if (b) b.style.width = (partP * 100) + '%';
+  { const s0 = M[cur].steps[step]; if (s0 && s0.partStep && PH[step]) PH[step].style.opacity = String(partP); }
   const s = M[cur].steps[step];
   if (s && s.partStep) {
     $('#act').textContent = partP >= 1 ? s.btn : 'Part the sea';
@@ -463,7 +472,7 @@ stage.addEventListener('click', e => {
   const g = $('#gcount');
   if (gathered < 6) g.textContent = `Tap to gather manna · ${gathered} omer${gathered === 1 ? '' : 's'}`;
   else if (gathered === 6) { g.textContent = 'Six days gathered. On the sixth, twice as much!'; }
-  else if (gathered === 7) { g.textContent = '“Fill an omer of it to be kept for your generations”'; if (imgs.omer_jar) { imgs.omer_jar.classList.remove('off'); imgs.omer_jar.style.zIndex = 40; } $('#cStory').textContent = 'Moses tells Aaron: “Take a pot, and put an omer full of manna therein, and lay it up before the LORD, to be kept for your generations.” Later it is kept in the ark of the covenant (Hebrews 9:4).'; }
+  else if (gathered === 7) { g.textContent = '“Fill an omer of it to be kept for your generations”'; if (imgs.omer_jar) { imgs.omer_jar.classList.remove('off'); imgs.omer_jar.style.zIndex = 55; } $('#cStory').textContent = 'Moses tells Aaron: “Take a pot, and put an omer full of manna therein, and lay it up before the LORD, to be kept for your generations.” Later it is kept in the ark of the covenant (Hebrews 9:4).'; }
 });
 function render() {
   const m = M[cur], s = m.steps[step], last = step === m.steps.length - 1, panel = m.plagues ? m.panels[step] : null;
@@ -534,7 +543,7 @@ LTP.register({
     // the moments you do with your hands on the site happen by themselves on the big screen
     if (s.partStep) setTimeout(() => { if (here()) animatePart(); }, 1400);
     if (s.tabletStep) { const more = () => { if (here() && tabN < s.tabletStep[1]) { revealNext(); setTimeout(more, 1100); } }; setTimeout(more, 1100); }
-    if (s.gatherStep) setTimeout(() => { if (here() && imgs.omer_jar) { imgs.omer_jar.classList.remove('off'); imgs.omer_jar.style.zIndex = 40; } }, 3500);
+    if (s.gatherStep) setTimeout(() => { if (here() && imgs.omer_jar) { imgs.omer_jar.classList.remove('off'); imgs.omer_jar.style.zIndex = 55; } }, 3500);
   }
 });
 fromHash();
