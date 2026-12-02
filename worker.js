@@ -8,11 +8,16 @@
 //  3. The paywall: presenter pages and the Lesson Builder are only served to teachers with an active subscription.
 //     After /api/billing/status confirms one, the browser gets a signed "lt_teach" cookie that opens those pages.
 //  4. Videos: answer "Range" requests, which Safari and iPhones need before they will play a video.
+//  5. /api/suggest and /api/plans: the Lesson Builder's AI step (Teacher Portal members). The teacher's notes go to
+//     Claude only when they press "Suggest with AI"; Claude may only choose from catalog.json, and anything else is
+//     dropped. Each teacher gets AI_MONTHLY analyses a month; asking again about the same notes is free (saved answer).
+//     Kept suggestions are saved as lesson plans ("plans" table) and play in presenter mode (site/lesson-plan.js).
 //
 // Secrets (Cloudflare > Workers & Pages > lampertown-site > Settings > Variables and Secrets):
 //   STRIPE_SECRET_KEY      sk_test_... while testing, sk_live_... for real payments
 //   STRIPE_WEBHOOK_SECRET  whsec_... from the Stripe webhook pointing at https://lampertown.com/api/stripe/webhook
 //   CLERK_WEBHOOK_SECRET   whsec_... from the Clerk webhook (event user.deleted) pointing at https://lampertown.com/api/clerk/webhook
+//   ANTHROPIC_API_KEY      sk-ant-... from platform.claude.com (keep a monthly spending limit set there)
 // The paywall switches on by itself with a live key (or the variable PAYWALL=on). With a test key, the public site
 // stays open and only browsers that visited /teach?paywall-test=on see the paywall.
 
@@ -24,6 +29,11 @@ const PLANS = {monthly: 'teacher_monthly', yearly: 'teacher_yearly'}; // Stripe 
 const TRIAL_DAYS = 7;          // free trial, yearly plan only
 const PASS_HOURS = 12;         // how long the lt_teach cookie lasts before the subscription is checked again
 const RECHECK_MS = 3600_000;   // re-read a subscription from Stripe when our copy is older than this
+const AI_MODEL = 'claude-sonnet-5-5';
+const AI_MONTHLY = 10;         // AI analyses per teacher per calendar month (UTC)
+const AI_MAX_TEXT = 40_000;    // characters of notes sent to the AI
+const AGES = {pre: 'preschoolers (ages 3–5)', early: 'early elementary children (ages 6–9)', mid: 'children ages 10–13',
+  teen: 'teenagers (ages 14–18)', adult: 'adults'};
 const GATED = ['/present', '/armor-present', '/life-of-jesus/present', '/library/present-stage', '/lesson-builder'];
 
 export default {
@@ -64,6 +74,11 @@ async function api(request, env, url) {
 
   if (path.startsWith('/api/billing/')) return billing(request, env, url, user);
 
+  if (path === '/api/suggest' || path === '/api/plans') {
+    if (await gateOn(request, env) && !isActive(await subOf(env, user))) return json({error: 'Teacher Portal membership needed'}, 402);
+    return path === '/api/suggest' ? suggest(request, env, user) : plans(request, env, url, user);
+  }
+
   const piece = url.searchParams.get('piece');
   if (piece !== null && !/^[a-z0-9-]{1,32}$/.test(piece)) return json({error: 'Unknown story'}, 400);
 
@@ -90,7 +105,7 @@ async function api(request, env, url) {
     }
     if (request.method === 'DELETE') { // one story's notes, or every note this teacher has saved
       if (piece) await env.DB.prepare('DELETE FROM notes WHERE user_id = ? AND piece = ?').bind(user, piece).run();
-      else await env.DB.prepare('DELETE FROM notes WHERE user_id = ?').bind(user).run();
+      else await eraseTeaching(env, user);
       return json({ok: true});
     }
   }
@@ -102,11 +117,177 @@ async function setup(env) {
   if (tablesReady) return;
   await env.DB.prepare('CREATE TABLE IF NOT EXISTS notes (user_id TEXT NOT NULL, piece TEXT NOT NULL, data TEXT NOT NULL, updated INTEGER NOT NULL, PRIMARY KEY (user_id, piece))').run();
   await env.DB.prepare('CREATE TABLE IF NOT EXISTS subs (user_id TEXT PRIMARY KEY, customer TEXT, sub TEXT, status TEXT, plan TEXT, period_end INTEGER, trial_end INTEGER, cancel_at_end INTEGER, had_trial INTEGER DEFAULT 0, livemode INTEGER, checked INTEGER)').run();
+  await env.DB.prepare('CREATE TABLE IF NOT EXISTS plans (user_id TEXT NOT NULL, id TEXT NOT NULL, data TEXT NOT NULL, updated INTEGER NOT NULL, PRIMARY KEY (user_id, id))').run();
+  await env.DB.prepare('CREATE TABLE IF NOT EXISTS ai_cache (user_id TEXT NOT NULL, key TEXT NOT NULL, data TEXT NOT NULL, created INTEGER NOT NULL, PRIMARY KEY (user_id, key))').run();
+  await env.DB.prepare('CREATE TABLE IF NOT EXISTS ai_use (user_id TEXT NOT NULL, month TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (user_id, month))').run();
   tablesReady = true;
+}
+// "Delete my saved teaching notes": notes, lesson plans and saved AI answers
+async function eraseTeaching(env, user) {
+  for (const t of ['notes', 'plans', 'ai_cache']) await env.DB.prepare(`DELETE FROM ${t} WHERE user_id = ?`).bind(user).run();
 }
 
 function json(o, status = 200, headers = {}) {
   return new Response(JSON.stringify(o), {status, headers: {'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...headers}});
+}
+
+// ---------- the Lesson Builder's AI step ----------
+// The browser sends the notes, the age group and, for each paragraph, the catalog entries its own search matched
+// (verse and name matches, which include presenter steps). We add a short list of every lesson, map story and life,
+// so Claude can also link ideas that have no verse in the notes. Claude answers through a tool with a fixed shape,
+// and anything that isn't a catalog entry we offered is thrown away.
+const month = () => new Date().toISOString().slice(0, 7);
+const sha = async t => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))].map(b => b.toString(16).padStart(2, '0')).join('');
+// the same paragraph split the Lesson Builder uses, so paragraph numbers line up
+function paragraphs(text) {
+  const blocks = text.split(/\n\s*\n/).map(s => s.trim()).filter(Boolean);
+  return blocks.length === 1 && blocks[0].split('\n').length > 3 ? blocks[0].split('\n').map(s => s.trim()).filter(Boolean) : blocks;
+}
+let CAT = null;
+async function catalog(env) {
+  if (CAT && Date.now() - CAT.at < 600_000) return CAT;
+  const r = await env.ASSETS.fetch(new Request(SITE + '/catalog.json'));
+  if (!r.ok) throw new Error('catalog ' + r.status);
+  const d = await r.json(), items = d.items || [];
+  const line = (n, i) => i.k === 'lesson' ? `${n}|Present: ${i.p} › ${i.t}|${(i.x || '').slice(0, 70)}`
+    : i.k === 'step' ? `${n}|Present step: ${i.p} › ${i.s} › ${i.t}`.slice(0, 160)
+    : i.k === 'story' ? `${n}|Map: ${i.t}|${(i.x || '').slice(0, 45)}`
+    : i.k === 'person' ? `${n}|Life: ${i.t}` : `${n}|Place: ${i.t}`;
+  const list = items.map((i, n) => ['lesson', 'story', 'person'].includes(i.k) ? line(n, i) : null).filter(Boolean).join('\n');
+  CAT = {at: Date.now(), built: d.built || '', items, list, line};
+  return CAT;
+}
+const SUGGEST_TOOL = {
+  name: 'lesson_suggestions',
+  description: 'Return Lampertown links for the teacher’s lesson, plus an opening hook, discussion questions and a memory verse.',
+  input_schema: {
+    type: 'object',
+    properties: {
+      paragraphs: {type: 'array', description: 'Links for the paragraphs that have a strong fit. Skip paragraphs with none.', items: {
+        type: 'object', properties: {
+          p: {type: 'integer', description: 'Paragraph number, as given'},
+          links: {type: 'array', maxItems: 3, items: {type: 'object', properties: {
+            id: {type: 'integer', description: 'Catalog number. Only numbers from the catalog or this paragraph’s matches.'},
+            why: {type: 'string', description: 'One short sentence, under 20 words, on how it helps teach this paragraph.'}
+          }, required: ['id', 'why']}}
+        }, required: ['p', 'links']}},
+      hook: {type: 'string', description: 'An opening hook for the lesson, 2–3 sentences, that the teacher can say or do in the first minute.'},
+      questions: {type: 'array', minItems: 3, maxItems: 5, items: {type: 'string'}, description: 'Discussion questions for the age group, from simple recall to personal application.'},
+      verse: {type: 'object', properties: {ref: {type: 'string'}, text: {type: 'string', description: 'The verse in the King James Version, exactly.'}}, required: ['ref', 'text']}
+    },
+    required: ['paragraphs', 'hook', 'questions', 'verse']
+  }
+};
+async function suggest(request, env, user) {
+  if (request.method !== 'POST') return json({error: 'Not found'}, 404);
+  const used = async () => { const r = await env.DB.prepare('SELECT n FROM ai_use WHERE user_id = ? AND month = ?').bind(user, month()).first(); return r ? r.n : 0; };
+  let body = {}; try { body = await request.json(); } catch (e) {}
+  if (body.peek) return json({left: Math.max(0, AI_MONTHLY - await used()), limit: AI_MONTHLY, ready: !!env.ANTHROPIC_API_KEY});
+  if (!env.ANTHROPIC_API_KEY) return json({error: 'The AI step isn’t switched on yet'}, 503);
+  const text = String(body.text || '').replace(/\r\n?/g, '\n').trim();
+  const age = AGES[body.age] ? body.age : 'mid';
+  if (!text) return json({error: 'Add your notes first'}, 400);
+  if (text.length > AI_MAX_TEXT) return json({error: 'These notes are too long for one analysis. Try one lesson at a time.'}, 413);
+  const C = await catalog(env), ps = paragraphs(text);
+  const key = await sha(`${C.built}|${age}|${text}`);
+  const hit = await env.DB.prepare('SELECT data FROM ai_cache WHERE user_id = ? AND key = ?').bind(user, key).first();
+  if (hit) return json({...JSON.parse(hit.data), id: key.slice(0, 20), cached: true, left: Math.max(0, AI_MONTHLY - await used()), limit: AI_MONTHLY});
+  const n = await used();
+  if (n >= AI_MONTHLY) return json({error: `You’ve used all ${AI_MONTHLY} AI analyses for this month. They start again on the 1st. Re-opening notes you’ve already analyzed is still free.`, left: 0, limit: AI_MONTHLY}, 429);
+
+  // this paragraph's own matches from the browser (checked to be real catalog numbers)
+  const offered = new Set(C.list.split('\n').map(l => +l.split('|')[0]));
+  const cands = Array.isArray(body.cands) ? body.cands : [];
+  const para = ps.slice(0, 80).map((t, i) => {
+    const ids = (Array.isArray(cands[i]) ? cands[i] : []).map(Number).filter(x => Number.isInteger(x) && x >= 0 && x < C.items.length).slice(0, 12);
+    ids.forEach(x => offered.add(x));
+    return `<paragraph n="${i}">\n${t.slice(0, 4000)}\n${ids.length ? 'Matches found by verse or name:\n' + ids.map(x => C.line(x, C.items[x])).join('\n') : ''}\n</paragraph>`;
+  }).join('\n');
+
+  const system = [
+    {type: 'text', text: `You help Sunday school teachers, homeschool parents and youth leaders round out a Bible lesson with Lampertown, a free website that teaches the Bible visually through illustrated stories, a map of Bible lands, a timeline of lives, and step-by-step presenter lessons for a classroom screen.
+
+The teacher gives you their own lesson notes, split into numbered paragraphs. For each paragraph where Lampertown has something that would truly help a class understand or picture it, choose up to 3 entries from the catalog below or from that paragraph's own matches. Prefer "Present" lessons and steps (they run on the classroom screen), then map stories, then lives. Choose for the idea being taught, not just a shared word. Skip a paragraph rather than force a weak link. Use each entry at most once in the whole lesson.
+
+Then write an opening hook, 3 to 5 discussion questions written for the age group given, and one memory verse that fits the heart of the lesson, quoted exactly from the King James Version. Stay faithful to Scripture and to the teacher's own emphasis; don't add doctrine the notes don't teach. Always answer with the lesson_suggestions tool.
+
+Catalog (number|what it is|detail):
+${C.list}`, cache_control: {type: 'ephemeral'}}
+  ];
+  const r = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: {'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json'},
+    body: JSON.stringify({
+      model: AI_MODEL, max_tokens: 3000, system, tools: [SUGGEST_TOOL], tool_choice: {type: 'tool', name: SUGGEST_TOOL.name},
+      messages: [{role: 'user', content: `Age group: ${AGES[age]}\n\nMy lesson notes:\n${para}`}]
+    })
+  });
+  const o = await r.json().catch(() => ({}));
+  if (!r.ok) {
+    console.error('anthropic', r.status, JSON.stringify(o).slice(0, 400));
+    const msg = r.status === 429 || r.status === 529 ? 'The AI is busy right now. Please try again in a minute.'
+      : /credit|billing/i.test(JSON.stringify(o)) ? 'The AI step is paused for the moment. Please try again later.' : 'The AI couldn’t answer just now. Please try again.';
+    return json({error: msg}, 502);
+  }
+  const out = (o.content || []).find(c => c.type === 'tool_use');
+  if (!out) return json({error: 'The AI couldn’t answer just now. Please try again.'}, 502);
+  const a = out.input || {}, seen = new Set();
+  const pub = it => ({k: it.k, t: it.t, u: it.u, p: it.p, s: it.s || ''});
+  const result = {
+    age,
+    paras: (Array.isArray(a.paragraphs) ? a.paragraphs : []).map(g => ({
+      i: Number(g.p),
+      links: (Array.isArray(g.links) ? g.links : []).filter(l => {
+        const id = Number(l.id);
+        if (!Number.isInteger(id) || !offered.has(id) || seen.has(id) || !C.items[id]) return false;
+        seen.add(id); return true;
+      }).slice(0, 3).map(l => ({...pub(C.items[Number(l.id)]), id: Number(l.id), why: String(l.why || '').slice(0, 220)}))
+    })).filter(g => Number.isInteger(g.i) && g.i >= 0 && g.i < ps.length && g.links.length),
+    hook: String(a.hook || '').slice(0, 800),
+    questions: (Array.isArray(a.questions) ? a.questions : []).map(q => String(q).slice(0, 300)).slice(0, 5),
+    verse: a.verse && a.verse.ref ? {ref: String(a.verse.ref).slice(0, 60), text: String(a.verse.text || '').slice(0, 600)} : null
+  };
+  await env.DB.prepare('INSERT INTO ai_use (user_id, month, n) VALUES (?, ?, 1) ON CONFLICT(user_id, month) DO UPDATE SET n = n + 1').bind(user, month()).run();
+  await env.DB.prepare('INSERT OR REPLACE INTO ai_cache (user_id, key, data, created) VALUES (?, ?, ?, ?)').bind(user, key, JSON.stringify(result), Date.now()).run();
+  const u = o.usage || {};
+  console.log('suggest', user, 'in', u.input_tokens, 'cache_w', u.cache_creation_input_tokens, 'cache_r', u.cache_read_input_tokens, 'out', u.output_tokens);
+  return json({...result, id: key.slice(0, 20), cached: false, left: Math.max(0, AI_MONTHLY - n - 1), limit: AI_MONTHLY});
+}
+
+// Lesson plans: the links a teacher kept, with the hook, questions and verse. {title, age, items, hook, questions, verse, updated}
+async function plans(request, env, url, user) {
+  const id = url.searchParams.get('id');
+  if (id !== null && !/^[a-f0-9]{8,64}$/.test(id)) return json({error: 'Unknown plan'}, 400);
+  if (request.method === 'GET') {
+    if (!id) {
+      const {results} = await env.DB.prepare('SELECT id, data, updated FROM plans WHERE user_id = ? ORDER BY updated DESC LIMIT 50').bind(user).all();
+      return json({plans: results.map(r => { const d = JSON.parse(r.data); return {id: r.id, title: d.title || 'Lesson plan', n: (d.items || []).length, updated: r.updated}; })});
+    }
+    const r = await env.DB.prepare('SELECT data, updated FROM plans WHERE user_id = ? AND id = ?').bind(user, id).first();
+    return r ? json({plan: JSON.parse(r.data), updated: r.updated}) : json({error: 'Not found'}, 404);
+  }
+  if (request.method === 'PUT' && id) {
+    const raw = await request.text();
+    if (raw.length > 200_000) return json({error: 'This plan is too large to save'}, 413);
+    let d; try { d = JSON.parse(raw); } catch (e) { return json({error: 'Bad plan'}, 400); }
+    const str = (v, n) => String(v == null ? '' : v).slice(0, n);
+    const plan = {
+      title: str(d.title, 120), age: str(d.age, 10), text: str(d.text, AI_MAX_TEXT),
+      items: (Array.isArray(d.items) ? d.items : []).slice(0, 60).map(i => ({k: str(i.k, 10), t: str(i.t, 200), u: str(i.u, 300), p: str(i.p, 80), s: str(i.s, 120), why: str(i.why, 220)}))
+        .filter(i => /^[a-z0-9][\w\-./?=&#%]*$/i.test(i.u) && !/^[a-z]+:/i.test(i.u)),
+      hook: str(d.hook, 800), questions: (Array.isArray(d.questions) ? d.questions : []).slice(0, 8).map(q => str(q, 300)),
+      verse: d.verse && d.verse.ref ? {ref: str(d.verse.ref, 60), text: str(d.verse.text, 600)} : null
+    };
+    const updated = Date.now();
+    await env.DB.prepare('INSERT INTO plans (user_id, id, data, updated) VALUES (?, ?, ?, ?) ON CONFLICT(user_id, id) DO UPDATE SET data = excluded.data, updated = excluded.updated')
+      .bind(user, id, JSON.stringify(plan), updated).run();
+    return json({ok: true, updated});
+  }
+  if (request.method === 'DELETE' && id) {
+    await env.DB.prepare('DELETE FROM plans WHERE user_id = ? AND id = ?').bind(user, id).run();
+    return json({ok: true});
+  }
+  return json({error: 'Not found'}, 404);
 }
 
 // ---------- Teacher Portal billing ----------
@@ -283,7 +464,8 @@ async function clerkWebhook(request, env) {
       try { await stripe(env, 'DELETE', `/v1/subscriptions/${row.sub}`); } catch (e) { console.error('cancel on delete', user, e.message); return json({error: 'Could not cancel'}, 500); }
     }
     await env.DB.prepare('DELETE FROM subs WHERE user_id = ?').bind(user).run();
-    await env.DB.prepare('DELETE FROM notes WHERE user_id = ?').bind(user).run();
+    await eraseTeaching(env, user);
+    await env.DB.prepare('DELETE FROM ai_use WHERE user_id = ?').bind(user).run();
   }
   return json({received: true});
 }

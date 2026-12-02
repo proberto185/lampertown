@@ -174,6 +174,13 @@ document.addEventListener('keydown', e => {
   else if ((k === 'f' || k === 'F') && IS_SCREEN) full();
   else if (k === 'Home') setState({s: 0});
 });
+// a lesson plan (lesson-plan.js) moves between lessons of this story by changing the #lesson/step
+window.LTPlanHash = true;
+addEventListener('hashchange', () => {
+  const h = decodeURIComponent((location.hash || '').slice(1)); if (!h) return;
+  const [l, s] = h.split('/');
+  if (l !== S.l || (+s || 0) !== S.s) setState({l, s: +s || 0});
+});
 
 // ——— the story page itself, in present mode, inside a frame ———
 function Story(box, onReady) {
@@ -351,5 +358,6 @@ let t0 = Date.now(); $('#timer').onclick = () => t0 = Date.now();
 setInterval(() => { const s = Math.floor((Date.now() - t0) / 1000); $('#timer').textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; }, 1000);
 })();
 </script>
+<script src="lesson-plan.js"></script>
 </body>
 </html>

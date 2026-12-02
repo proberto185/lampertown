@@ -53,6 +53,25 @@ textarea{width:100%;min-height:220px;resize:vertical;font:15.5px/1.55 var(--body
 .ai select{font:inherit;font-size:14px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:#fff}
 .none{color:var(--muted);font-style:italic;font-size:14px;margin-top:6px}
 [hidden]{display:none!important}
+.aisug{margin-top:10px;border-top:1px dashed #c9a86c;padding-top:8px}
+.aisug .lab{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#8a5a12}
+.sug{display:flex;gap:8px;align-items:flex-start;background:#fffaf0;border:1px solid #e0c48a;border-radius:10px;padding:7px 9px;margin-top:6px}
+.sug .chip{flex:none;max-width:60%}
+.sug .why{flex:1;font-size:13.5px;line-height:1.4;color:var(--muted)}
+.sug .kd{flex:none;border:1px solid var(--line);background:#fff;border-radius:8px;padding:3px 8px;font:800 12px var(--body);cursor:pointer;color:var(--muted)}
+.sug .kd:hover{border-color:var(--lamp)}
+.sug.off{opacity:.5;background:transparent}.sug.off .chip{text-decoration:line-through}
+.chip i.ai{background:#8a5a12}
+@media(max-width:640px){.sug{flex-wrap:wrap}.sug .chip{max-width:100%}}
+.plan h3{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:12px 0 4px}
+.plan p,.plan li{font-size:14.5px;line-height:1.5}.plan ol{margin:4px 0;padding-left:22px}
+.plan .verse{font-family:var(--display);font-size:19px;line-height:1.35;margin:4px 0}
+.plan .verse cite{display:block;font:800 12px var(--body);letter-spacing:.06em;color:var(--lamp);font-style:normal}
+.plan .pl a{color:var(--text)}.plan .pl small{color:var(--muted)}
+h3.sp{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:14px 0 4px}
+#savedList{display:flex;flex-wrap:wrap;gap:6px}
+#savedList .b{font-size:13px;padding:6px 11px}#savedList .x{color:#8c2f2a;padding:6px 8px}
+@media print{body{background:#fff}.ltown-bar,#input,#results>.grid>div,#aiCard,.plan .row,.plan .small{display:none!important}#results{display:block!important}.grid{display:block}.card{border:0}}
 </style>
 </head>
 <body>
@@ -72,6 +91,7 @@ textarea{width:100%;min-height:220px;resize:vertical;font:15.5px/1.55 var(--body
       <input type="file" id="fUp" accept=".docx,.txt,.md,text/plain" hidden>
     </div>
     <p class="small" style="margin:10px 0 0">Your notes stay on this device. This search runs right here in your browser and nothing is sent anywhere.</p>
+    <div id="savedPlans" hidden><h3 class="sp">Your saved lesson plans</h3><div id="savedList"></div></div>
   </section>
 
   <section id="results" hidden>
@@ -83,10 +103,19 @@ textarea{width:100%;min-height:220px;resize:vertical;font:15.5px/1.55 var(--body
       </div>
       <aside class="side">
         <div class="card glance"><h2>At a glance</h2><p class="small" style="margin:0">The pieces that fit your whole lesson best.</p><div id="glance"></div></div>
-        <div class="card ai">
-          <h2>Round it out with AI <span class="small">· coming soon</span></h2>
-          <p class="small" style="margin:4px 0 10px">Soon, signed-in teachers can ask for more: links that fit the ideas in your notes (not only the verses and names), an opening hook, discussion questions for your group's age and a memory verse. Every suggestion will come from Lampertown itself.</p>
-          <div class="row" style="margin-top:0"><select id="age" aria-label="Age group" disabled><option>Elementary</option><option>Preschool</option><option>Middle and high school</option><option>Adults</option></select><button class="b" disabled>Suggest with AI</button></div>
+        <div class="card ai" id="aiCard">
+          <h2>Round it out with AI</h2>
+          <p class="small" style="margin:4px 0 10px">Links that fit the ideas in your notes (not only the verses and names), an opening hook, discussion questions for your group and a memory verse. Every link comes from Lampertown itself.</p>
+          <div class="row" style="margin-top:0"><select id="age" aria-label="Age group"><option value="pre">Preschool (3–5)</option><option value="early">Early elementary (6–9)</option><option value="mid" selected>Ages 10–13</option><option value="teen">Teens</option><option value="adult">Adults</option></select><button class="b pri" id="aiGo">Suggest with AI ›</button></div>
+          <p class="small" id="aiStat" style="margin:8px 0 0"></p>
+          <p class="small" style="margin:8px 0 0">Your notes go to our AI helper (Anthropic’s Claude) only when you press Suggest. <a href="privacy.html" target="_blank" rel="noopener">Privacy</a></p>
+        </div>
+        <div class="card plan" id="planCard" hidden>
+          <h2>Your lesson plan</h2>
+          <p class="small" id="planSaved" style="margin:0 0 6px"></p>
+          <div id="planBody"></div>
+          <div class="row"><button class="b pri" id="teach">Teach this plan ›</button><button class="b" id="printPlan">Print</button></div>
+          <p class="small" style="margin:8px 0 0">Teach this plan opens the first piece in presenter mode, with your plan beside it: the hook, each kept link in order, your questions and the memory verse.</p>
         </div>
       </aside>
     </div>
@@ -100,7 +129,7 @@ const $ = s => document.querySelector(s);
 const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 const KEY = 'lt-builder';
 let CAT = null;
-const catalog = () => CAT || (CAT = fetch('catalog.json').then(r => r.json()).then(d => d.items.map(it => ({...it, R: (it.r || []).map(([b, c1, v1, c2, v2]) => ({b, c1, v1, c2, v2}))}))));
+const catalog = () => CAT || (CAT = fetch('catalog.json').then(r => r.json()).then(d => d.items.map((it, ix) => ({...it, ix, R: (it.r || []).map(([b, c1, v1, c2, v2]) => ({b, c1, v1, c2, v2}))}))));
 
 // notes: kept on this device; a presenter can hand its lesson notes over (lt-builder-incoming)
 try { const inc = JSON.parse(localStorage.getItem('lt-builder-incoming') || 'null'); localStorage.removeItem('lt-builder-incoming');
@@ -178,13 +207,14 @@ $('#find').onclick = async () => {
   try {
     const items = await catalog(), ps = paragraphs(text), all = new Map();
     let nRefs = 0, nLinks = 0;
-    $('#paras').innerHTML = ps.map(p => {
-      const m = match(p, items); nRefs += m.refs.length;
+    CANDS = []; AI = null; $('#planCard').hidden = true;
+    $('#paras').innerHTML = ps.map((p, pi) => {
+      const m = match(p, items); nRefs += m.refs.length; CANDS[pi] = m.hits.slice(0, 12).map(h => h.it.ix);
       m.hits.forEach(h => { const a = all.get(h.it) || {it: h.it, score: 0}; a.score += h.score; all.set(h.it, a); });
       const sel = pick(m.hits, 9); nLinks += sel.length;
       let tx = esc(p); [...new Set(m.marks)].sort((a, b) => b.length - a.length).forEach(w => { tx = tx.split(esc(w)).join(`\u0001${esc(w)}\u0002`); });
       tx = tx.replace(/\u0001/g, '<mark>').replace(/\u0002/g, '</mark>');
-      return `<div class="para${sel.length ? ' hit' : ''}"><div class="tx">${tx}</div>${sel.length ? `<div class="chips">${sel.map(chip).join('')}</div>` : ''}</div>`;
+      return `<div class="para${sel.length ? ' hit' : ''}" data-i="${pi}"><div class="tx">${tx}</div>${sel.length ? `<div class="chips">${sel.map(chip).join('')}</div>` : ''}</div>`;
     }).join('');
     $('#stat').innerHTML = `<span><b>${ps.length}</b> parts</span><span><b>${nRefs}</b> Bible references</span><span><b>${nLinks}</b> links</span>`;
     // at a glance: present-able lessons first (adding up their steps), then the map
@@ -203,7 +233,100 @@ $('#find').onclick = async () => {
     $('#results').hidden = false; $('#results').scrollIntoView({behavior: 'smooth', block: 'start'});
   } catch (e) { console.error(e); alert('Lampertown’s list of stories couldn’t be loaded. Please try again.'); }
   $('#find').disabled = false; $('#find').textContent = 'Find Lampertown links ›';
+  peek();
 };
+
+// ——— the AI step (Teacher Portal, signed in): worker.js /api/suggest and /api/plans ———
+let CANDS = [], AI = null, OFF = new Set(), saveT = null;
+const K = it => it.u;
+try { const a = localStorage.getItem('lt-builder-age'); if (a) $('#age').value = a; } catch (e) {}
+$('#age').onchange = () => { try { localStorage.setItem('lt-builder-age', $('#age').value); } catch (e) {} };
+const stat = h => { $('#aiStat').innerHTML = h; const b = $('#aiStat [data-a=in]'); if (b) b.onclick = () => LTAccount.signIn(); };
+async function api(path, opt = {}) {
+  const A = window.LTAccount; const t = A && await A.token();
+  if (!t) { const e = new Error('signin'); e.status = 401; throw e; }
+  const r = await fetch(path, {...opt, headers: {Authorization: 'Bearer ' + t, 'content-type': 'application/json'}});
+  const o = await r.json().catch(() => ({}));
+  if (!r.ok) { const e = new Error(o.error || 'HTTP ' + r.status); e.status = r.status; e.o = o; throw e; }
+  return o;
+}
+const why = e => e.status === 401 ? 'Please <button class="b" data-a="in" style="padding:3px 9px;font-size:13px">sign in</button> to use the AI step.'
+  : e.status === 402 ? 'The AI step is part of the <a href="teach.html">Teacher Portal</a>.' : esc(e.message);
+const leftTxt = o => `${o.left} of ${o.limit} AI analyses left this month. Opening notes you’ve already analyzed is free.`;
+async function peek() {
+  try { const o = await api('api/suggest', {method: 'POST', body: JSON.stringify({peek: true})}); stat(o.ready ? leftTxt(o) : 'The AI step is being switched on. Check back soon.'); listPlans(); }
+  catch (e) { stat(why(e)); }
+}
+$('#aiGo').onclick = async () => {
+  const text = $('#notes').value.trim(); if (!text) { $('#notes').focus(); return; }
+  if ($('#results').hidden || !CANDS.length) await $('#find').onclick();
+  $('#aiGo').disabled = true; $('#aiGo').textContent = 'Reading your notes…'; stat('This takes about 20 seconds.');
+  try {
+    const o = await api('api/suggest', {method: 'POST', body: JSON.stringify({text, age: $('#age').value, cands: CANDS})});
+    OFF = new Set(); const saved = await api('api/plans?id=' + o.id).catch(() => null);
+    if (saved && saved.plan) { const keep = new Set(saved.plan.items.map(K)); o.paras.forEach(g => g.links.forEach(l => { if (!keep.has(K(l))) OFF.add(K(l)); })); }
+    AI = o; showAI(); stat(leftTxt(o)); if (!saved) savePlan();
+  } catch (e) { stat(why(e)); }
+  $('#aiGo').disabled = false; $('#aiGo').textContent = 'Suggest with AI ›';
+};
+function kindLab(it) { return ({step: 'Present', lesson: 'Present', story: 'Map', person: 'Person', place: 'Place'})[it.k] || ''; }
+function showAI() {
+  document.querySelectorAll('.aisug').forEach(x => x.remove());
+  for (const g of AI.paras) {
+    const box = document.querySelector(`.para[data-i="${g.i}"]`); if (!box) continue;
+    const d = document.createElement('div'); d.className = 'aisug';
+    d.innerHTML = `<span class="lab">AI suggests</span>` + g.links.map(l => `<div class="sug${OFF.has(K(l)) ? ' off' : ''}" data-u="${esc(K(l))}">
+      <a class="chip" href="${esc(l.u)}" target="_blank" rel="noopener"><i class="ai">${kindLab(l)}</i><span>${esc(l.t)}</span>${l.k === 'step' || l.k === 'lesson' ? `<small>${esc(l.p)}</small>` : ''}</a>
+      <span class="why">${esc(l.why)}</span><button class="kd">${OFF.has(K(l)) ? 'Keep' : 'Dismiss'}</button></div>`).join('');
+    box.appendChild(d); box.classList.add('hit');
+  }
+  document.querySelectorAll('.sug .kd').forEach(b => b.onclick = () => {
+    const u = b.closest('.sug').dataset.u; OFF.has(u) ? OFF.delete(u) : OFF.add(u);
+    b.closest('.sug').classList.toggle('off', OFF.has(u)); b.textContent = OFF.has(u) ? 'Keep' : 'Dismiss';
+    paintPlan(); clearTimeout(saveT); saveT = setTimeout(savePlan, 800);
+  });
+  paintPlan(); $('#planCard').hidden = false;
+}
+const kept = () => AI.paras.slice().sort((a, b) => a.i - b.i).flatMap(g => g.links).filter(l => !OFF.has(K(l)));
+const title = () => { const src = $('#src').textContent.replace(/^From /, ''); if (src) return src.replace(/\.(docx|txt|md)$/i, ''); const l = $('#notes').value.trim().split('\n')[0]; return l.length > 60 ? l.slice(0, 57) + '…' : l; };
+function paintPlan() {
+  const ks = kept();
+  $('#planBody').innerHTML = (AI.hook ? `<h3>Opening hook</h3><p>${esc(AI.hook)}</p>` : '')
+    + `<h3>Lampertown links, in lesson order</h3>` + (ks.length ? `<ol class="pl">${ks.map(l => `<li><a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t)}</a> <small>${esc(kindLab(l))}${l.p && (l.k === 'step' || l.k === 'lesson') ? ' · ' + esc(l.p) : ''}</small></li>`).join('')}</ol>` : '<p class="none">Keep at least one suggestion to build a plan.</p>')
+    + (AI.questions.length ? `<h3>Discussion questions</h3><ol>${AI.questions.map(q => `<li>${esc(q)}</li>`).join('')}</ol>` : '')
+    + (AI.verse ? `<h3>Memory verse</h3><p class="verse">${esc(AI.verse.text)}<cite>${esc(AI.verse.ref)} (KJV)</cite></p>` : '');
+  $('#teach').disabled = !ks.length;
+}
+const planData = () => ({title: title(), age: AI.age, text: $('#notes').value.trim(), items: kept(), hook: AI.hook, questions: AI.questions, verse: AI.verse});
+async function savePlan() {
+  if (!AI) return;
+  try { await api('api/plans?id=' + AI.id, {method: 'PUT', body: JSON.stringify(planData())}); $('#planSaved').textContent = '☁ Saved to your account'; listPlans(); }
+  catch (e) { $('#planSaved').textContent = 'Couldn’t save to your account just now.'; }
+}
+$('#printPlan').onclick = () => print();
+$('#teach').onclick = () => {
+  const d = {...planData(), id: AI.id, i: 0};
+  try { localStorage.setItem('lt-plan', JSON.stringify(d)); } catch (e) {}
+  window.open(d.items[0].u, '_blank', 'noopener');
+};
+async function listPlans() {
+  try {
+    const {plans} = await api('api/plans');
+    $('#savedPlans').hidden = !plans.length;
+    $('#savedList').innerHTML = plans.map(p => `<button class="b" data-id="${esc(p.id)}">${esc(p.title)} <small>· ${p.n} link${p.n === 1 ? '' : 's'}</small></button><button class="b x" data-del="${esc(p.id)}" title="Delete this plan">✕</button>`).join('');
+    $('#savedList').querySelectorAll('[data-id]').forEach(b => b.onclick = () => openPlan(b.dataset.id));
+    $('#savedList').querySelectorAll('[data-del]').forEach(b => b.onclick = async () => { if (!confirm('Delete this lesson plan?')) return; await api('api/plans?id=' + b.dataset.del, {method: 'DELETE'}).catch(() => {}); listPlans(); });
+  } catch (e) {}
+}
+async function openPlan(id) {
+  try {
+    const {plan} = await api('api/plans?id=' + id);
+    $('#notes').value = plan.text || ''; $('#src').textContent = ''; keep('');
+    if (plan.age) $('#age').value = plan.age;
+    await $('#find').onclick(); await $('#aiGo').onclick(); // a saved answer, so this one is free
+  } catch (e) { alert('That plan couldn’t be opened. Please try again.'); }
+}
+(function waitAcct(n) { if (window.LTAccount) LTAccount.ready.then(() => { peek(); LTAccount.onChange(peek); }); else if (n < 100) setTimeout(() => waitAcct(n + 1), 100); })(0);
 })();
 </script>
 </body>
