@@ -157,23 +157,25 @@ async function catalog(env) {
   CAT = {at: Date.now(), built: d.built || '', items, list, line};
   return CAT;
 }
+// Sonnet 5.5 doesn't allow forcing a tool (tool_choice any/tool is a 400), so the tool is "strict" with tool_choice auto,
+// and the instructions say to always answer with it. Strict schemas: every property required, no extra properties.
 const SUGGEST_TOOL = {
-  name: 'lesson_suggestions',
+  name: 'lesson_suggestions', strict: true,
   description: 'Return Lampertown links for the teacher’s lesson, plus an opening hook, discussion questions and a memory verse.',
   input_schema: {
-    type: 'object',
+    type: 'object', additionalProperties: false,
     properties: {
       paragraphs: {type: 'array', description: 'Links for the paragraphs that have a strong fit. Skip paragraphs with none.', items: {
-        type: 'object', properties: {
+        type: 'object', additionalProperties: false, properties: {
           p: {type: 'integer', description: 'Paragraph number, as given'},
-          links: {type: 'array', maxItems: 3, items: {type: 'object', properties: {
+          links: {type: 'array', description: 'At most 3.', items: {type: 'object', additionalProperties: false, properties: {
             id: {type: 'integer', description: 'Catalog number. Only numbers from the catalog or this paragraph’s matches.'},
             why: {type: 'string', description: 'One short sentence, under 20 words, on how it helps teach this paragraph.'}
           }, required: ['id', 'why']}}
         }, required: ['p', 'links']}},
       hook: {type: 'string', description: 'An opening hook for the lesson, 2–3 sentences, that the teacher can say or do in the first minute.'},
-      questions: {type: 'array', minItems: 3, maxItems: 5, items: {type: 'string'}, description: 'Discussion questions for the age group, from simple recall to personal application.'},
-      verse: {type: 'object', properties: {ref: {type: 'string'}, text: {type: 'string', description: 'The verse in the King James Version, exactly.'}}, required: ['ref', 'text']}
+      questions: {type: 'array', items: {type: 'string'}, description: '3 to 5 discussion questions for the age group, from simple recall to personal application.'},
+      verse: {type: 'object', additionalProperties: false, properties: {ref: {type: 'string'}, text: {type: 'string', description: 'The verse in the King James Version, exactly.'}}, required: ['ref', 'text']}
     },
     required: ['paragraphs', 'hook', 'questions', 'verse']
   }
@@ -218,7 +220,7 @@ ${C.list}`, cache_control: {type: 'ephemeral'}}
     method: 'POST',
     headers: {'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json'},
     body: JSON.stringify({
-      model: AI_MODEL, max_tokens: 3000, system, tools: [SUGGEST_TOOL], tool_choice: {type: 'tool', name: SUGGEST_TOOL.name},
+      model: AI_MODEL, max_tokens: 12000, output_config: {effort: 'low'}, system, tools: [SUGGEST_TOOL], tool_choice: {type: 'auto'},
       messages: [{role: 'user', content: `Age group: ${AGES[age]}\n\nMy lesson notes:\n${para}`}]
     })
   });
@@ -227,10 +229,11 @@ ${C.list}`, cache_control: {type: 'ephemeral'}}
     console.error('anthropic', r.status, JSON.stringify(o).slice(0, 400));
     const msg = r.status === 429 || r.status === 529 ? 'The AI is busy right now. Please try again in a minute.'
       : /credit|billing/i.test(JSON.stringify(o)) ? 'The AI step is paused for the moment. Please try again later.' : 'The AI couldn’t answer just now. Please try again.';
-    return json({error: msg}, 502);
+    return json({error: `${msg} (code ${r.status}${o.error && o.error.type ? ' ' + o.error.type : ''})`}, 502);
   }
   const out = (o.content || []).find(c => c.type === 'tool_use');
-  if (!out) return json({error: 'The AI couldn’t answer just now. Please try again.'}, 502);
+  if (!out) { console.error('no tool_use', o.stop_reason, JSON.stringify(o.content || []).slice(0, 400));
+    return json({error: `The AI couldn’t answer just now. Please try again. (code ${o.stop_reason || 'no answer'})`}, 502); }
   const a = out.input || {}, seen = new Set();
   const pub = it => ({k: it.k, t: it.t, u: it.u, p: it.p, s: it.s || ''});
   const result = {
