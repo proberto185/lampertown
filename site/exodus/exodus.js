@@ -18,7 +18,7 @@ window.STOPS = [
 window.MIDIAN = {name:"Midian", lon:34.95, lat:28.40, note:"Moses fled here and kept Jethro's flock for forty years", ref:"Exodus 2:15; Acts 7:29–30"};
 
 window.SCENES = [
- {n:1, id:"basket", dir:"01_baby_in_basket", stop:"rameses", place:"The river's brink, Egypt", title:"The Baby in the Basket",
+ {n:1, id:"basket", dir:"01_baby_in_basket", photos:["1.jpg","2.jpg","3.jpg","4.jpg"], stop:"rameses", place:"The river's brink, Egypt", title:"The Baby in the Basket",
   refs:"Exodus 2:1–10", vref:"Exodus 2:10", verse:"And she called his name Moses: and she said, Because I drew him out of the water.",
   people:["jochebed","miriam","moses"], wonder:"Jochebed could not keep her son safe herself. What did she do instead?",
   fx:{bob:["basket_in_reeds","basket_open_baby"], drift:["water_ripples"]},
@@ -28,7 +28,7 @@ window.SCENES = [
    {show:["water_ripples","basket_open_baby","miriam_watching","princess_and_maidens"], text:"Pharaoh's daughter comes down to wash at the river. She sees the ark among the flags and sends her maid to fetch it. She opens it, and the babe weeps. She has compassion on him: “This is one of the Hebrews' children.”", btn:"Miriam steps forward"},
    {show:["water_ripples","princess_holding_baby","miriam_speaking","jochebed_arriving"], text:"His sister asks, “Shall I go and call to thee a nurse of the Hebrew women?” “Go.” And the maid goes and calls the child's own mother. Pharaoh's daughter says, “Take this child away, and nurse it for me, and I will give thee thy wages.” She names him Moses, because she drew him out of the water."}
   ]},
- {n:2, id:"bush", dir:"02_burning_bush", stop:"sinai", place:"Horeb, the mountain of God", title:"The Burning Bush",
+ {n:2, id:"bush", dir:"02_burning_bush", photos:["1.jpg","2.jpg","3.jpg","4.jpg"], stop:"sinai", place:"Horeb, the mountain of God", title:"The Burning Bush",
   refs:"Exodus 3:1–4:5", vref:"Exodus 3:5", verse:"Draw not nigh hither: put off thy shoes from off thy feet, for the place whereon thou standest is holy ground.",
   people:["moses","jethro"], wonder:"Moses asked, “Who am I?” God answered, “Certainly I will be with thee.” Why is that a better answer?",
   frames:[["bush_flames_a","bush_flames_b","bush_flames_c"]], fx:{pulse:["bush_glow"]},
@@ -38,7 +38,7 @@ window.SCENES = [
    {show:["bush_glow","bush","bush_flames_a","sandals_on_ground","moses_hiding_face"], text:"“Put off thy shoes from off thy feet, for the place whereon thou standest is holy ground.” Moses hides his face, for he is afraid to look upon God. God tells him: I have seen the affliction of my people, and I am come down to deliver them. When Moses asks His name, God says, “I AM THAT I AM.”", btn:"“What is in thine hand?”"},
    {show:["bush_glow","bush","bush_flames_a","sandals_on_ground","moses_rod_cast_down","serpent"], text:"“They will not believe me,” says Moses. The LORD asks, “What is that in thine hand?” “A rod.” “Cast it on the ground.” It becomes a serpent, and Moses flees from before it. “Take it by the tail,” and in his hand it is a rod again: a sign, that they may believe the LORD has appeared to him."}
   ]},
- {n:3, id:"pharaoh", dir:"03_before_pharaoh", stop:"rameses", place:"Pharaoh's court, Egypt", title:"“Let My People Go”",
+ {n:3, id:"pharaoh", dir:"03_before_pharaoh", photos:["1.jpg","2.jpg","3.jpg","4.jpg"], stop:"rameses", place:"Pharaoh's court, Egypt", title:"“Let My People Go”",
   refs:"Exodus 5:1–2; 7:8–13", vref:"Exodus 5:1", verse:"Thus saith the LORD God of Israel, Let my people go, that they may hold a feast unto me in the wilderness.",
   people:["moses","aaron","pharaoh"], wonder:"Pharaoh asked, “Who is the LORD?” By the end of the Exodus, how did he find out?",
   steps:[
@@ -47,7 +47,7 @@ window.SCENES = [
    {show:["court_officials","pharaoh_on_throne","magicians_casting","magicians_serpents","aaron_casting_rod","aaron_serpent"], text:"Pharaoh calls his wise men and sorcerers. The magicians of Egypt do the same with their enchantments: every man casts down his rod, and they become serpents.", btn:"Watch Aaron's rod"},
    {show:["court_officials","pharaoh_hardened","magicians","serpent_swallowing","moses_aaron_standing"], text:"But Aaron's rod swallows up their rods. Even so, Pharaoh's heart is hardened, and he does not hearken to them, as the LORD had said."}
   ]},
- {n:4, id:"plagues", dir:"04_ten_plagues", stop:"rameses", place:"The river and the land of Egypt", title:"The Ten Plagues",
+ {n:4, id:"plagues", dir:"04_ten_plagues", photos:["1.jpg","2.jpg","3.jpg","4.jpg","5.jpg","6.jpg","7.jpg","8.jpg","9.jpg","10.jpg"], stop:"rameses", place:"The river and the land of Egypt", title:"The Ten Plagues",
   refs:"Exodus 7:14–11:10", vref:"Exodus 9:16", verse:"And in very deed for this cause have I raised thee up, for to shew in thee my power; and that my name may be declared throughout all the earth.",
   people:["moses","aaron","pharaoh"], wonder:"Pharaoh kept saying yes in trouble and no once it passed. Why is a promise made in fear so easy to break?",
   plagues:true,
@@ -74,7 +74,7 @@ window.SCENES = [
     text:"At midnight the LORD smites all the firstborn in the land of Egypt, and there is a great cry in Egypt. Pharaoh rises up in the night and calls for Moses and Aaron: “Rise up, and get you forth from among my people… and go, serve the LORD.”"}
   ],
   steps:[]},
- {n:5, id:"passover", dir:"05_passover", stop:"rameses", place:"A house in Goshen", title:"The Passover",
+ {n:5, id:"passover", dir:"05_passover", photos:["1.jpg","2.jpg","3.jpg","4.jpg"], stop:"rameses", place:"A house in Goshen", title:"The Passover",
   refs:"Exodus 12", vref:"Exodus 12:13", verse:"And when I see the blood, I will pass over you, and the plague shall not be upon you to destroy you, when I smite the land of Egypt.",
   people:["moses"], wonder:"Every family had to put the blood on their own door. Why might God have asked each household to do it themselves? (John 1:29)",
   frames:[["lamp_flame_a","lamp_flame_b"]], fx:{drift:["night_wind"]}, css:{blood_on_doorposts:"opacity:.7;mix-blend-mode:multiply"},
