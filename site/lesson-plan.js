@@ -2,12 +2,35 @@
 // The Lesson Builder's "Teach this plan" saves the plan in localStorage "lt-plan":
 //   {id, title, hook, questions, verse, items: [{k, t, u, p, why}], i}
 // This adds a "Lesson plan" button; its panel shows the hook, every kept link in order, the questions and the
-// memory verse, with Back / Next in plan. Present links move this window (and the kids' screen follows);
-// map and life links open in a new tab.
+// memory verse, with Back / Next in plan. Present links move this window (and the kids' screen follows).
+// Map and life links show over the lesson on BOTH screens: a preview in the teacher's window and full size on the
+// kids' screen (BroadcastChannel "lampertown-plan"; this script also runs on the kids' screen just for that).
+// Where the teacher moves on the map (#story-…, #life-…) the kids' screen follows; "Back to the lesson" closes it.
 // A presenter page that can change lesson when its #hash changes sets window.LTPlanHash = true; otherwise
 // moving within the same presenter page reloads it.
 (() => {
-  if (new URLSearchParams(location.search).has('screen')) return;
+  const PCH = 'BroadcastChannel' in window ? new BroadcastChannel('lampertown-plan') : null;
+  const ROOT0 = (document.currentScript && document.currentScript.src || location.href).replace(/[^/]*$/, '');
+  const frameCss = 'position:fixed;inset:0;width:100vw;height:100vh;border:0;z-index:2147483646;background:#000';
+  // ——— the kids' screen: show whatever map or life page the teacher puts up ———
+  if (new URLSearchParams(location.search).has('screen')) {
+    if (!PCH) return;
+    let f = null;
+    PCH.onmessage = ({data: m}) => {
+      if (!m) return;
+      if (m.type === 'hide') { if (f) { f.remove(); f = null; } return; }
+      if (m.type !== 'show' || !m.url) return;
+      const u = new URL(m.url, ROOT0); if (u.origin !== location.origin) return;
+      if (f) {
+        let cur = null; try { cur = new URL(f.contentWindow.location.href); } catch (e) {}
+        if (cur && cur.pathname === u.pathname && cur.search === u.search) { if (cur.hash !== u.hash) f.contentWindow.location.hash = u.hash; return; }
+        f.src = u.href; return;
+      }
+      f = document.createElement('iframe'); f.title = 'Lampertown'; f.style.cssText = frameCss; f.src = u.href; document.body.appendChild(f);
+    };
+    PCH.postMessage({type: 'hello'});
+    return;
+  }
   let P = null;
   try { P = JSON.parse(localStorage.getItem('lt-plan') || 'null'); } catch (e) {}
   if (!P || !Array.isArray(P.items) || !P.items.length) return;
@@ -51,7 +74,8 @@
   function go(i) {
     const it = P.items[i]; if (!it) return;
     const a = abs(it);
-    if (!present(it)) { P.i = i; store(); paint(); window.open(a.href, '_blank', 'noopener'); return; }
+    if (!present(it)) { P.i = i; store(); showBig(it); paint(); return; }
+    hideBig();
     P.i = i; store();
     if (samePage(a)) {
       if (location.hash === a.hash) { paint(); return; }
@@ -59,6 +83,31 @@
       if (!window.LTPlanHash) location.reload(); else paint();
     } else location.href = a.href;
   }
+  // ——— map and life pages on the big screen ———
+  let big = null, bigBar = null, bigUrl = '', watch = null;
+  const say = m => { if (PCH) PCH.postMessage(m); };
+  function showBig(it) {
+    const a = abs(it); bigUrl = a.pathname + a.search + a.hash;
+    if (!big) {
+      bigBar = document.createElement('div');
+      bigBar.style.cssText = 'position:fixed;left:0;right:0;top:0;height:52px;z-index:2147483500;display:flex;align-items:center;gap:12px;padding:0 14px;background:linear-gradient(#1c2c4d,#14213b);color:#f4e7c9;font:800 14px Nunito,system-ui,sans-serif;border-bottom:1px solid rgba(232,195,124,.5)';
+      big = document.createElement('iframe'); big.title = 'On the kids’ screen';
+      big.style.cssText = 'position:fixed;left:0;right:0;top:52px;bottom:0;width:100vw;height:calc(100vh - 52px);border:0;z-index:2147483500;background:#000';
+      document.body.append(big, bigBar);
+      // follow the teacher around the map: the kids' screen goes where this preview goes
+      watch = setInterval(() => { let h = ''; try { const w = big.contentWindow.location; h = w.pathname + w.search + w.hash; } catch (e) {} if (h && h !== bigUrl) { bigUrl = h; say({type: 'show', url: h}); } }, 400);
+    }
+    bigBar.innerHTML = `<span style="color:#f2c063;letter-spacing:.1em;text-transform:uppercase;font-size:11px">On the kids’ screen</span><span style="flex:1;font:600 20px 'Cormorant Garamond',Georgia,serif">${esc(it.t)}</span><span style="font-weight:600;font-size:12.5px;opacity:.75">Where you go on the map, the kids’ screen follows</span><button type="button" style="border:1px solid #a9661a;background:linear-gradient(#f2c063,#c27a22);color:#24180a;border-radius:9px;padding:8px 14px;font:800 14px Nunito,sans-serif;cursor:pointer">‹ Back to the lesson</button>`;
+    bigBar.querySelector('button').onclick = () => { hideBig(); paint(); };
+    big.src = a.href; say({type: 'show', url: bigUrl});
+  }
+  function hideBig() {
+    if (!big) return;
+    clearInterval(watch); big.remove(); bigBar.remove(); big = bigBar = null; say({type: 'hide'});
+  }
+  if (PCH) PCH.onmessage = ({data: m}) => { if (m && m.type === 'hello') say(big ? {type: 'show', url: bigUrl} : {type: 'hide'}); };
+  say({type: 'hide'});
+
   function paint() {
     const i = P.i || 0, n = P.items.length;
     b.textContent = open ? `✕  Hide lesson plan` : `☰  My lesson plan · ${Math.min(i + 1, n)} of ${n}`;
@@ -66,7 +115,7 @@
     pan.innerHTML = `<h4>${esc(P.title || 'Lesson plan')}</h4>`
       + (P.hook ? `<h5>Opening hook</h5><p>${esc(P.hook)}</p>` : '')
       + `<div class="nav"><button class="bk" ${i <= 0 ? 'disabled' : ''}>‹ Back</button><button class="nx" ${i >= n - 1 ? 'disabled' : ''}>${i >= n - 1 ? 'Last in plan' : 'Next in plan ›'}</button></div>`
-      + `<h5>In order</h5><ol>${P.items.map((it, k) => `<li><button class="it${k === i ? ' on' : ''}" data-k="${k}">${esc(it.t)}<small>${present(it) ? 'Present' : it.k === 'story' ? 'Map · opens in a new tab' : 'Opens in a new tab'}${it.p && present(it) ? ' · ' + esc(it.p) : ''}</small></button></li>`).join('')}</ol>`
+      + `<h5>In order</h5><ol>${P.items.map((it, k) => `<li><button class="it${k === i ? ' on' : ''}" data-k="${k}">${esc(it.t)}<small>${present(it) ? 'Present' : it.k === 'story' ? 'Map · shows on the kids’ screen' : 'Shows on the kids’ screen'}${it.p && present(it) ? ' · ' + esc(it.p) : ''}</small></button></li>`).join('')}</ol>`
       + (P.questions && P.questions.length ? `<h5>Discussion questions</h5><ol>${P.questions.map(q => `<li>${esc(q)}</li>`).join('')}</ol>` : '')
       + (P.verse ? `<h5>Memory verse</h5><p class="verse">${esc(P.verse.text)}<cite>${esc(P.verse.ref)} (KJV)</cite></p>` : '')
       + `<button class="end">End this plan</button>`;
