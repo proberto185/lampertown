@@ -698,6 +698,10 @@ html{overflow-x:clip}
 
 
 /* ----- Study mode: the village dims and becomes a site map ----- */
+.ltteach{flex:none;color:#eadfc6;text-decoration:none;font-family:var(--town);font-weight:600;font-size:clamp(15px,1.2vw,19px);white-space:nowrap;padding:5px 2px}
+.ltteach:hover,.ltteach:focus-visible{color:var(--gold2)}
+.ltnav .ltteachm{display:none}
+@media(max-width:720px){.ltbar>.ltteach{display:none}.ltnav .ltteachm{display:inline}}
 .ltmode{display:inline-flex;flex:none;padding:3px;border-radius:999px;background:rgba(0,0,0,.28);border:1px solid #4b5a7c}
 .ltmode button{border:0;background:transparent;color:#d9ccaa;font-family:var(--town);font-weight:700;font-size:clamp(14px,1.1vw,17px);padding:4px 14px;border-radius:999px;cursor:pointer;white-space:nowrap}
 .ltmode button[aria-pressed="true"]{background:linear-gradient(#f0cf7e,#c9a14a);color:#2a1a08}
@@ -1331,7 +1335,7 @@ dialog.ltdlg.tbdlg{max-width:min(760px,94vw)}
 .ltnav button{all:unset;cursor:pointer;position:relative;color:#eadfc6;font-family:var(--town);font-weight:600;font-size:clamp(16px,1.35vw,21px);padding:6px clamp(10px,1.4vw,24px);white-space:nowrap}
 .ltnav button:hover,.ltnav button:focus-visible{color:var(--gold2)}
 .ltnav > * + *::before{content:"";position:absolute;left:0;top:22%;bottom:22%;border-left:1px solid #4b5a7c}
-.ltnav .ltgive{margin-left:clamp(6px,1vw,16px);padding:5px 16px;border-radius:999px;background:linear-gradient(#f2c97a,#d9a24a);color:#3a2208;font-weight:700;box-shadow:0 0 12px rgba(242,192,99,.45)}
+.ltnav .ltgive{margin-left:clamp(6px,1vw,16px);padding:4px 13px;font-size:clamp(14px,1.15vw,18px);border-radius:999px;background:linear-gradient(#f2c97a,#d9a24a);color:#3a2208;font-weight:700;box-shadow:0 0 12px rgba(242,192,99,.45)}
 .ltnav .ltgive::before{display:none}
 .giveverse{margin:4px 0 14px;padding:10px 14px;border-left:3px solid #c9a14a;background:rgba(201,161,74,.1);border-radius:0 8px 8px 0;font-style:italic}.giveverse span{display:block;font-style:normal;font-size:13px;color:#6b4e2c;margin-top:2px}
 .ltnav .ltgive:hover,.ltnav .ltgive:focus-visible{color:#2a1604;filter:brightness(1.06)}
@@ -1354,7 +1358,7 @@ dialog.ltdlg::backdrop{background:rgba(16,22,40,.55);backdrop-filter:blur(2px)}
 .ltdlg .dlgsoon{font-family:var(--town);font-style:italic;font-size:19px;color:#7a4a1f}
 .ltdlg .ltbtn.venmo{background:linear-gradient(#3d95ce,#2a6fa0);border-color:#5aa9da}
 .ltnav .ltgive i{font-style:normal}
-@media(max-width:720px){.ltnav .lglong{display:none}.ltnav button{font-size:16px;padding:6px 12px}.ltnav .ltgive{padding:4px 12px}dialog.ltdlg{padding:22px 20px 18px}}
+@media(max-width:720px){.ltnav .lglong{display:none}.ltnav button{font-size:16px;padding:6px 12px}.ltnav .ltgive{padding:3px 10px}dialog.ltdlg{padding:22px 20px 18px}}
 
 /* About: a letter from the family, with the photo pinned like a keepsake */
 dialog.ltdlg.letter{max-width:min(800px,94vw);padding:34px 40px 26px;background:
@@ -1464,7 +1468,8 @@ details.mirs.lbs summary::before{transform:none;border-radius:50%;background:#8a
 <body>
 <header class="ltbar" id="ltbar">
   <a class="ltbrand" href="#home" title="Lampertown: back to the village square"><img src="town/shared/emblem_small.webp" alt=""><span>Lampertown</span></a>
-  <nav class="ltnav" aria-label="Site"><a href="#home" data-door="home">Home</a><span class="ltabout"><button type="button" class="ltaboutbtn" aria-haspopup="true" aria-expanded="false">About <i aria-hidden="true">&#9662;</i></button><span class="ltmenu" role="menu"><button type="button" role="menuitem" data-dlg="about" data-tab="us"><b>About Us</b><small>The Roberto family</small></button><button type="button" role="menuitem" data-dlg="about" data-tab="town"><b>About Lampertown</b><small>How to explore the village</small></button><button type="button" role="menuitem" data-dlg="idea"><b>Share an idea</b><small>Suggest a story or an improvement</small></button></span></span><a href="teach.html" class="ltteach" title="Teacher Portal: presenter mode and tools for leading a class">Teachers</a><button type="button" class="ltgive" data-dlg="give"><span aria-hidden="true">&#9829;</span> Support<i class="lglong"> Lampertown</i></button></nav>
+  <nav class="ltnav" aria-label="Site"><a href="#home" data-door="home">Home</a><span class="ltabout"><button type="button" class="ltaboutbtn" aria-haspopup="true" aria-expanded="false">About <i aria-hidden="true">&#9662;</i></button><span class="ltmenu" role="menu"><button type="button" role="menuitem" data-dlg="about" data-tab="us"><b>About Us</b><small>The Roberto family</small></button><button type="button" role="menuitem" data-dlg="about" data-tab="town"><b>About Lampertown</b><small>How to explore the village</small></button><button type="button" role="menuitem" data-dlg="idea"><b>Share an idea</b><small>Suggest a story or an improvement</small></button></span></span><a href="teach.html" class="ltteachm" title="Teacher Portal: presenter mode and tools for leading a class">Teacher Portal</a><button type="button" class="ltgive" data-dlg="give"><span aria-hidden="true">&#9829;</span> Support<i class="lglong"> Lampertown</i></button></nav>
+  <a href="teach.html" class="ltteach" title="Teacher Portal: presenter mode and tools for leading a class">Teacher Portal</a>
   <div class="ltmode" role="group" aria-label="How the home page looks"><button type="button" data-mode="explore" aria-pressed="true" title="The painted village">Explore</button><button type="button" data-mode="study" aria-pressed="false" title="A plain map of everything in Lampertown, with search">Study</button></div>
 </header>
 <!-- ===== THE FRONT DOOR: the village square of Lampertown ===== -->
