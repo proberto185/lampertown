@@ -85,6 +85,8 @@ body.teacher{background:var(--night);color:#f4e7c9;min-height:100%}
 .tb{border:1px solid #3a4d73;background:#0f1a30;border-radius:10px;padding:7px 12px;font-weight:800;font-size:13.5px;white-space:nowrap}
 .tb:hover{border-color:var(--glow)}
 .tb.on{background:var(--glow);color:#24180a;border-color:var(--glow)}
+.tb.end{border-color:#9a3b33;color:#ffd9d2}
+.tb.end:hover{background:#7a2620;border-color:#e07a6a;color:#fff}
 .tb.big{background:linear-gradient(#e0a44a,#c27a22);color:#24180a;border-color:#e0a44a}
 .status{font-size:12.5px;font-weight:800;display:flex;align-items:center;gap:6px;white-space:nowrap;color:#cbb98f}
 .status i{width:9px;height:9px;border-radius:50%;background:#7a6a4e;display:block}
@@ -364,6 +366,7 @@ document.body.innerHTML = `
   <button class="tb" id="blk" title="B">Blackout</button>
   <button class="tb" id="capB" title="C">Captions</button>
   <span class="timer" id="timer" title="Click to restart">0:00</span>
+  <button class="tb end" id="endP" title="Close the kids' screen and go back to the story">✕ Close present view</button>
 </div>
 <div class="tgrid">
   <section>
@@ -498,6 +501,7 @@ async function openScreen() {
   // opens inside the click, then moves to the TV (kids-window.js)
   scrWin = LTKids.open(url, 'lampertown-kids-screen');
 }
+$('#endP').onclick = () => { LTKids.closeAll(scrWin); location.href = 'index.html'; };
 $('#openScr').onclick = () => { if (scrWin && !scrWin.closed) { scrWin.focus(); return; } $('#setup').hidden = false; };
 $('#sGo').onclick = openScreen; $('#sNo').onclick = () => $('#setup').hidden = true;
 

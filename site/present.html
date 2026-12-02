@@ -332,7 +332,7 @@ async function openScreen() {
 $('#openScr').onclick = () => { if (scrWin && !scrWin.closed) { scrWin.focus(); return; } $('#setup').hidden = false; };
 $('#endP').onclick = () => {
   send({type: 'close'});
-  try { if (scrWin && !scrWin.closed) scrWin.close(); } catch (e) {}
+  LTKids.closeAll(scrWin);
   location.href = PIECE.back || PIECE.url;
 };
 $('#sGo').onclick = openScreen; $('#sNo').onclick = () => $('#setup').hidden = true;
