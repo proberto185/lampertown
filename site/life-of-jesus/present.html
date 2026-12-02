@@ -95,7 +95,7 @@ body.teacher{background:var(--night);color:#f4e7c9;min-height:100%}
 .lab{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--glow);margin:0 0 6px;display:flex;align-items:center;gap:8px}
 .lab em{font-style:normal;color:#cbb98f;letter-spacing:.04em;text-transform:none;font-weight:700}
 .live{position:relative;border-radius:12px;overflow:hidden;border:2px solid #e0a44a;box-shadow:0 0 0 4px rgba(242,192,99,.12)}
-.live .tag{position:absolute;left:10px;top:10px;z-index:70;background:#c0392b;color:#fff;font-weight:800;font-size:11.5px;letter-spacing:.12em;padding:3px 8px;border-radius:6px}
+.live .tag{position:absolute;left:10px;top:10px;z-index:95;background:#c0392b;color:#fff;font-weight:800;font-size:11.5px;letter-spacing:.12em;padding:3px 8px;border-radius:6px}
 .live.dark .stage::after{content:"BLACKED OUT · kids see a dark screen";position:absolute;inset:0;z-index:75;display:grid;place-items:center;background:rgba(0,0,0,.72);color:#f2c063;font-weight:800;letter-spacing:.1em;font-size:13px}
 .capline{margin-top:8px;font-family:var(--display);font-size:20px;line-height:1.35;color:#e9d6ad;min-height:2.7em}
 .capline.offc{opacity:.4}
@@ -135,16 +135,75 @@ body.teacher{background:var(--night);color:#f4e7c9;min-height:100%}
 .setup .row button{border-radius:10px;padding:10px 14px;font-weight:800;border:1px solid var(--line);background:var(--panel2)}
 .setup .row button.pri{background:linear-gradient(#f2c063,#c27a22);border-color:#c27a22}
 .setup small{display:block;color:var(--muted);margin-top:10px;line-height:1.5}
+
+/* ——— the teaching pattern: Hook → story → Look → Took (see the project doc teaching-pattern.md) ——— */
+/* cards the kids see on the Look and Took steps, and the "Think about it" question band (Q) */
+.lcard{position:absolute;inset:0;z-index:85;display:flex;align-items:center;justify-content:center;background:rgba(8,10,18,.58);opacity:0;pointer-events:none;transition:opacity .7s}
+.lcard.on{opacity:1}
+.lcard .box{max-width:78%;background:linear-gradient(#fbf4e4,#f1e2c2);color:#2e1f0e;border-radius:1.4vw;padding:2.4vw 3.4vw;text-align:center;box-shadow:0 1vw 4vw rgba(0,0,0,.5);border:.25vw solid #d8c299}
+.lcard .k{font-family:var(--body);font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#a9661a;font-size:max(10px,1.3vw)}
+.lcard .k::before{content:"";display:inline-block;width:.7em;height:1.05em;margin-right:.5em;vertical-align:-.15em;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 50% 70%,#fff3c4,#f2c063 45%,#c27a22 75%)}
+.lcard .t{font-family:var(--display);font-weight:500;font-size:max(16px,3.3vw);line-height:1.22;margin:.35em 0 .2em}
+.lcard .r{font-family:var(--display);font-style:italic;font-size:max(12px,1.7vw);color:#6f5a3a}
+.qband{position:absolute;left:4%;right:4%;top:4%;z-index:86;background:rgba(251,244,228,.96);color:#2e1f0e;border-radius:1vw;padding:1vw 2vw;text-align:center;box-shadow:0 .6vw 2.4vw rgba(0,0,0,.45);opacity:0;transform:translateY(-12%);pointer-events:none;transition:opacity .45s,transform .45s}
+.qband.on{opacity:1;transform:none}
+.qband .k{font-family:var(--body);font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#6b4aa0;font-size:max(9px,1.05vw)}
+.qband .t{font-family:var(--display);font-size:max(14px,2.4vw);line-height:1.25;margin-top:.15em}
+.title .hq{font-family:var(--display);font-size:clamp(20px,2.8vw,48px);color:#fff6e0;max-width:70vw;margin-top:1.2em;line-height:1.3}
+.title .hq::before{content:"Think about it";display:block;font-family:var(--body);font-weight:800;letter-spacing:.2em;text-transform:uppercase;font-size:clamp(11px,1.1vw,18px);color:var(--glow);margin-bottom:.4em}
+.title.keep{transition:opacity .9s}
+.live .stage .title{position:absolute}
+/* teacher side: this lesson, then the step card (Read, Say, Point, Ask, then Pray / Go deeper) */
+.lesson{background:#1d2a44;border:1px solid #3a4d73;border-radius:12px;padding:12px 14px}
+.lesson .lab{margin-bottom:4px}
+.lesson .big{font-family:var(--display);font-size:20px;line-height:1.3;color:#fff6e0}
+.lesson .mv{font-size:13px;color:#cbb98f;margin-top:6px;line-height:1.45}
+.lesson .mv b{color:var(--glow)}
+.card{background:var(--panel);color:var(--text);border-radius:12px;padding:6px 16px 12px}
+.card .phase{display:flex;align-items:center;gap:8px;margin:8px 0 2px;font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#a9661a}
+.card .phase i{font-style:normal;background:#a9661a;color:#fff6e0;border-radius:999px;padding:1px 9px;letter-spacing:.08em}
+.card .row{display:grid;grid-template-columns:26px 1fr;gap:4px 8px;padding:10px 0;border-top:1px solid #e6d6b4}
+.card .row:first-of-type{border-top:0}
+.card .ic{font-size:17px;line-height:1.2;text-align:center}
+.card h3{margin:0 0 3px;font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.card p{margin:0;font-size:16px;line-height:1.55}
+.card .say p{font-size:17px}
+.card .ref{font-weight:800;color:#6f3d10}
+.card .verse{font-family:var(--display);font-size:19px;line-height:1.4}
+.card .ask{background:#efe3fb;border-radius:10px;padding:10px 12px 10px 10px;margin:0 -8px;border-top:0}
+.card .ask h3{color:#6b4aa0}
+.card .q{display:block;width:100%;text-align:left;border:1px solid transparent;background:none;border-radius:8px;padding:6px 8px;margin:2px 0;font-size:16px;line-height:1.5;color:var(--text)}
+.card .q:hover{border-color:#cdb6ee;background:#f6effd}
+.card .q.on{border-color:#6b4aa0;background:#fff}
+.card .q .lvl{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:#6b4aa0;border-radius:5px;padding:1px 6px;margin-right:7px;vertical-align:1px}
+.card .q .lvl.Notice{background:#3f7f8f}.card .q .lvl.Wonder{background:#a9661a}.card .q .lvl.Connect{background:#6b4aa0}.card .q .lvl.Live{background:#3f7a3a}.card .q .lvl.Hook{background:#8a3b2c}
+.card .q small{display:block;font-size:11.5px;font-weight:700;color:#6b4aa0;margin-top:2px;opacity:0;transition:opacity .2s}
+.card .q:hover small,.card .q.on small{opacity:1}
+.card ul{margin:0;padding-left:18px;font-size:15px;line-height:1.6}
+.card a{color:#8a4a12;font-weight:700}
+.tbar .age{font-size:12.5px;font-weight:800;color:#cbb98f;display:flex;align-items:center;gap:6px}
+.tbar .age select{max-width:none;padding:5px 8px}
+.steps button.ph1 b{color:#e9a982}.steps button.ph3 b,.steps button.ph4 b{color:#b9a6e3}
+.nextT small{display:block;font-family:var(--body);font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--glow);margin-bottom:6px}
 </style>
 </head>
 <body>
 <script src="miracles.js"></script>
 <script src="miracles_more.js"></script>
 <script src="video-steps.js"></script>
+<script src="miracle-teaching.js"></script>
 <script src="../present-notes.js"></script>
 <script>
 (() => {
-const M = window.MIRACLES, K = window.KINDS;
+const M = window.MIRACLES, K = window.KINDS, TEACH = window.MIRACLE_TEACH || {};
+// Each miracle is taught as Hook → its story steps → Look → Took (the Lampertown Teaching Pattern).
+// S.step counts through that whole list; plan(m)[S.step] says what kind of step it is,
+// and scene(m, step) says which story picture sits behind it.
+const plan = m => [{k: 'hook'}, ...m.steps.map((s, i) => ({k: 'book', i})), {k: 'look'}, {k: 'took'}];
+const kindOf = (m, st) => plan(m)[st] || {k: 'book', i: 0};
+const scene = (m, st) => { const p = kindOf(m, st); return p.k === 'book' ? p.i : p.k === 'hook' ? 0 : m.steps.length - 1; };
+const noteKey = (m, st) => { const p = kindOf(m, st); return p.k === 'book' ? 's' + (p.i + 1) : p.k; };
+const memVerse = m => ({t: m.verse, r: m.vref});
 const IS_SCREEN = new URLSearchParams(location.search).has('screen');
 const $ = s => document.querySelector(s);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -157,7 +216,8 @@ const SCENE_BG = {dawn:'linear-gradient(#f3c99a,#a9c9d6 55%,#4f8aa6)', house:'li
 
 // ——— shared state, kept in step between the two windows ———
 // cur = miracle index, step = step index, black = blackout, cap = captions on the kids' screen
-let S = {cur: 0, step: 0, black: false, cap: true};
+// qt = the question shown on the kids' screen (Q), or null
+let S = {cur: 0, step: 0, black: false, cap: true, qt: null};
 const h = (location.hash || '').replace('#m-', ''); const hi = M.findIndex(m => m.id === h); if (hi >= 0) S.cur = hi;
 try { const c = localStorage.getItem('lt-present-cap'); if (c !== null) S.cap = c === '1'; } catch (e) {}
 const ch = 'BroadcastChannel' in window ? new BroadcastChannel('lampertown-present') : null;
@@ -166,12 +226,15 @@ let onState = () => {};
 function setState(patch, from) {
   const was = S; S = {...S, ...patch};
   if (S.cur !== was.cur) S.step = patch.step ?? 0;
+  if (!from && (S.cur !== was.cur || S.step !== was.step) && !('qt' in patch)) S.qt = null; // a new step clears the question band
   if (!from) send({type: 'state', S});
   onState(was);
 }
 // moves, so a clicker works whichever window has focus
-function next() { const m = M[S.cur]; if (S.step < m.steps.length - 1) setState({step: S.step + 1}); else if (S.cur < M.length - 1) setState({cur: S.cur + 1, step: 0}); }
-function back() { if (S.step > 0) setState({step: S.step - 1}); else if (S.cur > 0) setState({cur: S.cur - 1, step: M[S.cur - 1].steps.length - 1}); }
+const last = m => plan(m).length - 1;
+function next() { const m = M[S.cur]; if (S.step < last(m)) setState({step: S.step + 1}); else if (S.cur < M.length - 1) setState({cur: S.cur + 1, step: 0}); }
+function back() { if (S.step > 0) setState({step: S.step - 1}); else if (S.cur > 0) setState({cur: S.cur - 1, step: last(M[S.cur - 1])}); }
+let toggleQ = () => {}; // the teacher's view fills this in: Q shows or hides this step's first question on the kids' screen
 document.addEventListener('keydown', e => {
   if (e.target.closest('input,select,textarea')) return;
   const k = e.key;
@@ -180,15 +243,30 @@ document.addEventListener('keydown', e => {
   else if (k === 'b' || k === 'B' || k === '.') setState({black: !S.black});
   else if (k === 'c' || k === 'C') setState({cap: !S.cap});
   else if ((k === 'f' || k === 'F') && IS_SCREEN) full();
+  else if (k === 'q' || k === 'Q') { if (S.qt) setState({qt: null}); else toggleQ(); }
   else if (k === 'Home') setState({step: 0});
 });
+
+// what the kids see on top of the scene: the Look card (Big Idea), the Took card (memory verse), and the question band
+function overlays(host) {
+  const lc = document.createElement('div'); lc.className = 'lcard'; lc.innerHTML = '<div class="box"><div class="k"></div><div class="t"></div><div class="r"></div></div>';
+  const qb = document.createElement('div'); qb.className = 'qband'; qb.innerHTML = '<div class="k">Think about it</div><div class="t"></div>';
+  lc.dataset.keep = qb.dataset.keep = '1'; host.append(lc, qb);
+  return () => {
+    const m = M[S.cur], p = kindOf(m, S.step), t = TEACH[m.id] || {}, v = memVerse(m);
+    const card = p.k === 'look' ? ['What this shows us', t.big || '', m.title] : p.k === 'took' ? ['Memory verse', `“${v.t}”`, v.r] : null;
+    lc.classList.toggle('on', !!card);
+    if (card) [...lc.querySelectorAll('.k,.t,.r')].forEach((e, i) => e.textContent = card[i]);
+    qb.classList.toggle('on', !!S.qt); if (S.qt) qb.querySelector('.t').textContent = S.qt;
+  };
+}
 
 // ——— a scene: background + layers that change per step ———
 function Scene(el, withVideo, kidsScreen) {
   let imgs = {}, missing = new Set(), mi = -1, si = -1, timer = null, ph, vid = null;
   function load(i) {
     if (i === mi) return; mi = i; si = -1; const m = M[i];
-    if (vid) vid.remove(); vid = null; el.innerHTML = ''; imgs = {}; missing = new Set(); clearInterval(timer);
+    if (vid) vid.remove(); vid = null; [...el.children].forEach(c => { if (!c.dataset.keep) c.remove(); }); imgs = {}; missing = new Set(); clearInterval(timer);
     ph = document.createElement('div'); ph.className = 'ph'; el.appendChild(ph);
     const bgs = [...new Set(m.steps.map(s => s.bg || 'background'))], layers = [...new Set(m.steps.flatMap(s => s.show))];
     [...bgs.map(n => [n, 'bg']), ...layers.map(n => [n, 'layer'])].forEach(([n, t]) => {
@@ -235,30 +313,31 @@ function full() { const d = document.documentElement; if (!document.fullscreenEl
 if (IS_SCREEN) {
   document.body.className = 'screen';
   document.body.innerHTML = `<div class="scr"><div class="stage" id="st"></div><div class="cap" id="cap"></div></div>
-    <div class="title" id="title"><div class="k" id="tK"></div><h1 id="tH"></h1><div class="r" id="tR"></div></div>
+    <div class="title" id="title"><div class="k" id="tK"></div><h1 id="tH"></h1><div class="r" id="tR"></div><div class="hq" id="tQ"></div></div>
     <div class="black" id="black"><div class="flame"></div></div>
     <div class="tapgo" id="tapgo"><b>Tap anywhere to fill this screen</b><span>This is the kids' screen. The lesson is run from the teacher's window.</span></div>
-    <div class="hint">F full screen · → next · ← back · B blackout · C captions</div>`;
-  const sc = Scene($('#st'), true, true);
-  let titleT = null, lastCur = -1;
-  const fit = () => document.documentElement.style.setProperty('--cap', S.cap ? Math.round(Math.min(innerHeight * .2, innerWidth * .11)) + 'px' : '0px');
+    <div class="hint">F full screen · → next · ← back · B blackout · C captions · Q question</div>`;
+  const sc = Scene($('#st'), true, true), paintOver = overlays($('#st'));
+  // captions only run under the story steps; the Hook, Look and Took steps have their own cards
+  const capOn = () => S.cap && kindOf(M[S.cur], S.step).k === 'book';
+  const fit = () => document.documentElement.style.setProperty('--cap', capOn() ? Math.round(Math.min(innerHeight * .2, innerWidth * .11)) + 'px' : '0px');
   onState = () => {
-    const m = M[S.cur], s = m.steps[S.step];
-    document.body.classList.toggle('nocap', !S.cap); fit();
-    sc.show(S.cur, S.step);
-    $('#cap').textContent = s.text; shrink();
+    const m = M[S.cur], p = kindOf(m, S.step), t = TEACH[m.id] || {};
+    document.body.classList.toggle('nocap', !capOn()); fit();
+    sc.show(S.cur, scene(m, S.step));
+    $('#cap').textContent = p.k === 'book' ? m.steps[p.i].text : ''; shrink();
     $('#black').classList.toggle('on', S.black);
-    if (S.cur !== lastCur) {
-      lastCur = S.cur;
-      if (S.step === 0) { // a title card between miracles
-        $('#tK').textContent = `${K[m.kind].name} · Miracle ${m.n}`; $('#tH').textContent = m.title; $('#tR').textContent = `${m.place} · ${m.refs}`;
-        $('#title').classList.add('on'); clearTimeout(titleT); titleT = setTimeout(() => $('#title').classList.remove('off', 'on'), 3200);
-      }
-    } else { clearTimeout(titleT); $('#title').classList.remove('on'); }
+    // the Hook: the miracle's title card stays up with the opening question until the teacher moves on
+    if (p.k === 'hook') {
+      $('#tK').textContent = `${K[m.kind].name} · Miracle ${m.n}`; $('#tH').textContent = m.title; $('#tR').textContent = `${m.place} · ${m.refs}`;
+      $('#tQ').textContent = t.hook || ''; $('#tQ').hidden = !t.hook;
+    }
+    $('#title').classList.toggle('on', p.k === 'hook');
+    paintOver();
     warm(S.cur + 1);
   };
   // long steps get smaller type so the whole caption always fits its band
-  function shrink() { const c = $('#cap'); if (!S.cap) return; let f = Math.min(46, Math.max(18, innerWidth * .026)); c.style.fontSize = f + 'px';
+  function shrink() { const c = $('#cap'); if (!capOn()) return; let f = Math.min(46, Math.max(18, innerWidth * .026)); c.style.fontSize = f + 'px';
     while (c.scrollHeight > c.clientHeight + 1 && f > 14) { f -= 1; c.style.fontSize = f + 'px'; } }
   addEventListener('resize', () => { fit(); shrink(); });
   $('#tapgo').onclick = () => { full(); $('#tapgo').hidden = true; };
@@ -277,6 +356,8 @@ document.body.innerHTML = `
 <div class="tbar">
   <a class="brand" href="index.html" title="Back to The Miracles of Jesus">Lampertown<small>Presenter</small></a>
   <select id="pick" aria-label="Choose a miracle"></select>
+  <label class="age" title="Questions are written for ages 10–13. Pick another group to see its version where one is written.">Ages
+    <select id="age"><option value="younger">Under 10</option><option value="mid">10–13</option><option value="older">Teens &amp; adults</option></select></label>
   <span class="sp"></span>
   <span class="status" id="status"><i></i><span>Kids' screen not open</span></span>
   <button class="tb big" id="openScr">Open kids' screen</button>
@@ -295,11 +376,10 @@ document.body.innerHTML = `
   </section>
   <aside class="side">
     <div><div class="lab">Up next <em id="nextL"></em></div><div class="next" id="nextW"><div class="stage" id="nxt"></div></div></div>
+    <div class="lesson" id="lesson"></div>
+    <div class="card" id="card"></div>
     <div id="stepNote"></div>
-    <div class="note read"><h3>Read aloud</h3><p id="read"></p></div>
-    <div class="note ask"><h3>Pause and ask</h3><div id="ask"></div></div>
-    <div class="note verse"><h3>Key verse</h3><p id="verse"></p></div>
-    <div class="keys"><kbd>→</kbd> or clicker: next · <kbd>←</kbd> back · <kbd>B</kbd> blackout · <kbd>C</kbd> captions · <kbd>Home</kbd> first step</div>
+    <div class="keys"><kbd>→</kbd> or clicker: next · <kbd>←</kbd> back · <kbd>Q</kbd> show the question · <kbd>B</kbd> blackout · <kbd>C</kbd> captions · <kbd>Home</kbd> start of this miracle</div>
   </aside>
 </div>
 <div class="setup" id="setup" hidden><div class="box">
@@ -313,47 +393,101 @@ document.body.innerHTML = `
   <small>No TV handy? Open it anyway and the kids' screen appears as a second window, so you can try it on one laptop.</small>
 </div></div>`;
 
-const cur = Scene($('#cur'), true), nxt = Scene($('#nxt'));
-// the teacher's own notes: a lesson's notes per miracle, and a note on any step (saved on this device; see present-notes.js)
+const cur = Scene($('#cur'), true), paintLive = overlays($('#cur'));
+// the hook's title card also shows in the teacher's LIVE preview
+const liveTitle = document.createElement('div'); liveTitle.className = 'title'; liveTitle.style.cssText = 'position:absolute;z-index:80';
+liveTitle.innerHTML = '<div class="k"></div><h1 style="font-size:clamp(26px,3.4vw,54px)"></h1><div class="r" style="font-size:clamp(13px,1.2vw,20px)"></div><div class="hq" style="font-size:clamp(14px,1.4vw,24px)"></div>';
+liveTitle.dataset.keep = '1'; $('#cur').appendChild(liveTitle);
+// the teacher's own notes: a lesson's notes per miracle, and a note on any step (see present-notes.js)
 const notes = LTNotes.mount({piece: 'miracles', title: 'The Miracles of Jesus', lessonBox: $('#lessonNotes'), stepBox: $('#stepNote'), onSteps: () => markSteps()});
-function markSteps() { const m = M[S.cur]; $('#steps').querySelectorAll('button').forEach(b => b.classList.toggle('hasnote', notes.has(m.id, 's' + (+b.dataset.i + 1)))); }
+function markSteps() { const m = M[S.cur]; $('#steps').querySelectorAll('button').forEach(b => b.classList.toggle('hasnote', notes.has(m.id, b.dataset.key))); }
 $('#pick').innerHTML = M.map((m, i) => `<option value="${i}">${m.n}. ${esc(m.title)}</option>`).join('');
 $('#pick').onchange = e => { setState({cur: +e.target.value, step: 0}); e.target.blur(); };
 $('#go').onclick = next; $('#bk').onclick = back;
 $('#blk').onclick = () => setState({black: !S.black});
 $('#capB').onclick = () => setState({cap: !S.cap});
 
-// questions to ask: a simple one and a deeper one at each pause
-function prompts(m, i) {
-  const s = m.steps[i], last = i === m.steps.length - 1;
-  if (last) return [['Simple', 'What did Jesus do? How did the people feel?'], ['Deeper', m.wonder.replace(/\*/g, '')]];
-  if (i === 0) return [['Simple', 'Who do you see in the picture? Where are they?'], ['Deeper', `What do you think will happen when Jesus says or does the next thing: “${s.btn}”?`]];
-  return [['Simple', 'What changed in the picture?'], ['Deeper', 'What do you think happens next? Why?']];
+// age group for the questions: 10–13 is the default; younger and older versions show wherever one is written
+let AGE = 'mid'; try { AGE = localStorage.getItem('lt-present-age') || 'mid'; } catch (e) {}
+$('#age').value = AGE;
+$('#age').onchange = e => { AGE = e.target.value; try { localStorage.setItem('lt-present-age', AGE); } catch (x) {} e.target.blur(); onTeacher(); };
+const qText = q => (AGE === 'younger' && q[2]) || (AGE === 'older' && q[3]) || q[1];
+
+// the step card, always in the same order: Read, Say, Point, Ask, then Pray and Go deeper on the Took step
+const PHASE = {hook: ['Hook', 'Open the lesson'], book: ['Story', ''], look: ['Look', 'What this shows us'], took: ['Took', 'Take it home']};
+function cardFor(m, st) {
+  const p = kindOf(m, st), t = TEACH[m.id] || {}, v = memVerse(m), n = m.steps.length;
+  const c = {qs: []};
+  if (p.k === 'hook') {
+    c.read = `<span class="ref">${esc(m.refs)}</span>`;
+    c.say = `${esc(t.why || '')}${t.big ? ` <br><br><b>Today's Big Idea:</b> ${esc(t.big)}` : ''}`;
+    c.point = "The kids see the miracle's title card with the opening question. Take two or three answers, then press → to start the story.";
+    if (t.hook) c.qs = [['Hook', t.hook]];
+  } else if (p.k === 'book') {
+    c.read = `<span class="ref">${esc((t.read || [])[p.i] || m.refs)}</span>`;
+    c.say = esc(m.steps[p.i].text);
+    c.point = esc((t.point || [])[p.i] || '');
+    c.qs = (t.ask || [])[p.i] || [];
+  } else if (p.k === 'look') {
+    c.read = `<span class="ref">${esc(m.refs)}</span>`;
+    c.say = esc(t.look || '');
+    c.point = 'The kids see the Big Idea card over the last picture. Read it aloud together.';
+    c.qs = t.connect || [];
+  } else {
+    c.read = `<span class="verse">“${esc(v.t)}”</span> <span class="ref">${esc(v.r)}</span>`;
+    c.say = t.home ? `<b>Take-home:</b> ${esc(t.home)}` : '';
+    c.point = 'The kids see the memory verse. Say it together two or three times.';
+    c.qs = t.live ? [t.live] : [];
+    c.pray = esc(t.pray || '');
+    c.deeper = t.deeper || [];
+  }
+  const ph = PHASE[p.k], sub = p.k === 'book' ? `Step ${p.i + 1} of ${n}` : ph[1];
+  const row = (ic, h, body, cls = '') => body ? `<div class="row ${cls}"><div class="ic">${ic}</div><div><h3>${h}</h3>${body}</div></div>` : '';
+  return `<div class="phase"><i>${ph[0]}</i>${esc(sub)}</div>`
+    + row('📖', 'Read', `<p>${c.read}</p>`)
+    + row('💬', 'Say', c.say && `<p>${c.say}</p>`, 'say')
+    + row('👉', 'Point', c.point && `<p>${c.point}</p>`)
+    + row('❓', 'Ask', c.qs.length && c.qs.map((q, i) => `<button class="q${S.qt === qText(q) ? ' on' : ''}" data-q="${i}"><span class="lvl ${q[0]}">${esc(q[0])}</span>${esc(qText(q))}<small>${S.qt === qText(q) ? 'On the kids\' screen · click or Q to hide' : 'Click (or Q) to show this on the kids\' screen'}</small></button>`).join(''), 'ask')
+    + row('🙏', 'Pray', c.pray && `<p>${c.pray}</p>`)
+    + row('🔗', 'Go deeper', c.deeper && c.deeper.length && `<ul>${c.deeper.map(([d, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(d)}</a></li>`).join('')}</ul>`);
 }
+function stepQs(m, st) { const p = kindOf(m, st), t = TEACH[m.id] || {};
+  return p.k === 'hook' ? (t.hook ? [['Hook', t.hook]] : []) : p.k === 'book' ? ((t.ask || [])[p.i] || []) : p.k === 'look' ? (t.connect || []) : (t.live ? [t.live] : []); }
+toggleQ = () => { const q = stepQs(M[S.cur], S.step)[0]; if (q) setState({qt: qText(q)}); };
+
 function onTeacher() {
-  const m = M[S.cur], s = m.steps[S.step], last = S.step === m.steps.length - 1;
-  cur.show(S.cur, S.step);
+  const m = M[S.cur], P = plan(m), p = P[S.step], t = TEACH[m.id] || {}, v = memVerse(m), atEnd = S.step === P.length - 1;
+  cur.show(S.cur, scene(m, S.step)); paintLive();
+  liveTitle.classList.toggle('on', p.k === 'hook');
+  [...liveTitle.children].forEach((e, i) => e.textContent = [`${K[m.kind].name} · Miracle ${m.n}`, m.title, `${m.place} · ${m.refs}`, t.hook || ''][i]);
   $('#pick').value = S.cur;
-  $('#where').textContent = `${m.title} · step ${S.step + 1} of ${m.steps.length}`;
-  $('#capline').textContent = s.text; $('#capline').classList.toggle('offc', !S.cap);
-  $('#read').textContent = s.text;
-  $('#ask').innerHTML = prompts(m, S.step).map(([l, q]) => `<p><span class="lvl">${l}</span>${esc(q)}</p>`).join('');
-  $('#verse').innerHTML = `“${esc(m.verse)}”<cite>${esc(m.vref)} (KJV) · ${esc(m.refs)}</cite>`;
+  const label = st => { const x = P[st]; return x.k === 'book' ? `story step ${x.i + 1} of ${m.steps.length}` : PHASE[x.k][0]; };
+  $('#where').textContent = `${m.title} · ${label(S.step)}`;
+  $('#capline').textContent = p.k === 'book' ? m.steps[p.i].text : p.k === 'hook' ? `Title card: ${t.hook || m.title}` : p.k === 'look' ? `Big Idea card: ${t.big || ''}` : `Memory verse card: ${v.r}`;
+  $('#capline').classList.toggle('offc', p.k === 'book' && !S.cap);
+  $('#lesson').innerHTML = `<div class="lab">This lesson</div><div class="big">${esc(t.big || 'Big Idea not written yet')}</div><div class="mv"><b>Memory verse</b> · ${esc(v.r)}: “${esc(v.t)}”</div>`;
+  $('#card').innerHTML = cardFor(m, S.step);
+  const qs = stepQs(m, S.step);
+  $('#card').querySelectorAll('.q').forEach(b => b.onclick = () => { const q = qText(qs[+b.dataset.q]); setState({qt: S.qt === q ? null : q}); });
   $('#bk').disabled = S.cur === 0 && S.step === 0;
-  const nm = M[S.cur + 1];
-  $('#go').innerHTML = !last ? `${esc(s.btn || 'Next')} ›<small>Next step</small>` : nm ? `Next miracle: ${esc(nm.title)} ›<small>The kids see a title card first</small>` : `The end<small>That was the last miracle</small>`;
-  $('#steps').innerHTML = m.steps.map((x, i) => `<button class="${i === S.step ? 'on' : ''}" data-i="${i}"><b>Step ${i + 1}</b>${esc(x.text.split(/(?<=[.!?”])\s/)[0].slice(0, 90))}</button>`).join('');
+  const nm = M[S.cur + 1], np = P[S.step + 1];
+  const goLabel = !np ? null : np.k === 'book' ? (np.i === 0 ? 'Start the story' : (m.steps[np.i - 1].btn || 'Next')) : np.k === 'look' ? 'What this shows us' : 'Take it home';
+  $('#go').innerHTML = !atEnd ? `${esc(goLabel)} ›<small>Next: ${esc(label(S.step + 1))}</small>` : nm ? `Next miracle: ${esc(nm.title)} ›<small>It opens on its title card and question</small>` : `The end<small>That was the last miracle</small>`;
+  $('#steps').innerHTML = P.map((x, i) => { const key = noteKey(m, i);
+    const head = x.k === 'book' ? `Step ${x.i + 1}` : PHASE[x.k][0], body = x.k === 'book' ? m.steps[x.i].text.split(/(?<=[.!?”])\s/)[0].slice(0, 90) : PHASE[x.k][1];
+    return `<button class="ph${x.k === 'hook' ? 1 : x.k === 'book' ? 2 : x.k === 'look' ? 3 : 4}${i === S.step ? ' on' : ''}" data-i="${i}" data-key="${key}"><b>${head}</b>${esc(body)}</button>`; }).join('');
   $('#steps').querySelectorAll('button').forEach(b => b.onclick = () => setState({step: +b.dataset.i}));
-  markSteps(); notes.set(m.id, m.title, 's' + (S.step + 1));
-  if (!last) { $('#nextW').innerHTML = '<div class="stage" id="nxt2"></div>'; nxtScene = Scene($('#nxt2')); nxtScene.show(S.cur, S.step + 1); $('#nextL').textContent = `step ${S.step + 2}`; }
-  else { $('#nextW').innerHTML = `<div class="nextT">${nm ? esc(nm.title) : 'The end'}</div>`; $('#nextL').textContent = nm ? 'next miracle' : ''; }
+  markSteps(); notes.set(m.id, m.title, noteKey(m, S.step));
+  // up next: the next story picture, or a card naming what comes
+  if (np && np.k === 'book' && !(p.k === 'book' && np.i === p.i)) { $('#nextW').innerHTML = '<div class="stage" id="nxt2"></div>'; Scene($('#nxt2')).show(S.cur, np.i); }
+  else $('#nextW').innerHTML = `<div class="nextT"><div>${np ? `<small>${esc(PHASE[np.k][0])}</small>${esc(np.k === 'look' ? t.big || 'What this shows us' : np.k === 'took' ? `“${v.t}”` : '')}` : nm ? `<small>Next miracle</small>${esc(nm.title)}` : 'The end'}</div></div>`;
+  $('#nextL').textContent = np ? label(S.step + 1) : nm ? 'next miracle' : '';
   $('#blk').classList.toggle('on', S.black); $('#blk').textContent = S.black ? 'Blacked out' : 'Blackout';
   $('#live').classList.toggle('dark', S.black);
   $('#capB').classList.toggle('on', S.cap); $('#capB').textContent = S.cap ? 'Captions on' : 'Captions off';
   try { localStorage.setItem('lt-present-cap', S.cap ? '1' : '0'); history.replaceState(null, '', '#m-' + m.id); } catch (e) {}
   warm(S.cur + 1);
 }
-let nxtScene = nxt;
 onState = onTeacher;
 
 // opening the kids' screen, on the second display when the browser can tell us about it

@@ -1,0 +1,45 @@
+#!/usr/bin/env node
+// Checks presenter lessons against the Lampertown Teaching Pattern (Hook → Book → Look → Took).
+// Run from the repo root: node tools/check-lessons.js
+// Lists every lesson missing a required field. Exit code 1 if anything is missing.
+// Pieces checked so far: The Miracles of Jesus. Add other pieces here as they take on the pattern.
+const path = require('path');
+const root = path.join(__dirname, '..', 'site');
+global.window = {};
+
+const TYPES = ['Notice', 'Wonder', 'Connect', 'Live'];
+let problems = 0, lessons = 0;
+const bad = (where, msg) => { problems++; console.log(`  ✗ ${where}: ${msg}`); };
+
+function checkLesson(piece, id, title, nSteps, t) {
+  lessons++;
+  const w = `${piece} · ${title}`;
+  if (!t) { bad(w, 'no teaching content at all'); return; }
+  ['big', 'hook', 'why', 'look', 'home', 'pray'].forEach(k => { if (!t[k] || !String(t[k]).trim()) bad(w, `missing ${k}`); });
+  if (!Array.isArray(t.connect) || !t.connect.length) bad(w, 'missing Look question (connect)');
+  if (!Array.isArray(t.live) || !t.live[1]) bad(w, 'missing Took question (live)');
+  if (!Array.isArray(t.deeper) || t.deeper.length < 1) bad(w, 'no go-deeper links');
+  ['read', 'point', 'ask'].forEach(k => {
+    const a = t[k];
+    if (!Array.isArray(a) || a.length !== nSteps) bad(w, `${k} has ${a ? a.length : 0} entries for ${nSteps} story steps`);
+    else a.forEach((x, i) => { if (!x || (Array.isArray(x) && !x.length)) bad(w, `step ${i + 1} missing ${k}`); });
+  });
+  const used = new Set([...(t.ask || []).flat().map(q => q[0]), ...(t.connect || []).map(q => q[0]), t.live && t.live[0]]);
+  [...used].filter(x => x && !TYPES.includes(x)).forEach(x => bad(w, `unknown question type “${x}”`));
+  TYPES.forEach(x => { if (!used.has(x)) bad(w, `no ${x} question`); });
+  const total = nSteps + 3;
+  if (total < 6 || total > 14) bad(w, `${total} steps in all (the pattern asks for 6–14)`);
+}
+
+// ——— The Miracles of Jesus ———
+console.log('The Miracles of Jesus');
+require(path.join(root, 'life-of-jesus/miracles.js'));
+require(path.join(root, 'life-of-jesus/miracles_more.js'));
+require(path.join(root, 'life-of-jesus/miracle-teaching.js'));
+const before = problems;
+window.MIRACLES.forEach(m => checkLesson('Miracles', m.id, `${m.n}. ${m.title}`, m.steps.length, window.MIRACLE_TEACH[m.id]));
+if (problems === before) console.log(`  ✓ all ${window.MIRACLES.length} miracles complete`);
+
+console.log(`\n${lessons} lessons checked, ${problems} problem${problems === 1 ? '' : 's'}.`);
+console.log('Not on the pattern yet: Armor of God, Exodus, Parable Village, Passion Week, Paul\'s Journeys, the Library.');
+process.exit(problems ? 1 : 0);
