@@ -1481,7 +1481,15 @@ details.mirs.lbs summary::before{transform:none;border-radius:50%;background:#8a
 .ifld input:focus,.ifld textarea:focus{outline:2px solid #c98a1e;outline-offset:1px;border-color:#a9661a}
 .hp{position:absolute;left:-9999px;width:1px;height:1px}
 .ideastat{font-size:14px;font-weight:700;color:#5a3a16}.ideastat.err{color:#a3261e}
-.ideathanks h3{font-family:var(--town);font-size:28px;margin:8px 0 4px}
+#ideaMain[hidden],.ideathanks[hidden],.ideaform[hidden]{display:none}
+.ideathanks{text-align:center;padding:10px 0 4px;outline:none}
+.ideathanks h2{font-size:clamp(32px,5vw,44px);margin:4px 0 6px}
+.ideathanks .ideasent{display:inline-block;background:#e5f1e1;color:#2f6a37;border:1px solid #a9cfa1;border-radius:999px;padding:4px 14px;font-weight:800;font-size:15px;margin:0 0 12px}
+.ideathanks p{max-width:30em;margin-left:auto;margin-right:auto}
+.ideathanks .dlgbtns{justify-content:center}
+.ideathanks .ideabless{font-size:17px;line-height:1.55}
+.ideathanks .ideaverse{font-family:var(--town);font-size:20px;line-height:1.4;color:#5a3a16;margin-top:14px}
+.ideathanks .ideaverse cite{display:block;font:800 12px Nunito,system-ui,sans-serif;letter-spacing:.06em;color:#a9661a;font-style:normal;margin-top:4px}
 .ltnav .ltidea{display:inline-flex;align-items:center;gap:5px}.ibulb{width:1.05em;height:1.05em;flex:none}.ishort{display:none}
 @media(max-width:720px){.ilong{display:none}.ishort{display:inline}}
 </style>
@@ -3738,6 +3746,7 @@ requestAnimationFrame(() => { openDrawer(drawerOpen); tlD.build(); route(true); 
 <dialog class="ltdlg" id="dlg-idea" aria-labelledby="dlgIdeaT">
   <button class="dlgx" type="button" aria-label="Close">&times;</button>
   <img class="dlgemb" src="town/shared/emblem_small.webp" alt="">
+  <div id="ideaMain">
   <h2 id="dlgIdeaT">Help us light more lamps</h2>
   <p>Lampertown is still growing, and we would truly love to hear from you. Is there a story you wish were here, a person you&rsquo;d like to follow, something that confused you, or something that didn&rsquo;t work? Every idea is read, and many of them become the next thing we build.</p>
   <form class="ideaform" id="ideaForm" novalidate>
@@ -3754,7 +3763,15 @@ requestAnimationFrame(() => { openDrawer(drawerOpen); tlD.build(); route(true); 
     <p class="dlgbtns"><button type="submit" class="ltbtn">Send it &rsaquo;</button><span class="ideastat" id="ideaStat" role="status"></span></p>
     <p class="dlgsmall">We only use your email to reply to you. It is never shared or added to a mailing list.</p>
   </form>
-  <div class="ideathanks" id="ideaThanks" hidden><h3>Thank you!</h3><p>Your message is on its way. If it needs a reply, someone from our family will write back to you.</p><p class="dlgbtns"><button type="button" class="ltbtn ghost" id="ideaAgain">Send another idea</button></p></div>
+  </div>
+  <div class="ideathanks" id="ideaThanks" hidden tabindex="-1">
+    <h2 id="ideaThanksT">Thank you!</h2>
+    <p class="ideasent">&#10003; Your message was sent.</p>
+    <p class="ideabless">Thank you for helping make Lampertown better. Every idea helps another family, classroom or church see God&rsquo;s Word come to life, and that is part of building His kingdom. We&rsquo;re grateful you&rsquo;re a part of it.</p>
+    <p class="ideaverse">&ldquo;Let your light so shine before men, that they may see your good works, and glorify your Father which is in heaven.&rdquo; <cite>Matthew 5:16</cite></p>
+    <p class="dlgsmall">We read every message, and many ideas become the next thing we build. If yours needs a reply, someone from our family will write back to you at <b id="ideaThanksEmail"></b>.</p>
+    <p class="dlgbtns"><button type="button" class="ltbtn" id="ideaDone">Close</button><button type="button" class="ltbtn ghost" id="ideaAgain">Send another idea</button></p>
+  </div>
 </dialog>
 <dialog class="ltdlg tbdlg" id="dlg-tab" aria-label="The tabernacle"><button class="dlgx" type="button" aria-label="Close">&times;</button><div class="tbdbody"></div></dialog>
 <dialog class="ltdlg ardlg" id="dlg-armor" aria-label="The armor of God"><button class="dlgx" type="button" aria-label="Close">&times;</button><div class="ardbody"></div></dialog>
@@ -3838,10 +3855,20 @@ requestAnimationFrame(() => { openDrawer(drawerOpen); tlD.build(); route(true); 
     fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify({ access_key: IDEA_KEY, subject: 'Lampertown: ' + d.get('kind') + ' from ' + name, from_name: 'Lampertown.com', name: name, email: email, topic: d.get('kind'), message: msg, page: location.href }) })
       .then(function (r) { return r.json(); })
-      .then(function (j) { if (!j.success) throw 0; f.hidden = true; th.hidden = false; f.reset(); st.textContent = ''; })
+      .then(function (j) { if (!j.success) throw 0; thanks(name, email); f.reset(); st.textContent = ''; })
       .catch(function () { st.textContent = 'Sorry, that didn\u2019t send. Please try again in a moment.'; st.className = 'ideastat err'; });
   });
-  document.getElementById('ideaAgain').onclick = function () { th.hidden = true; f.hidden = false; };
+  // after sending, the whole window becomes a thank-you; closing it (or "Send another idea") brings the form back
+  var main = document.getElementById('ideaMain'), dlg = document.getElementById('dlg-idea');
+  function thanks(name, email) {
+    document.getElementById('ideaThanksT').textContent = 'Thank you, ' + name.split(/\s+/)[0] + '!';
+    document.getElementById('ideaThanksEmail').textContent = email;
+    main.hidden = true; th.hidden = false; dlg.scrollTop = 0; th.focus();
+  }
+  function back() { th.hidden = true; main.hidden = false; st.textContent = ''; }
+  document.getElementById('ideaAgain').onclick = function () { back(); dlg.scrollTop = 0; };
+  document.getElementById('ideaDone').onclick = function () { dlg.close(); };
+  dlg.addEventListener('close', back);
 })();
 </script>
 <script>
