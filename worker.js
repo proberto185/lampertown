@@ -79,6 +79,8 @@ async function api(request, env, url) {
     return path === '/api/suggest' ? suggest(request, env, user) : plans(request, env, url, user);
   }
 
+  if (path === '/api/pics') return pics(request, env, url, user);
+
   const piece = url.searchParams.get('piece');
   if (piece !== null && !/^[a-z0-9-]{1,32}$/.test(piece)) return json({error: 'Unknown story'}, 400);
 
@@ -98,7 +100,8 @@ async function api(request, env, url) {
       const body = await request.text();
       if (body.length > MAX_NOTES) return json({error: 'These notes are too large to save'}, 413);
       let o; try { o = JSON.parse(body); } catch (e) { return json({error: 'Bad notes'}, 400); }
-      const data = {lessons: o.lessons || {}, steps: o.steps || {}}, updated = Number(o.updated) || Date.now();
+      // pics: {"lessonId/stepId": [{id, name}]}; the pictures themselves are in the pics table (/api/pics)
+      const data = {lessons: o.lessons || {}, steps: o.steps || {}, pics: o.pics || {}}, updated = Number(o.updated) || Date.now();
       await env.DB.prepare('INSERT INTO notes (user_id, piece, data, updated) VALUES (?, ?, ?, ?) ON CONFLICT(user_id, piece) DO UPDATE SET data = excluded.data, updated = excluded.updated')
         .bind(user, piece, JSON.stringify(data), updated).run();
       return json({ok: true, updated});
@@ -119,12 +122,38 @@ async function setup(env) {
   await env.DB.prepare('CREATE TABLE IF NOT EXISTS subs (user_id TEXT PRIMARY KEY, customer TEXT, sub TEXT, status TEXT, plan TEXT, period_end INTEGER, trial_end INTEGER, cancel_at_end INTEGER, had_trial INTEGER DEFAULT 0, livemode INTEGER, checked INTEGER)').run();
   await env.DB.prepare('CREATE TABLE IF NOT EXISTS plans (user_id TEXT NOT NULL, id TEXT NOT NULL, data TEXT NOT NULL, updated INTEGER NOT NULL, PRIMARY KEY (user_id, id))').run();
   await env.DB.prepare('CREATE TABLE IF NOT EXISTS ai_cache (user_id TEXT NOT NULL, key TEXT NOT NULL, data TEXT NOT NULL, created INTEGER NOT NULL, PRIMARY KEY (user_id, key))').run();
+  await env.DB.prepare('CREATE TABLE IF NOT EXISTS pics (user_id TEXT NOT NULL, id TEXT NOT NULL, data TEXT NOT NULL, created INTEGER NOT NULL, PRIMARY KEY (user_id, id))').run();
   await env.DB.prepare('CREATE TABLE IF NOT EXISTS ai_use (user_id TEXT NOT NULL, month TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (user_id, month))').run();
   tablesReady = true;
 }
-// "Delete my saved teaching notes": notes, lesson plans and saved AI answers
+// "Delete my saved teaching notes": notes, step pictures, lesson plans and saved AI answers
 async function eraseTeaching(env, user) {
-  for (const t of ['notes', 'plans', 'ai_cache']) await env.DB.prepare(`DELETE FROM ${t} WHERE user_id = ?`).bind(user).run();
+  for (const t of ['notes', 'plans', 'ai_cache', 'pics']) await env.DB.prepare(`DELETE FROM ${t} WHERE user_id = ?`).bind(user).run();
+}
+
+// Pictures a teacher adds to a presenter step (to show on the kids' screen). The browser shrinks each one to TV size
+// (JPEG, at most ~1.3 MB as a data: URL) before it gets here. GET/PUT/DELETE ?id=<16–32 hex>.
+const MAX_PIC = 1_400_000, MAX_PICS = 400;
+async function pics(request, env, url, user) {
+  const id = url.searchParams.get('id');
+  if (!id || !/^[a-f0-9]{16,32}$/.test(id)) return json({error: 'Unknown picture'}, 400);
+  if (request.method === 'DELETE') { await env.DB.prepare('DELETE FROM pics WHERE user_id = ? AND id = ?').bind(user, id).run(); return json({ok: true}); }
+  if (await gateOn(request, env) && !isActive(await subOf(env, user))) return json({error: 'Teacher Portal membership needed'}, 402);
+  if (request.method === 'GET') {
+    const r = await env.DB.prepare('SELECT data FROM pics WHERE user_id = ? AND id = ?').bind(user, id).first();
+    return r ? json({data: r.data}) : json({error: 'Not found'}, 404);
+  }
+  if (request.method === 'PUT') {
+    const data = await request.text();
+    if (data.length > MAX_PIC) return json({error: 'This picture is too large to save'}, 413);
+    if (!/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(data)) return json({error: 'Not a picture'}, 400);
+    const n = await env.DB.prepare('SELECT COUNT(*) AS n FROM pics WHERE user_id = ?').bind(user).first();
+    if (n && n.n >= MAX_PICS) return json({error: 'You have saved the most pictures we can keep. Delete a few you no longer use.'}, 413);
+    await env.DB.prepare('INSERT INTO pics (user_id, id, data, created) VALUES (?, ?, ?, ?) ON CONFLICT(user_id, id) DO UPDATE SET data = excluded.data')
+      .bind(user, id, data, Date.now()).run();
+    return json({ok: true});
+  }
+  return json({error: 'Not found'}, 404);
 }
 
 function json(o, status = 200, headers = {}) {

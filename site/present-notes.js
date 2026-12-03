@@ -2,7 +2,11 @@
 // Signed out: saved on this device, in localStorage key lt-notes-<piece>.
 // Signed in (Lampertown account): saved to the account through /api/notes (worker.js), so they follow the teacher
 //   to any computer; nothing is left on the device. Both hold {lessons: {lessonId: {text, file}}, steps: {"lessonId/stepId": text}, updated}.
-// "Save my notes to a file" / "Open a saved notes file" still work either way.
+// "Save my notes to a file" / "Open a saved notes file" still work either way (text only, not pictures).
+// Pictures for a step ("+ Add a picture", or paste one into the step note): shrunk to TV size (JPEG) and listed in
+//   N.pics {"lessonId/stepId": [{id, name}]}. The picture data lives apart from the notes: in the account (/api/pics)
+//   when signed in, otherwise in this browser's IndexedDB ("lampertown" → "pics"). "Show on TV" sends it to the kids'
+//   screen (BroadcastChannel "lampertown-kids", shown by kids-window.js); it comes down when hidden or the step changes.
 // Usage: const notes = LTNotes.mount({piece, title, lessonBox, stepBox, onSteps});
 //        notes.set(lessonId, lessonTitle, stepId);   notes.has(lessonId, stepId) → bool
 (() => {
@@ -30,7 +34,41 @@
 .ltn .acct{font-size:13px;line-height:1.45;color:#6f5a3a;background:#f4e7cc;border-radius:8px;padding:7px 10px;margin:4px 0 8px}
 .ltn .acct b{color:#3f7a4a}.ltn .acct.err b{color:#a33}
 .ltn .acct button{all:unset;cursor:pointer;color:#8a5a12;font-weight:800;text-decoration:underline}
-.ltn .acct:empty{display:none}`;
+.ltn .acct:empty{display:none}
+.ltn .pics{margin-top:10px}
+.ltn .pl{display:flex;flex-wrap:wrap;gap:10px}
+.ltn .pic{position:relative;width:150px;background:#fff;border:2px solid #d8c299;border-radius:10px;overflow:hidden}
+.ltn .pic.live{border-color:#c0392b;box-shadow:0 0 0 3px rgba(192,57,43,.25)}
+.ltn .pic img{display:block;width:100%;height:92px;object-fit:cover;background:#2a2016;cursor:pointer}
+.ltn .pic .lv{position:absolute;left:6px;top:6px;background:#c0392b;color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.08em;border-radius:5px;padding:1px 6px}
+.ltn .pic .pb{display:flex;gap:4px;padding:5px}
+.ltn .pic .pb button{flex:1;border:1px solid #d8c299;background:#f4e7cc;border-radius:7px;padding:4px 6px;font:800 12px Nunito,system-ui,sans-serif;cursor:pointer;color:#2e1f0e}
+.ltn .pic .pb .tv{background:linear-gradient(#f2c063,#c27a22);border-color:#c27a22}
+.ltn .pic.live .pb .tv{background:#c0392b;border-color:#c0392b;color:#fff}
+.ltn .pic .pb .x{flex:none;color:#8c2f2a}
+.ltn .pmsg{font-size:12.5px;color:#6f5a3a;margin-top:6px}`;
+
+  // pictures on this device (signed out): IndexedDB, which holds far more than localStorage
+  const idb = (() => {
+    let dbp = null;
+    const db = () => dbp || (dbp = new Promise((res, rej) => { const r = indexedDB.open('lampertown', 1);
+      r.onupgradeneeded = () => r.result.createObjectStore('pics'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }));
+    const tx = (mode, f) => db().then(d => new Promise((res, rej) => { const t = d.transaction('pics', mode), q = f(t.objectStore('pics'));
+      t.oncomplete = () => res(q && q.result); t.onerror = () => rej(t.error); }));
+    return {get: id => tx('readonly', st => st.get(id)), put: (id, v) => tx('readwrite', st => st.put(v, id)), del: id => tx('readwrite', st => st.delete(id))};
+  })();
+  // shrink a photo to TV size, as a JPEG data: URL under ~1.3 MB
+  async function shrinkPic(file) {
+    let src; try { src = await createImageBitmap(file); }
+    catch (e) { src = await new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = URL.createObjectURL(file); }); }
+    const w0 = src.width || src.naturalWidth, h0 = src.height || src.naturalHeight, k = Math.min(1, 1920 / Math.max(w0, h0));
+    const c = document.createElement('canvas'); c.width = Math.round(w0 * k); c.height = Math.round(h0 * k);
+    const x = c.getContext('2d'); x.fillStyle = '#000'; x.fillRect(0, 0, c.width, c.height); x.drawImage(src, 0, 0, c.width, c.height);
+    let q = .86, d = c.toDataURL('image/jpeg', q);
+    while (d.length > 1_300_000 && q > .45) { q -= .1; d = c.toDataURL('image/jpeg', q); }
+    return d;
+  }
+  const newId = () => [...crypto.getRandomValues(new Uint8Array(12))].map(b => b.toString(16).padStart(2, '0')).join('');
 
   // a Word file is a zip; pull the text out of word/document.xml (no outside library needed)
   async function docxText(file) {
@@ -61,8 +99,8 @@
   function mount({piece, title, lessonBox, stepBox, onSteps}) {
     if (!document.getElementById('ltn-css')) { const s = document.createElement('style'); s.id = 'ltn-css'; s.textContent = CSS; document.head.appendChild(s); }
     const KEY = 'lt-notes-' + piece;
-    const readLocal = () => { try { const o = JSON.parse(localStorage.getItem(KEY) || '{}'); return {lessons: o.lessons || {}, steps: o.steps || {}, updated: o.updated || 0}; } catch (e) { return {lessons: {}, steps: {}, updated: 0}; } };
-    const empty = o => !Object.keys(o.lessons).length && !Object.keys(o.steps).length;
+    const readLocal = () => { try { const o = JSON.parse(localStorage.getItem(KEY) || '{}'); return {lessons: o.lessons || {}, steps: o.steps || {}, pics: o.pics || {}, updated: o.updated || 0}; } catch (e) { return {lessons: {}, steps: {}, pics: {}, updated: 0}; } };
+    const empty = o => !Object.keys(o.lessons).length && !Object.keys(o.steps).length && !Object.keys(o.pics || {}).length;
     let N = readLocal(), where = 'device', sendT = null, sending = false, again = false;
     let L = '', LT = '', S = '', editing = false, findQ = '';
     lessonBox.classList.add('ltn'); stepBox.classList.add('ltn');
@@ -73,7 +111,9 @@
         <button class="mb" data-a="export">Save my notes to a file</button><button class="mb" data-a="import">Open a saved notes file</button><button class="mb" data-a="clear" hidden>Clear</button></div>
       <input type="file" class="fup" accept=".docx,.txt,.md,text/plain" hidden><input type="file" class="fin" accept=".json,application/json" hidden>`;
     stepBox.innerHTML = `<h3>My note for this step <span class="saved">Saved</span></h3>
-      <textarea placeholder="Anything you want to say or remember at this step: a story of your own, a name to call on, a question for your group."></textarea>`;
+      <textarea placeholder="Anything you want to say or remember at this step: a story of your own, a name to call on, a question for your group. You can paste a picture here too."></textarea>
+      <div class="pics"><div class="pl"></div><div class="row"><button class="mb" data-a="pic">+ Add a picture</button></div><p class="pmsg" hidden></p>
+      <input type="file" class="pin" accept="image/*" multiple hidden></div>`;
     const q = (box, s) => box.querySelector(s), btn = a => q(lessonBox, `[data-a="${a}"]`);
     const flash = el => { el.classList.add('on'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('on'), 1400); };
     const save = which => {
@@ -110,11 +150,15 @@
       if (!A || !A.user()) { if (where === 'account') { where = 'device'; N = readLocal(); repaint(); } status(); return; }
       try {
         const r = await call('GET');
-        const local = readLocal(), mine = r.data ? {lessons: r.data.lessons || {}, steps: r.data.steps || {}, updated: r.updated} : {lessons: {}, steps: {}, updated: 0};
+        const local = readLocal(), mine = r.data ? {lessons: r.data.lessons || {}, steps: r.data.steps || {}, pics: r.data.pics || {}, updated: r.updated} : {lessons: {}, steps: {}, pics: {}, updated: 0};
         where = 'account'; N = mine;
         // notes made on this device before signing in can move into the account, and then leave the device
         if (!empty(local) && confirm(empty(mine) ? 'Move the notes saved on this device into your Lampertown account?' : 'You have notes saved on this device too. Add them to the notes in your account? (Where both have a note, this device’s note is kept.)')) {
-          N = {lessons: {...mine.lessons, ...local.lessons}, steps: {...mine.steps, ...local.steps}, updated: Date.now()};
+          N = {lessons: {...mine.lessons, ...local.lessons}, steps: {...mine.steps, ...local.steps}, pics: {...mine.pics}, updated: Date.now()};
+          // pictures made on this device go up to the account too
+          for (const [k, list] of Object.entries(local.pics || {})) for (const m of list) {
+            try { const d = await idb.get(m.id); if (!d) continue; await picCall('PUT', m.id, d); idb.del(m.id).catch(() => {}); (N.pics[k] = N.pics[k] || []).push(m); } catch (e) {}
+          }
           await call('PUT', JSON.stringify(N)); try { localStorage.removeItem(KEY); } catch (e) {}
         }
         status('ok'); repaint();
@@ -168,19 +212,82 @@
       try { const d = JSON.parse(await f.text()); if (d.kind !== 'lampertown-notes') throw 0;
         if (d.piece && d.piece !== piece && !confirm('This notes file is from a different Lampertown story. Open it here anyway?')) return;
         if ((Object.keys(N.lessons).length || Object.keys(N.steps).length) && !confirm('Replace the notes on this device with the ones in this file?')) return;
-        N = {lessons: d.lessons || {}, steps: d.steps || {}}; save(lessonBox); stopEdit(); repaint();
+        N = {lessons: d.lessons || {}, steps: d.steps || {}, pics: N.pics || {}}; save(lessonBox); stopEdit(); repaint();
       } catch (err) { alert('That isn’t a Lampertown notes file. To bring in notes you wrote elsewhere, use Upload notes.'); }
     };
     const ta = q(stepBox, 'textarea');
     ta.oninput = () => { const k = L + '/' + S, v = ta.value; if (v.trim()) N.steps[k] = v; else delete N.steps[k]; save(stepBox); if (onSteps) onSteps(); };
+    // ——— pictures for this step ———
+    if (!N.pics) N.pics = {};
+    const kidsCh = 'BroadcastChannel' in window ? new BroadcastChannel('lampertown-kids') : null;
+    const CACHE = new Map(); let LIVE = null; // LIVE: {id, k} while a picture is on the TV
+    const pmsg = q(stepBox, '.pmsg'), say = (t, ms) => { pmsg.textContent = t; pmsg.hidden = !t; clearTimeout(pmsg._t); if (t && ms) pmsg._t = setTimeout(() => { pmsg.hidden = true; }, ms); };
+    async function picCall(method, id, body) {
+      const t = await window.LTAccount.token(); if (!t) throw new Error('signed out');
+      const r = await fetch(`${BASE}api/pics?id=${id}`, {method, headers: {Authorization: 'Bearer ' + t, 'content-type': 'text/plain'}, body});
+      const o = await r.json().catch(() => ({})); if (!r.ok) throw new Error(o.error || 'HTTP ' + r.status); return o;
+    }
+    async function picData(id) {
+      if (CACHE.has(id)) return CACHE.get(id);
+      let d = null;
+      if (where === 'account') { try { d = (await picCall('GET', id)).data; } catch (e) {} }
+      if (!d) d = await idb.get(id).catch(() => null);
+      if (d) CACHE.set(id, d); return d;
+    }
+    const tv = src => { if (kidsCh) kidsCh.postMessage({type: 'pic', src}); };
+    async function show(id) { const d = await picData(id); if (!d) { say('That picture couldn’t be loaded.', 4000); return; } LIVE = {id, k: L + '/' + S}; tv(d); paintPics(); }
+    function hide() { if (!LIVE) return; LIVE = null; tv(null); paintPics(); }
+    if (kidsCh) kidsCh.onmessage = ({data}) => { if (data && data.type === 'pic-hello') { if (LIVE && CACHE.has(LIVE.id)) tv(CACHE.get(LIVE.id)); else tv(null); } };
+    tv(null); // a new presenter page starts with no picture up
+    addEventListener('pagehide', () => tv(null));
+    async function addPics(files) {
+      const imgs = [...files].filter(f => /^image\//.test(f.type) || /\.(jpe?g|png|gif|webp|heic|bmp)$/i.test(f.name)); if (!imgs.length) return;
+      const k = L + '/' + S; say(imgs.length > 1 ? `Adding ${imgs.length} pictures…` : 'Adding your picture…');
+      let ok = 0;
+      for (const f of imgs) {
+        try {
+          const d = await shrinkPic(f), id = newId();
+          if (where === 'account') await picCall('PUT', id, d); else await idb.put(id, d);
+          CACHE.set(id, d); (N.pics[k] = N.pics[k] || []).push({id, name: (f.name || 'Picture').slice(0, 80)}); ok++;
+        } catch (e) { say(/large|most pictures/.test(e.message) ? e.message : `“${f.name || 'That picture'}” couldn’t be added. Try a JPEG or PNG photo.`); }
+      }
+      if (ok) { save(stepBox); paintPics(); if (onSteps) onSteps(); if (!pmsg.textContent.startsWith('“')) say(ok > 1 ? `${ok} pictures added. Press Show on TV when you’re ready.` : 'Picture added. Press Show on TV when you’re ready.', 5000); }
+    }
+    async function delPic(id) {
+      if (!confirm('Delete this picture from this step?')) return;
+      if (LIVE && LIVE.id === id) hide();
+      const k = L + '/' + S; N.pics[k] = (N.pics[k] || []).filter(m => m.id !== id); if (!N.pics[k].length) delete N.pics[k];
+      CACHE.delete(id); save(stepBox); paintPics(); if (onSteps) onSteps();
+      if (where === 'account') picCall('DELETE', id).catch(() => {}); else idb.del(id).catch(() => {});
+    }
+    function paintPics() {
+      const list = N.pics[L + '/' + S] || [], box = q(stepBox, '.pl');
+      box.innerHTML = list.map(m => `<div class="pic${LIVE && LIVE.id === m.id ? ' live' : ''}" data-id="${m.id}">${LIVE && LIVE.id === m.id ? '<span class="lv">ON THE TV</span>' : ''}<img alt="${esc(m.name)}" title="${esc(m.name)}">
+        <div class="pb"><button type="button" class="tv">${LIVE && LIVE.id === m.id ? 'Hide from TV' : 'Show on TV'}</button><button type="button" class="x" title="Delete this picture" aria-label="Delete ${esc(m.name)}">✕</button></div></div>`).join('');
+      box.querySelectorAll('.pic').forEach(el => {
+        const id = el.dataset.id, im = el.querySelector('img');
+        picData(id).then(d => { if (d) im.src = d; else im.alt = 'Picture not found on this computer'; });
+        const tog = () => (LIVE && LIVE.id === id ? hide() : show(id));
+        el.querySelector('.tv').onclick = tog; im.onclick = tog;
+        el.querySelector('.x').onclick = () => delPic(id);
+      });
+    }
+    q(stepBox, '[data-a="pic"]').onclick = () => q(stepBox, '.pin').click();
+    q(stepBox, '.pin').onchange = e => { const fs = [...e.target.files]; e.target.value = ''; addPics(fs); };
+    ta.addEventListener('paste', e => { const fs = [...(e.clipboardData && e.clipboardData.files || [])].filter(f => /^image\//.test(f.type)); if (fs.length) { e.preventDefault(); addPics(fs); } });
+    stepBox.addEventListener('dragover', e => { if ([...e.dataTransfer.types].includes('Files')) e.preventDefault(); });
+    stepBox.addEventListener('drop', e => { const fs = [...e.dataTransfer.files]; if (fs.length) { e.preventDefault(); addPics(fs); } });
     const api = {
       set(lessonId, lessonTitle, stepId, force) {
         const lessonChanged = lessonId !== L; L = lessonId; LT = lessonTitle || ''; S = stepId;
         if (lessonChanged) { findQ = ''; if (editing) stopEdit(); }
         if (force || document.activeElement !== ta || ta.dataset.k !== L + '/' + S) { ta.value = N.steps[L + '/' + S] || ''; ta.dataset.k = L + '/' + S; }
+        if (LIVE && LIVE.k !== L + '/' + S) hide(); // a picture comes down when the lesson moves on
+        if (!N.pics) N.pics = {};
+        if (force || q(stepBox, '.pl').dataset.k !== L + '/' + S) { q(stepBox, '.pl').dataset.k = L + '/' + S; paintPics(); }
         if (lessonChanged || force) paint();
       },
-      has: (lessonId, stepId) => !!N.steps[lessonId + '/' + stepId]
+      has: (lessonId, stepId) => !!N.steps[lessonId + '/' + stepId] || !!(N.pics && (N.pics[lessonId + '/' + stepId] || []).length)
     };
     const waitAcct = n => { if (window.LTAccount) { LTAccount.ready.then(() => { sync(); LTAccount.onChange(sync); }); } else if (n < 100) setTimeout(() => waitAcct(n + 1), 100); };
     waitAcct(0);

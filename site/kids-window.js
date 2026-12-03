@@ -8,9 +8,28 @@
 // Other browsers can't move windows between displays, so the teacher gets a short note to drag it over.
 (() => {
   const ch = 'BroadcastChannel' in window ? new BroadcastChannel('lampertown-kids') : null;
-  // the kids' screen itself only listens for "close"
+  // the kids' screen itself listens for "close", and for a teacher's own picture to show over the story
+  // ({type: 'pic', src: data URL or null}, sent by present-notes.js). Only the outer TV window shows it.
   if (new URLSearchParams(location.search).has('screen')) {
-    if (ch) ch.onmessage = ({data}) => { if (data === 'close') window.close(); };
+    const top = window.top === window;
+    let pic = null, blackT = null;
+    function showPic(src) {
+      if (!src) { if (pic) { pic.style.opacity = '0'; const p = pic; pic = null; clearInterval(blackT); setTimeout(() => p.remove(), 300); } return; }
+      if (!pic) {
+        pic = document.createElement('div');
+        pic.style.cssText = 'position:fixed;inset:0;z-index:2147483647;background:#000;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .3s';
+        pic.innerHTML = '<img alt="" style="max-width:100%;max-height:100%;object-fit:contain;display:block">';
+        document.body.appendChild(pic); requestAnimationFrame(() => { if (pic) pic.style.opacity = '1'; });
+        // blackout (B) still darkens the screen while a picture is up
+        blackT = setInterval(() => { if (pic) pic.firstChild.style.visibility = document.querySelector('.black.on') ? 'hidden' : ''; }, 250);
+      }
+      pic.firstChild.src = src;
+    }
+    if (ch) ch.onmessage = ({data}) => {
+      if (data === 'close') window.close();
+      else if (top && data && data.type === 'pic') showPic(data.src);
+    };
+    if (ch && top) ch.postMessage({type: 'pic-hello'}); // a teacher with a picture up sends it again
     return;
   }
   let SD = null;
