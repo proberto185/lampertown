@@ -8,6 +8,8 @@
 // Where the teacher moves on the map (#story-…, #life-…) the kids' screen follows; "Back to the lesson" closes it.
 // A presenter page that can change lesson when its #hash changes sets window.LTPlanHash = true; otherwise
 // moving within the same presenter page reloads it.
+// The panel only shows on presenter pages that have a step or lesson in the plan, so a plan for one story
+// does not follow the teacher into another.
 (() => {
   const PCH = 'BroadcastChannel' in window ? new BroadcastChannel('lampertown-plan') : null;
   const ROOT0 = (document.currentScript && document.currentScript.src || location.href).replace(/[^/]*$/, '');
@@ -40,6 +42,8 @@
   const present = it => it.k === 'step' || it.k === 'lesson';
   const samePage = a => a.pathname.replace(/\.html$/, '') === location.pathname.replace(/\.html$/, '') && a.search === location.search;
   const store = () => { try { localStorage.setItem('lt-plan', JSON.stringify(P)); } catch (e) {} };
+  // the plan belongs to the stories in it: on any other presenter page, stay out of the way (it stays saved)
+  if (!P.items.some(it => present(it) && samePage(abs(it)))) return;
   // which plan item is this page? the saved position if it fits, otherwise the first item on this page
   if (!(P.items[P.i] && samePage(abs(P.items[P.i])))) {
     const j = P.items.findIndex(it => samePage(abs(it)) && abs(it).hash === location.hash);
