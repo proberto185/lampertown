@@ -235,9 +235,24 @@
       if (d) CACHE.set(id, d); return d;
     }
     const tv = src => { if (kidsCh) kidsCh.postMessage({type: 'pic', src}); };
-    async function show(id) { const d = await picData(id); if (!d) { say('That picture couldn’t be loaded.', 4000); return; } LIVE = {id, k: L + '/' + S}; tv(d); paintPics(); }
-    function hide() { if (!LIVE) return; LIVE = null; tv(null); paintPics(); }
-    if (kidsCh) kidsCh.onmessage = ({data}) => { if (data && data.type === 'pic-hello') { if (LIVE && CACHE.has(LIVE.id)) tv(CACHE.get(LIVE.id)); else tv(null); } };
+    // the TV answers "pic-shown"; no answer means no TV window, or one opened before pictures existed (old code)
+    let ackT = null;
+    async function show(id) {
+      const d = await picData(id); if (!d) { say('That picture couldn’t be loaded.', 4000); return; }
+      LIVE = {id, k: L + '/' + S}; tv(d); paintPics();
+      clearTimeout(ackT); ackT = setTimeout(noTv, 1800);
+    }
+    function noTv() {
+      pmsg.innerHTML = '<b>The TV didn’t show it.</b> If the presenter view was opened before this page was refreshed, it needs to be opened again. <button type="button" class="mb" data-a="reopen" style="margin-top:6px">Reopen the TV window</button>';
+      pmsg.hidden = false; clearTimeout(pmsg._t);
+      const b = pmsg.querySelector('[data-a="reopen"]');
+      if (b) b.onclick = () => { if (window.LTKids) LTKids.closeAll(); pmsg.hidden = true; setTimeout(() => { const o = document.getElementById('openScr'); if (o) o.click(); }, 400); };
+    }
+    function hide() { if (!LIVE) return; LIVE = null; clearTimeout(ackT); tv(null); paintPics(); }
+    if (kidsCh) kidsCh.onmessage = ({data}) => {
+      if (data && data.type === 'pic-hello') { if (LIVE && CACHE.has(LIVE.id)) tv(CACHE.get(LIVE.id)); else tv(null); }
+      if (data && data.type === 'pic-shown' && data.on) { clearTimeout(ackT); if (pmsg.querySelector('[data-a="reopen"]')) pmsg.hidden = true; }
+    };
     tv(null); // a new presenter page starts with no picture up
     addEventListener('pagehide', () => tv(null));
     async function addPics(files) {

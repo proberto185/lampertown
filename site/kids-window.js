@@ -25,9 +25,10 @@
       }
       pic.firstChild.src = src;
     }
+    const ack = on => { if (ch) ch.postMessage({type: 'pic-shown', on}); }; // tells the teacher's window the TV has it
     if (ch) ch.onmessage = ({data}) => {
       if (data === 'close') window.close();
-      else if (top && data && data.type === 'pic') showPic(data.src);
+      else if (top && data && data.type === 'pic') { showPic(data.src); ack(!!data.src); }
     };
     if (ch && top) ch.postMessage({type: 'pic-hello'}); // a teacher with a picture up sends it again
     return;
