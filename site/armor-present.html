@@ -231,7 +231,7 @@ body.teacher{height:100vh;display:flex;flex-direction:column;overflow:hidden}
 .grp.g2{margin:3px 0 0 4.4em;font-weight:700;font-size:15px}
 .it>.hd{all:unset;box-sizing:border-box;display:flex;align-items:baseline;gap:10px;width:100%;padding:3px 10px;border-radius:10px;cursor:pointer;font-size:16px;line-height:1.35}
 .it>.hd:hover{background:rgba(201,168,108,.18)}
-.it>.hd .lt{font-weight:800;color:var(--lamp);min-width:1.4em}
+.it>.hd .lt{font-weight:800;color:var(--lamp);min-width:1.4em;white-space:nowrap}
 .it>.hd .tt{font-weight:800;color:#2e1f0e}
 .it>.hd .rf{margin-left:auto;font-size:13px;font-weight:700;color:var(--muted);white-space:nowrap}
 .it>.hd .pk{font-weight:600;color:var(--muted)}
@@ -274,12 +274,58 @@ body.teacher{height:100vh;display:flex;flex-direction:column;overflow:hidden}
 .sec:not(.open)>h2{border-bottom-color:#e2d2b0}
 .sec.past:not(.open)>h2{color:#7c6a4c}
 .sec>h2:focus-visible{outline:2px solid var(--lamp);outline-offset:3px;border-radius:4px}
+.lab+.live{margin-top:0}
+/* ——— the teacher's own lesson plan ——— */
+.myp{background:#fff9ec;border:1px dashed #c9a86c;border-radius:12px;padding:10px 14px;margin-bottom:16px}
+.myp.has{border-style:solid}
+.myh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.myh>b{font-size:14.5px;color:#8a5a12;white-space:nowrap}
+.myh .mys{font-size:14px;color:var(--muted);line-height:1.4}
+.myh .mys b.ok{color:#3f7a4a}.myh .mys b.pvw{color:#b0451f}
+.myh .sp{flex:1}
+.myp .mb{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:9px;padding:6px 11px;font-weight:800;font-size:13px}
+.myp .mb.pri{background:linear-gradient(#f2c063,#c27a22);border-color:#c27a22}
+#mypMore{margin-top:10px}
+#mypMore .ltn{background:#fff}
+#mypTop .blk{margin-top:8px;border-top:none}
+.spin{display:inline-block;width:12px;height:12px;border:2px solid #c9a86c;border-top-color:transparent;border-radius:50%;animation:spin .8s linear infinite;vertical-align:-1px;margin-right:4px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.blk.yn>.k{color:#1f6a5a}
+.blk.yn.top{grid-template-columns:8em 1fr}
+.yi{background:#eaf5f0;border-left:4px solid #3c9a82;border-radius:8px;padding:8px 12px;font-size:16.5px;line-height:1.55}
+.yi+.yi{margin-top:8px}
+.yi textarea{width:100%;font:inherit;font-size:15.5px;line-height:1.5;border:1px solid #9cc8ba;border-radius:8px;padding:8px;background:#fff;resize:vertical}
+.yc{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;padding-top:6px;border-top:1px dashed #b9dccf;font-size:13px;font-weight:800;color:#1f6a5a}
+.yc select{font:inherit;font-size:13px;font-weight:700;max-width:360px;margin-left:4px;border:1px solid #9cc8ba;border-radius:7px;padding:3px 6px;background:#fff;color:#2e1f0e}
+.yc button{border:1px solid #9cc8ba;background:#fff;color:#1f6a5a;border-radius:7px;padding:4px 10px;font-weight:800;font-size:13px}
+.yc button.pri{background:#3c9a82;color:#fff;border-color:#3c9a82}
+.yc label{display:flex;align-items:center}
+.it .ym{font-size:13px;font-weight:800;color:#1f6a5a;white-space:nowrap}
+.none{font-size:15px;color:var(--muted)}
+.lnk{all:unset;cursor:pointer;color:#8a5a12;font-weight:800;text-decoration:underline}
+/* preview: the TV waits */
+.pbar[hidden]{display:none}
+.pbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:9px 16px;background:linear-gradient(#2d6f60,#245a4e);color:#e9f6f1;border-bottom:1px solid #7cc4ad}
+.pbar .pv{background:#fff;color:#245a4e;font-size:12px;letter-spacing:.14em;border-radius:6px;padding:3px 8px}
+.pbar .pt{font-size:14px;line-height:1.35;max-width:620px}
+.pbar .sp{flex:1}
+.seg{display:inline-flex;border:1px solid #7cc4ad;border-radius:10px;overflow:hidden}
+.seg button{border:none;background:transparent;color:#e9f6f1;padding:7px 11px;font-weight:800;font-size:13px}
+.seg button.on{background:#e9f6f1;color:#245a4e}
+.pbar .tb.big{font-size:14px;padding:8px 14px}
+body.previewing #openScr{opacity:.45}
+body.previewing .live .tag{background:#245a4e;font-size:0}
+body.previewing .live .tag::after{content:"PREVIEW";font-size:11.5px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:300;display:flex;align-items:center;gap:12px;background:#24180a;color:#fbefd5;border:1px solid #c9a86c;border-radius:12px;padding:10px 14px;font-weight:700;font-size:14.5px;box-shadow:0 10px 30px rgba(0,0,0,.4);max-width:min(680px,92vw)}
+.toast[hidden]{display:none}
+.toast button{border:1px solid #f2c063;background:transparent;color:#f2c063;border-radius:8px;padding:4px 10px;font-weight:800}
 </style>
 </head>
 <body>
 <script src="flame.js"></script>
 <script src="armor_data.js"></script>
 <script src="present-notes.js"></script>
+<script src="my-plan.js"></script>
 <script>
 (() => {
 const {BX, ORDER, PC, DARTS} = window.ARMOR_DATA;
@@ -354,7 +400,8 @@ let S = {step: 0, black: false, cap: true};
 { const h = (location.hash || '').slice(1); const i = STEPS.findIndex(s => s.id === h); if (i >= 0) S.step = i; }
 try { const c = localStorage.getItem('lt-present-cap'); if (c !== null) S.cap = c === '1'; } catch (e) {}
 const ch = 'BroadcastChannel' in window ? new BroadcastChannel('lampertown-present-armor') : null;
-const send = msg => { if (ch) ch.postMessage(msg); };
+// while a teacher previews their own notes, the TV is left alone (nothing is sent to it until they approve)
+const send = msg => { if (ch && !(msg.type === 'state' && window.LT_PREVIEW)) ch.postMessage(msg); };
 let onState = () => {};
 function setState(patch, from) { const was = S; S = {...S, ...patch}; if (!from) send({type: 'state', S}); onState(was); }
 function next() { if (S.step < STEPS.length - 1) setState({step: S.step + 1}); }
@@ -488,6 +535,13 @@ document.body.innerHTML = `
   <span class="timer" id="timer" title="Click to restart">0:00</span>
   <button class="tb end" id="endP" title="Close the kids' screen and go back to the story">✕ Close present view</button>
 </div>
+<div class="pbar" id="pbar" hidden>
+  <b class="pv">PREVIEW</b><span class="pt">Nothing is showing on the TV yet. Click through the lesson to check where your notes landed, and move, edit or remove any of them.</span>
+  <span class="sp"></span>
+  <span class="seg" role="group" aria-label="What to show in each step"><button type="button" data-m="both">My notes + Lampertown's</button><button type="button" data-m="mine">My notes only</button></span>
+  <button class="tb big" id="approve">✓ Approve and get ready to teach</button>
+</div>
+<div class="toast" id="toast" hidden></div>
 <div class="tgrid ol">
   <section class="lcol">
     <div>
@@ -497,10 +551,17 @@ document.body.innerHTML = `
     </div>
     <div class="nav"><button class="bk" id="bk">‹ Back</button><button class="go" id="go"></button></div>
     <div class="upnext" id="nextW" title="Go to the next step"><div class="next"><div class="stage" id="nxt"></div></div><div><div class="k">Up next</div><b id="nextL"></b></div></div>
-    <div id="lessonNotes"></div>
     <div class="keys"><kbd>→</kbd> or clicker: next · <kbd>←</kbd> back · <kbd>B</kbd> blackout · <kbd>C</kbd> captions · <kbd>Home</kbd> first step · click any line of the outline to jump there</div>
   </section>
-  <article class="sheet" id="sheet" aria-label="Lesson outline"></article>
+  <article class="sheet" id="sheet" aria-label="Lesson outline">
+    <section class="myp" id="myplan">
+      <div class="myh"><b>📝 My own lesson plan</b><span class="mys" id="mypS"></span><span class="sp"></span>
+        <button class="mb" id="mypArr" hidden>Preview and arrange</button><button class="mb pri" id="mypUp">Upload my notes</button><button class="mb" id="mypTog" aria-expanded="false">More ▾</button></div>
+      <div id="mypTop"></div>
+      <div id="mypMore" hidden><div id="lessonNotes"></div></div>
+    </section>
+    <div id="outline"></div>
+  </article>
 </div>
 <div id="stepNote"></div>
 <div class="setup" id="setup" hidden><div class="box">
@@ -524,7 +585,7 @@ $('#capB').onclick = () => setState({cap: !S.cap});
 try { const o = JSON.parse(localStorage.getItem('lt-notes-armor') || 'null');
   if (o && !o.lessons) { const st = {}; Object.entries(o.steps || {}).forEach(([k, v]) => st['armor/' + k] = v);
     localStorage.setItem('lt-notes-armor', JSON.stringify({lessons: o.lesson ? {armor: {text: o.lesson, file: o.file || ''}} : {}, steps: st, updated: Date.now()})); } } catch (e) {}
-const notes = LTNotes.mount({piece: 'armor', title: 'The Armor of God', lessonBox: $('#lessonNotes'), stepBox: $('#stepNote'), onSteps: () => markSteps()});
+const notes = LTNotes.mount({piece: 'armor', title: 'The Armor of God', lessonBox: $('#lessonNotes'), stepBox: $('#stepNote'), onSteps: () => markSteps(), onLesson: l => checkLesson(l)});
 function markSteps() { document.querySelectorAll('#sheet .it').forEach(b => b.classList.toggle('hasnote', notes.has('armor', STEPS[+b.dataset.i].id))); }
 
 // ——— one step on the teacher's laptop ———
@@ -543,6 +604,7 @@ function buildSheet() {
     <ol>${P.objectives.map(o => `<li>${esc(o)}</li>`).join('')}</ol></div>
     <dl><dt>Big idea</dt><dd>${esc(P.big)}</dd><dt>Key verse</dt><dd><i>“${esc(P.verse[0])}”</i> <cite>${esc(P.verse[1])}</cite></dd><dt>Materials</dt><dd>${esc(P.materials)}</dd></dl></div>`;
   let sec = null, n = 0, grpDone = {};
+  LBL.length = 0;
   STEPS.forEach((st, i) => {
     if (st.sec !== sec) { if (sec) h += '</div></div>'; sec = st.sec; n = 0; const S2 = P.secs[sec];
       const cnt = STEPS.filter(x => x.sec === sec).length;
@@ -556,22 +618,27 @@ function buildSheet() {
       tt = st.half === 'lie' ? 'The lie: which piece stops it?' : `The answer: ${esc(PC[d.p].name)}`;
     } else lt = LET[n++] + '.';
     if (st.badge && st.sec === 'instruct' && PC[st.badge]) pk = ` <span class="pk">· ${esc(PC[st.badge].guards.split('.')[0])}</span>`;
-    h += `<div class="${cls}" data-i="${i}"><button class="hd" data-i="${i}"><span class="lt">${lt}</span><span class="tt">${tt}${pk}</span><span class="rf">${esc(st.half === 'lie' ? '' : st.ref)}</span></button><div class="bd"></div></div>`;
+    LBL[i] = `${P.secs[sec].n}.${st.grp != null ? `B.${st.grp + 1}` : ''}${lt.replace('.', '')} ${st.grp != null ? (st.half === 'lie' ? `Dart ${st.grp + 1}, the lie “${DARTS[st.grp].lie}”` : `Dart ${st.grp + 1}, the answer: ${PC[DARTS[st.grp].p].name}`) : st.title}`;
+    h += `<div class="${cls}" data-i="${i}"><button class="hd" data-i="${i}"><span class="lt">${lt}</span><span class="tt">${tt}${pk}</span><span class="ym"></span><span class="rf">${esc(st.half === 'lie' ? '' : st.ref)}</span></button><div class="bd"></div></div>`;
   });
   h += `</div></div><div class="sec" data-sec="assess"><h2 tabindex="0" role="button"><span class="rn">${P.secs.assess.n}.</span>${P.secs.assess.name}<em class="st" data-n="0"></em><small>${P.secs.assess.min}</small><i class="chev">▾</i></h2><div class="sb"><p class="aim">${esc(P.secs.assess.aim)} Quick questions to ask out loud:</p>
     <ol class="chk">${P.check.map(q => `<li>${esc(q)}</li>`).join('')}</ol>
     <div class="soon">Printable handout for this lesson: coming soon.</div></div></div>`;
-  $('#sheet').innerHTML = h;
-  $('#sheet').querySelectorAll('.sec>h2').forEach(h2 => { const tog = () => { const k = h2.parentNode.dataset.sec; HAND[k] = !h2.parentNode.classList.contains('open'); paintSecs(); };
+  $('#outline').innerHTML = h;
+  $('#outline').querySelectorAll('.sec>h2').forEach(h2 => { const tog = () => { const k = h2.parentNode.dataset.sec; HAND[k] = !h2.parentNode.classList.contains('open'); paintSecs(); };
     h2.onclick = tog; h2.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); tog(); } }; });
-  $('#sheet').querySelectorAll('.hd').forEach(b => b.onclick = () => { if (+b.dataset.i !== S.step) setState({step: +b.dataset.i}); });
+  $('#outline').querySelectorAll('.hd').forEach(b => b.onclick = () => { if (+b.dataset.i !== S.step) setState({step: +b.dataset.i}); });
 }
 function stepBody(s) {
-  let h = `<div class="blk rd"><div class="k">📖 Read</div><div>${esc(s.cap)}<cite>${esc(s.half === 'lie' ? 'On the dart' : s.ref)}</cite></div></div>`;
+  const mine = mineFor(s.id), only = PL() && PL().mode === 'mine';
+  let h = mine.length ? `<div class="blk yn"><div class="k">📝 Your notes</div><div>${mine.map(itemHTML).join('')}</div></div>` : '';
+  h += `<div class="blk rd"><div class="k">📖 Read</div><div>${esc(s.cap)}<cite>${esc(s.half === 'lie' ? 'On the dart' : s.ref)}</cite></div></div>`;
+  if (!only) {
   h += `<div class="blk"><div class="k">💬 Say</div><div>${esc(s.read)}</div></div>`;
   h += `<div class="blk ask"><div class="k">❓ Ask</div><div><ul>${s.ask.map(([l, q]) => `<li><span class="lvl">${esc(l)}</span>${esc(q)}</li>`).join('')}</ul></div></div>`;
   if (s.answer) h += `<div class="blk ans"><div class="k">✔ Answer</div><div>${esc(PC[s.answer].name)}</div></div>`;
   if (s.more) h += `<div class="blk"><div class="k">ⓘ More</div><div><details><summary>More to share</summary>${moreHTML(s.more)}</details></div></div>`;
+  } else if (!mine.length) h += `<div class="blk"><div class="k">💬 Say</div><div class="none">No notes of yours on this step. <button type="button" class="lnk" data-a="showlt">Show Lampertown’s notes</button></div></div>`;
   h += `<div class="blk mine"><div class="k">✎ My note</div><div class="mh"></div></div>`;
   return h;
 }
@@ -590,8 +657,9 @@ function paintSecs() {
     st.textContent = i < ni ? `✓ Done${n ? ` · ${n} step${n > 1 ? 's' : ''}` : ''}` : k === now ? 'Teaching now' : (n ? `${n} step${n > 1 ? 's' : ''} · up next` : 'After the lesson');
   });
 }
+const LBL = [];
 buildSheet();
-let openI = -1;
+let openI = -1, forceBody = false;
 function onTeacher() {
   const s = STEPS[S.step], last = S.step === STEPS.length - 1;
   cur.show(S.step);
@@ -604,7 +672,8 @@ function onTeacher() {
   const it = sheet.querySelector(`.it[data-i="${S.step}"]`);
   if (STEPS[S.step].sec !== lastSec) { HAND = {}; lastSec = STEPS[S.step].sec; }
   paintSecs();
-  if (openI !== S.step) {
+  if (openI !== S.step || forceBody) {
+    const moved = openI !== S.step; forceBody = false;
     document.body.appendChild($('#stepNote')); // lift my note out before the old card is cleared
     sheet.querySelectorAll('.it .bd').forEach(b => b.innerHTML = '');
     it.querySelector('.bd').innerHTML = stepBody(s);
@@ -613,7 +682,7 @@ function onTeacher() {
     const rel = e => sheet.scrollTop + e.getBoundingClientRect().top - sheet.getBoundingClientRect().top;
     const firstOfSec = S.step > 0 && STEPS[S.step - 1].sec !== STEPS[S.step].sec;
     // entering a new part: show the finished parts folded above it; otherwise keep the last couple of lines in view
-    const top = S.step === 0 ? 0 : firstOfSec ? rel(sheet.querySelector('.sec')) - 12 : rel(it) - 90; if (Math.abs(sheet.scrollTop - top) > 40) sheet.scrollTo({top: Math.max(0, top), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+    const top = S.step === 0 ? 0 : firstOfSec ? rel(sheet.querySelector('.sec')) - 12 : rel(it) - 90; if (moved && Math.abs(sheet.scrollTop - top) > 40) sheet.scrollTo({top: Math.max(0, top), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
   }
   $('#bk').disabled = S.step === 0;
   $('#go').innerHTML = last ? 'The end<small>That was the last step</small>' : `${esc(STEPS[S.step + 1].title)} ›<small>Next step</small>`;
@@ -638,7 +707,7 @@ async function openScreen() {
   if (w) { scrWin = w; $('#setup').hidden = true; }
 }
 $('#endP').onclick = () => { LTKids.closeAll(scrWin); location.href = 'index.html#armor'; };
-$('#openScr').onclick = () => { if (scrWin && !scrWin.closed) { scrWin.focus(); return; } LTKids.prepare(); $('#setup').hidden = false; };
+$('#openScr').onclick = () => { if (window.LT_PREVIEW) { toast('Approve your notes first (the gold button at the top), then open the TV.'); return; } if (scrWin && !scrWin.closed) { scrWin.focus(); return; } LTKids.prepare(); $('#setup').hidden = false; };
 $('#sGo').onclick = openScreen; $('#sNo').onclick = () => $('#setup').hidden = true;
 
 let seen = 0;
@@ -647,13 +716,113 @@ if (ch) ch.onmessage = e => { const d = e.data;
   if (d.type === 'pong') { if (Date.now() - seen > 3500) send({type: 'state', S}); seen = Date.now(); } // just connected (e.g. the TV followed a lesson plan here): sync it
   if (d.type === 'state') setState(d.S, true); };
 setInterval(() => { send({type: 'ping'}); const ok = Date.now() - seen < 3500; $('#status').classList.toggle('ok', ok);
-  $('#status span').textContent = ok ? "Kids' screen connected" : "Kids' screen not open"; $('#openScr').textContent = ok ? "Show presenter view" : "Open presenter view"; }, 1000);
+  $('#status span').textContent = ok ? "Kids' screen connected" : "Kids' screen not open"; $('#openScr').textContent = ok ? "Show presenter view" : "Open presenter view"; if (window.LT_PREVIEW) $('#status span').textContent = 'TV waits until you approve'; }, 1000);
 if (!ch) $('#status span').textContent = 'This browser cannot link two windows';
 
 let t0 = Date.now(); $('#timer').onclick = () => t0 = Date.now();
 setInterval(() => { const s = Math.floor((Date.now() - t0) / 1000); $('#timer').textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; }, 1000);
 
+// ===================== the teacher's own lesson plan, merged into the outline =====================
+// Upload → each part of their document is placed on a step (AI when signed in, else by matching words) → Preview:
+// the real teacher view, the TV left alone, with Move / Edit / Remove on each part → Approve → teach.
+// Saved with their notes (on the device or in their account): lessons.armor.place = {src, by, mode, approved, touched, items: [{id, text, step}]}
+const PL = () => { const l = notes.lesson(); return l && l.place && l.place.src === LTMyPlan.hash(l.text) ? l.place : null; };
+const IDS = new Set(STEPS.map(x => x.id));
+const mineFor = id => { const p = PL(); return p ? p.items.filter(x => (IDS.has(x.step) ? x.step : 'top') === id) : []; };
+const para = t => esc(t).replace(/\n/g, '<br>');
+let OPTS = '';
+function itemHTML(x) {
+  const pv = window.LT_PREVIEW;
+  if (!OPTS) OPTS = `<option value="top">For the whole lesson (top of the page)</option>` + STEPS.map((st, i) => `<option value="${st.id}">${esc(LBL[i])}</option>`).join('');
+  return `<div class="yi" data-id="${x.id}"><div class="yt">${para(x.text)}</div>${pv ? `<div class="yc"><label>Move to <select data-a="mv">${OPTS.replace(`value="${IDS.has(x.step) ? x.step : 'top'}"`, `value="${IDS.has(x.step) ? x.step : 'top'}" selected`)}</select></label><button type="button" data-a="ed">Edit</button><button type="button" data-a="rm">Remove</button></div>` : ''}</div>`;
+}
+let placing = false, lastRemoved = null;
+function toast(msg, undo) {
+  const t = $('#toast'); t.innerHTML = `<span>${esc(msg)}</span>${undo ? '<button type="button">Undo</button>' : ''}`; t.hidden = false;
+  if (undo) t.querySelector('button').onclick = () => { undo(); t.hidden = true; };
+  clearTimeout(t._t); t._t = setTimeout(() => t.hidden = true, undo ? 7000 : 4500);
+}
+function savePlace(p, touched) { if (touched) p.touched = true; notes.setPlace(p); paintMine(); }
+function paintMine() {
+  const l = notes.lesson(), p = PL(), has = !!(l && l.text && l.text.trim());
+  window.LT_PREVIEW = !!(p && !p.approved);
+  document.body.classList.toggle('previewing', window.LT_PREVIEW);
+  $('#pbar').hidden = !window.LT_PREVIEW;
+  $('#pbar').querySelectorAll('[data-m]').forEach(b => b.classList.toggle('on', !!p && (p.mode || 'both') === b.dataset.m));
+  // the header line of "My own lesson plan"
+  const n = p ? p.items.length : 0, steps = p ? new Set(p.items.map(x => x.step)).size : 0;
+  $('#mypS').innerHTML = placing ? '<i class="spin"></i> Placing your notes beside the right steps…'
+    : !has ? 'Teach from the notes you already have: upload them, and each part appears beside the right step.'
+    : !p ? 'Your notes are here, but not placed on the steps yet.'
+    : `${l.file ? esc(l.file) + ' · ' : ''}${n} part${n === 1 ? '' : 's'} on ${steps} step${steps === 1 ? '' : 's'} · ${p.approved ? '<b class="ok">✓ Approved</b>' : '<b class="pvw">In preview</b>'} · ${(p.mode || 'both') === 'mine' ? 'your notes only' : 'with Lampertown’s notes'}`;
+  $('#mypUp').textContent = has ? 'Upload new notes' : 'Upload my notes';
+  $('#mypArr').hidden = !p || !p.approved;
+  $('#myplan').classList.toggle('has', has);
+  // parts of their notes that belong to the whole lesson
+  const top = mineFor('top');
+  $('#mypTop').innerHTML = top.length ? `<div class="blk yn top"><div class="k">For the whole lesson</div><div>${top.map(itemHTML).join('')}</div></div>` : '';
+  // a 📝 beside each outline line that has some of their notes
+  $('#outline').querySelectorAll('.it').forEach(el => { const k = mineFor(STEPS[+el.dataset.i].id).length; el.querySelector('.ym').textContent = k ? `📝${k > 1 ? ' ' + k : ''}` : ''; });
+  $('#openScr').classList.toggle('locked', window.LT_PREVIEW);
+  forceBody = true; onTeacher();
+}
+const STEP_INFO = STEPS.map((st, i) => {
+  const pc = st.badge && PC[st.badge], d = st.dart != null ? DARTS[st.dart] : null;
+  return {id: st.id, name: st.grp != null ? '' : st.title, t: `${LBL[i]} · ${st.ref || ''} · on screen: ${String(st.cap || '').slice(0, 100)} · ${String(st.read || '').slice(0, 160)}`,
+    words: [st.title, st.cap, st.ref, st.read, pc ? pc.name + ' ' + pc.guards + ' ' + pc.who.name : '', d ? d.lie + ' ' + PC[d.p].name + ' ' + d.r + ' ' + d.v : ''].join(' ')};
+});
+async function checkLesson(l) {
+  l = l || notes.lesson();
+  if (!l || !l.text || !l.text.trim()) { if (l && l.place) notes.setPlace(null); paintMine(); return; }
+  const old = l.place, h = LTMyPlan.hash(l.text);
+  if (old && old.src === h) { paintMine(); return; }
+  if (placing) return;
+  placing = true; paintMine();
+  const r = await LTMyPlan.place({piece: 'armor', title: 'The Armor of God (Ephesians 6:10–18)', text: l.text, steps: STEP_INFO});
+  placing = false;
+  const ps = LTMyPlan.split(l.text), items = [];
+  ps.forEach((t, i) => { const st = r.places[i] || 'top', last = items[items.length - 1];
+    if (last && last.step === st) last.text += '\n\n' + t; else items.push({id: Math.random().toString(36).slice(2, 10), text: t, step: st}); });
+  const cur = notes.lesson(); if (!cur || LTMyPlan.hash(cur.text) !== h) return; // the notes changed while we were placing them
+  notes.setPlace({src: h, by: r.by, mode: old && old.mode || 'both', approved: 0, items});
+  $('#sheet').scrollTo({top: 0});
+  paintMine();
+  toast(r.by === 'ai' ? 'Your notes are placed. Check them in the preview, then approve.'
+    : r.note === 'signed-out' ? 'Your notes are placed by matching words. Sign in to have them placed more carefully. Check them in the preview.'
+    : 'Your notes are placed by matching words. Check each one in the preview.');
+}
+// Move / Edit / Remove on a part of their notes (preview only)
+$('#sheet').addEventListener('change', e => {
+  const sel = e.target.closest('select[data-a="mv"]'); if (!sel) return;
+  const p = PL(), x = p && p.items.find(y => y.id === sel.closest('.yi').dataset.id); if (!x) return;
+  const from = x.step; x.step = sel.value; savePlace(p, true);
+  const i = STEPS.findIndex(st => st.id === x.step);
+  toast(`Moved to ${i >= 0 ? LBL[i] : 'the whole lesson, at the top'}.`, () => { x.step = from; savePlace(p, true); });
+});
+$('#sheet').addEventListener('click', e => {
+  const b = e.target.closest('button[data-a]'); if (!b) return;
+  if (b.dataset.a === 'showlt') { const p = PL(); if (p) { p.mode = 'both'; savePlace(p); } return; }
+  const yi = b.closest('.yi'), p = PL(); if (!yi || !p) return;
+  const k = p.items.findIndex(y => y.id === yi.dataset.id), x = p.items[k]; if (!x) return;
+  if (b.dataset.a === 'rm') { p.items.splice(k, 1); savePlace(p, true); toast('Removed from your notes.', () => { p.items.splice(k, 0, x); savePlace(p, true); }); }
+  if (b.dataset.a === 'ed') {
+    yi.querySelector('.yt').innerHTML = '<textarea aria-label="Edit this part of your notes"></textarea>';
+    const ta = yi.querySelector('textarea'); ta.value = x.text; ta.style.height = Math.min(360, Math.max(90, ta.scrollHeight + 10)) + 'px'; ta.focus();
+    yi.querySelector('.yc').innerHTML = '<button type="button" class="pri" data-a="sv">Save</button><button type="button" data-a="cx">Cancel</button>';
+  }
+  if (b.dataset.a === 'sv') { const v = yi.querySelector('textarea').value.trim(); if (v) x.text = v; else p.items.splice(k, 1); savePlace(p, true); }
+  if (b.dataset.a === 'cx') paintMine();
+});
+$('#pbar').querySelectorAll('[data-m]').forEach(b => b.onclick = () => { const p = PL(); if (p) { p.mode = b.dataset.m; savePlace(p); } });
+$('#approve').onclick = () => { const p = PL(); if (!p) return; p.approved = Date.now(); savePlace(p);
+  toast(notes.where() === 'account' ? 'Approved and saved to your account. Open presenter view when the TV is ready.' : 'Approved and saved on this device. Open presenter view when the TV is ready.');
+  send({type: 'state', S}); };
+$('#mypArr').onclick = () => { const p = PL(); if (!p) return; p.approved = 0; savePlace(p); $('#sheet').scrollTo({top: 0}); };
+$('#mypUp').onclick = () => $('#lessonNotes [data-a="up"]').click();
+$('#mypTog').onclick = () => { const m = $('#mypMore'); m.hidden = !m.hidden; $('#mypTog').textContent = m.hidden ? 'More ▾' : 'Less ▴'; $('#mypTog').setAttribute('aria-expanded', String(!m.hidden)); };
+
 onTeacher();
+checkLesson();
 })();
 </script>
 <script src="lesson-plan.js"></script>

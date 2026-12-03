@@ -74,8 +74,9 @@ async function api(request, env, url) {
 
   if (path.startsWith('/api/billing/')) return billing(request, env, url, user);
 
-  if (path === '/api/suggest' || path === '/api/plans') {
+  if (path === '/api/suggest' || path === '/api/plans' || path === '/api/place') {
     if (await gateOn(request, env) && !isActive(await subOf(env, user))) return json({error: 'Teacher Portal membership needed'}, 402);
+    if (path === '/api/place') return place(request, env, user);
     return path === '/api/suggest' ? suggest(request, env, user) : plans(request, env, url, user);
   }
 
@@ -285,6 +286,81 @@ ${C.list}`, cache_control: {type: 'ephemeral'}}
   const u = o.usage || {};
   console.log('suggest', user, 'in', u.input_tokens, 'cache_w', u.cache_creation_input_tokens, 'cache_r', u.cache_read_input_tokens, 'out', u.output_tokens);
   return json({...result, id: key.slice(0, 20), cached: false, left: Math.max(0, AI_MONTHLY - n - 1), limit: AI_MONTHLY});
+}
+
+// ---------- placing a teacher's own notes on a presenter lesson's steps ----------
+// The presenter sends the teacher's uploaded notes and the lesson's steps ({id, t}); Claude puts each paragraph on the
+// step where the teacher will want it while teaching, or on 'top' (prayer, supplies, background for the whole lesson).
+// The browser splits the notes with the same paragraphs() rule, so paragraph numbers line up. Counts as one AI analysis.
+const PLACE_TOOL = {
+  name: 'place_notes', strict: true,
+  description: 'Say which lesson step each paragraph of the teacher’s notes belongs with.',
+  input_schema: {
+    type: 'object', additionalProperties: false,
+    properties: {
+      places: {type: 'array', description: 'One entry for every paragraph, in order.', items: {
+        type: 'object', additionalProperties: false, properties: {
+          p: {type: 'integer', description: 'Paragraph number, as given'},
+          step: {type: 'string', description: 'A step id from the list, or "top" for notes about the whole lesson.'}
+        }, required: ['p', 'step']}}
+    },
+    required: ['places']
+  }
+};
+async function place(request, env, user) {
+  if (request.method !== 'POST') return json({error: 'Not found'}, 404);
+  const used = async () => { const r = await env.DB.prepare('SELECT n FROM ai_use WHERE user_id = ? AND month = ?').bind(user, month()).first(); return r ? r.n : 0; };
+  let body = {}; try { body = await request.json(); } catch (e) {}
+  if (!env.ANTHROPIC_API_KEY) return json({error: 'The AI step isn’t switched on yet'}, 503);
+  const text = String(body.text || '').replace(/\r\n?/g, '\n').trim();
+  if (!text) return json({error: 'Add your notes first'}, 400);
+  if (text.length > AI_MAX_TEXT) return json({error: 'These notes are too long to place automatically.'}, 413);
+  const steps = (Array.isArray(body.steps) ? body.steps : []).slice(0, 120)
+    .map(x => ({id: String(x && x.id || ''), t: String(x && x.t || '').replace(/\s+/g, ' ').slice(0, 300)}))
+    .filter(x => /^[\w-]{1,48}$/.test(x.id));
+  if (!steps.length) return json({error: 'No steps to place notes on'}, 400);
+  const ids = new Set(steps.map(x => x.id));
+  const ps = paragraphs(text).slice(0, 150);
+  const key = await sha(`place|${String(body.piece || '').slice(0, 32)}|${steps.map(x => x.id + ':' + x.t).join('|')}|${text}`);
+  const hit = await env.DB.prepare('SELECT data FROM ai_cache WHERE user_id = ? AND key = ?').bind(user, key).first();
+  if (hit) return json({...JSON.parse(hit.data), cached: true, left: Math.max(0, AI_MONTHLY - await used()), limit: AI_MONTHLY});
+  const n = await used();
+  if (n >= AI_MONTHLY) return json({error: `You’ve used all ${AI_MONTHLY} AI analyses for this month.`, left: 0, limit: AI_MONTHLY}, 429);
+
+  const system = `You help a Bible teacher who is about to teach a step-by-step Lampertown lesson on a classroom screen. They have uploaded their own lesson notes. Put each numbered paragraph of their notes with the ONE lesson step where they would want to see it while teaching, so their notes appear beside the right picture.
+
+- Choose by what the paragraph teaches, not by a shared word.
+- Notes usually follow the lesson in order, so a paragraph with no clear match normally goes with the same step as the paragraph before it.
+- Use "top" for material about the whole lesson rather than one moment: an opening prayer, supplies, announcements, background or objectives at the start, a closing summary that covers everything.
+- Give every paragraph exactly one place. Always answer with the place_notes tool.`;
+  const r = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: {'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json'},
+    body: JSON.stringify({
+      model: AI_MODEL, max_tokens: 6000, output_config: {effort: 'low'}, system, tools: [PLACE_TOOL], tool_choice: {type: 'auto'},
+      messages: [{role: 'user', content: `Lesson: ${String(body.title || '').slice(0, 120)}\n\nThe lesson's steps, in teaching order (id | what it is):\n${steps.map(x => `${x.id} | ${x.t}`).join('\n')}\n\nMy notes:\n${ps.map((t, i) => `<paragraph n="${i}">\n${t.slice(0, 3000)}\n</paragraph>`).join('\n')}`}]
+    })
+  });
+  const o = await r.json().catch(() => ({}));
+  if (!r.ok) {
+    console.error('anthropic place', r.status, JSON.stringify(o).slice(0, 400));
+    return json({error: r.status === 429 || r.status === 529 ? 'The AI is busy right now. Please try again in a minute.' : 'The AI couldn’t answer just now.'}, 502);
+  }
+  const out = (o.content || []).find(c => c.type === 'tool_use');
+  if (!out) return json({error: 'The AI couldn’t answer just now.'}, 502);
+  const got = new Map();
+  for (const g of (out.input && Array.isArray(out.input.places) ? out.input.places : [])) {
+    const i = Number(g.p), st = String(g.step || '');
+    if (Number.isInteger(i) && i >= 0 && i < ps.length && (st === 'top' || ids.has(st)) && !got.has(i)) got.set(i, st);
+  }
+  // any paragraph the AI skipped goes with the one before it
+  const result = {n: ps.length, places: ps.map((_, i) => got.get(i) || null)};
+  for (let i = 0; i < result.places.length; i++) if (!result.places[i]) result.places[i] = i ? result.places[i - 1] : 'top';
+  await env.DB.prepare('INSERT INTO ai_use (user_id, month, n) VALUES (?, ?, 1) ON CONFLICT(user_id, month) DO UPDATE SET n = n + 1').bind(user, month()).run();
+  await env.DB.prepare('INSERT OR REPLACE INTO ai_cache (user_id, key, data, created) VALUES (?, ?, ?, ?)').bind(user, key, JSON.stringify(result), Date.now()).run();
+  const u = o.usage || {};
+  console.log('place', user, 'in', u.input_tokens, 'out', u.output_tokens);
+  return json({...result, cached: false, left: Math.max(0, AI_MONTHLY - n - 1), limit: AI_MONTHLY});
 }
 
 // Lesson plans: the links a teacher kept or added, with the hook, questions and verse. {title, age, items, hook, questions, verse, ai, updated}

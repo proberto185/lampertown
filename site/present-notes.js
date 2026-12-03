@@ -116,7 +116,7 @@
     throw new Error('no document');
   }
 
-  function mount({piece, title, lessonBox, stepBox, onSteps}) {
+  function mount({piece, title, lessonBox, stepBox, onSteps, onLesson}) {
     if (!document.getElementById('ltn-css')) { const s = document.createElement('style'); s.id = 'ltn-css'; s.textContent = CSS; document.head.appendChild(s); }
     const KEY = 'lt-notes-' + piece;
     const readLocal = () => { try { const o = JSON.parse(localStorage.getItem(KEY) || '{}'); return {lessons: o.lessons || {}, steps: o.steps || {}, pics: o.pics || {}, vids: o.vids || {}, updated: o.updated || 0}; } catch (e) { return {lessons: {}, steps: {}, pics: {}, vids: {}, updated: 0}; } };
@@ -186,7 +186,8 @@
         status('ok'); repaint();
       } catch (e) { status('err', 'Showing the notes saved on this device for now.'); }
     }
-    function repaint() { api.set(L, LT, S, true); if (onSteps) onSteps(); }
+    const lessonChanged = () => { if (onLesson) setTimeout(() => onLesson(N.lessons[L] || null), 0); };
+    function repaint() { api.set(L, LT, S, true); if (onSteps) onSteps(); lessonChanged(); }
     const cur = () => N.lessons[L] || {text: '', file: ''};
     function paint() {
       const c = cur(), has = !!c.text.trim();
@@ -199,8 +200,9 @@
       q(lessonBox, '.lesson').innerHTML = h;
       const m = q(lessonBox, '.lesson mark'); if (m) q(lessonBox, '.lesson').scrollTop = m.offsetTop - 40;
     }
-    const setText = (text, file) => { if (text.trim()) N.lessons[L] = {text, file: file || ''}; else delete N.lessons[L]; };
-    function stopEdit() { editing = false; btn('edit').textContent = 'Paste or edit'; paint(); }
+    // keep the rest of the lesson's entry (e.g. where the teacher's notes were placed on the steps: place)
+    const setText = (text, file) => { if (text.trim()) N.lessons[L] = {...(N.lessons[L] || {}), text, file: file || ''}; else delete N.lessons[L]; };
+    function stopEdit() { const was = editing; editing = false; btn('edit').textContent = 'Paste or edit'; paint(); if (was) lessonChanged(); }
     btn('edit').onclick = () => {
       if (editing) { save(lessonBox); stopEdit(); return; }
       editing = true; btn('edit').textContent = 'Done';
@@ -212,7 +214,7 @@
       try { localStorage.setItem('lt-builder-incoming', JSON.stringify({text: cur().text, from: `${title}${LT ? ' · ' + LT : ''}`})); } catch (e) {}
       window.open(BASE + 'lesson-builder.html', '_blank', 'noopener');
     };
-    btn('clear').onclick = () => { if (confirm('Clear your notes for this lesson from this device? Your notes on each step stay.')) { setText(''); save(lessonBox); paint(); } };
+    btn('clear').onclick = () => { if (confirm('Clear your notes for this lesson from this device? Your notes on each step stay.')) { setText(''); save(lessonBox); paint(); lessonChanged(); } };
     btn('up').onclick = () => q(lessonBox, '.fup').click();
     q(lessonBox, '.fup').onchange = async e => {
       const f = e.target.files[0]; e.target.value = ''; if (!f) return;
@@ -220,7 +222,7 @@
         const text = /\.docx$/i.test(f.name) ? await docxText(f) : await f.text();
         if (!text.trim()) throw new Error('empty');
         if (cur().text.trim() && !confirm('Replace the notes you already have for this lesson?')) return;
-        setText(text.replace(/\r\n?/g, '\n').replace(/\n{3,}/g, '\n\n').trim(), f.name); save(lessonBox); stopEdit();
+        setText(text.replace(/\r\n?/g, '\n').replace(/\n{3,}/g, '\n\n').trim(), f.name); save(lessonBox); stopEdit(); lessonChanged();
       } catch (err) { alert(/\.pdf$/i.test(f.name) ? 'PDFs can’t be read here yet. Open the PDF, copy the text, and use Paste or edit.' : 'That file couldn’t be read. Try a Word (.docx) or text file, or paste your notes in.'); }
     };
     btn('export').onclick = () => {
@@ -414,6 +416,10 @@
         if (force || q(stepBox, '.pl').dataset.k !== L + '/' + S) { q(stepBox, '.pl').dataset.k = L + '/' + S; paintPics(); }
         if (lessonChanged || force) paint();
       },
+      // the whole-lesson entry ({text, file, place}) and saving where the teacher's notes sit on the steps
+      lesson: () => N.lessons[L] || null,
+      setPlace(place) { if (!N.lessons[L]) return; if (place) N.lessons[L].place = place; else delete N.lessons[L].place; save(lessonBox); },
+      where: () => where,
       has: (lessonId, stepId) => !!N.steps[lessonId + '/' + stepId] || !!(N.pics && (N.pics[lessonId + '/' + stepId] || []).length) || !!(N.vids && (N.vids[lessonId + '/' + stepId] || []).length)
     };
     const waitAcct = n => { if (window.LTAccount) { LTAccount.ready.then(() => { sync(); LTAccount.onChange(sync); }); } else if (n < 100) setTimeout(() => waitAcct(n + 1), 100); };
