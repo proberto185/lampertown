@@ -75,9 +75,9 @@ button{font:inherit;color:inherit}
 .pathlab{position:absolute;left:12px;top:8px;font:600 12px Cinzel,serif;letter-spacing:.14em;color:#ffe6a8;text-shadow:0 1px 4px #000}
 .plab{position:absolute;font:600 clamp(9px,1.05vw,14px) Cinzel,serif;letter-spacing:.12em;color:#fff3d6;text-shadow:0 0 6px #000,0 1px 3px #000;opacity:0;transition:opacity .9s;white-space:nowrap;transform:translateX(-50%)}
 .sin-life{left:14%;bottom:7%}.glory{left:86%;bottom:7%;color:#fff8e0;text-shadow:0 0 6px #6b4300,0 1px 3px #000}
-.god{left:72%;top:22%;color:#fff;text-shadow:0 0 10px #c98a00,0 1px 3px #000}
-.sinlab{left:55%;bottom:10%;color:#ff8a7a;font-size:clamp(11px,1.4vw,18px)}
-.jesus{left:53%;top:4%;color:#ffe6a8}
+.god{left:65%;top:14%;color:#fff;text-shadow:0 0 10px #c98a00,0 1px 3px #000}
+.sinlab{left:47%;bottom:10%;color:#ff8a7a;font-size:clamp(11px,1.4vw,18px)}
+.jesus{left:46%;top:4%;color:#ffe6a8}
 .st-gap .sin-life,.st-gap .glory,.st-gap .god,.st-gap .sinlab,.st-cross .sin-life,.st-cross .glory,.st-cross .god,.st-cross .jesus,.st-eden .god{opacity:1}
 #trav{position:absolute;left:41.5%;top:64%;height:27%;aspect-ratio:981/1311;transform:translate(-50%,-100%);transition:left 2.8s ease-in-out,top 2.8s ease-in-out,opacity .8s;filter:drop-shadow(0 0 6px rgba(255,236,200,.35))}
 #trav img{width:100%;height:100%;display:block;animation:bob .5s ease-in-out infinite alternate}
@@ -143,9 +143,9 @@ footer{margin-top:28px;text-align:center;font-size:15px;color:var(--muted)}
    <div id="stage" aria-live="polite"><span class="stopno" id="stopno"></span><div class="cap" id="cap"></div></div>
 
    <div class="pathbox" id="pathbox" aria-hidden="true">
-    <img class="pimg eden" src="img/path_eden.webp" alt="">
-    <img class="pimg gap" src="img/path_gap.webp" alt="">
-    <img class="pimg cross" src="img/path_cross.webp" alt="">
+    <img class="pimg eden" src="img/path_eden.webp?v=2" alt="">
+    <img class="pimg gap" src="img/path_gap.webp?v=2" alt="">
+    <img class="pimg cross" src="img/path_cross.webp?v=2" alt="">
     <span class="pathlab">THE PATH HOME</span>
     <span class="plab sin-life">SINFUL LIFE</span>
     <span class="plab glory">ETERNAL GLORY</span>
@@ -161,9 +161,9 @@ footer{margin-top:28px;text-align:center;font-size:15px;color:var(--muted)}
      </defs>
      <!-- our own planks: not enough (they fall into the chasm) -->
      <g class="planks">
-      <g class="plank p1"><rect x="350" y="154" width="130" height="12" rx="2" fill="url(#wood)" stroke="#2a1708" stroke-width=".6"/><text class="plabel" x="356" y="163">Being good</text></g>
-      <g class="plank p2"><rect x="350" y="154" width="130" height="12" rx="2" fill="url(#wood)" stroke="#2a1708" stroke-width=".6"/><text class="plabel" x="356" y="163">Going to church</text></g>
-      <g class="plank p3"><rect x="350" y="154" width="130" height="12" rx="2" fill="url(#wood)" stroke="#2a1708" stroke-width=".6"/><text class="plabel" x="356" y="163">Helping others</text></g>
+      <g class="plank p1"><rect x="298" y="146" width="130" height="12" rx="2" fill="url(#wood)" stroke="#2a1708" stroke-width=".6"/><text class="plabel" x="304" y="155">Being good</text></g>
+      <g class="plank p2"><rect x="298" y="146" width="130" height="12" rx="2" fill="url(#wood)" stroke="#2a1708" stroke-width=".6"/><text class="plabel" x="304" y="155">Going to church</text></g>
+      <g class="plank p3"><rect x="298" y="146" width="130" height="12" rx="2" fill="url(#wood)" stroke="#2a1708" stroke-width=".6"/><text class="plabel" x="304" y="155">Helping others</text></g>
      </g>
     </svg>
     <div id="trav"><span class="youtag">YOU</span><img src="img/traveler.webp" alt=""><i class="lampglow"></i></div>
@@ -328,7 +328,7 @@ function show(i, push) {
   cap.innerHTML = `<b>${s.cap[0].toUpperCase()}</b>${s.cap[1]}`;
   stopno.textContent = /^stop-/.test(s.id) ? `Stop ${s.label} of 7` : s.cap[0];
   // the path picture: s1..s9 classes drive it
-  const AT = {edge: [41.5, 64], beam: [40, 56], home: [66.5, 56]};
+  const AT = {edge: [35, 60.5], beam: [33.5, 56.2], home: [59, 59.3]};
   pathbox.className = 'pathbox st-' + s.path + (s.planks ? ' st-planks' : '') + (s.dawn ? ' st-dawn' : '') + (s.lit ? ' lit' : '');
   const xy = AT[s.at]; trav.style.left = xy[0] + '%'; trav.style.top = xy[1] + '%';
   const prev = STOPS[i - 1] && !s.hidden ? i - 1 : (s.hidden ? STOPS.findIndex(x => x.id === 'invite') : -1);
