@@ -188,6 +188,81 @@ textarea.lesson{display:block;width:100%;min-height:240px;font:inherit;font-size
 .setup .row button{border-radius:10px;padding:10px 14px;font-weight:800;border:1px solid var(--line);background:var(--panel2)}
 .setup .row button.pri{background:linear-gradient(#f2c063,#c27a22);border-color:#c27a22}
 .setup small{display:block;color:var(--muted);margin-top:10px;line-height:1.5}
+
+/* ——— the teacher's view as a lesson outline (Dec 3, 2026): a smaller live picture on the left,
+   the whole lesson as an outline on the right (objectives, then Engage · Instruct · Apply · Assess) ——— */
+body.teacher{height:100vh;display:flex;flex-direction:column;overflow:hidden}
+.tgrid.ol{flex:1;min-height:0;display:grid;grid-template-columns:minmax(360px,34%) minmax(0,1fr);gap:18px;padding:14px 16px;max-width:none;width:100%}
+.ol .lcol{min-height:0;overflow:auto;display:flex;flex-direction:column;gap:12px;padding-right:2px}
+.ol .capline{font-size:17px;min-height:0;margin-top:6px}
+.ol .nav{margin-top:0}
+.ol .nav .go{padding:12px 14px;font-size:16px;border-radius:12px}
+.ol .nav .bk{padding:12px 14px;font-size:15px;border-radius:12px}
+.upnext{display:grid;grid-template-columns:44% 1fr;gap:10px;align-items:center;cursor:pointer;border:1px solid #3a4d73;border-radius:10px;padding:6px;background:#0f1a30}
+.upnext:hover{border-color:var(--glow)}
+.upnext .next{border:none;border-radius:6px}
+.upnext .k{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--glow)}
+.upnext b{display:block;font-family:var(--display);font-size:19px;line-height:1.2;color:#f4e7c9;font-weight:600}
+.upnext[hidden]{display:none}
+/* the lesson sheet */
+.sheet{min-height:0;overflow:auto;background:var(--panel);color:var(--text);border-radius:14px;padding:22px 26px 40px;box-shadow:inset 0 0 0 1px var(--line);scroll-behavior:smooth}
+.sheet h1{font-family:var(--display);font-weight:600;font-size:30px;line-height:1.1;margin:0}
+.sheet .sub{font-size:14px;color:var(--muted);margin:4px 0 14px;font-weight:700}
+.obj{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px;background:#fff9ec;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:18px}
+@media(max-width:1300px){.obj{grid-template-columns:1fr}}
+.obj h2{margin:0 0 6px;font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#8a5a12}
+.obj ol{margin:0;padding-left:22px;font-size:15.5px;line-height:1.5}
+.obj ol li+li{margin-top:3px}
+.obj .lead{font-size:13.5px;color:var(--muted);margin:0 0 6px;font-weight:700}
+.obj dl{margin:0;font-size:15px;line-height:1.45}
+.obj dt{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#8a5a12;margin-top:8px}
+.obj dt:first-child{margin-top:0}
+.obj dd{margin:1px 0 0}
+.obj dd cite{font-style:normal;font-weight:800;font-size:13px;color:var(--muted);white-space:nowrap}
+.sec{margin-top:18px}
+.sec>h2{display:flex;align-items:baseline;gap:10px;margin:0 0 2px;padding-bottom:4px;border-bottom:2px solid #c9a86c;font-family:var(--display);font-weight:700;font-size:25px;color:#3a2610}
+.sec>h2 .rn{color:var(--lamp);min-width:1.6em}
+.sec>h2 small{margin-left:auto;font-family:var(--body);font-size:12.5px;font-weight:800;color:var(--muted);letter-spacing:.04em}
+.sec>.aim{margin:4px 0 8px 2.4em;font-size:14.5px;color:var(--muted);font-style:italic}
+.grp{margin:6px 0 2px 2.4em;font-weight:800;font-size:15.5px;color:#3a2610}
+.grp span{color:var(--lamp);margin-right:6px}
+.it{position:relative;margin:2px 0 2px 2.4em;border-radius:10px;border:1px solid transparent}
+.it.sub{margin-left:4.4em}
+.it>.hd{all:unset;box-sizing:border-box;display:flex;align-items:baseline;gap:10px;width:100%;padding:6px 10px;border-radius:10px;cursor:pointer;font-size:16px;line-height:1.35}
+.it>.hd:hover{background:rgba(201,168,108,.18)}
+.it>.hd .lt{font-weight:800;color:var(--lamp);min-width:1.4em}
+.it>.hd .tt{font-weight:800;color:#2e1f0e}
+.it>.hd .rf{margin-left:auto;font-size:13px;font-weight:700;color:var(--muted);white-space:nowrap}
+.it>.hd .pk{font-weight:600;color:var(--muted)}
+.it.done>.hd .tt{color:#7c6a4c;font-weight:700}
+.it.done>.hd .lt::after{content:" ✓";color:#3f7a4a}
+.it.hasnote>.hd .tt::after{content:" ✎";color:#b07a1e}
+.it.now{background:#fff;border-color:#e0a44a;box-shadow:0 0 0 3px rgba(224,164,74,.22),0 6px 18px rgba(90,60,20,.12)}
+.it.now>.hd{cursor:default;background:none}
+.it.now>.hd::before{content:"NOW";order:-1;align-self:center;font-size:10.5px;font-weight:800;letter-spacing:.1em;color:#fff;background:#c0392b;border-radius:5px;padding:2px 5px}
+.it .bd{display:none;padding:2px 14px 14px 2.9em}
+.it.now .bd{display:block}
+.blk{display:grid;grid-template-columns:5.6em 1fr;gap:10px;padding:7px 0;border-top:1px dashed #e2d2b0}
+.blk:first-child{border-top:none}
+.blk>.k{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#8a5a12;padding-top:3px}
+.blk>div+div{font-size:16.5px;line-height:1.55}
+.blk.rd>div+div{font-family:var(--display);font-size:19px;line-height:1.4;font-style:italic}
+.blk.rd cite{font-family:var(--body);font-style:normal;font-size:13px;font-weight:800;color:var(--muted);margin-left:6px;white-space:nowrap}
+.blk.ask>.k{color:#6b4aa0}
+.blk.ask ul{margin:0;padding:0;list-style:none}
+.blk.ask li+li{margin-top:5px}
+.blk.ask .lvl{display:inline-block;min-width:5.6em;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#6b4aa0}
+.blk.ans>div{font-weight:800;color:#3f7a4a}
+.blk details summary{cursor:pointer;font-weight:800;font-size:14px;color:#8a5a12}
+.blk details h4{margin:10px 0 2px;font-size:13px;color:var(--muted)}
+.blk details p{margin:0;font-size:15px;line-height:1.5}
+.blk.mine>div{min-width:0}
+.blk.mine .ltn{border-width:1px;padding:10px 12px}
+.blk.mine .ltn h3{display:none}
+.chk{margin:4px 0 0 2.4em;padding-left:20px;font-size:16px;line-height:1.55}
+.soon{margin:8px 0 0 2.4em;font-size:14px;color:var(--muted);background:#f4e7cc;border-radius:8px;padding:8px 12px;display:inline-block}
+.ol .keys{margin-top:auto}
+@media(max-width:980px){body.teacher{height:auto;overflow:auto}.tgrid.ol{grid-template-columns:1fr}.ol .lcol,.sheet{overflow:visible}}
 </style>
 </head>
 <body>
@@ -210,35 +285,58 @@ const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // Each step: id (stable, so the teacher's notes stay pinned to it), title, the scene state, the caption the kids see,
 // and the teacher's notes (read aloud, pause and ask, more to share).
 const STEPS = [];
-STEPS.push({id: 'intro', title: 'Put on the armor', sc: 'A', worn: 0, nx: 'belt',
+STEPS.push({id: 'intro', title: 'What hangs on the wall?', sec: 'engage', sc: 'A', worn: 0, nx: 'belt',
   cap: 'Put on the whole armour of God, that ye may be able to stand against the wiles of the devil.', ref: 'Ephesians 6:11',
   read: 'Paul wrote these words in chains, “an ambassador in bonds” (Ephesians 6:20), probably with a Roman guard standing beside him. He looked at the guard’s armor and saw what God gives us. Let’s put it on, one piece at a time, in Paul’s order.',
-  ask: [['Simple', 'What do you see hanging on the wall?'], ['Deeper', 'Why would a soldier need armor? What might we need protecting from?']]});
+  ask: [['Hook', 'Have you ever had to suit up for something: a team uniform, a helmet, snow gear? What happens if you leave a piece behind?'], ['Notice', 'What do you see hanging on the wall?'], ['Wonder', 'Why would a soldier need armor? What might we need protecting from?']]});
 ORDER.forEach((id, i) => { const p = PC[id];
-  STEPS.push({id, title: p.name, sc: 'A', worn: i + 1, nx: ORDER[i + 1], badge: id, cap: p.verse, ref: p.ref,
+  STEPS.push({id, title: p.name, sec: 'instruct', sc: 'A', worn: i + 1, nx: ORDER[i + 1], badge: id, cap: p.verse, ref: p.ref,
     read: `${p.roman} ${p.guards}`,
     ask: [['Simple', p.ask], ['Deeper', `Who wore it: ${p.who.name}. “${p.who.quote}” (${p.who.ref}). ${p.who.note} How did ${p.who.name} use the ${p.short.toLowerCase()}?`]],
     more: p}); });
-STEPS.push({id: 'prayer', title: 'Prayer lights the lantern', sc: 'A', worn: 6, lit: true, charge: true, badge: 'prayer', cap: PC.prayer.verse, ref: PC.prayer.ref,
+STEPS.push({id: 'prayer', title: 'Prayer lights the lantern', sec: 'instruct', sc: 'A', worn: 6, lit: true, charge: true, badge: 'prayer', cap: PC.prayer.verse, ref: PC.prayer.ref,
   read: `The whole armor is on, and now the lantern is lit. ${PC.prayer.guards} ${PC.prayer.who.note}`,
   ask: [['Simple', PC.prayer.ask], ['Deeper', 'Why do you think Paul ends with prayer instead of another piece of armor?']], more: PC.prayer});
-STEPS.push({id: 'ready', title: 'Fully prepared', sc: 'A', worn: 6, lit: true, done: true, flare: true, cap: 'Be strong in the Lord, and in the power of his might.', ref: 'Ephesians 6:10',
+STEPS.push({id: 'ready', title: 'Fully prepared', sec: 'instruct', sc: 'A', worn: 6, lit: true, done: true, flare: true, cap: 'Be strong in the Lord, and in the power of his might.', ref: 'Ephesians 6:10',
   read: 'Watch the stand: the light runs up the armor and it becomes a real soldier, fully prepared. That is what God does for us. We are not strong on our own; we are strong in the Lord.',
   ask: [['Simple', 'What changed? Who made the soldier ready?'], ['Deeper', 'Which piece do you think you need most this week, and why?']]});
-STEPS.push({id: 'wall', title: 'Up to the wall', sc: 'W', cap: 'Wherefore take unto you the whole armour of God, that ye may be able to withstand in the evil day, and having done all, to stand.', ref: 'Ephesians 6:13',
+STEPS.push({id: 'wall', title: 'Up to the wall', sec: 'apply', sc: 'W', cap: 'Wherefore take unto you the whole armour of God, that ye may be able to withstand in the evil day, and having done all, to stand.', ref: 'Ephesians 6:13',
   read: 'Now the soldier climbs up to the city wall at dusk. Fiery darts are coming, and each one carries a lie. When a dart flies in, the class decides which piece of armor stops it.',
   ask: [['Simple', 'What do you think the fiery darts are?'], ['Deeper', 'What lies do kids your age hear about themselves or about God?']]});
 DARTS.forEach((t, i) => {
-  STEPS.push({id: `dart-${i}-q`, title: `Dart ${i + 1}: the lie`, sc: 'W', dart: i, dq: true, cap: `“${t.lie}”`, ref: 'Which piece of armor stops this lie?',
+  STEPS.push({id: `dart-${i}-q`, title: `Dart ${i + 1}: the lie`, sec: 'apply', grp: i, half: 'lie', sc: 'W', dart: i, dq: true, cap: `“${t.lie}”`, ref: 'Which piece of armor stops this lie?',
     read: `Read the lie on the dart, then let the class call out which piece stops it. The answer is the ${PC[t.p].name.toLowerCase()}.`,
     ask: [['Hint', t.hint], ['Deeper', 'Where might someone hear this lie? What would it make them do?']], answer: t.p});
-  STEPS.push({id: `dart-${i}-a`, title: `Dart ${i + 1}: the answer`, sc: 'W', dart: i, da: true, badge: t.p, cap: t.v, ref: t.r,
+  STEPS.push({id: `dart-${i}-a`, title: `Dart ${i + 1}: the answer`, sec: 'apply', grp: i, half: 'answer', sc: 'W', dart: i, da: true, badge: t.p, cap: t.v, ref: t.r,
     read: `Quenched by the ${PC[t.p].name.toLowerCase()}. God’s Word answers the lie “${t.lie}” with ${t.r}.`,
     ask: [['Simple', 'Can you say the verse together?'], ['Deeper', 'When could you use this verse this week?']]});
 });
-STEPS.push({id: 'dawn', title: 'Morning on the wall', sc: 'W', dawn: true, cap: '…and having done all, to stand.', ref: 'Ephesians 6:13',
+STEPS.push({id: 'dawn', title: 'Morning on the wall', sec: 'apply', sc: 'W', dawn: true, cap: '…and having done all, to stand.', ref: 'Ephesians 6:13',
   read: `The night is over and the soldier is still standing. We answered ${DARTS.length} lies with the Word of God. Pick one verse to learn by heart this week.`,
   ask: [['Simple', 'Which verse will you remember?'], ['Deeper', 'Who can you stand with, like soldiers locking their shields together?']]});
+
+// ===================== the lesson plan (Engage · Instruct · Apply · Assess) =====================
+// The teacher's view reads like a lesson outline: objectives at the top, then each part of the teaching cycle.
+const PLAN = {
+  title: 'The Armor of God', ref: 'Ephesians 6:10–18', time: 'About 35–45 minutes',
+  big: 'We are not strong on our own. God gives us His armor so we can stand.',
+  verse: ['Put on the whole armour of God, that ye may be able to stand against the wiles of the devil.', 'Ephesians 6:11'],
+  objectives: [
+    'Name the six pieces of the armor of God, in Paul’s order, and the prayer that keeps them on.',
+    'Explain in their own words what each piece protects us from.',
+    'Match a lie we hear to the piece of armor and the Bible verse that answers it.',
+    'Choose one verse to remember and use this week.'],
+  materials: 'A Bible for the teacher · the TV or projector · optional: a belt, a pot lid or a bike helmet to hold up',
+  secs: {
+    engage: {n: 'I', name: 'Engage', aim: 'Spark curiosity before the teaching starts.', min: '3–5 min'},
+    instruct: {n: 'II', name: 'Instruct', aim: 'Put on the armor one piece at a time, in Paul’s order.', min: '15–20 min'},
+    apply: {n: 'III', name: 'Apply', aim: 'Use the armor: the class decides which piece stops each lie.', min: '15–20 min'},
+    assess: {n: 'IV', name: 'Assess', aim: 'Check what stuck.', min: '5 min'}},
+  check: [
+    'Name the six pieces in order. What keeps the whole armor on?',
+    'Pick one piece. What does it protect us from?',
+    'I’ll say a lie. Which piece stops it, and which verse answers it?']
+};
 
 // ——— shared state, kept in step between the two windows ———
 let S = {step: 0, black: false, cap: true};
@@ -379,24 +477,21 @@ document.body.innerHTML = `
   <span class="timer" id="timer" title="Click to restart">0:00</span>
   <button class="tb end" id="endP" title="Close the kids' screen and go back to the story">✕ Close present view</button>
 </div>
-<div class="tgrid">
-  <section>
-    <div class="lab">On the big screen now <em id="where"></em></div>
-    <div class="live" id="live"><span class="tag">LIVE</span><div class="stage" id="cur"></div></div>
-    <div class="capline" id="capline"></div>
+<div class="tgrid ol">
+  <section class="lcol">
+    <div>
+      <div class="lab">On the big screen now <em id="where"></em></div>
+      <div class="live" id="live"><span class="tag">LIVE</span><div class="stage" id="cur"></div></div>
+      <div class="capline" id="capline"></div>
+    </div>
     <div class="nav"><button class="bk" id="bk">‹ Back</button><button class="go" id="go"></button></div>
-    <div class="steps" id="steps"></div>
-    <div id="lessonNotes" style="margin-top:16px"></div>
+    <div class="upnext" id="nextW" title="Go to the next step"><div class="next"><div class="stage" id="nxt"></div></div><div><div class="k">Up next</div><b id="nextL"></b></div></div>
+    <div id="lessonNotes"></div>
+    <div class="keys"><kbd>→</kbd> or clicker: next · <kbd>←</kbd> back · <kbd>B</kbd> blackout · <kbd>C</kbd> captions · <kbd>Home</kbd> first step · click any line of the outline to jump there</div>
   </section>
-  <aside class="side">
-    <div><div class="lab">Up next <em id="nextL"></em></div><div class="next" id="nextW"><div class="stage" id="nxt"></div></div></div>
-    <div id="stepNote"></div>
-    <div class="note read"><h3>Read aloud</h3><p id="read"></p></div>
-    <div class="note ask"><h3>Pause and ask</h3><div id="ask"></div></div>
-    <details class="note more" id="moreW"><summary>More to share</summary><div id="more"></div></details>
-    <div class="keys"><kbd>→</kbd> or clicker: next · <kbd>←</kbd> back · <kbd>B</kbd> blackout · <kbd>C</kbd> captions · <kbd>Home</kbd> first step</div>
-  </aside>
+  <article class="sheet" id="sheet" aria-label="Lesson outline"></article>
 </div>
+<div id="stepNote"></div>
 <div class="setup" id="setup" hidden><div class="box">
   <h2>Two screens</h2>
   <ol>
@@ -419,7 +514,7 @@ try { const o = JSON.parse(localStorage.getItem('lt-notes-armor') || 'null');
   if (o && !o.lessons) { const st = {}; Object.entries(o.steps || {}).forEach(([k, v]) => st['armor/' + k] = v);
     localStorage.setItem('lt-notes-armor', JSON.stringify({lessons: o.lesson ? {armor: {text: o.lesson, file: o.file || ''}} : {}, steps: st, updated: Date.now()})); } } catch (e) {}
 const notes = LTNotes.mount({piece: 'armor', title: 'The Armor of God', lessonBox: $('#lessonNotes'), stepBox: $('#stepNote'), onSteps: () => markSteps()});
-function markSteps() { $('#steps').querySelectorAll('button').forEach(b => b.classList.toggle('hasnote', notes.has('armor', STEPS[+b.dataset.i].id))); }
+function markSteps() { document.querySelectorAll('#sheet .it').forEach(b => b.classList.toggle('hasnote', notes.has('armor', STEPS[+b.dataset.i].id))); }
 
 // ——— one step on the teacher's laptop ———
 function moreHTML(p) {
@@ -428,20 +523,64 @@ function moreHTML(p) {
     <h4>For a Roman soldier</h4><p>${esc(p.roman)}</p>
     <h4>Who wore it: ${esc(p.who.name)}</h4><p>“${esc(p.who.quote)}” <cite>${esc(p.who.ref)}</cite></p><p>${esc(p.who.note)}</p>`;
 }
-let nxtScene = nxt;
+// ——— the lesson outline: built once, then the current step opens up as you teach ———
+const LET = 'ABCDEFGHIJKLMNOP';
+const short = t => String(t).replace(/[,;:.]$/, '');
+function buildSheet() {
+  const P = PLAN; let h = `<h1>${esc(P.title)}</h1><div class="sub">${esc(P.ref)} · ${esc(P.time)} · Teaching cycle: Engage · Instruct · Apply · Assess</div>
+  <div class="obj"><div><h2>Lesson objectives</h2><p class="lead">By the end of this lesson, students will be able to:</p>
+    <ol>${P.objectives.map(o => `<li>${esc(o)}</li>`).join('')}</ol></div>
+    <dl><dt>Big idea</dt><dd>${esc(P.big)}</dd><dt>Key verse</dt><dd><i>“${esc(P.verse[0])}”</i> <cite>${esc(P.verse[1])}</cite></dd><dt>Materials</dt><dd>${esc(P.materials)}</dd></dl></div>`;
+  let sec = null, n = 0, grpDone = {};
+  STEPS.forEach((st, i) => {
+    if (st.sec !== sec) { if (sec) h += '</div>'; sec = st.sec; n = 0; const S2 = P.secs[sec];
+      h += `<div class="sec"><h2><span class="rn">${S2.n}.</span>${S2.name}<small>${S2.min}</small></h2><p class="aim">${esc(S2.aim)}</p>`; }
+    let lt, cls = 'it', tt = esc(st.title), pk = '';
+    if (st.grp != null) {
+      if (!grpDone.on) { grpDone.on = true; h += `<div class="grp"><span>${LET[n++]}.</span>Answer the fiery darts <span style="color:var(--muted);font-weight:700">(${DARTS.length} lies)</span></div>`; }
+      const d = DARTS[st.grp]; cls += ' sub'; lt = `${st.grp + 1}${st.half === 'lie' ? 'a' : 'b'}`;
+      tt = st.half === 'lie' ? `The lie: “${esc(d.lie)}”` : `The answer: ${esc(PC[d.p].name)}`;
+    } else lt = LET[n++] + '.';
+    if (st.badge && st.sec === 'instruct' && PC[st.badge]) pk = ` <span class="pk">· ${esc(PC[st.badge].guards.split('.')[0])}</span>`;
+    h += `<div class="${cls}" data-i="${i}"><button class="hd" data-i="${i}"><span class="lt">${lt}</span><span class="tt">${tt}${pk}</span><span class="rf">${esc(st.half === 'lie' ? '' : st.ref)}</span></button><div class="bd"></div></div>`;
+  });
+  h += `</div><div class="sec"><h2><span class="rn">${P.secs.assess.n}.</span>${P.secs.assess.name}<small>${P.secs.assess.min}</small></h2><p class="aim">${esc(P.secs.assess.aim)} Quick questions to ask out loud:</p>
+    <ol class="chk">${P.check.map(q => `<li>${esc(q)}</li>`).join('')}</ol>
+    <div class="soon">Printable handout for this lesson: coming soon.</div></div>`;
+  $('#sheet').innerHTML = h;
+  $('#sheet').querySelectorAll('.hd').forEach(b => b.onclick = () => { if (+b.dataset.i !== S.step) setState({step: +b.dataset.i}); });
+}
+function stepBody(s) {
+  let h = `<div class="blk rd"><div class="k">📖 Read</div><div>${esc(s.cap)}<cite>${esc(s.half === 'lie' ? 'On the dart' : s.ref)}</cite></div></div>`;
+  h += `<div class="blk"><div class="k">💬 Say</div><div>${esc(s.read)}</div></div>`;
+  h += `<div class="blk ask"><div class="k">❓ Ask</div><div><ul>${s.ask.map(([l, q]) => `<li><span class="lvl">${esc(l)}</span>${esc(q)}</li>`).join('')}</ul></div></div>`;
+  if (s.answer) h += `<div class="blk ans"><div class="k">✔ Answer</div><div>${esc(PC[s.answer].name)}</div></div>`;
+  if (s.more) h += `<div class="blk"><div class="k">ⓘ More</div><div><details><summary>More to share</summary>${moreHTML(s.more)}</details></div></div>`;
+  h += `<div class="blk mine"><div class="k">✎ My note</div><div class="mh"></div></div>`;
+  return h;
+}
+buildSheet();
+let openI = -1;
 function onTeacher() {
   const s = STEPS[S.step], last = S.step === STEPS.length - 1;
   cur.show(S.step);
-  $('#where').textContent = `${s.title} · step ${S.step + 1} of ${STEPS.length}`;
+  $('#where').textContent = `step ${S.step + 1} of ${STEPS.length}`;
   $('#capline').innerHTML = `${esc(s.cap)}<cite>${esc(s.ref)}</cite>`; $('#capline').classList.toggle('offc', !S.cap);
-  $('#read').textContent = s.read;
-  $('#ask').innerHTML = s.ask.map(([l, q]) => `<p><span class="lvl">${l}</span>${esc(q)}</p>`).join('') + (s.answer ? `<p><span class="lvl">Answer</span>${esc(PC[s.answer].name)}</p>` : '');
-  $('#more').innerHTML = moreHTML(s.more); $('#moreW').hidden = !s.more;
   notes.set('armor', 'The Armor of God', s.id);
+  // the outline: earlier steps ticked, this one open with its teacher card, later ones closed
+  const sheet = $('#sheet');
+  sheet.querySelectorAll('.it').forEach(el => { const i = +el.dataset.i; el.classList.toggle('done', i < S.step); el.classList.toggle('now', i === S.step); });
+  const it = sheet.querySelector(`.it[data-i="${S.step}"]`);
+  if (openI !== S.step) {
+    document.body.appendChild($('#stepNote')); // lift my note out before the old card is cleared
+    sheet.querySelectorAll('.it .bd').forEach(b => b.innerHTML = '');
+    it.querySelector('.bd').innerHTML = stepBody(s);
+    it.querySelector('.mh').appendChild($('#stepNote'));
+    openI = S.step;
+    const top = S.step === 0 ? 0 : it.offsetTop - 70; if (Math.abs(sheet.scrollTop - top) > 40) sheet.scrollTo({top: Math.max(0, top), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+  }
   $('#bk').disabled = S.step === 0;
   $('#go').innerHTML = last ? 'The end<small>That was the last step</small>' : `${esc(STEPS[S.step + 1].title)} ›<small>Next step</small>`;
-  $('#steps').innerHTML = STEPS.map((x, i) => `<button class="${i === S.step ? 'on' : ''}" data-i="${i}"><b>Step ${i + 1}</b>${esc(x.title)}</button>`).join('');
-  $('#steps').querySelectorAll('button').forEach(b => b.onclick = () => setState({step: +b.dataset.i}));
   markSteps();
   if (!last) { nxtScene.show(S.step + 1); $('#nextL').textContent = STEPS[S.step + 1].title; $('#nextW').hidden = false; }
   else { $('#nextL').textContent = ''; $('#nextW').hidden = true; }
@@ -450,6 +589,8 @@ function onTeacher() {
   $('#capB').classList.toggle('on', S.cap); $('#capB').textContent = S.cap ? 'Captions on' : 'Captions off';
   try { localStorage.setItem('lt-present-cap', S.cap ? '1' : '0'); history.replaceState(null, '', '#' + s.id); } catch (e) {}
 }
+let nxtScene = nxt;
+$('#nextW').onclick = next;
 onState = onTeacher;
 
 // opening the kids' screen, on the second display when the browser can tell us about it
