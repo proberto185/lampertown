@@ -40,47 +40,61 @@ button{font:inherit;color:inherit}
 
 /* the picture */
 #stage{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#1a120a;box-shadow:0 12px 30px #0005}
-.pic{position:absolute;inset:0;opacity:0;transition:opacity 1.1s ease}
+.pic{position:absolute;inset:0;opacity:0;transition:opacity 1.1s ease;overflow:hidden}
 .pic.on{opacity:1}
-.pic .fill{position:absolute;inset:-8%;background-size:cover;background-position:center;filter:blur(26px) brightness(.55) saturate(1.1)}
-.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-.pic.wide img{object-fit:cover}
-.pic.on img{animation:zoom 16s ease-out forwards}
+.zoomer{position:absolute;inset:0}
+.zoomer>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pic.on .zoomer{animation:zoom 16s ease-out forwards}
 @keyframes zoom{from{transform:scale(1)}to{transform:scale(1.08)}}
+/* the start: the village at night, lit only by the lamp post */
+.lampscene{--flick:.85}
+.lampscene .zoomer{transform-origin:52.9% 42%}
+.lampscene .dark{filter:brightness(.3) saturate(.7) hue-rotate(-10deg)}
+.lampscene .relit{filter:brightness(1.05) saturate(1.15) sepia(.3);
+  -webkit-mask-image:radial-gradient(ellipse calc(24% + 5%*var(--flick)) calc(40% + 8%*var(--flick)) at 52.9% 46%,#000 0,rgba(0,0,0,.75) 35%,rgba(0,0,0,.3) 65%,transparent 100%);
+          mask-image:radial-gradient(ellipse calc(24% + 5%*var(--flick)) calc(40% + 8%*var(--flick)) at 52.9% 46%,#000 0,rgba(0,0,0,.75) 35%,rgba(0,0,0,.3) 65%,transparent 100%);
+  opacity:calc(.7 + .3*var(--flick))}
+.lamplight{position:absolute;inset:0;mix-blend-mode:screen;pointer-events:none;opacity:calc(.55 + .45*var(--flick));
+  background:radial-gradient(ellipse 9% 15% at 52.9% 41%,rgba(255,214,140,.7),rgba(255,170,80,.25) 50%,transparent 80%),radial-gradient(ellipse 22% 34% at 52.9% 44%,rgba(255,170,80,.28),transparent 75%),radial-gradient(ellipse 26% 9% at 50% 79%,rgba(255,170,80,.3),transparent 70%)}
+.lampscene .post{position:absolute;left:44.344%;top:24.889%;width:10.688%;height:51.778%;filter:brightness(.62) sepia(.25);-webkit-mask-image:linear-gradient(#000,#000);}
+.lampscene .flame{position:absolute}
+.lampscene .flame img{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.lampscene .flame img.on{opacity:1}
+.lampscene .flame::before{content:"";position:absolute;left:50%;top:55%;width:620%;height:410%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(255,196,110,.6),rgba(255,170,70,.2) 55%,transparent);mix-blend-mode:screen;opacity:var(--fl,.9)}
+.lampscene .flame.gl img{display:none}
 .cap{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:22px 20px 12px;background:linear-gradient(transparent,rgba(20,12,4,.82));color:#fff3d6;font:italic clamp(15px,1.6vw,20px)/1.35 Alegreya,serif;text-shadow:0 1px 3px #000}
 .cap b{display:block;font:600 clamp(12px,1.1vw,14px) Cinzel,serif;letter-spacing:.12em;color:var(--gold);font-style:normal;margin-bottom:2px}
 .stopno{position:absolute;z-index:2;left:14px;top:12px;background:#2b1a0acc;border:1px solid #c9973f88;color:#ffe3a0;border-radius:999px;padding:3px 12px;font:700 14px 'Alegreya Sans',sans-serif}
 
 /* the path home: the picture that tells the whole story */
-.pathbox{position:relative;border-radius:14px;overflow:hidden;background:#101a30;box-shadow:0 8px 22px #0004;border:1px solid #c9973f55}
-.pathbox svg{display:block;width:100%;height:auto}
-.pathlab{position:absolute;left:12px;top:8px;font:600 12px Cinzel,serif;letter-spacing:.14em;color:#e8c37caa}
-#gap{transition:opacity .8s}
-#joined{transition:transform 1.2s cubic-bezier(.5,0,.75,0),opacity 1.2s}
-.s2 #joined,.s3 #joined,.s4 #joined,.s5 #joined,.s6 #joined,.s7 #joined,.s8 #joined,.s9 #joined{transform:translateY(240px);opacity:0}
-#sinlab{opacity:0;transition:opacity .8s .6s}
-.s2 #sinlab,.s3 #sinlab,.s4 #sinlab{opacity:1}
-#homeglow{transition:opacity 1s}
-.s2 #homeglow,.s3 #homeglow{opacity:.45}
-#trav{transition:transform 2.6s ease-in-out}
-#trav .bob{animation:bob 1.1s ease-in-out infinite alternate}
-@keyframes bob{to{transform:translateY(-2px)}}
-#lampglow{opacity:.35;transition:opacity 1s,r 1s}
-.s7 #lampglow,.s9 #lampglow{opacity:1}
+.pathbox{position:relative;border-radius:14px;overflow:hidden;background:#101a30;box-shadow:0 8px 22px #0004;border:1px solid #c9973f55;aspect-ratio:3.2/1}
+.pathbox svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.pimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s ease,filter 1.6s ease}
+.st-eden .pimg.eden,.st-gap .pimg.gap,.st-cross .pimg.cross{opacity:1}
+.st-dawn .pimg.cross{filter:brightness(1.12) saturate(1.08)}
+.pathlab{position:absolute;left:12px;top:8px;font:600 12px Cinzel,serif;letter-spacing:.14em;color:#ffe6a8;text-shadow:0 1px 4px #000}
+.plab{position:absolute;font:600 clamp(9px,1.05vw,14px) Cinzel,serif;letter-spacing:.12em;color:#fff3d6;text-shadow:0 0 6px #000,0 1px 3px #000;opacity:0;transition:opacity .9s;white-space:nowrap;transform:translateX(-50%)}
+.sin-life{left:14%;bottom:7%}.glory{left:86%;bottom:7%;color:#fff8e0;text-shadow:0 0 6px #6b4300,0 1px 3px #000}
+.god{left:72%;top:22%;color:#fff;text-shadow:0 0 10px #c98a00,0 1px 3px #000}
+.sinlab{left:55%;bottom:10%;color:#ff8a7a;font-size:clamp(11px,1.4vw,18px)}
+.jesus{left:53%;top:4%;color:#ffe6a8}
+.st-gap .sin-life,.st-gap .glory,.st-gap .god,.st-gap .sinlab,.st-cross .sin-life,.st-cross .glory,.st-cross .god,.st-cross .jesus,.st-eden .god{opacity:1}
+#trav{position:absolute;left:41.5%;top:64%;height:27%;aspect-ratio:981/1311;transform:translate(-50%,-100%);transition:left 2.8s ease-in-out,top 2.8s ease-in-out,opacity .8s;filter:drop-shadow(0 0 6px rgba(255,236,200,.35))}
+#trav img{width:100%;height:100%;display:block;animation:bob .5s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-1.5%)}}
+.st-eden #trav{opacity:0}
+.youtag{position:absolute;left:50%;bottom:104%;transform:translateX(-50%);font:600 clamp(9px,1vw,13px) Cinzel,serif;letter-spacing:.12em;color:#fff3d6;text-shadow:0 0 6px #000,0 1px 3px #000;transition:opacity .6s}
+.lit .youtag{opacity:0}
+.lampglow{position:absolute;left:85.7%;top:43.5%;width:120%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,#fff6d0,rgba(255,196,92,.75) 22%,rgba(255,170,60,.25) 55%,transparent);mix-blend-mode:screen;opacity:0;transition:opacity 1s;animation:glowf 1.3s ease-in-out infinite alternate}
+.lit .lampglow{opacity:1}
+@keyframes glowf{from{transform:translate(-50%,-50%) scale(.9)}to{transform:translate(-50%,-50%) scale(1.06)}}
 .planks{opacity:0}
-.s3 .planks{opacity:1}
+.st-planks .planks{opacity:1}
 .plank{transform-box:fill-box;transform-origin:left center;transform:scaleX(0)}
-.s3 .plank{animation:try 4.2s ease-in infinite}
-.s3 .plank.p2{animation-delay:1.4s}.s3 .plank.p3{animation-delay:2.8s}
-@keyframes try{0%{transform:scaleX(0);opacity:1}35%{transform:scaleX(1) rotate(0);opacity:1}55%{transform:scaleX(1) rotate(0)}90%{transform:translateY(160px) scaleX(1) rotate(28deg);opacity:0}100%{transform:translateY(160px) scaleX(1) rotate(28deg);opacity:0}}
-.plabel{font:700 12px 'Alegreya Sans',sans-serif;fill:#3a2410}
-#cross{transform:translateY(260px);transition:transform 1.8s cubic-bezier(.2,.8,.2,1)}
-.s4 #cross,.s5 #cross,.s6 #cross,.s7 #cross,.s8 #cross,.s9 #cross{transform:translateY(0)}
-#sunrise{opacity:0;transition:opacity 1.6s}
-.s5 #sunrise,.s6 #sunrise,.s7 #sunrise,.s8 #sunrise,.s9 #sunrise{opacity:1}
-#crosslab{opacity:0;transition:opacity .8s 1.2s}
-.s4 #crosslab,.s5 #crosslab,.s6 #crosslab{opacity:1}
-.tag{font:600 15px Cinzel,serif;letter-spacing:.08em}
+.st-planks .plank{animation:try 4.2s ease-in infinite}
+.st-planks .plank.p2{animation-delay:1.4s}.st-planks .plank.p3{animation-delay:2.8s}
+@keyframes try{0%{transform:scaleX(0);opacity:1}35%{transform:scaleX(1) rotate(0);opacity:1}55%{transform:scaleX(1) rotate(0)}90%{transform:translateY(90px) scaleX(1) rotate(32deg);opacity:0}100%{transform:translateY(90px) scaleX(1) rotate(32deg);opacity:0}}
+.plabel{font:700 9px 'Alegreya Sans',sans-serif;fill:#fff3d6}
 
 /* the words */
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px 18px;box-shadow:0 6px 18px #0001}
@@ -111,7 +125,7 @@ button{font:inherit;color:inherit}
 .kidnote{margin-top:14px;background:#e8f0df;border:1px solid #9fb98a;border-radius:10px;padding:10px 14px;font-size:16px}
 .hide{display:none!important}
 .choice{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-@media (prefers-reduced-motion:reduce){.pic.on img,#trav .bob,.s3 .plank{animation:none}#trav,#cross,#joined{transition:none}}
+@media (prefers-reduced-motion:reduce){.pic.on .zoomer,#trav img,.st-planks .plank,.lampglow{animation:none}#trav{transition:none}}
 footer{margin-top:28px;text-align:center;font-size:15px;color:var(--muted)}
 </style>
 </head>
@@ -129,59 +143,30 @@ footer{margin-top:28px;text-align:center;font-size:15px;color:var(--muted)}
    <div id="stage" aria-live="polite"><span class="stopno" id="stopno"></span><div class="cap" id="cap"></div></div>
 
    <div class="pathbox" id="pathbox" aria-hidden="true">
+    <img class="pimg eden" src="img/path_eden.webp" alt="">
+    <img class="pimg gap" src="img/path_gap.webp" alt="">
+    <img class="pimg cross" src="img/path_cross.webp" alt="">
     <span class="pathlab">THE PATH HOME</span>
-    <svg viewBox="0 0 800 250" role="img">
+    <span class="plab sin-life">SINFUL LIFE</span>
+    <span class="plab glory">ETERNAL GLORY</span>
+    <span class="plab god">GOD</span>
+    <span class="plab sinlab">SIN</span>
+    <span class="plab jesus">JESUS</span>
+    <svg viewBox="0 0 800 250" preserveAspectRatio="none">
      <defs>
-      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e1730"/><stop offset="1" stop-color="#2a2340"/></linearGradient>
-      <radialGradient id="hg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe6a8" stop-opacity=".95"/><stop offset=".45" stop-color="#f2b54f" stop-opacity=".45"/><stop offset="1" stop-color="#f2b54f" stop-opacity="0"/></radialGradient>
-      <radialGradient id="sr" cx=".5" cy="1" r=".8"><stop offset="0" stop-color="#ffd27a" stop-opacity=".7"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
-      <radialGradient id="lg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff0c0"/><stop offset=".4" stop-color="#ffc35c" stop-opacity=".7"/><stop offset="1" stop-color="#ffb040" stop-opacity="0"/></radialGradient>
-      <linearGradient id="rock" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a6a44"/><stop offset="1" stop-color="#3a2a1a"/></linearGradient>
-      <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b5a2b"/><stop offset="1" stop-color="#5a3517"/></linearGradient>
+      <radialGradient id="lg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff0c0"/><stop offset=".35" stop-color="#ffc35c" stop-opacity=".75"/><stop offset="1" stop-color="#ffb040" stop-opacity="0"/></radialGradient>
+      <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a6a3a"/><stop offset=".5" stop-color="#6d4522"/><stop offset="1" stop-color="#3e2510"/></linearGradient>
+      <radialGradient id="halo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff2d0" stop-opacity=".55"/><stop offset="1" stop-color="#fff2d0" stop-opacity="0"/></radialGradient>
+      <linearGradient id="cloak" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4a3624"/><stop offset=".7" stop-color="#6b4f33"/><stop offset="1" stop-color="#b08454"/></linearGradient>
      </defs>
-     <rect width="800" height="250" fill="url(#sky)"/>
-     <g fill="#fff" opacity=".7"><circle cx="60" cy="30" r="1.2"/><circle cx="140" cy="60" r="1"/><circle cx="230" cy="24" r="1.4"/><circle cx="320" cy="50" r="1"/><circle cx="410" cy="20" r="1.2"/><circle cx="500" cy="44" r="1"/><circle cx="90" cy="90" r=".9"/><circle cx="270" cy="96" r="1"/></g>
-     <ellipse id="sunrise" cx="400" cy="250" rx="420" ry="190" fill="url(#sr)"/>
-     <!-- home: God's light on the far side -->
-     <g id="homeglow"><circle cx="700" cy="118" r="110" fill="url(#hg)"/>
-      <g stroke="#ffe6a8" stroke-width="2" opacity=".55"><path d="M700 40v-22M752 62l14-16M648 62l-14-16M778 112h20M622 112h-20"/></g>
-      <path d="M672 168v-34a28 28 0 0 1 56 0v34z" fill="#3a2a1a" stroke="#e8c37c" stroke-width="2"/><path d="M680 168v-32a20 20 0 0 1 40 0v32z" fill="#ffe2a0"/>
-     </g>
-     <text class="tag" x="700" y="200" text-anchor="middle" fill="#ffe6a8">GOD</text>
-     <!-- the village side -->
-     <g opacity=".9"><path d="M40 168v-22h26v22zM74 168v-30l16-12 16 12v30zM114 168v-18h22v18z" fill="#4a3824"/><rect x="50" y="152" width="6" height="7" fill="#ffcf7a"/><rect x="86" y="146" width="7" height="8" fill="#ffcf7a"/></g>
-     <!-- cliffs -->
-     <path d="M0 168H330l14 82H0z" fill="url(#rock)"/>
-     <path d="M470 168H800v82H456z" fill="url(#rock)"/>
-     <path d="M0 168H330M470 168H800" stroke="#c9a46a" stroke-width="3"/>
-     <!-- the gap: sin -->
-     <path id="gap" d="M330 168l14 82h112l14-82z" fill="#07060a"/>
-     <text id="sinlab" class="tag" x="400" y="232" text-anchor="middle" fill="#c0392b">SIN</text>
-     <!-- at the start the ground is whole -->
-     <g id="joined"><path d="M330 168h140l-14 82H344z" fill="url(#rock)"/><path d="M330 168h140" stroke="#c9a46a" stroke-width="3"/></g>
-     <!-- our own planks: not enough -->
+     <!-- our own planks: not enough (they fall into the chasm) -->
      <g class="planks">
-      <g class="plank p1"><rect x="332" y="160" width="86" height="9" rx="2" fill="#a88356"/><text class="plabel" x="338" y="168">Being good</text></g>
-      <g class="plank p2"><rect x="332" y="160" width="86" height="9" rx="2" fill="#a88356"/><text class="plabel" x="338" y="168">Church</text></g>
-      <g class="plank p3"><rect x="332" y="160" width="86" height="9" rx="2" fill="#a88356"/><text class="plabel" x="338" y="168">Helping</text></g>
+      <g class="plank p1"><rect x="350" y="154" width="130" height="12" rx="2" fill="url(#wood)" stroke="#2a1708" stroke-width=".6"/><text class="plabel" x="356" y="163">Being good</text></g>
+      <g class="plank p2"><rect x="350" y="154" width="130" height="12" rx="2" fill="url(#wood)" stroke="#2a1708" stroke-width=".6"/><text class="plabel" x="356" y="163">Going to church</text></g>
+      <g class="plank p3"><rect x="350" y="154" width="130" height="12" rx="2" fill="url(#wood)" stroke="#2a1708" stroke-width=".6"/><text class="plabel" x="356" y="163">Helping others</text></g>
      </g>
-     <!-- the cross: the only bridge -->
-     <g id="cross">
-      <rect x="392" y="96" width="16" height="160" fill="url(#wood)"/>
-      <rect x="322" y="160" width="156" height="12" fill="url(#wood)"/>
-      <path d="M322 160h156" stroke="#c9a46a" stroke-width="1.5" opacity=".6"/>
-     </g>
-     <text id="crosslab" class="tag" x="400" y="86" text-anchor="middle" fill="#ffe6a8">JESUS</text>
-     <!-- the traveler with a lamp -->
-     <g id="trav" transform="translate(380 0)"><g class="bob">
-      <circle id="lampglow" cx="14" cy="146" r="22" fill="url(#lg)"/>
-      <circle cx="0" cy="128" r="6" fill="#f0d8b0"/>
-      <path d="M-6 136h12l3 32h-18z" fill="#c0832f"/>
-      <path d="M6 140l8 6" stroke="#f0d8b0" stroke-width="3" stroke-linecap="round"/>
-      <rect x="11" y="143" width="6" height="8" rx="1" fill="#e8c37c"/>
-     </g></g>
-     <text class="tag" x="110" y="200" text-anchor="middle" fill="#e8c37c">YOU</text>
     </svg>
+    <div id="trav"><span class="youtag">YOU</span><img src="img/traveler.webp" alt=""><i class="lampglow"></i></div>
    </div>
   </div>
 
@@ -194,38 +179,38 @@ footer{margin-top:28px;text-align:center;font-size:15px;color:var(--muted)}
 <script>
 (function(){
 'use strict';
-const LIB = '../library/assets/', PW = '../passion-week/art/m/';
-// trav: where the traveler stands on the path (x)
+const LIB = '../library/assets/', PW = '../passion-week/art/m/', IMG = 'img/', LAMP = 'lamp';
+// path: which panorama shows below the picture; at: where the traveler stands
 const STOPS = [
- {id:'start', label:'Begin', img:'../town/home/background_dusk.webp', wide:true, trav:110,
-  cap:['Welcome', 'A lamp is lit. A path leads home.'],
+ {id:'start', label:'Begin', img:LAMP, path:'eden', at:'edge',
+  cap:['Welcome', 'One lamp is lit in Lampertown. A path leads home.'],
   eyebrow:'THE LAMP POST', title:'The Way Home',
   html:`<p class="say">Lampertown is full of lamps, paths and stories. They all point to one Person. The lamp's light shows us the way, and Jesus said He <i>is</i> the way.</p>
    <blockquote class="kjv">Jesus saith unto him, I am the way, the truth, and the life: no man cometh unto the Father, but by me.<cite>John 14:6</cite></blockquote>
    <p class="say">Walk with us through seven stops. Watch the path below the picture: it tells the whole story.</p>`,
   next:'Begin the walk'},
- {id:'stop-1', label:'1', img:LIB+'6e77441595b4e1f06f1d031007135231.webp', trav:380,
+ {id:'stop-1', label:'1', img:IMG+'stop1.webp', path:'eden', at:'edge',
   cap:['Stop 1', 'In the beginning God made everything good.'],
   eyebrow:'STOP 1', title:'God made you, and He loves you',
   html:`<p class="say">God made the world and everything in it, and He made people to know Him and walk with Him. In the garden, nothing stood between God and Adam and Eve. You were made on purpose, by a God who loves you.</p>
    <blockquote class="kjv">So God created man in his own image, in the image of God created he him; male and female created he them.<cite>Genesis 1:27</cite></blockquote>
    <blockquote class="kjv">For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.<cite>John 3:16</cite></blockquote>
    <div class="think"><b>THINK ABOUT IT</b>What does it mean to you that God made you on purpose?</div>`},
- {id:'stop-2', label:'2', img:LIB+'c809a7f0a542a977ef42fe462933f052.webp', trav:290,
+ {id:'stop-2', label:'2', img:IMG+'stop2.webp', path:'gap', at:'edge',
   cap:['Stop 2', 'Adam and Eve leave the garden.'],
   eyebrow:'STOP 2', title:'Sin separates us from God',
   html:`<p class="say">Adam and Eve chose their own way instead of God's, and sin came into the world. Sin is anything we think, say or do that goes against God. It opened a great gap between people and God, and every one of us has sinned.</p>
    <blockquote class="kjv">For all have sinned, and come short of the glory of God;<cite>Romans 3:23</cite></blockquote>
    <blockquote class="kjv">But your iniquities have separated between you and your God, and your sins have hid his face from you, that he will not hear.<cite>Isaiah 59:2</cite></blockquote>
    <div class="think"><b>THINK ABOUT IT</b>Look at the path. Why can't the traveler just step across?</div>`},
- {id:'stop-3', label:'3', img:LIB+'926a0c4be478453eb51e502b21548e71.webp', trav:290,
-  cap:['Stop 3', 'Running hard, but the gap is too wide.'],
+ {id:'stop-3', label:'3', img:IMG+'stop3.webp', path:'gap', at:'edge', planks:1,
+  cap:['Stop 3', 'Running hard for the light, but the gap is too wide.'],
   eyebrow:'STOP 3', title:'We can’t earn our way back',
   html:`<p class="say">People try to build their own bridge to God: being good, going to church, helping others. Those are good things, but none of them can pay for sin. Watch the planks fall. Sin earns death, but God offers life as a <b>gift</b>.</p>
    <blockquote class="kjv">For the wages of sin is death; but the gift of God is eternal life through Jesus Christ our Lord.<cite>Romans 6:23</cite></blockquote>
    <blockquote class="kjv">For by grace are ye saved through faith; and that not of yourselves: it is the gift of God: Not of works, lest any man should boast.<cite>Ephesians 2:8–9</cite></blockquote>
    <div class="think"><b>THINK ABOUT IT</b>What is the difference between earning something and receiving a gift?</div>`},
- {id:'stop-4', label:'4', img:PW+'22/background.webp', wide:true, trav:290,
+ {id:'stop-4', label:'4', img:PW+'22/background.webp', path:'cross', at:'beam',
   cap:['Stop 4', 'Golgotha, outside Jerusalem.'],
   eyebrow:'STOP 4', title:'Jesus paid it all',
   html:`<p class="say">God did what we could not do. He sent His Son, Jesus, who never sinned. On the cross Jesus took the punishment for our sin, in our place. The cross is the only bridge across the gap.</p>
@@ -233,31 +218,31 @@ const STOPS = [
    <blockquote class="kjv">Who his own self bare our sins in his own body on the tree, that we, being dead to sins, should live unto righteousness: by whose stripes ye were healed.<cite>1 Peter 2:24</cite></blockquote>
    <p class="small">When Jesus died, the temple veil tore from top to bottom (Matthew 27:51). The way to God was open.</p>
    <div class="think"><b>THINK ABOUT IT</b>Jesus died for us while we were still sinners. What does that show about His love?</div>`},
- {id:'stop-5', label:'5', img:PW+'26/background_sunrise.webp', wide:true, trav:290,
+ {id:'stop-5', label:'5', img:PW+'26/background_sunrise.webp', path:'cross', at:'beam', dawn:1,
   cap:['Stop 5', 'The first day of the week, at sunrise.'],
   eyebrow:'STOP 5', title:'He rose again',
   html:`<p class="say">Jesus was buried, and on the third day He rose from the dead! The empty tomb shows that His payment was accepted and that He has power over sin and death. He is alive today.</p>
    <blockquote class="kjv">For I delivered unto you first of all that which I also received, how that Christ died for our sins according to the scriptures; And that he was buried, and that he rose again the third day according to the scriptures:<cite>1 Corinthians 15:3–4</cite></blockquote>
    <blockquote class="kjv">He is not here: for he is risen, as he said. Come, see the place where the Lord lay.<cite>Matthew 28:6</cite></blockquote>
    <div class="think"><b>THINK ABOUT IT</b>Why does it matter that Jesus didn't stay in the grave?</div>`},
- {id:'stop-6', label:'6', img:LIB+'a58cf3387e6b4a722fb59367400dc7c7.webp', trav:290, walk:true,
-  cap:['Stop 6', 'Nicodemus comes to Jesus by night.'],
+ {id:'stop-6', label:'6', img:IMG+'stop6.webp', path:'cross', at:'beam', walk:true,
+  cap:['Stop 6', 'By night, the traveler comes to Jesus, like Nicodemus did.'],
   eyebrow:'STOP 6', title:'Receive Him by faith alone',
   html:`<p class="say">The bridge is there, but each person must cross it. We don't cross by working harder. We cross by <b>trusting</b> Jesus alone: turning from our sin and believing that He died for us and rose again. Jesus told Nicodemus that this new start is being “born again.”</p>
    <blockquote class="kjv">But as many as received him, to them gave he power to become the sons of God, even to them that believe on his name:<cite>John 1:12</cite></blockquote>
    <blockquote class="kjv">That if thou shalt confess with thy mouth the Lord Jesus, and shalt believe in thine heart that God hath raised him from the dead, thou shalt be saved.<cite>Romans 10:9</cite></blockquote>
    <blockquote class="kjv">For whosoever shall call upon the name of the Lord shall be saved.<cite>Romans 10:13</cite></blockquote>
    <div class="think"><b>THINK ABOUT IT</b>“Whosoever” means anyone. Is there anyone God's offer leaves out?</div>`},
- {id:'stop-7', label:'7', img:LIB+'ff57a61307ccc6efe28379fc3851051e.webp', trav:620,
-  cap:['Stop 7', 'The father runs to welcome his son home.'],
+ {id:'stop-7', label:'7', img:IMG+'stop7.webp', path:'cross', at:'home', lit:1, dawn:1,
+  cap:['Stop 7', 'Across at last, welcomed home into glory.'],
   eyebrow:'STOP 7', title:'Welcome home: a new life',
-  html:`<p class="say">Like the father in Jesus' story who ran to meet his lost son, God welcomes everyone who comes to Him through Jesus. He forgives every sin, makes us His children, and gives us a brand-new life. The traveler's lamp is lit, and now we carry His light.</p>
+  html:`<p class="say">The traveler made it across, not by his own strength, but by the cross. Like the father in Jesus' story who ran to meet his lost son, God welcomes everyone who comes to Him through Jesus. He forgives every sin, makes us His children, gives us a brand-new life now, and one day brings us home to glory. The traveler's lamp is lit, and now he carries His light.</p>
    <blockquote class="kjv">For this my son was dead, and is alive again; he was lost, and is found.<cite>Luke 15:24</cite></blockquote>
    <blockquote class="kjv">Therefore if any man be in Christ, he is a new creature: old things are passed away; behold, all things are become new.<cite>2 Corinthians 5:17</cite></blockquote>
    <blockquote class="kjv">Ye are the light of the world.<cite>Matthew 5:14</cite></blockquote>
    <div class="think"><b>THINK ABOUT IT</b>Which side of the gap are you on today?</div>`,
   next:'Continue'},
- {id:'invite', label:'✝', img:LIB+'ff57a61307ccc6efe28379fc3851051e.webp', trav:290, dim:true,
+ {id:'invite', label:'✝', img:IMG+'stop7.webp', path:'cross', at:'beam', dim:true,
   cap:['An invitation', 'The way is open. Will you come?'],
   eyebrow:'AN INVITATION', title:'Would you like to trust Jesus today?',
   html:`<p class="say">You don't need special words or a church building. God hears the honest prayer of anyone who turns to Him. If you believe what you've seen on this path, you can tell God right now. Here is a prayer you can pray, out loud or quietly in your heart:</p>
@@ -265,8 +250,8 @@ const STOPS = [
    <p class="small">The words don't save you. Jesus does, when you trust Him with your heart.</p>
    <div class="choice"><button class="btn gold" type="button" data-go="welcome">I prayed today</button><button class="btn ghost" type="button" data-go="not-yet">I'm not ready, or I have questions</button></div>`,
   next:null},
- {id:'welcome', label:'★', img:LIB+'747a138b5865bf69567f8f2eb9555bd1.webp', trav:620, hidden:true,
-  cap:['Welcome to the family', 'Heaven is rejoicing.'],
+ {id:'welcome', label:'★', img:IMG+'welcome.webp', path:'cross', at:'home', lit:1, dawn:1, hidden:true,
+  cap:['Welcome to the family', 'A new morning, and a lamp that will not go out.'],
   eyebrow:'WELCOME TO GOD’S FAMILY', title:'You are home',
   html:`<p class="say">If you trusted Jesus today, the Bible says you are forgiven and you belong to God forever. The moment you believed, the <b>Holy Spirit</b> came to live in you. He is God's seal, promising you are His, and He will help you know Him, grow, and shine.</p>
    <blockquote class="kjv">Likewise, I say unto you, there is joy in the presence of the angels of God over one sinner that repenteth.<cite>Luke 15:10</cite></blockquote>
@@ -283,7 +268,7 @@ const STOPS = [
    <div class="kidnote"><b>If you're a kid:</b> go tell your mom, dad, or a grown-up you trust what you decided today.</div>
    <p class="small" style="margin-top:12px">We'd love to pray for you. If you'd like, <a href="../index.html#contact">send us a note</a>. Nothing is saved or tracked unless you choose to write to us.</p>`,
   next:null},
- {id:'not-yet', label:'?', img:'../town/home/background_dusk.webp', wide:true, trav:290, hidden:true,
+ {id:'not-yet', label:'?', img:LAMP, path:'cross', at:'beam', hidden:true,
   cap:['Take your time', 'The lamp stays lit.'],
   eyebrow:'TAKE YOUR TIME', title:'That’s okay',
   html:`<p class="say">This is the most important decision anyone can make, and it's good to ask questions. God is patient, and the way home stays open. Here are some ways to keep seeking:</p>
@@ -299,16 +284,36 @@ const STOPS = [
 ];
 
 const stage = document.getElementById('stage'), cap = document.getElementById('cap'), card = document.getElementById('card'),
-      stopno = document.getElementById('stopno'), walkEl = document.getElementById('walk'), trav = document.getElementById('trav');
+      stopno = document.getElementById('stopno'), pathbox = document.getElementById('pathbox'), trav = document.getElementById('trav');
 const seen = new Set();
 // build the pictures once so they cross-fade
 STOPS.forEach((s, i) => {
   if (stage.querySelector(`[data-img="${s.img}"]`)) return;
   const d = document.createElement('div');
-  d.className = 'pic' + (s.wide ? ' wide' : ''); d.dataset.img = s.img;
-  d.innerHTML = `<div class="fill" style="background-image:url('${s.img}')"></div><img src="${s.img}" alt="" loading="${i < 2 ? 'eager' : 'lazy'}">`;
+  d.className = 'pic wide' + (s.img === LAMP ? ' lampscene' : ''); d.dataset.img = s.img;
+  d.innerHTML = s.img === LAMP
+    ? `<div class="zoomer"><img class="dark" src="../town/home/background_dusk.webp" alt=""><img class="relit" src="../town/home/background_dusk.webp" alt="">
+       <img class="post" src="../town/home/lamp_post.webp" alt="">
+       <div class="lamplight"></div>
+       <div class="flame" data-flame-w=".4" style="left:51.78%;top:38.04%;width:2.25%;height:6%">${[1,2,3,4].map(n => `<img src="../town/shared/flame_${n}.webp" alt="">`).join('')}</div></div>`
+    : `<div class="zoomer"><img src="${s.img}" alt="" loading="${i < 3 ? 'eager' : 'lazy'}"></div>`;
   stage.insertBefore(d, cap);
 });
+setInterval(() => { if (window.LampFlame && window.LampFlame.ok) return; stage.querySelectorAll('.lampscene .flame').forEach(f => { const im = f.querySelectorAll('img'), k = [...im].findIndex(x => x.classList.contains('on')); im.forEach((x, j) => x.classList.toggle('on', j === (k + 1) % im.length)); }); }, 110);
+// the lamp's light breathes with its living flame (flame.js sets --fl on the flame)
+(function breathe() {
+  const sc = stage.querySelector('.lampscene'), fl = sc && sc.querySelector('.flame');
+  if (!fl) return;
+  let last = -1;
+  (function tick() {
+    if (sc.classList.contains('on')) {
+      let v = parseFloat(getComputedStyle(fl).getPropertyValue('--fl'));
+      if (isNaN(v)) v = .8 + .2 * Math.sin(performance.now() / 180) * Math.sin(performance.now() / 77);
+      if (Math.abs(v - last) > .004) { sc.style.setProperty('--flick', v.toFixed(3)); last = v; }
+    }
+    requestAnimationFrame(tick);
+  })();
+})();
 const main = STOPS.filter(s => !s.hidden);
 let cur = 0;
 
@@ -323,9 +328,9 @@ function show(i, push) {
   cap.innerHTML = `<b>${s.cap[0].toUpperCase()}</b>${s.cap[1]}`;
   stopno.textContent = /^stop-/.test(s.id) ? `Stop ${s.label} of 7` : s.cap[0];
   // the path picture: s1..s9 classes drive it
-  const mi = main.indexOf(s), stateNo = s.id === 'welcome' ? 9 : s.id === 'not-yet' ? 6 : Math.max(1, mi);
-  walkEl.className = 'walk s' + stateNo;
-  trav.style.transform = `translate(${s.trav}px,0)`;
+  const AT = {edge: [41.5, 64], beam: [40, 56], home: [66.5, 56]};
+  pathbox.className = 'pathbox st-' + s.path + (s.planks ? ' st-planks' : '') + (s.dawn ? ' st-dawn' : '') + (s.lit ? ' lit' : '');
+  const xy = AT[s.at]; trav.style.left = xy[0] + '%'; trav.style.top = xy[1] + '%';
   const prev = STOPS[i - 1] && !s.hidden ? i - 1 : (s.hidden ? STOPS.findIndex(x => x.id === 'invite') : -1);
   const nextLabel = s.next === undefined ? 'Next stop' : s.next;
   card.innerHTML = `<div class="eyebrow">${s.eyebrow}</div><h2>${s.title}</h2>${s.html}
@@ -340,7 +345,7 @@ function show(i, push) {
   card.querySelectorAll('.dot').forEach(d => d.onclick = () => show(+d.dataset.i, true));
   card.querySelectorAll('[data-go]').forEach(b => b.onclick = () => show(STOPS.findIndex(x => x.id === b.dataset.go), true));
   const cb = card.querySelector('#cross-btn');
-  if (cb) cb.onclick = () => { trav.style.transform = 'translate(620px,0)'; walkEl.classList.add('s7'); cb.textContent = 'Safely home'; cb.disabled = true; };
+  if (cb) cb.onclick = () => { trav.style.left = AT.home[0] + '%'; trav.style.top = AT.home[1] + '%'; setTimeout(() => pathbox.classList.add('lit', 'st-dawn'), 2600); cb.textContent = 'Safely home'; cb.disabled = true; };
   if (push) {
     try { history.replaceState(null, '', '#' + s.id); } catch (e) {}
     if (window.innerWidth <= 960) document.getElementById('stage').scrollIntoView({behavior: 'smooth', block: 'start'});
@@ -357,5 +362,6 @@ window.addEventListener('hashchange', fromHash);
 fromHash();
 })();
 </script>
+<script src="../flame.js"></script>
 </body>
 </html>
