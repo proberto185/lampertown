@@ -80,7 +80,11 @@ button{font:inherit;color:inherit}
 .jesus{left:46%;top:4%;color:#ffe6a8}
 .st-gap .sin-life,.st-gap .glory,.st-gap .god,.st-gap .sinlab,.st-cross .sin-life,.st-cross .glory,.st-cross .god,.st-cross .jesus,.st-eden .god{opacity:1}
 #trav{position:absolute;left:41.5%;top:64%;height:27%;aspect-ratio:981/1311;transform:translate(-50%,-100%);transition:left 2.8s ease-in-out,top 2.8s ease-in-out,opacity .8s;filter:drop-shadow(0 0 6px rgba(255,236,200,.35))}
-#trav img{width:100%;height:100%;display:block;animation:bob .5s ease-in-out infinite alternate}
+#trav img{position:relative;width:100%;height:100%;display:block;animation:bob .5s ease-in-out infinite alternate;transition:filter 1.6s ease}
+#trav::before{content:"";position:absolute;left:50%;top:50%;width:190%;height:150%;transform:translate(-50%,-50%) scale(.6);border-radius:50%;background:radial-gradient(closest-side,rgba(255,253,240,.95),rgba(255,240,190,.7) 35%,rgba(255,225,150,.3) 62%,transparent);opacity:0;transition:opacity 1.6s ease,transform 1.6s ease;pointer-events:none}
+.lit #trav::before{opacity:1;transform:translate(-50%,-50%) scale(1);animation:aura 2.4s ease-in-out 1.6s infinite alternate}
+@keyframes aura{from{opacity:.85}to{opacity:1}}
+.lit #trav img{filter:brightness(2.2) saturate(.45) sepia(.15) drop-shadow(0 0 2px #fffbe8) drop-shadow(0 0 6px #fff3cc)}
 @keyframes bob{to{transform:translateY(-1.5%)}}
 .st-eden #trav{opacity:0}
 .youtag{position:absolute;left:50%;bottom:104%;transform:translateX(-50%);font:600 clamp(9px,1vw,13px) Cinzel,serif;letter-spacing:.12em;color:#fff3d6;text-shadow:0 0 6px #000,0 1px 3px #000;transition:opacity .6s}
@@ -125,7 +129,7 @@ button{font:inherit;color:inherit}
 .kidnote{margin-top:14px;background:#e8f0df;border:1px solid #9fb98a;border-radius:10px;padding:10px 14px;font-size:16px}
 .hide{display:none!important}
 .choice{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-@media (prefers-reduced-motion:reduce){.pic.on .zoomer,#trav img,.st-planks .plank,.lampglow{animation:none}#trav{transition:none}}
+@media (prefers-reduced-motion:reduce){.pic.on .zoomer,#trav img,#trav::before,.st-planks .plank,.lampglow{animation:none}#trav{transition:none}}
 footer{margin-top:28px;text-align:center;font-size:15px;color:var(--muted)}
 </style>
 </head>
@@ -315,7 +319,7 @@ setInterval(() => { if (window.LampFlame && window.LampFlame.ok) return; stage.q
   })();
 })();
 const main = STOPS.filter(s => !s.hidden);
-let cur = 0;
+let cur = 0, travAt = null, litTimer = 0;
 
 function show(i, push) {
   cur = i; const s = STOPS[i]; seen.add(s.id);
@@ -329,8 +333,13 @@ function show(i, push) {
   stopno.textContent = /^stop-/.test(s.id) ? `Stop ${s.label} of 7` : s.cap[0];
   // the path picture: s1..s9 classes drive it
   const AT = {edge: [35, 60.5], beam: [33.5, 56.2], home: [59, 59.3]};
-  pathbox.className = 'pathbox st-' + s.path + (s.planks ? ' st-planks' : '') + (s.dawn ? ' st-dawn' : '') + (s.lit ? ' lit' : '');
-  const xy = AT[s.at]; trav.style.left = xy[0] + '%'; trav.style.top = xy[1] + '%';
+  // the lamp is lit only once the traveler has reached God on the far side
+  clearTimeout(litTimer);
+  const moving = travAt !== null && travAt !== s.at;
+  pathbox.className = 'pathbox st-' + s.path + (s.planks ? ' st-planks' : '') + (s.dawn && !moving ? ' st-dawn' : '') + (s.lit && !moving ? ' lit' : '');
+  if (s.lit && moving) litTimer = setTimeout(() => pathbox.classList.add('lit', 'st-dawn'), 2900);
+  else if (s.dawn && moving) litTimer = setTimeout(() => pathbox.classList.add('st-dawn'), 2900);
+  const xy = AT[s.at]; trav.style.left = xy[0] + '%'; trav.style.top = xy[1] + '%'; travAt = s.at;
   const prev = STOPS[i - 1] && !s.hidden ? i - 1 : (s.hidden ? STOPS.findIndex(x => x.id === 'invite') : -1);
   const nextLabel = s.next === undefined ? 'Next stop' : s.next;
   card.innerHTML = `<div class="eyebrow">${s.eyebrow}</div><h2>${s.title}</h2>${s.html}
@@ -345,7 +354,7 @@ function show(i, push) {
   card.querySelectorAll('.dot').forEach(d => d.onclick = () => show(+d.dataset.i, true));
   card.querySelectorAll('[data-go]').forEach(b => b.onclick = () => show(STOPS.findIndex(x => x.id === b.dataset.go), true));
   const cb = card.querySelector('#cross-btn');
-  if (cb) cb.onclick = () => { trav.style.left = AT.home[0] + '%'; trav.style.top = AT.home[1] + '%'; setTimeout(() => pathbox.classList.add('lit', 'st-dawn'), 2600); cb.textContent = 'Safely home'; cb.disabled = true; };
+  if (cb) cb.onclick = () => { travAt = 'home'; clearTimeout(litTimer); trav.style.left = AT.home[0] + '%'; trav.style.top = AT.home[1] + '%'; litTimer = setTimeout(() => pathbox.classList.add('lit', 'st-dawn'), 2900); cb.textContent = 'Safely home'; cb.disabled = true; };
   if (push) {
     try { history.replaceState(null, '', '#' + s.id); } catch (e) {}
     if (window.innerWidth <= 960) document.getElementById('stage').scrollIntoView({behavior: 'smooth', block: 'start'});
