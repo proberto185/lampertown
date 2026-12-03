@@ -1154,6 +1154,10 @@ dialog.ltdlg.fruitdlg{max-width:min(760px,94vw)}
 .arbtns{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:.7em!important}
 .arnext{font-family:var(--town);font-size:17px;color:#6b4a1d}
 .arhint{background:#fff4d6;border:1px solid #e0b860;border-radius:8px;padding:6px 10px;font-weight:600;color:#6b3f12}
+.arreset{all:unset;position:absolute;z-index:6;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.arreset span{white-space:nowrap;font-family:var(--town);font-weight:700;font-size:clamp(12px,1.05cqw,20px);color:#3a2610;background:rgba(253,246,230,.92);border:1px solid #c9a86c;border-radius:999px;padding:.2em .95em;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.arreset:hover span,.arreset:focus-visible span{background:#fff6dc;border-color:#a9661a}
+.arreset[hidden]{display:none}
 .arlink{all:unset;cursor:pointer;font-weight:700;color:#7a4a1f;text-decoration:underline;font-size:14px}
 .arprog{font-size:13px;color:#7a5a30;font-weight:600}
 .ardart{position:absolute;width:13%;z-index:6;pointer-events:none}
@@ -3421,6 +3425,7 @@ const ARMOR = (() => {
         <img class="L arglow" src="${A}soldier_glow.webp" alt="" style="${at('soldier_glow')}">
         <i class="L arflare" style="${box(820, 330, 840, 1300)}"></i>
         ${pegs}${hits}
+        <button type="button" class="arreset" id="arReset" hidden style="${box(1600, 1090, 380, 90)}" aria-label="Start over: take the armor off and hang it back on the wall"><span>↺ Start over</span></button>
         <button type="button" class="arstair" id="arStair" style="${box(2880, 560, 320, 980)}" aria-label="Go up the stair to the wall"><span>Up to the wall ›</span></button>
         <div class="room-title artitle"><div class="crumb chip-crumb"><a href="#home">Home</a><i>&rsaquo;</i><a href="#garden">Uncover a treasure</a><i>&rsaquo;</i>The Armor</div>
           <h2 class="ttl">The Armory</h2><div class="arsub">Put on the whole armour of God, one piece at a time, in Paul’s order.</div><a class="ltbtn sm arpres" hidden href="armor-present.html" target="_blank" rel="noopener" title="Teach the Armor of God to a class on a TV or projector, with your own notes">Present to a class ›</a></div>
@@ -3448,6 +3453,7 @@ const ARMOR = (() => {
       if (i < worn) pieceCard(id); else wear(id);
     });
     $('#arStair').onclick = () => { location.hash = '#armor-wall'; };
+    $('#arReset').onclick = () => reset();
     $('#arWBar').querySelectorAll('.arwb').forEach(b => b.onclick = () => answer(b.dataset.p, b));
     try { if (localStorage.getItem('lt-teacher') === '1') $('#ar').querySelectorAll('.arpres').forEach(x => x.hidden = false); } catch (e) {}
   }
@@ -3463,6 +3469,7 @@ const ARMOR = (() => {
     $('#arBar').querySelectorAll('.arib').forEach(b => { const i = ORDER.indexOf(b.dataset.p);
       b.classList.toggle('done', b.dataset.p === 'prayer' ? ready : i < worn); b.classList.toggle('next', !ready && i === worn); });
     s.classList.toggle('ready', ready);
+    $('#arReset').hidden = !worn; // under the pegs, whenever any armor is on
   }
   function introCard() {
     $('#arCard').innerHTML = `<div class="ark">Ephesians 6</div><h3>Put on the whole armour of God</h3>
