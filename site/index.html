@@ -675,6 +675,10 @@ html{overflow-x:clip}
 .hhit{position:absolute;inset:0;width:100%;height:100%}
 .hhit a{cursor:pointer}.hhit path{fill:transparent}
 .hhit a:focus-visible path{stroke:#ffd27a;stroke-width:6}
+.hhit a.wayhome ellipse{fill:transparent;transition:fill .3s}.hhit a.wayhome:hover ellipse,.hhit a.wayhome:focus-visible ellipse{fill:rgba(255,214,130,.16)}.hhit a.wayhome:focus-visible ellipse{stroke:#ffd27a;stroke-width:6}
+.waytag{opacity:0;transition:opacity .3s;white-space:nowrap}
+#home:has(.hhit a.wayhome:hover) .waytag,#home:has(.hhit a.wayhome:focus-visible) .waytag{opacity:1}
+#home .hcopy .ltbtn.wayhomebtn{margin-left:8px;background:rgba(255,248,232,.9);color:#3d2710!important;border-color:#b07c43;box-shadow:0 4px 12px rgba(60,30,5,.3)}
 .tsign{position:absolute;display:grid;place-items:center;text-align:center;font-family:var(--town);font-weight:700;color:#4a3015;line-height:1;text-shadow:0 1px 0 rgba(255,246,225,.7);pointer-events:none}
 .tsign.tag{background:linear-gradient(#f7ebcf,#e8d3a6);border:1px solid #b08b52;border-radius:6px;box-shadow:0 3px 10px rgba(60,30,5,.35);padding:.25em .6em;color:#3d2710}
 .hcopy{position:absolute;left:clamp(16px,4vw,80px);top:clamp(14px,4vh,60px);max-width:min(560px,44vw);z-index:3}
@@ -1540,7 +1544,9 @@ details.mirs.lbs summary::before{transform:none;border-radius:50%;background:#8a
     <a href="#stories" data-k="gallery" aria-label="Step inside a story: the Story Gallery"><path d="M1230 560 L2250 560 L2250 1000 L1230 1000 Z"/></a>
     <a href="#garden" data-k="garden" aria-label="Uncover a treasure: the Seeker&rsquo;s Garden"><path d="M1620 150 L2640 150 L2640 520 L1620 520 Z"/></a>
     <a href="#time" data-k="map" aria-label="Walk through time: the Biblical Map Room"><path d="M2420 430 L3200 430 L3200 1290 L2420 1290 Z"/></a>
+    <a href="way-home/" class="wayhome" aria-label="The Way Home: the good news of Jesus"><title>The Way Home</title><ellipse cx="1660" cy="700" rx="120" ry="170"/></a>
    </svg>
+   <div class="tsign tag waytag" style="left:47.4%;top:31.5%;font-size:.95cqw">&#10013; The Way Home</div>
   </div>
   <div class="prof" id="prof" role="button" tabindex="-1" aria-hidden="true">
    <img src="town/home/professor/professor.webp" alt="" draggable="false">
@@ -1555,6 +1561,7 @@ details.mirs.lbs summary::before{transform:none;border-radius:50%;background:#8a
   <h1 class="ttl ttl-glow">Grow deeper in God&rsquo;s Word.</h1>
   <p class="ttl-sub ttl-glow">Explore Scripture, one discovery at a time.</p>
   <a class="ltbtn" href="#stories" data-k="gallery">Explore Scripture <span aria-hidden="true">&rsaquo;</span></a>
+  <a class="ltbtn ghost wayhomebtn" href="way-home/"><span aria-hidden="true">&#10013;</span> The Way Home</a>
  </div>
  <nav class="hcards" aria-label="The four places in Lampertown">
   <a class="hcard" href="#people" data-k="courtyard"><img src="town/home/card_people.webp" alt=""><span><b>Meet the people</b><small>The Courtyard of Lives</small></span><i aria-hidden="true">&rsaquo;</i></a>
