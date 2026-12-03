@@ -257,7 +257,8 @@ ${C.list}`, cache_control: {type: 'ephemeral'}}
   return json({...result, id: key.slice(0, 20), cached: false, left: Math.max(0, AI_MONTHLY - n - 1), limit: AI_MONTHLY});
 }
 
-// Lesson plans: the links a teacher kept, with the hook, questions and verse. {title, age, items, hook, questions, verse, updated}
+// Lesson plans: the links a teacher kept or added, with the hook, questions and verse. {title, age, items, hook, questions, verse, ai, updated}
+// A plan made without the AI step has a 32-character id (from the notes); an AI plan uses the AI answer's 64-character id.
 async function plans(request, env, url, user) {
   const id = url.searchParams.get('id');
   if (id !== null && !/^[a-f0-9]{8,64}$/.test(id)) return json({error: 'Unknown plan'}, 400);
@@ -276,10 +277,13 @@ async function plans(request, env, url, user) {
     const str = (v, n) => String(v == null ? '' : v).slice(0, n);
     const plan = {
       title: str(d.title, 120), age: str(d.age, 10), text: str(d.text, AI_MAX_TEXT),
-      items: (Array.isArray(d.items) ? d.items : []).slice(0, 60).map(i => ({k: str(i.k, 10), t: str(i.t, 200), u: str(i.u, 300), p: str(i.p, 80), s: str(i.s, 120), why: str(i.why, 220)}))
+      // i: the paragraph of the notes it goes with; src: 'ai' (kept AI suggestion) or 'find' (added by the teacher)
+      items: (Array.isArray(d.items) ? d.items : []).slice(0, 60).map(i => ({k: str(i.k, 10), t: str(i.t, 200), u: str(i.u, 300), p: str(i.p, 80), s: str(i.s, 120), why: str(i.why, 220),
+        i: Number.isInteger(i.i) && i.i >= 0 && i.i < 10000 ? i.i : 9999, src: i.src === 'find' ? 'find' : 'ai'}))
         .filter(i => /^[a-z0-9][\w\-./?=&#%]*$/i.test(i.u) && !/^[a-z]+:/i.test(i.u)),
       hook: str(d.hook, 800), questions: (Array.isArray(d.questions) ? d.questions : []).slice(0, 8).map(q => str(q, 300)),
-      verse: d.verse && d.verse.ref ? {ref: str(d.verse.ref, 60), text: str(d.verse.text, 600)} : null
+      verse: d.verse && d.verse.ref ? {ref: str(d.verse.ref, 60), text: str(d.verse.text, 600)} : null,
+      ai: d.ai !== false // false: built from Lampertown's own links only, with no AI step
     };
     const updated = Date.now();
     await env.DB.prepare('INSERT INTO plans (user_id, id, data, updated) VALUES (?, ?, ?, ?) ON CONFLICT(user_id, id) DO UPDATE SET data = excluded.data, updated = excluded.updated')

@@ -68,6 +68,16 @@ textarea{width:100%;min-height:220px;resize:vertical;font:15.5px/1.55 var(--body
 .plan .verse{font-family:var(--display);font-size:19px;line-height:1.35;margin:4px 0}
 .plan .verse cite{display:block;font:800 12px var(--body);letter-spacing:.06em;color:var(--lamp);font-style:normal}
 .plan .pl a{color:var(--text)}.plan .pl small{color:var(--muted)}
+.cw{display:inline-flex;align-items:center;gap:3px;max-width:100%}
+.add{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:#fff;font:800 16px/1 var(--body);color:var(--lamp);cursor:pointer;padding:0;display:grid;place-items:center}
+.add:hover{border-color:var(--lamp);background:#fffaf0}
+.add.on{background:var(--lamp);border-color:var(--lamp);color:#fff}
+.cw.on .chip{border-color:var(--lamp);box-shadow:0 0 0 2px rgba(169,102,26,.22)}
+.glance .gw{display:flex;align-items:center;gap:6px}.glance .gw a{flex:1;min-width:0}
+.hint{font-size:13.5px;color:var(--muted);margin:-4px 0 10px}.hint .add{display:inline-grid;width:20px;height:20px;font-size:13px;vertical-align:-4px;cursor:default}
+.plan .pl li{position:relative;padding-right:26px}
+.plan .rm{position:absolute;right:0;top:1px;border:0;background:none;color:#8c2f2a;font:800 15px var(--body);cursor:pointer;padding:0 4px}
+.plan .tag{font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#8a5a12}
 h3.sp{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:14px 0 4px}
 #savedList{display:flex;flex-wrap:wrap;gap:6px}
 #savedList .b{font-size:13px;padding:6px 11px}#savedList .x{color:#8c2f2a;padding:6px 8px}
@@ -99,6 +109,7 @@ h3.sp{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:upper
       <div>
         <h2>Your lesson, with Lampertown beside it</h2>
         <div class="stat" id="stat"></div>
+        <p class="hint">Press <span class="add" aria-hidden="true">+</span> beside any link to add it to your lesson plan. You can teach a plan with or without the AI step.</p>
         <div id="paras"></div>
       </div>
       <aside class="side">
@@ -115,7 +126,7 @@ h3.sp{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:upper
           <p class="small" id="planSaved" style="margin:0 0 6px"></p>
           <div id="planBody"></div>
           <div class="row"><button class="b pri" id="teach">Teach this plan ›</button><button class="b" id="printPlan">Print</button></div>
-          <p class="small" style="margin:8px 0 0">Teach this plan opens the first piece in presenter mode, with your plan beside it: the hook, each kept link in order, your questions and the memory verse.</p>
+          <p class="small" style="margin:8px 0 0">Teach this plan opens the first piece in presenter mode, with your plan beside it: every link you added or kept, in lesson order, plus the hook, questions and memory verse when you've used the AI step.</p>
         </div>
       </aside>
     </div>
@@ -180,10 +191,11 @@ function match(text, items) {
   }
   return {refs, marks, hits: [...hits.values()].sort((a, b) => b.score - a.score)};
 }
-function chip(h) {
+function chip(h, pi) {
   const it = h.it, [lab, cls] = KIND[it.k] || ['', ''];
   const where = it.k === 'step' ? `${it.p} · ${it.s}` : it.k === 'lesson' ? it.p : it.k === 'story' ? it.s || '' : it.x || '';
-  return `<a class="chip" href="${esc(it.u)}" target="_blank" rel="noopener" title="${esc(where + (it.x && it.k !== 'person' ? ' — ' + it.x : ''))}"><i class="${cls}">${lab}</i><span>${esc(it.t)}</span>${it.k === 'step' || it.k === 'lesson' ? `<small>${esc(it.p)}</small>` : ''}</a>`;
+  const a = `<a class="chip" href="${esc(it.u)}" target="_blank" rel="noopener" title="${esc(where + (it.x && it.k !== 'person' ? ' — ' + it.x : ''))}"><i class="${cls}">${lab}</i><span>${esc(it.t)}</span>${it.k === 'step' || it.k === 'lesson' ? `<small>${esc(it.p)}</small>` : ''}</a>`;
+  return pi == null ? a : `<span class="cw" data-u="${esc(it.u)}">${a}${addBtn(it, pi)}</span>`;
 }
 // keep a paragraph's list short and varied: best few per kind, and at most two steps from one lesson
 function pick(hits, n) {
@@ -207,14 +219,14 @@ $('#find').onclick = async () => {
   try {
     const items = await catalog(), ps = paragraphs(text), all = new Map();
     let nRefs = 0, nLinks = 0;
-    CANDS = []; AI = null; $('#planCard').hidden = true;
+    CANDS = []; AI = null; ADDED = new Map(); FIRST = new Map(); LOOK = new Map(); $('#planCard').hidden = true;
     $('#paras').innerHTML = ps.map((p, pi) => {
       const m = match(p, items); nRefs += m.refs.length; CANDS[pi] = m.hits.slice(0, 12).map(h => h.it.ix);
-      m.hits.forEach(h => { const a = all.get(h.it) || {it: h.it, score: 0}; a.score += h.score; all.set(h.it, a); });
+      m.hits.forEach(h => { const a = all.get(h.it) || {it: h.it, score: 0}; a.score += h.score; all.set(h.it, a); if (!FIRST.has(h.it.u)) FIRST.set(h.it.u, pi); });
       const sel = pick(m.hits, 9); nLinks += sel.length;
       let tx = esc(p); [...new Set(m.marks)].sort((a, b) => b.length - a.length).forEach(w => { tx = tx.split(esc(w)).join(`\u0001${esc(w)}\u0002`); });
       tx = tx.replace(/\u0001/g, '<mark>').replace(/\u0002/g, '</mark>');
-      return `<div class="para${sel.length ? ' hit' : ''}" data-i="${pi}"><div class="tx">${tx}</div>${sel.length ? `<div class="chips">${sel.map(chip).join('')}</div>` : ''}</div>`;
+      return `<div class="para${sel.length ? ' hit' : ''}" data-i="${pi}"><div class="tx">${tx}</div>${sel.length ? `<div class="chips">${sel.map(h => chip(h, pi)).join('')}</div>` : ''}</div>`;
     }).join('');
     $('#stat').innerHTML = `<span><b>${ps.length}</b> parts</span><span><b>${nRefs}</b> Bible references</span><span><b>${nLinks}</b> links</span>`;
     // at a glance: present-able lessons first (adding up their steps), then the map
@@ -222,15 +234,19 @@ $('#find').onclick = async () => {
     for (const a of all.values()) { const it = a.it;
       if (it.k === 'step' || it.k === 'lesson') { const key = it.p + '|' + (it.k === 'lesson' ? it.t : it.s);
         const L = lessons.get(key) || {t: it.k === 'lesson' ? it.t : it.s, p: it.p, u: it.k === 'lesson' ? it.u : it.u.replace(/\/\d+$/, '/0'), score: 0, steps: []};
-        L.score += a.score; if (it.k === 'step') L.steps.push(it.t); if (it.k === 'lesson') L.u = it.u; lessons.set(key, L); } }
+        L.score += a.score; if (it.k === 'step') L.steps.push(it.t); if (it.k === 'lesson') L.u = it.u;
+        const f = FIRST.get(it.u); if (f != null && !(L.pi <= f)) L.pi = f; lessons.set(key, L); } }
     const topL = [...lessons.values()].sort((a, b) => b.score - a.score).slice(0, 6);
     const topM = [...all.values()].filter(a => a.it.k === 'story').sort((a, b) => b.score - a.score).slice(0, 6);
     const topP = [...all.values()].filter(a => a.it.k === 'person').sort((a, b) => b.score - a.score).slice(0, 5);
-    $('#glance').innerHTML = (topL.length ? `<h3>Present in class</h3>` + topL.map(L => `<a href="${esc(L.u)}" target="_blank" rel="noopener"><b>${esc(L.t)}</b><small>${esc(L.p)}${L.steps.length ? ' · ' + esc(L.steps.slice(0, 3).join(' · ')) : ''}</small></a>`).join('') : '')
-      + (topM.length ? `<h3>Explore on the map</h3>` + topM.map(a => `<a href="${esc(a.it.u)}" target="_blank" rel="noopener"><b>${esc(a.it.t)}</b><small>${esc(a.it.s || '')}</small></a>`).join('') : '')
-      + (topP.length ? `<h3>Follow a life</h3>` + topP.map(a => `<a href="${esc(a.it.u)}" target="_blank" rel="noopener"><b>${esc(a.it.t)}</b><small>${esc(a.it.x || '')}</small></a>`).join('') : '')
+    const gw = (it, pi, inner) => `<div class="gw cw" data-u="${esc(it.u)}"><a href="${esc(it.u)}" target="_blank" rel="noopener">${inner}</a>${addBtn(it, pi)}</div>`;
+    $('#glance').innerHTML = (topL.length ? `<h3>Present in class</h3>` + topL.map(L => gw({k: 'lesson', t: L.t, u: L.u, p: L.p}, L.pi, `<b>${esc(L.t)}</b><small>${esc(L.p)}${L.steps.length ? ' · ' + esc(L.steps.slice(0, 3).join(' · ')) : ''}</small>`)).join('') : '')
+      + (topM.length ? `<h3>Explore on the map</h3>` + topM.map(a => gw(a.it, FIRST.get(a.it.u), `<b>${esc(a.it.t)}</b><small>${esc(a.it.s || '')}</small>`)).join('') : '')
+      + (topP.length ? `<h3>Follow a life</h3>` + topP.map(a => gw(a.it, FIRST.get(a.it.u), `<b>${esc(a.it.t)}</b><small>${esc(a.it.x || '')}</small>`)).join('') : '')
       || '<p class="none">No Bible references or names found yet. Try adding references like “Ephesians 6:10–18” or names like David or Ephesus.</p>';
+    wireAdds();
     $('#results').hidden = false; $('#results').scrollIntoView({behavior: 'smooth', block: 'start'});
+    await restoreManual(text);
   } catch (e) { console.error(e); alert('Lampertown’s list of stories couldn’t be loaded. Please try again.'); }
   $('#find').disabled = false; $('#find').textContent = 'Find Lampertown links ›';
   peek();
@@ -238,7 +254,43 @@ $('#find').onclick = async () => {
 
 // ——— the AI step (Teacher Portal, signed in): worker.js /api/suggest and /api/plans ———
 let CANDS = [], AI = null, OFF = new Set(), saveT = null;
+// links the teacher added with +, by url: {k, t, u, p, s, i (paragraph), src: 'find'}; LOOK: url → item, for the + buttons
+let ADDED = new Map(), FIRST = new Map(), LOOK = new Map(), MANUAL = '';
 const K = it => it.u;
+const pick1 = (it, pi) => ({k: it.k, t: it.t, u: it.u, p: it.p || '', s: it.s || '', i: pi == null ? 9999 : pi, src: 'find'});
+// the first place a link shows (a paragraph, with its exact title) decides how it goes into the plan
+function addBtn(it, pi) { if (!LOOK.has(it.u)) LOOK.set(it.u, pick1(it, pi)); const on = ADDED.has(it.u) || aiKept(it.u);
+  return `<button type="button" class="add${on ? ' on' : ''}" data-u="${esc(it.u)}" title="${on ? 'In your lesson plan' : 'Add to your lesson plan'}" aria-pressed="${on}">${on ? '✓' : '+'}</button>`; }
+const aiKept = u => !!(AI && AI.paras.some(g => g.links.some(l => l.u === u)) && !OFF.has(u));
+function paintAdds() {
+  document.querySelectorAll('.add[data-u]').forEach(b => { const on = ADDED.has(b.dataset.u) || aiKept(b.dataset.u);
+    b.classList.toggle('on', on); b.textContent = on ? '✓' : '+'; b.title = on ? 'In your lesson plan' : 'Add to your lesson plan'; b.setAttribute('aria-pressed', on);
+    const w = b.closest('.cw'); if (w) w.classList.toggle('on', on); });
+}
+function wireAdds() {
+  document.querySelectorAll('.add[data-u]').forEach(b => b.onclick = () => toggle(b.dataset.u));
+  paintAdds();
+}
+function toggle(u) {
+  if (aiKept(u)) OFF.add(u); // an AI suggestion: same as Dismiss
+  else if (ADDED.has(u)) ADDED.delete(u);
+  else if (AI && AI.paras.some(g => g.links.some(l => l.u === u)) && OFF.has(u)) OFF.delete(u); // a dismissed AI one: keep it again
+  else if (LOOK.has(u)) ADDED.set(u, LOOK.get(u));
+  changed();
+}
+function changed() {
+  if (AI) document.querySelectorAll('.sug').forEach(x => { const off = OFF.has(x.dataset.u); x.classList.toggle('off', off); x.querySelector('.kd').textContent = off ? 'Keep' : 'Dismiss'; });
+  paintAdds(); paintPlan(); clearTimeout(saveT); saveT = setTimeout(savePlan, 800);
+}
+const hex = async t => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))].map(b => b.toString(16).padStart(2, '0')).join('');
+// a plan made without the AI step is saved under an id from the notes, so the same notes bring it back
+async function restoreManual(text) {
+  MANUAL = (await hex('plan|' + text)).slice(0, 32);
+  const saved = await api('api/plans?id=' + MANUAL).catch(() => null);
+  if (AI || !saved || !saved.plan) return;
+  (saved.plan.items || []).forEach(it => ADDED.set(it.u, {...it, src: 'find'}));
+  if (ADDED.size) { paintAdds(); paintPlan(); $('#planSaved').textContent = '☁ Saved to your account'; }
+}
 try { const a = localStorage.getItem('lt-builder-age'); if (a) $('#age').value = a; } catch (e) {}
 $('#age').onchange = () => { try { localStorage.setItem('lt-builder-age', $('#age').value); } catch (e) {} };
 const stat = h => { $('#aiStat').innerHTML = h; const b = $('#aiStat [data-a=in]'); if (b) b.onclick = () => LTAccount.signIn(); };
@@ -264,8 +316,12 @@ $('#aiGo').onclick = async () => {
   try {
     const o = await api('api/suggest', {method: 'POST', body: JSON.stringify({text, age: $('#age').value, cands: CANDS})});
     OFF = new Set(); const saved = await api('api/plans?id=' + o.id).catch(() => null);
-    if (saved && saved.plan) { const keep = new Set(saved.plan.items.map(K)); o.paras.forEach(g => g.links.forEach(l => { if (!keep.has(K(l))) OFF.add(K(l)); })); }
-    AI = o; showAI(); stat(leftTxt(o)); if (!saved) savePlan();
+    if (saved && saved.plan) { const keep = new Set(saved.plan.items.map(K)); o.paras.forEach(g => g.links.forEach(l => { if (!keep.has(K(l))) OFF.add(K(l)); }));
+      saved.plan.items.filter(it => it.src === 'find').forEach(it => { if (!ADDED.has(it.u)) ADDED.set(it.u, it); }); }
+    AI = o; showAI(); stat(leftTxt(o)); paintAdds();
+    // links added before the AI step move into the AI plan; the plan saved without AI is replaced by it
+    if (!saved || ADDED.size) savePlan();
+    if (MANUAL) api('api/plans?id=' + MANUAL, {method: 'DELETE'}).then(listPlans).catch(() => {});
   } catch (e) { stat(why(e)); }
   $('#aiGo').disabled = false; $('#aiGo').textContent = 'Suggest with AI ›';
 };
@@ -281,33 +337,46 @@ function showAI() {
     box.appendChild(d); box.classList.add('hit');
   }
   document.querySelectorAll('.sug .kd').forEach(b => b.onclick = () => {
-    const u = b.closest('.sug').dataset.u; OFF.has(u) ? OFF.delete(u) : OFF.add(u);
-    b.closest('.sug').classList.toggle('off', OFF.has(u)); b.textContent = OFF.has(u) ? 'Keep' : 'Dismiss';
-    paintPlan(); clearTimeout(saveT); saveT = setTimeout(savePlan, 800);
+    const u = b.closest('.sug').dataset.u; OFF.has(u) ? OFF.delete(u) : OFF.add(u); changed();
   });
   paintPlan(); $('#planCard').hidden = false;
 }
-const kept = () => AI.paras.slice().sort((a, b) => a.i - b.i).flatMap(g => g.links).filter(l => !OFF.has(K(l)));
+function kept() {
+  const ai = AI ? AI.paras.flatMap(g => g.links.filter(l => !OFF.has(K(l))).map((l, n) => ({...l, i: g.i, src: 'ai', o: n}))) : [];
+  const seen = new Set(ai.map(K));
+  const add = [...ADDED.values()].filter(it => !seen.has(K(it))).map((it, n) => ({...it, o: 100 + n}));
+  return [...ai, ...add].sort((a, b) => a.i - b.i || a.o - b.o).map(({o, ...it}) => it);
+}
 const title = () => { const src = $('#src').textContent.replace(/^From /, ''); if (src) return src.replace(/\.(docx|txt|md)$/i, ''); const l = $('#notes').value.trim().split('\n')[0]; return l.length > 60 ? l.slice(0, 57) + '…' : l; };
 function paintPlan() {
   const ks = kept();
-  $('#planBody').innerHTML = (AI.hook ? `<h3>Opening hook</h3><p>${esc(AI.hook)}</p>` : '')
-    + `<h3>Lampertown links, in lesson order</h3>` + (ks.length ? `<ol class="pl">${ks.map(l => `<li><a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t)}</a> <small>${esc(kindLab(l))}${l.p && (l.k === 'step' || l.k === 'lesson') ? ' · ' + esc(l.p) : ''}</small></li>`).join('')}</ol>` : '<p class="none">Keep at least one suggestion to build a plan.</p>')
-    + (AI.questions.length ? `<h3>Discussion questions</h3><ol>${AI.questions.map(q => `<li>${esc(q)}</li>`).join('')}</ol>` : '')
-    + (AI.verse ? `<h3>Memory verse</h3><p class="verse">${esc(AI.verse.text)}<cite>${esc(AI.verse.ref)} (KJV)</cite></p>` : '');
-  $('#teach').disabled = !ks.length;
+  $('#planCard').hidden = !AI && !ks.length;
+  $('#planBody').innerHTML = (AI && AI.hook ? `<h3>Opening hook</h3><p>${esc(AI.hook)}</p>` : '')
+    + `<h3>Lampertown links, in lesson order</h3>` + (ks.length ? `<ol class="pl">${ks.map(l => `<li><a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t)}</a> <small>${esc(kindLab(l))}${l.p && (l.k === 'step' || l.k === 'lesson') ? ' · ' + esc(l.p) : ''}</small>${l.src === 'find' ? ' <span class="tag">added</span>' : ''}<button type="button" class="rm" data-u="${esc(l.u)}" title="Take out of the plan" aria-label="Take ${esc(l.t)} out of the plan">✕</button></li>`).join('')}</ol>` : '<p class="none">Press + beside a link, or keep an AI suggestion, to build a plan.</p>')
+    + (AI && AI.questions.length ? `<h3>Discussion questions</h3><ol>${AI.questions.map(q => `<li>${esc(q)}</li>`).join('')}</ol>` : '')
+    + (AI && AI.verse ? `<h3>Memory verse</h3><p class="verse">${esc(AI.verse.text)}<cite>${esc(AI.verse.ref)} (KJV)</cite></p>` : '');
+  $('#planBody').querySelectorAll('.rm').forEach(b => b.onclick = () => toggle(b.dataset.u));
+  const pres = ks.some(l => l.k === 'step' || l.k === 'lesson');
+  $('#teach').disabled = !pres;
+  if (ks.length && !pres) $('#planBody').insertAdjacentHTML('beforeend', '<p class="none">Add at least one Present link to teach this plan in presenter mode.</p>');
 }
-const planData = () => ({title: title(), age: AI.age, text: $('#notes').value.trim(), items: kept(), hook: AI.hook, questions: AI.questions, verse: AI.verse});
+const planData = () => AI ? {title: title(), age: AI.age, text: $('#notes').value.trim(), items: kept(), hook: AI.hook, questions: AI.questions, verse: AI.verse, ai: true}
+  : {title: title(), age: $('#age').value, text: $('#notes').value.trim(), items: kept(), hook: '', questions: [], verse: null, ai: false};
+const planId = () => AI ? AI.id : MANUAL;
 async function savePlan() {
-  if (!AI) return;
-  try { await api('api/plans?id=' + AI.id, {method: 'PUT', body: JSON.stringify(planData())}); $('#planSaved').textContent = '☁ Saved to your account'; listPlans(); }
+  const id = planId(); if (!id) return;
+  try {
+    if (!AI && !ADDED.size) { await api('api/plans?id=' + id, {method: 'DELETE'}); $('#planSaved').textContent = ''; listPlans(); return; }
+    await api('api/plans?id=' + id, {method: 'PUT', body: JSON.stringify(planData())}); $('#planSaved').textContent = '☁ Saved to your account'; listPlans(); }
   catch (e) { $('#planSaved').textContent = 'Couldn’t save to your account just now.'; }
 }
 $('#printPlan').onclick = () => print();
 $('#teach').onclick = () => {
-  const d = {...planData(), id: AI.id, i: 0, fresh: true};
+  // start at the first piece that runs in presenter mode (that's where the plan panel lives); earlier map or
+  // life links are one Back away
+  const d = {...planData(), id: planId(), fresh: true}; d.i = Math.max(0, d.items.findIndex(l => l.k === 'step' || l.k === 'lesson'));
   try { localStorage.setItem('lt-plan', JSON.stringify(d)); } catch (e) {}
-  window.open(d.items[0].u, '_blank', 'noopener');
+  window.open(d.items[d.i].u, '_blank', 'noopener');
 };
 async function listPlans() {
   try {
@@ -323,7 +392,8 @@ async function openPlan(id) {
     const {plan} = await api('api/plans?id=' + id);
     $('#notes').value = plan.text || ''; $('#src').textContent = ''; keep('');
     if (plan.age) $('#age').value = plan.age;
-    await $('#find').onclick(); await $('#aiGo').onclick(); // a saved answer, so this one is free
+    await $('#find').onclick();
+    if (plan.ai !== false) await $('#aiGo').onclick(); // a saved answer, so this one is free
   } catch (e) { alert('That plan couldn’t be opened. Please try again.'); }
 }
 (function waitAcct(n) { if (window.LTAccount) LTAccount.ready.then(() => { peek(); LTAccount.onChange(peek); }); else if (n < 100) setTimeout(() => waitAcct(n + 1), 100); })(0);
