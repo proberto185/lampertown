@@ -100,6 +100,23 @@ button{font:inherit;color:inherit}
 @keyframes try{0%{transform:scaleX(0);opacity:1}35%{transform:scaleX(1) rotate(0);opacity:1}55%{transform:scaleX(1) rotate(0)}90%{transform:translateY(90px) scaleX(1) rotate(32deg);opacity:0}100%{transform:translateY(90px) scaleX(1) rotate(32deg);opacity:0}}
 .plabel{font:700 9px 'Alegreya Sans',sans-serif;fill:#fff3d6}
 
+
+/* the pull of the world: dark tendrils from the sinful side seize him and yank him back */
+#trav .pull{position:absolute;inset:auto;left:-842%;top:8%;width:900%;height:70%;overflow:visible;pointer-events:none;opacity:0;transition:opacity .5s}
+#trav .tend{fill:none;stroke:#1a0505;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;filter:drop-shadow(0 0 2px rgba(190,20,10,.95)) drop-shadow(0 0 5px rgba(120,0,0,.8));vector-effect:non-scaling-stroke}
+#trav .tend.t1,#trav .tend.t3{stroke-width:3.6}
+.pulling #trav .pull{opacity:1}
+.pulling #trav .tend{animation:grab .45s cubic-bezier(.2,.8,.3,1) forwards,writhe .35s ease-in-out .45s infinite alternate}
+.pulling #trav .tend.t1{animation-delay:.05s,.5s}.pulling #trav .tend.t2{animation-delay:.1s,.55s}.pulling #trav .tend.t3{animation-delay:.02s,.47s}.pulling #trav .tend.t4{animation-delay:.12s,.57s}
+@keyframes grab{to{stroke-dashoffset:0}}
+@keyframes writhe{from{transform:translateY(-2px)}to{transform:translateY(2px)}}
+.yank #trav{transition:left 1.4s cubic-bezier(.6,0,.9,.55),top 1.4s cubic-bezier(.6,0,.9,.55),opacity .8s!important}
+.yank #trav img{animation:jolt .12s linear infinite}
+@keyframes jolt{0%{transform:translate(0,0) rotate(-4deg)}50%{transform:translate(-1.5%,1%) rotate(-6deg)}100%{transform:translate(1%,-1%) rotate(-3deg)}}
+.pathbox::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(120,0,0,.55),rgba(60,0,0,.25) 35%,transparent 60%);opacity:0;transition:opacity .4s}
+.pulling::after{opacity:1;animation:dread .5s ease-in-out infinite alternate}
+@keyframes dread{from{opacity:.55}to{opacity:1}}
+
 /* the words */
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px 18px;box-shadow:0 6px 18px #0001}
 .eyebrow{font:600 13px Cinzel,serif;letter-spacing:.14em;color:var(--lamp)}
@@ -129,7 +146,7 @@ button{font:inherit;color:inherit}
 .kidnote{margin-top:14px;background:#e8f0df;border:1px solid #9fb98a;border-radius:10px;padding:10px 14px;font-size:16px}
 .hide{display:none!important}
 .choice{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-@media (prefers-reduced-motion:reduce){.pic.on .zoomer,#trav img,#trav::before,.st-planks .plank,.lampglow{animation:none}#trav{transition:none}}
+@media (prefers-reduced-motion:reduce){.pic.on .zoomer,#trav img,#trav::before,.st-planks .plank,.lampglow,#trav .tend{animation:none}#trav .tend{stroke-dashoffset:0}#trav{transition:none}}
 footer{margin-top:28px;text-align:center;font-size:15px;color:var(--muted)}
 </style>
 </head>
@@ -170,7 +187,7 @@ footer{margin-top:28px;text-align:center;font-size:15px;color:var(--muted)}
       <g class="plank p3"><rect x="298" y="146" width="130" height="12" rx="2" fill="url(#wood)" stroke="#2a1708" stroke-width=".6"/><text class="plabel" x="304" y="155">Helping others</text></g>
      </g>
     </svg>
-    <div id="trav"><span class="youtag">YOU</span><img src="img/traveler.webp" alt=""><i class="lampglow"></i></div>
+    <div id="trav"><svg class="pull" viewBox="0 0 500 100" preserveAspectRatio="none" aria-hidden="true"><path class="tend t0" pathLength="100" d="M0 20 C60 40 110 5 170 30 S290 60 350 38 S450 30 500 50"/><path class="tend t1" pathLength="100" d="M0 60 C70 35 130 80 200 58 S320 40 380 62 S460 66 500 56"/><path class="tend t2" pathLength="100" d="M0 95 C80 70 140 100 210 82 S330 66 400 78 S470 72 500 64"/><path class="tend t3" pathLength="100" d="M0 5 C90 25 150 0 230 24 S350 46 420 40 S480 44 500 44"/><path class="tend t4" pathLength="100" d="M0 80 C60 98 120 60 190 88 S300 92 370 80 S460 76 500 74"/></svg><span class="youtag">YOU</span><img src="img/traveler.webp" alt=""><i class="lampglow"></i></div>
    </div>
   </div>
 
@@ -320,6 +337,7 @@ setInterval(() => { if (window.LampFlame && window.LampFlame.ok) return; stage.q
 })();
 const main = STOPS.filter(s => !s.hidden);
 let cur = 0, travAt = null, litTimer = 0;
+const pullTimer = [0, 0, 0];
 
 function show(i, push) {
   cur = i; const s = STOPS[i]; seen.add(s.id);
@@ -339,7 +357,16 @@ function show(i, push) {
   pathbox.className = 'pathbox st-' + s.path + (s.planks ? ' st-planks' : '') + (s.dawn && !moving ? ' st-dawn' : '') + (s.lit && !moving ? ' lit' : '');
   if (s.lit && moving) litTimer = setTimeout(() => pathbox.classList.add('lit', 'st-dawn'), 2900);
   else if (s.dawn && moving) litTimer = setTimeout(() => pathbox.classList.add('st-dawn'), 2900);
-  const xy = AT[s.at]; trav.style.left = xy[0] + '%'; trav.style.top = xy[1] + '%'; travAt = s.at;
+  const xy = AT[s.at], place = () => { trav.style.left = xy[0] + '%'; trav.style.top = xy[1] + '%'; };
+  clearTimeout(pullTimer[0]); clearTimeout(pullTimer[1]); clearTimeout(pullTimer[2]);
+  if (travAt === 'home' && s.at !== 'home') {
+    // dragged back from glory to the near side: the world's pull seizes him, then yanks him back
+    pathbox.classList.add('pulling');
+    pullTimer[0] = setTimeout(() => { pathbox.classList.add('yank'); place(); }, 500);
+    pullTimer[1] = setTimeout(() => pathbox.classList.remove('yank'), 1950);
+    pullTimer[2] = setTimeout(() => pathbox.classList.remove('pulling'), 2300);
+  } else place();
+  travAt = s.at;
   const prev = STOPS[i - 1] && !s.hidden ? i - 1 : (s.hidden ? STOPS.findIndex(x => x.id === 'invite') : -1);
   const nextLabel = s.next === undefined ? 'Next stop' : s.next;
   card.innerHTML = `<div class="eyebrow">${s.eyebrow}</div><h2>${s.title}</h2>${s.html}
