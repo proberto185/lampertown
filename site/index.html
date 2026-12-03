@@ -654,6 +654,10 @@ html{overflow-x:clip}
 .flame img.on{opacity:1}
 .flame::before{content:"";position:absolute;left:50%;top:55%;width:620%;height:410%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(255,196,110,.55),rgba(255,170,70,.18) 55%,transparent);mix-blend-mode:screen;animation:lglow 2.2s ease-in-out infinite alternate}
 @keyframes lglow{from{opacity:.75}to{opacity:1}}
+.flame.gl img{display:none}
+.flame.gl::before{animation:none;opacity:var(--fl,.85)}
+.arflame.flame::before{width:420%;height:300%}
+.aroil::before{width:900%;height:520%;top:60%}
 .bleed{width:100vw;margin-left:calc(50% - 50vw)}
 
 /* ----- the front door: the village square ----- */
@@ -1222,7 +1226,10 @@ dialog.ltdlg.fruitdlg{max-width:min(760px,94vw)}
 .tbhot:focus-visible{outline:3px solid #ffd76a}
 .tbhot.on{box-shadow:0 0 0 2px rgba(255,226,150,.85),0 0 1.8cqw rgba(255,214,120,.5);animation:tbPulse 2.6s ease-in-out infinite}
 @keyframes tbPulse{50%{box-shadow:0 0 0 2px rgba(255,226,150,.35),0 0 1cqw rgba(255,214,120,.2)}}
-.tbfire,.tbflame{opacity:0}
+.tbfire,.tbflame{opacity:0;transition:opacity .17s linear}
+.tblamp::before{width:300%;height:200%}
+.flame.lant::before{width:520%;height:340%;top:58%}
+.artorch::before{width:360%;height:300%}
 #tbst[data-f="1"] .f1,#tbst[data-f="2"] .f2,#tbst[data-f="3"] .f3,#tbst[data-f="4"] .f4{opacity:1}
 .tbgo{opacity:0;transition:opacity .9s}.tbgc{transition:opacity .9s}
 #tbst.gateopen .tbgo{opacity:1}#tbst.gateopen .tbgc{opacity:0}
@@ -1521,7 +1528,8 @@ details.mirs.lbs summary::before{transform:none;border-radius:50%;background:#8a
     <path data-k="map" d="M2668 1356 C2657 1362 2628 1384 2600 1390 C2572 1396 2525 1395 2500 1392 C2475 1389 2456 1381 2448 1370 C2440 1359 2448 1340 2450 1325 C2452 1310 2455 1295 2460 1282 C2465 1269 2469 1255 2482 1245 C2495 1235 2517 1229 2540 1222 C2563 1215 2593 1209 2620 1203 C2647 1197 2674 1194 2700 1188 C2726 1182 2762 1173 2775 1170"/>
    </svg>
    <img class="L" src="town/home/lamp_post.webp" alt="" style="left:44.344%;top:24.889%;width:10.688%;height:51.778%">
-   <div class="flame" style="left:51.78%;top:38.04%;width:2.25%;height:6%"><img src="town/shared/flame_1.webp" alt=""><img src="town/shared/flame_2.webp" alt=""><img src="town/shared/flame_3.webp" alt=""><img src="town/shared/flame_4.webp" alt=""></div>
+   <div class="flame" data-flame-w=".4" style="left:51.78%;top:38.04%;width:2.25%;height:6%"><img src="town/shared/flame_1.webp" alt=""><img src="town/shared/flame_2.webp" alt=""><img src="town/shared/flame_3.webp" alt=""><img src="town/shared/flame_4.webp" alt=""></div>
+   <div class="flame lant" style="left:14.929%;top:54.593%;width:0.689%;height:1.687%"></div><div class="flame lant" style="left:23.601%;top:54.891%;width:0.689%;height:1.587%"></div><div class="flame lant" style="left:77.197%;top:50.675%;width:0.919%;height:2.183%"></div><div class="flame lant" style="left:93.173%;top:50.466%;width:0.919%;height:2.183%"></div>
    <div class="tsign" style="left:8.6%;top:55.9%;width:4.7%;height:4.9%;font-size:.62cqw">Courtyard<br>of Lives</div>
    <div class="tsign tag" style="left:37.6%;top:34.6%;font-size:.95cqw">The Story Gallery</div>
    <div class="tsign" style="left:79.2%;top:40.2%;width:12.6%;height:4.8%;font-size:1.12cqw">The Biblical Map Room</div>
@@ -1623,6 +1631,7 @@ details.mirs.lbs summary::before{transform:none;border-radius:50%;background:#8a
     <div class="cyhero bleed" id="cyHero">
       <img class="bg" src="town/courtyard/banner.webp" alt="The Courtyard of Lives: an old olive tree, a well and a carved family tree">
       <div class="flame" style="left:62.75%;top:39.67%;width:1.056%;height:5.7%"><img src="town/shared/flame_1.webp" alt=""><img src="town/shared/flame_2.webp" alt=""><img src="town/shared/flame_3.webp" alt=""><img src="town/shared/flame_4.webp" alt=""></div>
+      <div class="flame lant" style="left:87.260%;top:43.435%;width:0.980%;height:4.712%"></div><div class="flame lant" style="left:96.865%;top:32.834%;width:1.103%;height:5.997%"></div>
       <div class="room-title"><div class="crumb chip-crumb"><a href="#home">Home</a><i>&rsaquo;</i>Meet the people</div><h2 class="ttl ttl-glow" style="margin-top:.25em">Meet the people</h2><div class="ttl-sub ttl-glow">The Courtyard of Lives</div><p class="sum ttl-glow">Family trees, whole lives, and the people God used.</p></div>
     </div>
     <div id="shelf" class="pview">
@@ -1677,6 +1686,7 @@ details.mirs.lbs summary::before{transform:none;border-radius:50%;background:#8a
      <div class="vtscroll" id="vtScroll">
       <div class="tst" id="vtst">
         <img class="L" src="town/vine/background.webp" alt="A great twisting grapevine growing up from a stone planter and along a wooden beam, at sunset over the hills" style="left:0;top:0;width:100%;height:100%">
+        <div class="flame lant" style="left:5.696%;top:45.099%;width:1.264%;height:2.976%"></div><div class="flame lant" style="left:92.454%;top:45.099%;width:1.264%;height:2.976%"></div>
         <img class="L vtglow tg" src="town/vine/trunk_glow.webp" alt="" style="left:41.562%;top:32.833%;width:14.219%;height:44.111%">
         <img class="L vtglow bl" src="town/vine/branch_glow_left.webp" alt="" style="left:0%;top:25.944%;width:51.531%;height:20.944%">
         <img class="L vtglow br" src="town/vine/branch_glow_right.webp" alt="" style="left:47.188%;top:24.111%;width:52.812%;height:21.611%">
@@ -1709,6 +1719,7 @@ details.mirs.lbs summary::before{transform:none;border-radius:50%;background:#8a
 </div>
 
 <script src="roots.js"></script>
+<script src="flame.js"></script>
 <script src="miracle_pins.js"></script>
 <script src="timeline.js"></script>
 <script src="family.js"></script>
@@ -3212,6 +3223,7 @@ function renderStories() {
   const ct = AB + 0.018 * 1800, ch = 0.965 * 1800 - ct;
   $('#gal').innerHTML = `<div class="tst" id="galst">
     <img class="L" src="town/gallery/backdrop.webp" alt="The Story Gallery: an arcade of stone arches, each looking into a story" style="left:0;top:0;width:100%;height:100%">
+    <div class="flame lant" style="left:73.644%;top:13.581%;width:1.149%;height:2.579%"></div><div class="flame lant" style="left:82.082%;top:13.512%;width:1.149%;height:2.579%"></div>
     ${arc}
     <div class="room-title"><div class="crumb chip-crumb"><a href="#home">Home</a><i>&rsaquo;</i>Step inside a story</div><h2 class="ttl ttl-glow" style="margin-top:.2em;font-size:clamp(28px,4.2cqw,80px)">Step inside a story</h2><p class="sum ttl-glow" style="font-size:clamp(15px,1.5cqw,28px);max-width:36ch">Explore biblical scenes, discover details, and see each story on the map.</p></div>
     <div class="gcards" style="left:${P(AL + 400 * k, 3200)};top:${P(ct, 1800)};width:${P(1000 * k * N, 3200)};height:${P(ch, 1800)};grid-template-columns:repeat(${N},1fr)">${cards}</div>
@@ -3220,14 +3232,14 @@ function renderStories() {
   $('#galList').innerHTML = cards;
 }
 
-// ---------- the lanterns of Lampertown: four flame frames, about 110 ms each ----------
+// ---------- the lanterns of Lampertown: flame.js draws a living flame on the GPU; these four frames are only the fallback ----------
 (function flames() {
   const RM = matchMedia('(prefers-reduced-motion: reduce)');
   let t = 0;
   function tick() {
     t++;
-    document.querySelectorAll('.flame').forEach((f, k) => {
-      if (!f.getClientRects().length) return;
+    document.querySelectorAll('.flame:not(.gl)').forEach((f, k) => {
+      if (!f.getClientRects().length || !f.querySelector('img')) return;
       const im = f.children, n = RM.matches ? 0 : (t + k * 3 + (Math.random() < .35 ? 1 : 0)) % im.length;
       for (let i = 0; i < im.length; i++) im[i].classList.toggle('on', i === n);
     });
@@ -3425,7 +3437,8 @@ const ARMOR = (() => {
       <div class="tst" id="arAst">
         <img class="L" src="${A}armory_bg.webp" alt="A stone armory room in the city gatehouse, with an arched window, a lantern, a wooden armor stand and the armor of God hanging on pegs" style="left:0;top:0;width:100%;height:100%">
         <img class="L arlit" src="${A}lantern_lit.webp" alt="" style="${at('lantern_lit')}">
-        <img class="L arflame" id="arFlame" src="${A}lantern_flame_1.webp" alt="" style="${box(654, 790, 60, 90)}">
+        <div class="L arflame flame" id="arFlame" style="${box(654, 790, 60, 90)}">${[1, 2, 3, 4].map(i => `<img src="${A}lantern_flame_${i}.webp" alt="">`).join('')}</div>
+        <div class="L flame aroil" data-flame-w=".3" data-flame-h=".72" style="${box(213, 1279, 54, 100)}">${[1, 2, 3, 4].map(i => `<img src="town/shared/flame_${i}.webp" alt="">`).join('')}</div>
         <img class="L arstand" src="${A}stand.webp" alt="" style="${at('stand')}">
         ${wornL}
         <img class="L arsg" src="${A}stand_glow.webp" alt="" style="${at('stand_glow')}">
@@ -3444,6 +3457,7 @@ const ARMOR = (() => {
      <div class="arwrap" id="arW" hidden>
       <div class="tst" id="arWst">
         <img class="L" src="${A}wall_bg.webp" alt="The top of the city wall at dusk, a soldier in full armor standing watch over the hills" style="left:0;top:0;width:100%;height:100%">
+        <div class="L flame artorch" data-flame-w=".38" data-flame-h=".74" style="left:13.281%;top:43.135%;width:3.906%;height:6.548%">${[1, 2, 3, 4].map(i => `<img src="town/shared/flame_${i}.webp" alt="">`).join('')}</div>
         <img class="L ardawn" src="${A}wall_dawn.webp" alt="" style="left:0;top:0;width:100%;height:100%">
         <img class="L" src="${A}soldier_back.webp" alt="" style="${at('soldier_back')}">
         <div class="ardart" id="arDart" hidden><span class="arlie" id="arLie"></span><img src="${A}dart.webp" alt=""></div>
@@ -3505,9 +3519,8 @@ const ARMOR = (() => {
   }
   function bump(id) { const b = $(`#arAst .arhit[data-p="${id}"]`); if (!b) return; b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); }
   function flicker(on) {
-    clearInterval(flick); const f = $('#arFlame'); if (!f) return;
-    if (!on) return; let k = 1;
-    flick = setInterval(() => { k = k % 4 + 1; f.src = `${A}lantern_flame_${k}.webp`; }, 120 + Math.random() * 40);
+    // the lantern's flame is a living .flame (flame.js, or the shared frame fallback): lighting it is just the .lit class
+    clearInterval(flick);
   }
   function transform() {
     busy = true; const s = $('#arAst'), rm = reduceMotion();

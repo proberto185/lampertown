@@ -67,6 +67,7 @@ body.nocap .cap{display:none}
 .black{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .6s;z-index:90;display:grid;place-items:center}
 .black.on{opacity:1}
 .black .flame{width:18px;height:30px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 50% 70%,#fff3c4,#f2c063 45%,#c27a22 75%,transparent 76%);box-shadow:0 0 50px 20px rgba(242,192,99,.18);animation:flick 2.4s ease-in-out infinite;opacity:.55}
+.black .flame.gl{width:44px;height:72px;background:none;border-radius:0;box-shadow:none;animation:none;opacity:.9;filter:drop-shadow(0 0 22px rgba(242,192,99,.35))}
 @keyframes flick{0%,100%{transform:scale(1) rotate(-2deg)}50%{transform:scale(1.08,1.14) rotate(2deg)}}
 .tapgo{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;background:rgba(5,8,16,.86);text-align:center;cursor:pointer}
 .tapgo[hidden]{display:none}
@@ -190,6 +191,7 @@ body.teacher{background:var(--night);color:#f4e7c9;min-height:100%}
 </style>
 </head>
 <body>
+<script src="../flame.js"></script>
 <script src="miracles.js"></script>
 <script src="miracles_more.js"></script>
 <script src="video-steps.js"></script>

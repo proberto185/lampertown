@@ -94,11 +94,18 @@
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify({si})); } catch (e) {} };
   const load = () => { try { const o = JSON.parse(localStorage.getItem(KEY) || '{}'); return o.si | 0; } catch (e) { return 0; } };
 
+  // the seven lamps of the lampstand: living flames (flame.js) where the browser can draw them, else the four painted frames
+  const LIVE = !!(window.LampFlame && window.LampFlame.ok);
+  const LAMPS = [14.5, 85.5, 157.5, 229.5, 300.5, 370.5, 439.5].map((c, i) => {
+    const cx = 578 + c * 569 / 455, base = 854 + [37, 36, 36, 35, 33, 33, 34][i] * 58 / 46, h = 46, w = 30;
+    return `<div class="L flame tblamp" style="left:${P(cx - w / 2, W)};top:${P(base + h * .1 - h, H)};width:${P(w, W)};height:${P(h, H)}"></div>`;
+  }).join('');
   function build() {
     if (built) return; built = true;
     const scenes = Object.entries(SCENES).map(([k, s]) => `<div class="tbscene" data-scene="${k}" hidden>
         <img class="L" src="${A}${s.bg}.webp" alt="${esc(s.alt)}" style="left:0;top:0;width:100%;height:100%">
-        ${s.layers.map(([n, c]) => `<img class="L ${c}" src="${A}${n}.webp" alt="" style="${at(n)}">`).join('')}
+        ${s.layers.filter(([n]) => !(LIVE && n.startsWith('lamp_flames'))).map(([n, c]) => `<img class="L ${c}" src="${A}${n}.webp" alt="" style="${at(n)}">`).join('')}
+        ${LIVE && s.bg === 'holy_place' ? LAMPS : ''}
       </div>`).join('');
     const hots = ST.map(s => `<button type="button" class="tbhot" data-st="${s.id}" style="${box(s.hot)}" aria-label="${esc(s.name)}" hidden></button>`).join('');
     $('#tb').innerHTML = `
@@ -430,7 +437,7 @@
       catch (e) { el.dataset.built = ''; buildBlueSVG(); return; }
       $('#bp3load').remove(); Object.entries(b3Op).forEach(([k, v]) => B3.setOpacity(k, v)); B3.setExplode(b3Explode);
     };
-    if (window.TAB3D) go3(); else loadScript('tab3d.js?v=4').then(go3, () => { el.dataset.built = ''; buildBlueSVG(); });
+    if (window.TAB3D) go3(); else loadScript('tab3d.js?v=5').then(go3, () => { el.dataset.built = ''; buildBlueSVG(); });
     const hint = on => { const h = $('#bp3hint'); if (h) h.classList.toggle('gone', !on); };
     setTimeout(() => hint(false), 9000);
     el.querySelectorAll('[data-view]').forEach(b => b.onclick = () => { el.querySelectorAll('[data-view]').forEach(x => x.classList.toggle('on', x === b)); if (b.dataset.view === 'inside') { ['badger', 'rams', 'goats', 'linen'].forEach(k => { if (b3Op[k] < 1) setOp(k, 1); }); } B3 && B3.view(b.dataset.view); });
