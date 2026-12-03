@@ -580,7 +580,7 @@ function onTeacher() {
     it.querySelector('.bd').innerHTML = stepBody(s);
     it.querySelector('.mh').appendChild($('#stepNote'));
     openI = S.step;
-    const top = S.step === 0 ? 0 : it.offsetTop - 70; if (Math.abs(sheet.scrollTop - top) > 40) sheet.scrollTo({top: Math.max(0, top), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+    const top = S.step === 0 ? 0 : sheet.scrollTop + it.getBoundingClientRect().top - sheet.getBoundingClientRect().top - 90; if (Math.abs(sheet.scrollTop - top) > 40) sheet.scrollTo({top: Math.max(0, top), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
   }
   $('#bk').disabled = S.step === 0;
   $('#go').innerHTML = last ? 'The end<small>That was the last step</small>' : `${esc(STEPS[S.step + 1].title)} ›<small>Next step</small>`;
