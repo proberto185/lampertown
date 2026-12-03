@@ -207,7 +207,7 @@ body.teacher{height:100vh;display:flex;flex-direction:column;overflow:hidden}
 /* the lesson sheet */
 .sheet{min-height:0;overflow:auto;background:var(--panel);color:var(--text);border-radius:14px;padding:22px 26px 40px;box-shadow:inset 0 0 0 1px var(--line);scroll-behavior:smooth}
 .sheet h1{font-family:var(--display);font-weight:600;font-size:30px;line-height:1.1;margin:0}
-.sheet .sub{font-size:14px;color:var(--muted);margin:4px 0 14px;font-weight:700}
+.sheet .subt{font-size:14px;color:var(--muted);margin:4px 0 14px;font-weight:700}
 .obj{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px;background:#fff9ec;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:18px}
 @media(max-width:1300px){.obj{grid-template-columns:1fr}}
 .obj h2{margin:0 0 6px;font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#8a5a12}
@@ -226,9 +226,10 @@ body.teacher{height:100vh;display:flex;flex-direction:column;overflow:hidden}
 .sec>.aim{margin:4px 0 8px 2.4em;font-size:14.5px;color:var(--muted);font-style:italic}
 .grp{margin:6px 0 2px 2.4em;font-weight:800;font-size:15.5px;color:#3a2610}
 .grp span{color:var(--lamp);margin-right:6px}
-.it{position:relative;margin:2px 0 2px 2.4em;border-radius:10px;border:1px solid transparent}
-.it.sub{margin-left:4.4em}
-.it>.hd{all:unset;box-sizing:border-box;display:flex;align-items:baseline;gap:10px;width:100%;padding:6px 10px;border-radius:10px;cursor:pointer;font-size:16px;line-height:1.35}
+.it{position:relative;margin:0 0 0 2.4em;border-radius:10px;border:1px solid transparent}
+.it.sub{margin-left:6.2em}
+.grp.g2{margin:3px 0 0 4.4em;font-weight:700;font-size:15px}
+.it>.hd{all:unset;box-sizing:border-box;display:flex;align-items:baseline;gap:10px;width:100%;padding:3px 10px;border-radius:10px;cursor:pointer;font-size:16px;line-height:1.35}
 .it>.hd:hover{background:rgba(201,168,108,.18)}
 .it>.hd .lt{font-weight:800;color:var(--lamp);min-width:1.4em}
 .it>.hd .tt{font-weight:800;color:#2e1f0e}
@@ -527,7 +528,7 @@ function moreHTML(p) {
 const LET = 'ABCDEFGHIJKLMNOP';
 const short = t => String(t).replace(/[,;:.]$/, '');
 function buildSheet() {
-  const P = PLAN; let h = `<h1>${esc(P.title)}</h1><div class="sub">${esc(P.ref)} · ${esc(P.time)} · Teaching cycle: Engage · Instruct · Apply · Assess</div>
+  const P = PLAN; let h = `<h1>${esc(P.title)}</h1><div class="subt">${esc(P.ref)} · ${esc(P.time)} · Teaching cycle: Engage · Instruct · Apply · Assess</div>
   <div class="obj"><div><h2>Lesson objectives</h2><p class="lead">By the end of this lesson, students will be able to:</p>
     <ol>${P.objectives.map(o => `<li>${esc(o)}</li>`).join('')}</ol></div>
     <dl><dt>Big idea</dt><dd>${esc(P.big)}</dd><dt>Key verse</dt><dd><i>“${esc(P.verse[0])}”</i> <cite>${esc(P.verse[1])}</cite></dd><dt>Materials</dt><dd>${esc(P.materials)}</dd></dl></div>`;
@@ -538,8 +539,10 @@ function buildSheet() {
     let lt, cls = 'it', tt = esc(st.title), pk = '';
     if (st.grp != null) {
       if (!grpDone.on) { grpDone.on = true; h += `<div class="grp"><span>${LET[n++]}.</span>Answer the fiery darts <span style="color:var(--muted);font-weight:700">(${DARTS.length} lies)</span></div>`; }
-      const d = DARTS[st.grp]; cls += ' sub'; lt = `${st.grp + 1}${st.half === 'lie' ? 'a' : 'b'}`;
-      tt = st.half === 'lie' ? `The lie: “${esc(d.lie)}”` : `The answer: ${esc(PC[d.p].name)}`;
+      const d = DARTS[st.grp]; cls += ' sub';
+      if (st.half === 'lie') h += `<div class="grp g2"><span>${st.grp + 1}.</span>“${esc(d.lie)}”</div>`;
+      lt = st.half === 'lie' ? 'a.' : 'b.';
+      tt = st.half === 'lie' ? 'The lie: which piece stops it?' : `The answer: ${esc(PC[d.p].name)}`;
     } else lt = LET[n++] + '.';
     if (st.badge && st.sec === 'instruct' && PC[st.badge]) pk = ` <span class="pk">· ${esc(PC[st.badge].guards.split('.')[0])}</span>`;
     h += `<div class="${cls}" data-i="${i}"><button class="hd" data-i="${i}"><span class="lt">${lt}</span><span class="tt">${tt}${pk}</span><span class="rf">${esc(st.half === 'lie' ? '' : st.ref)}</span></button><div class="bd"></div></div>`;
