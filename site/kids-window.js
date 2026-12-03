@@ -61,11 +61,12 @@
       heard = true;
       if (V && V.src === 'yt') {
         if (d.event === 'onError') { VS.state = 'error'; VS.err = [101, 150].includes(+d.info) ? 'embed' : 'missing'; last = 0; return say(); }
+        // play / pause / end arrive as onStateChange with a number (not inside infoDelivery)
+        if (d.event === 'onStateChange') { VS.state = {0: 'ended', 1: 'playing', 2: 'paused', 3: 'buffering'}[+d.info] || VS.state; last = 0; return say(); }
         const i = d.info; if (!i || typeof i !== 'object') return;
         if (typeof i.currentTime === 'number') VS.t = i.currentTime;
         if (typeof i.duration === 'number' && i.duration) VS.d = i.duration;
         if (typeof i.playerState === 'number') VS.state = {0: 'ended', 1: 'playing', 2: 'paused', 3: 'buffering'}[i.playerState] || (VS.state === 'loading' ? 'loading' : 'ready');
-        if (d.event === 'onStateChange') { VS.state = {0: 'ended', 1: 'playing', 2: 'paused', 3: 'buffering'}[+d.info] || VS.state; last = 0; }
         say();
       } else if (V) {
         if (d.event === 'timeupdate' && d.data) { VS.t = d.data.seconds || 0; VS.d = d.data.duration || VS.d; if (VS.state !== 'paused') VS.state = 'playing'; }
@@ -80,6 +81,8 @@
       if (!V) return;
       if (V.src === 'yt') { if (c === 'play') yt('playVideo'); else if (c === 'pause') yt('pauseVideo'); else if (c === 'seek') { yt('seekTo', [Math.max(0, t), true]); VS.t = t; } }
       else { if (c === 'play') vm('play'); else if (c === 'pause') vm('pause'); else if (c === 'seek') { vm('setCurrentTime', Math.max(0, t)); VS.t = t; } }
+      if (c === 'play') VS.state = 'playing'; else if (c === 'pause') VS.state = 'paused'; // the player confirms a moment later
+      last = 0; say();
     }
     const ack = on => { if (ch) ch.postMessage({type: 'pic-shown', on}); }; // tells the teacher's window the TV has it
     if (ch) ch.onmessage = ({data}) => {

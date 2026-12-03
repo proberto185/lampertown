@@ -379,7 +379,11 @@
         c.querySelector('[data-v="restart"]').onclick = () => vcmd('seek', LIVE.v.start || 0);
         c.querySelector('[data-v="back"]').onclick = () => vcmd('seek', (VST.t || 0) - 10);
         c.querySelector('[data-v="fwd"]').onclick = () => vcmd('seek', (VST.t || 0) + 10);
-        c.querySelector('[data-v="pp"]').onclick = () => { const p = VST.state === 'playing' || VST.state === 'buffering'; vcmd(p ? 'pause' : (VST.state === 'ended' ? 'seek' : 'play'), LIVE.v.start || 0); if (VST.state === 'ended') vcmd('play'); };
+        c.querySelector('[data-v="pp"]').onclick = () => {
+          const p = VST.state === 'playing' || VST.state === 'buffering';
+          if (p) vcmd('pause'); else { if (VST.state === 'ended') vcmd('seek', LIVE.v.start || 0); vcmd('play'); }
+          VST.state = p ? 'paused' : 'playing'; paintCtl(); // the button flips right away; the TV confirms
+        };
         c.querySelector('[data-v="stop"]').onclick = () => hide();
         rg.oninput = () => { rg.dataset.drag = 1; c.querySelector('.tm').textContent = `${fmt(rg.value / 100 * VST.d)} / ${fmt(VST.d)}`; };
         rg.onchange = () => { delete rg.dataset.drag; if (VST.d) vcmd('seek', rg.value / 100 * VST.d); };
