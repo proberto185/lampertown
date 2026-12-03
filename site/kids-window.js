@@ -8,29 +8,88 @@
 // Other browsers can't move windows between displays, so the teacher gets a short note to drag it over.
 (() => {
   const ch = 'BroadcastChannel' in window ? new BroadcastChannel('lampertown-kids') : null;
-  // the kids' screen itself listens for "close", and for a teacher's own picture to show over the story
-  // ({type: 'pic', src: data URL or null}, sent by present-notes.js). Only the outer TV window shows it.
+  // the kids' screen itself listens for "close", and for the teacher's own media to show over the story (sent by
+  // present-notes.js; only the outer TV window shows it):
+  //   {type: 'pic', src: data URL | null}            a picture, or null to take any picture or video down
+  //   {type: 'vid', v: {src: 'yt'|'vimeo', vid, hash, start}}   play a YouTube or Vimeo video full screen, with sound
+  //   {type: 'vid-cmd', cmd: 'play'|'pause'|'seek', t}         the teacher's controls
+  // It answers 'pic-shown' (so the teacher knows the TV has it) and, for videos, 'vid-status' {state, t, d, err}.
   if (new URLSearchParams(location.search).has('screen')) {
     const top = window.top === window;
-    let pic = null, blackT = null;
+    let box = null, blackT = null, frame = null, V = null, heard = false, listenT = null, last = 0;
+    const VS = {state: 'loading', t: 0, d: 0, err: ''};
+    function clear() {
+      if (!box) return; box.style.opacity = '0'; const b = box; box = null; frame = null; V = null; clearInterval(blackT); clearInterval(listenT); setTimeout(() => b.remove(), 300);
+    }
+    function overlay(html) {
+      if (box) { box.innerHTML = html; frame = null; clearInterval(listenT); return; }
+      box = document.createElement('div');
+      box.style.cssText = 'position:fixed;inset:0;z-index:2147483647;background:#000;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .3s';
+      box.innerHTML = html; document.body.appendChild(box); requestAnimationFrame(() => { if (box) box.style.opacity = '1'; });
+      // blackout (B) still darkens the screen while a picture or video is up
+      blackT = setInterval(() => { if (box && box.firstChild) box.firstChild.style.visibility = document.querySelector('.black.on') ? 'hidden' : ''; }, 250);
+    }
     function showPic(src) {
-      if (!src) { if (pic) { pic.style.opacity = '0'; const p = pic; pic = null; clearInterval(blackT); setTimeout(() => p.remove(), 300); } return; }
-      if (!pic) {
-        pic = document.createElement('div');
-        pic.style.cssText = 'position:fixed;inset:0;z-index:2147483647;background:#000;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .3s';
-        pic.innerHTML = '<img alt="" style="max-width:100%;max-height:100%;object-fit:contain;display:block">';
-        document.body.appendChild(pic); requestAnimationFrame(() => { if (pic) pic.style.opacity = '1'; });
-        // blackout (B) still darkens the screen while a picture is up
-        blackT = setInterval(() => { if (pic) pic.firstChild.style.visibility = document.querySelector('.black.on') ? 'hidden' : ''; }, 250);
+      if (!src) { clear(); return; }
+      overlay('<img alt="" style="max-width:100%;max-height:100%;object-fit:contain;display:block">'); box.firstChild.src = src;
+    }
+    // ——— videos: YouTube and Vimeo players, driven by postMessage (no outside script needed) ———
+    const say = () => { const n = Date.now(); if (ch && n - last > 250) { last = n; ch.postMessage({type: 'vid-status', state: VS.state, t: VS.t, d: VS.d, err: VS.err}); } };
+    const tell = m => { if (frame && frame.contentWindow) frame.contentWindow.postMessage(typeof m === 'string' ? m : JSON.stringify(m), '*'); };
+    const yt = (func, args) => tell({event: 'command', func, args: args || []});
+    const vm = (method, value) => tell(value === undefined ? {method} : {method, value});
+    function showVid(v) {
+      V = v; heard = false; Object.assign(VS, {state: 'loading', t: v.start || 0, d: 0, err: ''});
+      const st = Math.max(0, Math.floor(v.start || 0));
+      const src = v.src === 'yt'
+        ? `https://www.youtube-nocookie.com/embed/${v.vid}?enablejsapi=1&autoplay=1&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&start=${st}&origin=${encodeURIComponent(location.origin)}`
+        : `https://player.vimeo.com/video/${v.vid}?autoplay=1&api=1${v.hash ? '&h=' + v.hash : ''}#t=${st}s`;
+      overlay(`<iframe title="Video" src="${src}" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" style="border:0;width:100%;height:100%;display:block"></iframe>`);
+      frame = box.firstChild;
+      // ask the player to send us its state until it answers
+      const hello = () => { if (heard) { clearInterval(listenT); return; }
+        if (V && V.src === 'yt') tell({event: 'listening', id: 1, channel: 'widget'});
+        else ['timeupdate', 'play', 'pause', 'ended', 'error'].forEach(e => vm('addEventListener', e)); };
+      frame.addEventListener('load', hello); clearInterval(listenT); listenT = setInterval(hello, 600);
+      say();
+      // autoplay with sound can be refused; then the teacher sees "press play"
+      setTimeout(() => { if (V === v && VS.state === 'loading') { VS.state = 'ready'; last = 0; say(); } }, 4000);
+    }
+    addEventListener('message', e => {
+      if (!frame || e.source !== frame.contentWindow) return;
+      let d = e.data; if (typeof d === 'string') { try { d = JSON.parse(d); } catch (x) { return; } } if (!d) return;
+      heard = true;
+      if (V && V.src === 'yt') {
+        if (d.event === 'onError') { VS.state = 'error'; VS.err = [101, 150].includes(+d.info) ? 'embed' : 'missing'; last = 0; return say(); }
+        const i = d.info; if (!i || typeof i !== 'object') return;
+        if (typeof i.currentTime === 'number') VS.t = i.currentTime;
+        if (typeof i.duration === 'number' && i.duration) VS.d = i.duration;
+        if (typeof i.playerState === 'number') VS.state = {0: 'ended', 1: 'playing', 2: 'paused', 3: 'buffering'}[i.playerState] || (VS.state === 'loading' ? 'loading' : 'ready');
+        if (d.event === 'onStateChange') { VS.state = {0: 'ended', 1: 'playing', 2: 'paused', 3: 'buffering'}[+d.info] || VS.state; last = 0; }
+        say();
+      } else if (V) {
+        if (d.event === 'timeupdate' && d.data) { VS.t = d.data.seconds || 0; VS.d = d.data.duration || VS.d; if (VS.state !== 'paused') VS.state = 'playing'; }
+        else if (d.event === 'play') { VS.state = 'playing'; last = 0; } else if (d.event === 'pause') { VS.state = 'paused'; last = 0; }
+        else if (d.event === 'ended' || d.event === 'finish') { VS.state = 'ended'; last = 0; }
+        else if (d.event === 'error') { VS.state = 'error'; VS.err = 'embed'; last = 0; }
+        else if (d.event === 'ready') { ['timeupdate', 'play', 'pause', 'ended', 'error'].forEach(e => vm('addEventListener', e)); }
+        say();
       }
-      pic.firstChild.src = src;
+    });
+    function cmd(c, t) {
+      if (!V) return;
+      if (V.src === 'yt') { if (c === 'play') yt('playVideo'); else if (c === 'pause') yt('pauseVideo'); else if (c === 'seek') { yt('seekTo', [Math.max(0, t), true]); VS.t = t; } }
+      else { if (c === 'play') vm('play'); else if (c === 'pause') vm('pause'); else if (c === 'seek') { vm('setCurrentTime', Math.max(0, t)); VS.t = t; } }
     }
     const ack = on => { if (ch) ch.postMessage({type: 'pic-shown', on}); }; // tells the teacher's window the TV has it
     if (ch) ch.onmessage = ({data}) => {
       if (data === 'close') window.close();
-      else if (top && data && data.type === 'pic') { showPic(data.src); ack(!!data.src); }
+      else if (!top || !data) return;
+      else if (data.type === 'pic') { showPic(data.src); ack(!!data.src); }
+      else if (data.type === 'vid' && data.v) { showVid(data.v); ack(true); }
+      else if (data.type === 'vid-cmd') cmd(data.cmd, data.t);
     };
-    if (ch && top) ch.postMessage({type: 'pic-hello'}); // a teacher with a picture up sends it again
+    if (ch && top) ch.postMessage({type: 'pic-hello'}); // a teacher with a picture or video up sends it again
     return;
   }
   let SD = null;

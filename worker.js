@@ -101,7 +101,8 @@ async function api(request, env, url) {
       if (body.length > MAX_NOTES) return json({error: 'These notes are too large to save'}, 413);
       let o; try { o = JSON.parse(body); } catch (e) { return json({error: 'Bad notes'}, 400); }
       // pics: {"lessonId/stepId": [{id, name}]}; the pictures themselves are in the pics table (/api/pics)
-      const data = {lessons: o.lessons || {}, steps: o.steps || {}, pics: o.pics || {}}, updated = Number(o.updated) || Date.now();
+      // vids: {"lessonId/stepId": [{id, src: 'yt'|'vimeo', vid, hash, start, title, thumb}]} (links only, nothing uploaded)
+      const data = {lessons: o.lessons || {}, steps: o.steps || {}, pics: o.pics || {}, vids: o.vids || {}}, updated = Number(o.updated) || Date.now();
       await env.DB.prepare('INSERT INTO notes (user_id, piece, data, updated) VALUES (?, ?, ?, ?) ON CONFLICT(user_id, piece) DO UPDATE SET data = excluded.data, updated = excluded.updated')
         .bind(user, piece, JSON.stringify(data), updated).run();
       return json({ok: true, updated});
