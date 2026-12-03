@@ -8,6 +8,8 @@
 // Where the teacher moves on the map (#story-…, #life-…) the kids' screen follows; "Back to the lesson" closes it.
 // A presenter page that can change lesson when its #hash changes sets window.LTPlanHash = true; otherwise
 // moving within the same presenter page reloads it.
+// When the plan moves to a different story, the kids' screen already on the TV loads that story's kids' screen
+// inside itself (message "story"), so it stays full screen and the teacher never has to open it again.
 // The panel only shows on presenter pages that have a step or lesson in the plan, so a plan for one story
 // does not follow the teacher into another.
 (() => {
@@ -16,10 +18,22 @@
   const frameCss = 'position:fixed;inset:0;width:100vw;height:100vh;border:0;z-index:2147483646;background:#000';
   // ——— the kids' screen: show whatever map or life page the teacher puts up ———
   if (new URLSearchParams(location.search).has('screen')) {
-    if (!PCH) return;
-    let f = null;
+    if (!PCH || window.top !== window) return; // a kids' screen shown inside another one leaves this to the outer window
+    let f = null, sf = null, sfKey = '';
+    const keyOf = u => u.pathname.replace(/\.html$/, '') + '|' + (u.searchParams.get('p') || '');
+    const ownKey = keyOf(new URL(location.href));
     PCH.onmessage = ({data: m}) => {
       if (!m) return;
+      // the plan moved to another story: show that story's kids' screen right here, so this window stays
+      // full screen on the TV and the teacher doesn't have to open it again. Back to this story: take it away.
+      if (m.type === 'story' && m.url) {
+        const u = new URL(m.url, ROOT0); if (u.origin !== location.origin) return;
+        const k = keyOf(u);
+        if (k === ownKey) { if (sf) { sf.remove(); sf = null; sfKey = ''; } return; }
+        if (sf && sfKey === k) return; // already showing it; it follows the teacher by itself
+        if (!sf) { sf = document.createElement('iframe'); sf.title = 'Lampertown'; sf.style.cssText = frameCss.replace('2147483646', '2147483645'); document.body.appendChild(sf); }
+        sfKey = k; sf.src = u.href; return;
+      }
       if (m.type === 'hide') { if (f) { f.remove(); f = null; } return; }
       if (m.type !== 'show' || !m.url) return;
       const u = new URL(m.url, ROOT0); if (u.origin !== location.origin) return;
@@ -44,6 +58,8 @@
   const store = () => { try { localStorage.setItem('lt-plan', JSON.stringify(P)); } catch (e) {} };
   // the plan belongs to the stories in it: on any other presenter page, stay out of the way (it stays saved)
   if (!P.items.some(it => present(it) && samePage(abs(it)))) return;
+  // the kids' screen for a presenter page: the same page with ?screen, at the same lesson and step
+  const kidsUrl = a => { const u = new URL(a.href); u.searchParams.set('screen', ''); return u.pathname + u.search.replace('screen=', 'screen') + u.hash; };
   // which plan item is this page? the saved position if it fits, otherwise the first item on this page
   if (!(P.items[P.i] && samePage(abs(P.items[P.i])))) {
     const j = P.items.findIndex(it => samePage(abs(it)) && abs(it).hash === location.hash);
@@ -85,7 +101,7 @@
       if (location.hash === a.hash) { paint(); return; }
       location.hash = a.hash;
       if (!window.LTPlanHash) location.reload(); else paint();
-    } else location.href = a.href;
+    } else { say({type: 'story', url: kidsUrl(a)}); location.href = a.href; } // the TV switches story too
   }
   // ——— map and life pages on the big screen ———
   let big = null, bigBar = null, bigUrl = '', watch = null;
@@ -111,6 +127,7 @@
   }
   if (PCH) PCH.onmessage = ({data: m}) => { if (m && m.type === 'hello') say(big ? {type: 'show', url: bigUrl} : {type: 'hide'}); };
   say({type: 'hide'});
+  say({type: 'story', url: kidsUrl(new URL(location.href))}); // the TV shows this story (also after Back or a reload)
 
   function paint() {
     const i = P.i || 0, n = P.items.length;

@@ -208,6 +208,7 @@ if (IS_SCREEN) {
     <div class="black" id="black"><div class="flame"></div></div>
     <div class="tapgo" id="tapgo"><b>Tap anywhere to fill this screen</b><span>This is the kids' screen. The lesson is run from the teacher's window.</span></div>
     <div class="hint">F full screen · → next · ← back · B blackout · C captions</div>`;
+  if (window.top !== window) $('#tapgo').hidden = true; // shown inside the TV's kids' screen, which is already full screen
   let titleT = null, lastL = null;
   const fit = () => document.documentElement.style.setProperty('--cap', S.cap ? Math.round(Math.min(innerHeight * .2, innerWidth * .11)) + 'px' : '0px');
   const story = Story($('#st'), ad => {
@@ -340,7 +341,7 @@ $('#sGo').onclick = openScreen; $('#sNo').onclick = () => $('#setup').hidden = t
 let seen = 0;
 if (ch) ch.onmessage = e => { const d = e.data;
   if (d.type === 'hello') { seen = Date.now(); send({type: 'state', S}); }
-  if (d.type === 'pong') seen = Date.now();
+  if (d.type === 'pong') { if (Date.now() - seen > 3500) send({type: 'state', S}); seen = Date.now(); } // just connected (e.g. the TV followed a lesson plan here): sync it
   if (d.type === 'state') setState(d.S, true); };
 setInterval(() => { send({type: 'ping'}); const ok = Date.now() - seen < 3500; $('#status').classList.toggle('ok', ok);
   $('#status span').textContent = ok ? "Kids' screen connected" : "Kids' screen not open"; $('#openScr').textContent = ok ? "Show presenter view" : "Open presenter view"; }, 1000);
