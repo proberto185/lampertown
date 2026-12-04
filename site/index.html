@@ -1464,6 +1464,23 @@ dialog.ltdlg.letter{max-width:min(800px,94vw);padding:34px 40px 26px;background:
 @media(max-width:600px){.tour section{grid-template-columns:1fr}.tour img{width:100%;height:120px}.abtabs{margin-right:34px}.abtabs button{font-size:17px;padding:6px 10px 8px}.ltmenu{left:-10px;right:auto;transform:none}.ltmenu::before{left:36px;margin-left:0}}
 
 .ltnav{overflow:visible}
+/* top bar: keep every link inside the screen on tablets and phones */
+@media(max-width:1100px){.ltnav .lglong{display:none}.ltnav a,.ltnav>button,.ltnav .ltaboutbtn{padding:6px 10px}}
+@media(max-width:720px){.ltnav{justify-content:space-between}.ltnav a,.ltnav>button,.ltnav .ltaboutbtn{font-size:15px;padding:6px 7px}.ltnav .ltstart{margin:0 2px;padding:3px 9px;font-size:15px;gap:5px}.ltnav .ltgive{margin-left:2px;padding:3px 9px;font-size:14px}}
+@media(max-width:430px){.ltbar{padding-left:8px;padding-right:8px}.ltnav .ltstart span{display:none}.ltnav a,.ltnav>button,.ltnav .ltaboutbtn{padding:6px 5px}}
+@media(max-width:374px){.ltnav a,.ltnav>button,.ltnav .ltaboutbtn,.ltnav .ltstart{font-size:14px}.ltnav .ltgive{font-size:13px;padding:3px 7px}}
+/* Study Garden on tablets and phones: the fruit buttons below the picture replace the labels on it */
+@media(max-width:900px){#vgst .flabel{display:none}}
+/* finished study cards (list form): grow to fit their words and button, picture fills the card's height */
+@media(max-width:900px){#vCardsList .vcard,#vCardsList button.vcard{flex:none;min-height:0;grid-template-columns:34% 1fr;align-items:stretch}
+  #vCardsList .vcard img{height:100%;min-height:130px}
+  #vCardsList .vcard>div{padding:12px 12px 14px;gap:6px;justify-content:center}
+  #vCardsList .vcard b{line-height:1.05;padding-right:58px}
+  #vCardsList .vcard>div>span:not(.ltbtn){line-height:1.3}}
+@media(max-width:480px){#vCardsList .vcard b,#vCardsList .vcard.big b{font-size:21px}#vCardsList .vcard span{font-size:15px}#vCardsList .vcard .ltbtn,#vCardsList .vcard .ltbtn span{font-size:15px}}
+/* planned study and story rows: picture fills the whole row, beside the words */
+.cyrow{align-items:stretch}.cyrow>*:not(img){align-self:center}.cyrow>b{padding:8px 0}
+.cyrow img{height:auto;min-height:74px;aspect-ratio:auto;align-self:stretch;contain:size}
 
 /* gift box: QR for computers, button for phones */
 .givebox{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
