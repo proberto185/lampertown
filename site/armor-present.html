@@ -319,6 +319,49 @@ body.previewing .live .tag::after{content:"PREVIEW";font-size:11.5px}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:300;display:flex;align-items:center;gap:12px;background:#24180a;color:#fbefd5;border:1px solid #c9a86c;border-radius:12px;padding:10px 14px;font-weight:700;font-size:14.5px;box-shadow:0 10px 30px rgba(0,0,0,.4);max-width:min(680px,92vw)}
 .toast[hidden]{display:none}
 .toast button{border:1px solid #f2c063;background:transparent;color:#f2c063;border-radius:8px;padding:4px 10px;font-weight:800}
+
+/* ——— less busy (Dec 3, 2026): fewer labels, one script per step, extras one click away ——— */
+.sheet{padding:18px 30px 40px}
+.it .pk,.it .rf{display:none}
+.sec:not([data-sec="assess"]) .aim{display:none}
+.sec>h2{margin-top:6px}
+.obj{position:relative;padding-top:38px}
+.objh{all:unset;cursor:pointer;position:absolute;left:16px;top:10px;font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#8a5a12}
+.objh span{display:inline-block;transition:transform .2s;transform:rotate(90deg)}
+.obj.mini{display:block;padding:9px 16px;background:none;border-style:dashed}
+.obj.mini>*:not(.objh){display:none}
+.obj.mini .objh{position:static}
+.obj.mini .objh span{transform:none}
+.obj:not(.mini) h2:first-child{display:none}
+.myp:not(.has){background:none;border:none;padding:0 0 10px;margin-bottom:4px}
+.myp:not(.has) .myh>b{font-size:13.5px}
+.myp:not(.has) .mb{background:none;border:none;padding:2px 4px;text-decoration:underline;color:#8a5a12}
+.myp:not(.has) .mb.pri{background:none}
+.it.now{box-shadow:0 0 0 3px rgba(224,164,74,.18)}
+.it .bd{padding:4px 18px 16px 2.9em}
+.cz-mine{margin:4px 0 12px}
+.cz-mine .yi{font-size:17px}
+.cz-scr{margin:6px 0 10px;font-family:var(--display);font-style:italic;font-size:19px;line-height:1.4;color:#5a4426}
+.cz-scr cite{font-family:var(--body);font-style:normal;font-size:12.5px;font-weight:800;color:var(--muted);white-space:nowrap}
+.cz-say{margin:0 0 12px;font-size:18.5px;line-height:1.6;color:#2a1c0c}
+.cz-q{margin:0 0 10px;font-size:18px;line-height:1.5;font-weight:800;color:#2a1c0c}
+.cz-q span{display:inline-block;margin-right:8px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:#6b4aa0;border-radius:5px;padding:2px 6px;vertical-align:2px}
+.cz-q em{font-style:normal;font-weight:700;color:#3f7a4a;font-size:15.5px;margin-left:6px;white-space:nowrap}
+.cz-more{margin:0 0 6px;font-size:15px}
+.cz-more summary{cursor:pointer;color:#8a5a12;font-weight:800;font-size:14px}
+.cz-more ul{margin:8px 0 4px;padding-left:20px;line-height:1.5}
+.cz-more h4{margin:10px 0 2px;font-size:13px;color:var(--muted)}
+.cz-more p{margin:0;line-height:1.5}
+.cz-note{all:unset;cursor:pointer;display:inline-block;margin-top:4px;font-size:14px;font-weight:800;color:#8a5a12}
+.cz-note:hover{text-decoration:underline}
+.mh{margin-top:8px}
+.mh .ltn{border-width:1px;padding:10px 12px}
+.mh .ltn h3{display:none}
+.ol .keys{opacity:.7}
+.it.sub{margin-left:4.4em}
+.it .arr{font-weight:700;color:#7c6a4c}
+.it:not(.done):not(.now) .arr{color:var(--muted)}
+.it .half{font-weight:800;color:#c0392b;font-size:13px}
 </style>
 </head>
 <body>
@@ -586,7 +629,9 @@ try { const o = JSON.parse(localStorage.getItem('lt-notes-armor') || 'null');
   if (o && !o.lessons) { const st = {}; Object.entries(o.steps || {}).forEach(([k, v]) => st['armor/' + k] = v);
     localStorage.setItem('lt-notes-armor', JSON.stringify({lessons: o.lesson ? {armor: {text: o.lesson, file: o.file || ''}} : {}, steps: st, updated: Date.now()})); } } catch (e) {}
 const notes = LTNotes.mount({piece: 'armor', title: 'The Armor of God', lessonBox: $('#lessonNotes'), stepBox: $('#stepNote'), onSteps: () => markSteps(), onLesson: l => checkLesson(l)});
-function markSteps() { document.querySelectorAll('#sheet .it').forEach(b => b.classList.toggle('hasnote', notes.has('armor', STEPS[+b.dataset.i].id))); }
+const lineOf = k => [...document.querySelectorAll('#outline .it')].find(el => +el.dataset.i <= k && k <= +el.dataset.j);
+const stepsOf = el => STEPS.slice(+el.dataset.i, +el.dataset.j + 1);
+function markSteps() { document.querySelectorAll('#outline .it').forEach(b => b.classList.toggle('hasnote', stepsOf(b).some(st => notes.has('armor', st.id)))); }
 
 // ——— one step on the teacher's laptop ———
 function moreHTML(p) {
@@ -599,8 +644,8 @@ function moreHTML(p) {
 const LET = 'ABCDEFGHIJKLMNOP';
 const short = t => String(t).replace(/[,;:.]$/, '');
 function buildSheet() {
-  const P = PLAN; let h = `<h1>${esc(P.title)}</h1><div class="subt">${esc(P.ref)} · ${esc(P.time)} · Teaching cycle: Engage · Instruct · Apply · Assess</div>
-  <div class="obj"><div><h2>Lesson objectives</h2><p class="lead">By the end of this lesson, students will be able to:</p>
+  const P = PLAN; let h = `<h1>${esc(P.title)}</h1><div class="subt">${esc(P.ref)} · ${esc(P.time)}</div>
+  <div class="obj" id="obj"><button type="button" class="objh" id="objh">Objectives, big idea and key verse <span>▸</span></button><div><h2>Lesson objectives</h2><p class="lead">By the end of this lesson, students will be able to:</p>
     <ol>${P.objectives.map(o => `<li>${esc(o)}</li>`).join('')}</ol></div>
     <dl><dt>Big idea</dt><dd>${esc(P.big)}</dd><dt>Key verse</dt><dd><i>“${esc(P.verse[0])}”</i> <cite>${esc(P.verse[1])}</cite></dd><dt>Materials</dt><dd>${esc(P.materials)}</dd></dl></div>`;
   let sec = null, n = 0, grpDone = {};
@@ -613,13 +658,14 @@ function buildSheet() {
     if (st.grp != null) {
       if (!grpDone.on) { grpDone.on = true; h += `<div class="grp"><span>${LET[n++]}.</span>Answer the fiery darts <span style="color:var(--muted);font-weight:700">(${DARTS.length} lies)</span></div>`; }
       const d = DARTS[st.grp]; cls += ' sub';
-      if (st.half === 'lie') h += `<div class="grp g2"><span>${st.grp + 1}.</span>“${esc(d.lie)}”</div>`;
-      lt = st.half === 'lie' ? 'a.' : 'b.';
-      tt = st.half === 'lie' ? 'The lie: which piece stops it?' : `The answer: ${esc(PC[d.p].name)}`;
+      lt = `${st.grp + 1}.`;
+      tt = `“${esc(d.lie)}” <span class="arr">→ ${esc(PC[d.p].name)}</span><span class="half"></span>`;
     } else lt = LET[n++] + '.';
     if (st.badge && st.sec === 'instruct' && PC[st.badge]) pk = ` <span class="pk">· ${esc(PC[st.badge].guards.split('.')[0])}</span>`;
     LBL[i] = `${P.secs[sec].n}.${st.grp != null ? `B.${st.grp + 1}` : ''}${lt.replace('.', '')} ${st.grp != null ? (st.half === 'lie' ? `Dart ${st.grp + 1}, the lie “${DARTS[st.grp].lie}”` : `Dart ${st.grp + 1}, the answer: ${PC[DARTS[st.grp].p].name}`) : st.title}`;
-    h += `<div class="${cls}" data-i="${i}"><button class="hd" data-i="${i}"><span class="lt">${lt}</span><span class="tt">${tt}${pk}</span><span class="ym"></span><span class="rf">${esc(st.half === 'lie' ? '' : st.ref)}</span></button><div class="bd"></div></div>`;
+    if (st.half === 'answer') return; // the answer step shares its dart's line
+    const j = st.half === 'lie' ? i + 1 : i;
+    h += `<div class="${cls}" data-i="${i}" data-j="${j}"><button class="hd" data-i="${i}"><span class="lt">${lt}</span><span class="tt">${tt}${pk}</span><span class="ym"></span><span class="rf">${esc(st.half === 'lie' ? '' : st.ref)}</span></button><div class="bd"></div></div>`;
   });
   h += `</div></div><div class="sec" data-sec="assess"><h2 tabindex="0" role="button"><span class="rn">${P.secs.assess.n}.</span>${P.secs.assess.name}<em class="st" data-n="0"></em><small>${P.secs.assess.min}</small><i class="chev">▾</i></h2><div class="sb"><p class="aim">${esc(P.secs.assess.aim)} Quick questions to ask out loud:</p>
     <ol class="chk">${P.check.map(q => `<li>${esc(q)}</li>`).join('')}</ol>
@@ -627,19 +673,21 @@ function buildSheet() {
   $('#outline').innerHTML = h;
   $('#outline').querySelectorAll('.sec>h2').forEach(h2 => { const tog = () => { const k = h2.parentNode.dataset.sec; HAND[k] = !h2.parentNode.classList.contains('open'); paintSecs(); };
     h2.onclick = tog; h2.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); tog(); } }; });
-  $('#outline').querySelectorAll('.hd').forEach(b => b.onclick = () => { if (+b.dataset.i !== S.step) setState({step: +b.dataset.i}); });
+  $('#outline').querySelectorAll('.hd').forEach(b => b.onclick = () => { if (!b.closest('.it').classList.contains('now')) setState({step: +b.dataset.i}); });
 }
+// One step, read like a printed teacher's guide (Dec 3, 2026, "less busy"): the verse in italics, what to say in plain
+// type, one question in bold. Everything else (more questions, background, my note) waits one click away.
 function stepBody(s) {
-  const mine = mineFor(s.id), only = PL() && PL().mode === 'mine';
-  let h = mine.length ? `<div class="blk yn"><div class="k">📝 Your notes</div><div>${mine.map(itemHTML).join('')}</div></div>` : '';
-  h += `<div class="blk rd"><div class="k">📖 Read</div><div>${esc(s.cap)}<cite>${esc(s.half === 'lie' ? 'On the dart' : s.ref)}</cite></div></div>`;
+  const mine = mineFor(s.id), only = PL() && PL().mode === 'mine', mineOpen = notes.has('armor', s.id);
+  let h = mine.length ? `<div class="cz-mine">${mine.map(itemHTML).join('')}</div>` : '';
+  h += `<p class="cz-scr">${esc(s.cap)} <cite>${esc(s.half === 'lie' ? 'on the dart' : s.ref)}</cite></p>`;
   if (!only) {
-  h += `<div class="blk"><div class="k">💬 Say</div><div>${esc(s.read)}</div></div>`;
-  h += `<div class="blk ask"><div class="k">❓ Ask</div><div><ul>${s.ask.map(([l, q]) => `<li><span class="lvl">${esc(l)}</span>${esc(q)}</li>`).join('')}</ul></div></div>`;
-  if (s.answer) h += `<div class="blk ans"><div class="k">✔ Answer</div><div>${esc(PC[s.answer].name)}</div></div>`;
-  if (s.more) h += `<div class="blk"><div class="k">ⓘ More</div><div><details><summary>More to share</summary>${moreHTML(s.more)}</details></div></div>`;
-  } else if (!mine.length) h += `<div class="blk"><div class="k">💬 Say</div><div class="none">No notes of yours on this step. <button type="button" class="lnk" data-a="showlt">Show Lampertown’s notes</button></div></div>`;
-  h += `<div class="blk mine"><div class="k">✎ My note</div><div class="mh"></div></div>`;
+    h += `<p class="cz-say">${esc(s.read)}</p>`;
+    h += `<p class="cz-q"><span>Ask</span>${esc(s.ask[0][1])}${s.answer ? ` <em>Answer: ${esc(PC[s.answer].name)}</em>` : ''}</p>`;
+    const rest = s.ask.slice(1), extra = [rest.length ? `${rest.length} more question${rest.length > 1 ? 's' : ''}` : '', s.more ? 'background' : ''].filter(Boolean);
+    if (extra.length) h += `<details class="cz-more"><summary>More: ${extra.join(' and ')}</summary>${rest.length ? `<ul>${rest.map(([l, q]) => `<li>${esc(q)}</li>`).join('')}</ul>` : ''}${s.more ? moreHTML(s.more) : ''}</details>`;
+  } else if (!mine.length) h += `<p class="none">No notes of yours on this step. <button type="button" class="lnk" data-a="showlt">Show Lampertown’s notes</button></p>`;
+  h += `<button type="button" class="cz-note" data-a="note" aria-expanded="${mineOpen}">${mineOpen ? '✎ My note ▴' : '✎ Add my own note, picture or video'}</button><div class="mh"${mineOpen ? '' : ' hidden'}></div>`;
   return h;
 }
 // The part of the lesson you're teaching is open; finished parts fold to one line, and the next part opens when you reach it.
@@ -659,7 +707,8 @@ function paintSecs() {
 }
 const LBL = [];
 buildSheet();
-let openI = -1, forceBody = false;
+let openI = -1, forceBody = false, objHand = null;
+$('#objh').onclick = () => { objHand = !$('#obj').classList.contains('mini') ? false : true; $('#obj').classList.toggle('mini', !objHand); };
 function onTeacher() {
   const s = STEPS[S.step], last = S.step === STEPS.length - 1;
   cur.show(S.step);
@@ -668,10 +717,13 @@ function onTeacher() {
   notes.set('armor', 'The Armor of God', s.id);
   // the outline: earlier steps ticked, this one open with its teacher card, later ones closed
   const sheet = $('#sheet');
-  sheet.querySelectorAll('.it').forEach(el => { const i = +el.dataset.i; el.classList.toggle('done', i < S.step); el.classList.toggle('now', i === S.step); });
-  const it = sheet.querySelector(`.it[data-i="${S.step}"]`);
+  sheet.querySelectorAll('#outline .it').forEach(el => { const i = +el.dataset.i, j = +el.dataset.j, now = i <= S.step && S.step <= j;
+    el.classList.toggle('done', j < S.step); el.classList.toggle('now', now);
+    const hf = el.querySelector('.half'); if (hf) hf.textContent = now ? (STEPS[S.step].half === 'lie' ? ' · the lie first' : ' · now the answer') : ''; });
+  const it = lineOf(S.step);
   if (STEPS[S.step].sec !== lastSec) { HAND = {}; lastSec = STEPS[S.step].sec; }
   paintSecs();
+  $('#obj').classList.toggle('mini', objHand == null ? S.step > 0 : !objHand);
   if (openI !== S.step || forceBody) {
     const moved = openI !== S.step; forceBody = false;
     document.body.appendChild($('#stepNote')); // lift my note out before the old card is cleared
@@ -752,17 +804,18 @@ function paintMine() {
   // the header line of "My own lesson plan"
   const n = p ? p.items.length : 0, steps = p ? new Set(p.items.map(x => x.step)).size : 0;
   $('#mypS').innerHTML = placing ? '<i class="spin"></i> Placing your notes beside the right steps…'
-    : !has ? 'Teach from the notes you already have: upload them, and each part appears beside the right step.'
+    : !has ? 'Teach from your own notes?'
     : !p ? 'Your notes are here, but not placed on the steps yet.'
     : `${l.file ? esc(l.file) + ' · ' : ''}${n} part${n === 1 ? '' : 's'} on ${steps} step${steps === 1 ? '' : 's'} · ${p.approved ? '<b class="ok">✓ Approved</b>' : '<b class="pvw">In preview</b>'} · ${(p.mode || 'both') === 'mine' ? 'your notes only' : 'with Lampertown’s notes'}`;
-  $('#mypUp').textContent = has ? 'Upload new notes' : 'Upload my notes';
+  $('#mypUp').textContent = has ? 'Upload new notes' : 'Upload them';
+  if ($('#mypMore').hidden) $('#mypTog').textContent = has ? 'More ▾' : 'or paste ▾';
   $('#mypArr').hidden = !p || !p.approved;
   $('#myplan').classList.toggle('has', has);
   // parts of their notes that belong to the whole lesson
   const top = mineFor('top');
   $('#mypTop').innerHTML = top.length ? `<div class="blk yn top"><div class="k">For the whole lesson</div><div>${top.map(itemHTML).join('')}</div></div>` : '';
   // a 📝 beside each outline line that has some of their notes
-  $('#outline').querySelectorAll('.it').forEach(el => { const k = mineFor(STEPS[+el.dataset.i].id).length; el.querySelector('.ym').textContent = k ? `📝${k > 1 ? ' ' + k : ''}` : ''; });
+  $('#outline').querySelectorAll('.it').forEach(el => { const k = stepsOf(el).reduce((a, st) => a + mineFor(st.id).length, 0); el.querySelector('.ym').textContent = k ? `📝${k > 1 ? ' ' + k : ''}` : ''; });
   $('#openScr').classList.toggle('locked', window.LT_PREVIEW);
   forceBody = true; onTeacher();
 }
@@ -802,6 +855,7 @@ $('#sheet').addEventListener('change', e => {
 $('#sheet').addEventListener('click', e => {
   const b = e.target.closest('button[data-a]'); if (!b) return;
   if (b.dataset.a === 'showlt') { const p = PL(); if (p) { p.mode = 'both'; savePlace(p); } return; }
+  if (b.dataset.a === 'note') { const m = b.nextElementSibling; m.hidden = !m.hidden; b.setAttribute('aria-expanded', String(!m.hidden)); b.textContent = m.hidden ? '✎ Add my own note, picture or video' : '✎ My note ▴'; if (!m.hidden) { const t = m.querySelector('textarea'); if (t) t.focus(); } return; }
   const yi = b.closest('.yi'), p = PL(); if (!yi || !p) return;
   const k = p.items.findIndex(y => y.id === yi.dataset.id), x = p.items[k]; if (!x) return;
   if (b.dataset.a === 'rm') { p.items.splice(k, 1); savePlace(p, true); toast('Removed from your notes.', () => { p.items.splice(k, 0, x); savePlace(p, true); }); }
