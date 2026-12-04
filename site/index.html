@@ -840,8 +840,13 @@ body.p-shelf #shelf .intro{display:none}
 .cycard .who{font-family:var(--body);font-size:12.5px;font-weight:700;color:#7a5a30}
 .cycard .ltbtn{align-self:flex-start;margin-top:auto;font-size:18px;padding:8px 18px}
 /* more to come: the next stories and studies, in the same rows as the Courtyard's planned collections */
-.plan50{background:url(town/shared/parchment_tile.webp) center/420px repeat;color:var(--ink);padding:clamp(4px,1vw,14px) clamp(16px,2.4vw,40px) clamp(22px,3vw,44px);border-top:1px solid #c9a86c}
-.plan50 .cymore{margin-top:clamp(14px,2vw,26px)}
+.plan50{background:url(town/shared/parchment_tile.webp) center/420px repeat;color:var(--ink);padding:clamp(14px,1.6vw,24px) clamp(16px,2.4vw,40px) clamp(22px,3vw,44px);border-top:1px solid #c9a86c}
+.plan50 .cymore{margin-top:clamp(6px,1vw,14px)}
+.morepeek{position:fixed;right:max(10px,1.2vw);bottom:18px;line-height:1.1;text-align:center;border-radius:16px!important;padding:.5em .8em!important;transition:opacity .35s;z-index:5;cursor:pointer;font-family:var(--town);font-weight:700;font-size:clamp(14px,1.05cqw,20px);color:#fbefd5;background:linear-gradient(#7a4a1e,#5a3312);border:1px solid #d9b26a;border-radius:999px;padding:.35em 1.2em;box-shadow:0 4px 14px rgba(40,20,5,.45);animation:mpk 2.4s ease-in-out infinite}
+.morepeek:hover{filter:brightness(1.12)}
+.morepeek.gone{opacity:0;pointer-events:none}
+@keyframes mpk{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+@media(max-width:900px){.morepeek{display:none}}
 .plan50 .p50intro{text-align:center;font-family:var(--town);font-style:italic;font-weight:600;font-size:clamp(16px,1.25vw,21px);color:#4a3519;margin:-4px auto 6px;max-width:60ch}
 .plan50 .p50g{display:flex;align-items:baseline;gap:10px;margin:clamp(16px,1.8vw,26px) 0 10px;font-family:var(--town);font-weight:700;font-size:clamp(18px,1.35vw,23px);color:#5a3d17}
 .plan50 .p50g small{font-family:var(--body);font-size:12px;font-weight:700;color:#8a6c40}
@@ -1685,6 +1690,7 @@ details.mirs.lbs summary::before{transform:none;border-radius:50%;background:#8a
     <div class="sgal bleed" id="gal"></div>
     <div class="gal-list" id="galList"></div>
     <div class="plan50" id="galPlan"></div>
+    <button class="morepeek" id="galPeek" onclick="document.getElementById('galPlan').scrollIntoView({behavior:'smooth',block:'start'})">50 more<br>stories<br><span aria-hidden="true">&#9662;</span></button>
   </section>
 
   <section class="view" id="v-garden" role="tabpanel" aria-labelledby="sName" hidden>
@@ -3205,7 +3211,6 @@ new MutationObserver(() => { $('#card').scrollTop = 0; }).observe($('#card'), {c
   const cards = `<button class="vcard big" data-vine><img src="town/garden/card_vine.webp" alt=""><div><em>Study</em><b>The Vine Study</b><span>Explore the fruit of the Spirit through biblical lives and stories.</span><span class="ltbtn">Explore the fruit <span aria-hidden="true">&rsaquo;</span></span></div></button>
     <a class="vcard big" href="${lib}"><img src="town/garden/card_library.webp" alt=""><div><em>Study</em><b>The Library Study</b><span>All 66 books on one shelf. Take one down, see its stories, and remember what you learn.</span><span class="ltbtn">Open the Library <span aria-hidden="true">&rsaquo;</span></span></div></a>
     <a class="vcard big" href="#armor"><img src="town/garden/card_armor.webp" alt=""><div><em>Study</em><b>The Armor of God Study</b><span>Ephesians 6. Put on each piece, then stand on the wall against the fiery darts.</span><span class="ltbtn">Put on the armor <span aria-hidden="true">&rsaquo;</span></span></div></a>
-    <div class="vcard"><img src="town/garden/card_night_sky.webp" alt=""><div><em>Planned</em><b>The Night Sky Study</b><span>The names of God as stars, like the sky Abraham was told to count.</span></div></div>
     <a class="vcard big" href="well/index.html"><img src="town/garden/card_well.webp" alt=""><div><em>Study</em><b>The Well Study</b><span>Lower the bucket into nine stories where God met His people at a well, from Hagar to Jesus, with then-and-now photos of the real sites.</span><span class="ltbtn">Draw from the well <span aria-hidden="true">&rsaquo;</span></span></div></a>
     <a class="vcard big" href="#tabernacle"><img src="town/garden/card_tabernacle.webp" alt=""><div><em>Study</em><b>The Tabernacle Study</b><span>Walk from the gate to the mercy seat, take apart a model built to scale, and follow the priests through the year.</span><span class="ltbtn">Walk in <span aria-hidden="true">&rsaquo;</span></span></div></a>`;
   $('#vCards').innerHTML = cards; $('#vCardsList').innerHTML = cards;
@@ -3221,7 +3226,7 @@ let galBuilt = false;
 function renderStories() {
   if (galBuilt) return; galBuilt = true;
   const built = S.filter(s => s.built && !s.mir && !s.part).sort((a, b) => a.y - b.y);
-  const items = built.map(s => ({s})).concat(SOON.map(s => ({s, soon: true})), [{closed: true}]);
+  const items = built.map(s => ({s})).concat(SOON.map(s => ({s, soon: true})));
   const N = items.length, U = 800 + 1000 * N, k = Math.min(0.96 * 3200 / U, 0.4 * 1800 / 1300);
   const AW = U * k, AH = 1300 * k, AL = (3200 - AW) / 2, AB = 0.665 * 1800, AT = AB - AH;
   const P = (v, of) => (100 * v / of).toFixed(3) + '%';
@@ -4060,6 +4065,8 @@ requestAnimationFrame(() => { openDrawer(drawerOpen); tlD.build(); route(true); 
   const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[c]);
   const draw = (el, groups, head, intro) => { if (!el || !groups) return; const n = groups.reduce((a, g) => a + g[1].length, 0);
     el.innerHTML = `<div class="cymore">${head}</div><p class="p50intro">${intro.replace('{n}', n)}</p>` + groups.map(([g, items]) => `<div class="p50g">${esc(g)}<small>${items.length}</small></div><div class="cyplan">${items.map(([id, t, sub, img]) => `<div class="cyrow" data-plan="${id}"><img src="${img}" alt="" loading="lazy"><b>${esc(t)}<small>${esc(sub)}</small></b><em>Planned</em></div>`).join('')}</div>`).join(''); };
+  const gp = document.getElementById('galPlan'), pk = document.getElementById('galPeek');
+  if (gp && pk && 'IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => pk.classList.toggle('gone', e.isIntersecting || e.boundingClientRect.top < 0)), {threshold: 0}).observe(gp);
   draw(document.getElementById('galPlan'), window.PLAN_STORIES, 'More stories to come', '{n} more Bible stories are being prepared for the gallery, from Creation to the New Jerusalem.');
   draw(document.getElementById('gardenPlan'), window.PLAN_STUDIES, 'More studies to come', '{n} more Bible studies are being planted in the garden, each one to follow lesson by lesson.');
 })();
