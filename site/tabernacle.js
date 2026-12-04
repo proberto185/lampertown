@@ -116,8 +116,8 @@
       </div>
       <div class="tbwrap" id="tbWalk">
         <div class="tst" id="tbst"><div class="tbcam"><div class="tbzoom" id="tbZoom">${scenes}${hots}</div></div>
-          <div class="room-title tbtitle"><div class="crumb chip-crumb"><a href="#home">Home</a><i>&rsaquo;</i><a href="#garden">Uncover a treasure</a><i>&rsaquo;</i>The Tabernacle</div>
-            <h2 class="ttl" id="tbTitle">The Tabernacle</h2><div class="tbsub" id="tbSub">Walk from the gate to the mercy seat.</div></div>
+          <div class="room-title tbtitle"><div class="crumb chip-crumb"><a href="#home">Home</a><i>&rsaquo;</i><a href="#garden">Uncover a treasure</a><i>&rsaquo;</i>The Tabernacle Study</div>
+            <h2 class="ttl" id="tbTitle">The Tabernacle Study</h2><div class="tbsub" id="tbSub">Walk from the gate to the mercy seat.</div></div>
         </div>
         <div class="tbbar" id="tbBar"><button type="button" class="tbib camp" data-st="camp" aria-label="The camp"><span>Camp</span></button>${ICONS.map(s => `<button type="button" class="tbib" data-st="${s.id}" aria-label="${esc(s.name)}"><img src="${A}icon_${s.icon}.webp" alt=""><b>${esc(SHORT[s.id])}</b></button>`).join('')}</div>
         <div class="tbcard" id="tbCard" aria-live="polite"></div>
@@ -147,7 +147,7 @@
     st.classList.toggle('torn', torn); st.classList.toggle('atone', atone); st.classList.remove('gateopen');
     st.dataset.f = st.dataset.f || 1;
     $('#tbBar').querySelectorAll('.tbib').forEach(b => { const k = ST.findIndex(x => x.id === b.dataset.st); b.classList.toggle('done', k < si); b.classList.toggle('cur', k === si); });
-    $('#tbTitle').textContent = s.id === 'camp' ? 'The Tabernacle' : s.name;
+    $('#tbTitle').textContent = s.id === 'camp' ? 'The Tabernacle Study' : s.name;
     $('#tbSub').textContent = {camp: 'Walk from the gate to the mercy seat.', outside: 'The court of the tabernacle', court: 'The court of the tabernacle', holy: 'The Holy Place', most: 'The Most Holy Place'}[s.scene];
     card(); save();
     if (!(opts && opts.keepHash)) try { history.replaceState(null, '', '#tabernacle-walk-' + s.id); } catch (e) {}
@@ -615,9 +615,9 @@
   function show(sub) {
     build(); document.body.classList.add('tab-on'); $('#tb').hidden = false;
     sub = sub || '';
-    if (sub.startsWith('blueprint')) { setMode('blueprint'); buildBlue(); document.title = 'The Blueprint · The Tabernacle · Lampertown'; try { history.replaceState(null, '', '#tabernacle-blueprint'); } catch (e) {} return; }
-    if (sub.startsWith('year')) { setMode('year'); buildYear(); const k = sub.slice(5); const c = Math.max(0, YEAR.findIndex(y => y.id === k)); yGo(c, 0); document.title = 'A Priest’s Year · The Tabernacle · Lampertown'; return; }
-    setMode('walk'); document.title = 'The Tabernacle · Lampertown';
+    if (sub.startsWith('blueprint')) { setMode('blueprint'); buildBlue(); document.title = 'The Blueprint · The Tabernacle Study · Lampertown'; try { history.replaceState(null, '', '#tabernacle-blueprint'); } catch (e) {} return; }
+    if (sub.startsWith('year')) { setMode('year'); buildYear(); const k = sub.slice(5); const c = Math.max(0, YEAR.findIndex(y => y.id === k)); yGo(c, 0); document.title = 'A Priest’s Year · The Tabernacle Study · Lampertown'; return; }
+    setMode('walk'); document.title = 'The Tabernacle Study · Lampertown';
     const k = sub.startsWith('walk-') ? sub.slice(5) : ''; const i = ST.findIndex(s => s.id === k);
     go(i >= 0 ? i : load());
   }

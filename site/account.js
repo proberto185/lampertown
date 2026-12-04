@@ -78,7 +78,7 @@
   }
 
   // Teaching notes saved from presenter mode (see present-notes.js and worker.js)
-  var NAMES = { miracles: 'Miracles', armor: 'Armor of God', exodus: 'Exodus', paul: "Paul's Journeys", passion: 'Passion Week', parables: 'Parable Village', library: 'Library' };
+  var NAMES = { miracles: 'Miracles', armor: 'Armor of God Study', exodus: 'Exodus', paul: "Paul's Journeys", passion: 'Passion Week', parables: 'Parable Village', library: 'Library Study', well: 'Well Study' };
   function notesApi(method) {
     return window.Clerk.session.getToken().then(function (t) {
       return fetch('/api/notes', { method: method, headers: { Authorization: 'Bearer ' + t } }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });

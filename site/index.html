@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lampertown</title>
 <link rel="icon" href="town/shared/emblem_small.webp">
-<meta name="description" content="Lampertown: a lamplit village for exploring the Bible. Walk through time on the map, meet the people, step inside a story, and uncover a treasure.">
+<meta name="description" content="Lampertown: a lamplit village for exploring the Bible. Walk through time on the map, meet the people, step inside a Bible story, and uncover a treasure through a Bible study.">
 <meta property="og:title" content="Lampertown">
 <meta property="og:description" content="A lamplit village for exploring the Bible: the map, the people, the stories and the truths of Scripture.">
 <meta property="og:image" content="https://lampertown.com/town/share.jpg">
@@ -1679,7 +1679,7 @@ details.mirs.lbs summary::before{transform:none;border-radius:50%;background:#8a
         <div id="vgFruit"><img class="L fruitL" data-i="0" src="town/garden/fruit_1.webp" alt="" style="left:13.562%;top:41.444%;width:6.844%;height:17.056%"><img class="L fruitL" data-i="1" src="town/garden/fruit_2.webp" alt="" style="left:18.125%;top:31.0%;width:5.719%;height:15.944%"><img class="L fruitL" data-i="2" src="town/garden/fruit_3.webp" alt="" style="left:24.375%;top:22.889%;width:5.25%;height:16.222%"><img class="L fruitL" data-i="3" src="town/garden/fruit_4.webp" alt="" style="left:27.938%;top:37.611%;width:6.125%;height:16.778%"><img class="L fruitL" data-i="4" src="town/garden/fruit_5.webp" alt="" style="left:33.875%;top:47.611%;width:6.281%;height:16.778%"><img class="L fruitL" data-i="5" src="town/garden/fruit_6.webp" alt="" style="left:35.938%;top:30.778%;width:6.094%;height:16.5%"><img class="L fruitL" data-i="6" src="town/garden/fruit_7.webp" alt="" style="left:42.5%;top:40.611%;width:5.0%;height:16.778%"><img class="L fruitL" data-i="7" src="town/garden/fruit_8.webp" alt="" style="left:48.719%;top:32.611%;width:6.562%;height:16.778%"><img class="L fruitL" data-i="8" src="town/garden/fruit_9.webp" alt="" style="left:47.688%;top:21.778%;width:4.625%;height:16.5%"></div>
         <img class="L" src="town/garden/lantern.webp" alt="" style="left:19.344%;top:60.222%;width:6.906%;height:16.167%">
         <div class="flame" style="left:22.08%;top:67.11%;width:1.469%;height:3.889%"><img src="town/shared/flame_1.webp" alt=""><img src="town/shared/flame_2.webp" alt=""><img src="town/shared/flame_3.webp" alt=""><img src="town/shared/flame_4.webp" alt=""></div>
-        <div class="room-title"><div class="crumb chip-crumb"><a href="#home">Home</a><i>&rsaquo;</i>Uncover a treasure</div><h2 class="ttl ttl-glow" style="margin-top:.2em;font-size:clamp(26px,3.6cqw,72px)">Uncover a treasure</h2><div class="ttl-sub ttl-glow" style="font-size:clamp(15px,1.45cqw,28px);max-width:34ch">The Seeker&rsquo;s Garden</div></div>
+        <div class="room-title"><div class="crumb chip-crumb"><a href="#home">Home</a><i>&rsaquo;</i>Uncover a treasure</div><h2 class="ttl ttl-glow" style="margin-top:.2em;font-size:clamp(26px,3.6cqw,72px)">Uncover a treasure</h2><div class="ttl-sub ttl-glow" style="font-size:clamp(15px,1.45cqw,28px);max-width:34ch">The Seeker&rsquo;s Garden</div><p class="sum ttl-glow" style="font-size:clamp(14px,1.3cqw,24px);white-space:nowrap;margin:.3em 0 0">Bible studies to dig into, one lesson at a time.</p></div>
         <div id="vgLabels"></div>
         <div class="vhint">Select a fruit to explore its connections in Scripture.</div>
         <div class="vcards" id="vCards"></div>
@@ -1699,9 +1699,9 @@ details.mirs.lbs summary::before{transform:none;border-radius:50%;background:#8a
         <div id="vtEras" aria-hidden="true"></div>
         <button type="button" class="vttrunk" id="vtTrunk" style="left:45.938%;top:55.556%;width:8.438%;height:18.333%" aria-label="The trunk: I am the vine, ye are the branches (John 15:5)"></button>
         <div id="vtGrapes"></div>
-        <div class="room-title vttitle"><div class="crumb chip-crumb"><a href="#home">Home</a><i>&rsaquo;</i><a href="#garden">Uncover a treasure</a><i>&rsaquo;</i>The Vine</div>
-          <h2 class="ttl ttl-glow">The Vine through time</h2>
-          <div class="vtsub">Every grape is a story, hung where it happened in time. Tap one to open it.</div></div>
+        <div class="room-title vttitle"><div class="crumb chip-crumb"><a href="#home">Home</a><i>&rsaquo;</i><a href="#garden">Uncover a treasure</a><i>&rsaquo;</i>The Vine Study</div>
+          <h2 class="ttl ttl-glow">The Vine Study</h2>
+          <div class="vtsub">The vine through time: every grape is a story, hung where it happened. Tap one to open it.</div></div>
         <div class="vtbanner" id="vtBanner" hidden></div>
         <button type="button" class="vtbasket" id="vtBasket" style="left:66.250%;top:56.389%;width:11.875%;height:18.472%"><img src="town/vine/basket.webp" alt=""><span>Your basket<b id="vtBasketN"></b></span></button>
         <div class="vtfruits" id="vtFruits" aria-label="Choose a fruit of the Spirit"></div>
@@ -2212,8 +2212,8 @@ function showDoor(d, keep) {
   if (d === 'stories') renderStories();
   const SEC = {land: ['Walk through time', 'A growing map of Bible places, from Creation to the early church', '<i></i>'],
     people: ['Meet the people', 'Family trees, whole lives and the women of faith', '<img src="art/tent_camp.webp" alt="">'],
-    stories: ['Step inside a story', 'Interactive scenes you can walk into', '<img src="art/jerusalem_temple.webp" alt="">'],
-    garden: ['Uncover a treasure', 'The Seeker\'s Garden: the Vine, the Library, the Armor, the Tabernacle and more', '<img src="art/olive_grove.webp" alt="">']}[d];
+    stories: ['Step inside a story', 'The Bible\'s own stories, just as they happened, in scenes you can walk into', '<img src="art/jerusalem_temple.webp" alt="">'],
+    garden: ['Uncover a treasure', 'The Seeker\'s Garden: Bible studies to work through, one lesson at a time', '<img src="art/olive_grove.webp" alt="">']}[d];
   $('#sName').textContent = SEC[0]; $('#sCrumb').textContent = SEC[0]; $('#sSub').textContent = SEC[1]; $('#sImg').innerHTML = SEC[2]; document.title = SEC[0] + ' · Lampertown';
   if (d === 'land') { requestAnimationFrame(() => { if (target) { vb = fitBox(target); draw(); } if (tlD) { tlD.rebuildIfNeeded(); if (mode && mode.type === 'person' && lvById[mode.id]) tlD.focus(mode.id); else tlD.scrollToChapter(chIdx, true); } }); }
   if (d === 'people') { renderPeople(); if (!keep) setSeg('shelf'); }
@@ -3186,12 +3186,12 @@ new MutationObserver(() => { $('#card').scrollTop = 0; }).observe($('#card'), {c
   addEventListener('hashchange', () => { if (openF) closeFruit(); });
   // the cards on the garden wall
   const lib = L.library || '#';
-  const cards = `<button class="vcard big" data-vine><img src="town/garden/card_vine.webp" alt=""><div><em>Open</em><b>The Vine</b><span>Explore the fruit of the Spirit through biblical lives and stories.</span><span class="ltbtn">Explore the fruit <span aria-hidden="true">&rsaquo;</span></span></div></button>
-    <a class="vcard big" href="${lib}"><img src="town/garden/card_library.webp" alt=""><div><em>Open</em><b>The Library</b><span>All 66 books on one shelf. Take one down, see its stories, and remember what you learn.</span><span class="ltbtn">Open the Library <span aria-hidden="true">&rsaquo;</span></span></div></a>
-    <a class="vcard big" href="#armor"><img src="town/garden/card_armor.webp" alt=""><div><em>Open</em><b>The Armor</b><span>Ephesians 6. Put on each piece, then stand on the wall against the fiery darts.</span><span class="ltbtn">Put on the armor <span aria-hidden="true">&rsaquo;</span></span></div></a>
-    <div class="vcard"><img src="town/garden/card_night_sky.webp" alt=""><div><em>Planned</em><b>The Night Sky</b><span>The names of God as stars, like the sky Abraham was told to count.</span></div></div>
-    <a class="vcard big" href="well/index.html"><img src="town/garden/card_well.webp" alt=""><div><em>Open</em><b>The Well</b><span>Lower the bucket into nine stories where God met His people at a well, from Hagar to Jesus, with then-and-now photos of the real sites.</span><span class="ltbtn">Draw from the well <span aria-hidden="true">&rsaquo;</span></span></div></a>
-    <a class="vcard big" href="#tabernacle"><img src="town/garden/card_tabernacle.webp" alt=""><div><em>Open</em><b>The Tabernacle</b><span>Walk from the gate to the mercy seat, take apart a model built to scale, and follow the priests through the year.</span><span class="ltbtn">Walk in <span aria-hidden="true">&rsaquo;</span></span></div></a>`;
+  const cards = `<button class="vcard big" data-vine><img src="town/garden/card_vine.webp" alt=""><div><em>Study</em><b>The Vine Study</b><span>Explore the fruit of the Spirit through biblical lives and stories.</span><span class="ltbtn">Explore the fruit <span aria-hidden="true">&rsaquo;</span></span></div></button>
+    <a class="vcard big" href="${lib}"><img src="town/garden/card_library.webp" alt=""><div><em>Study</em><b>The Library Study</b><span>All 66 books on one shelf. Take one down, see its stories, and remember what you learn.</span><span class="ltbtn">Open the Library <span aria-hidden="true">&rsaquo;</span></span></div></a>
+    <a class="vcard big" href="#armor"><img src="town/garden/card_armor.webp" alt=""><div><em>Study</em><b>The Armor of God Study</b><span>Ephesians 6. Put on each piece, then stand on the wall against the fiery darts.</span><span class="ltbtn">Put on the armor <span aria-hidden="true">&rsaquo;</span></span></div></a>
+    <div class="vcard"><img src="town/garden/card_night_sky.webp" alt=""><div><em>Planned</em><b>The Night Sky Study</b><span>The names of God as stars, like the sky Abraham was told to count.</span></div></div>
+    <a class="vcard big" href="well/index.html"><img src="town/garden/card_well.webp" alt=""><div><em>Study</em><b>The Well Study</b><span>Lower the bucket into nine stories where God met His people at a well, from Hagar to Jesus, with then-and-now photos of the real sites.</span><span class="ltbtn">Draw from the well <span aria-hidden="true">&rsaquo;</span></span></div></a>
+    <a class="vcard big" href="#tabernacle"><img src="town/garden/card_tabernacle.webp" alt=""><div><em>Study</em><b>The Tabernacle Study</b><span>Walk from the gate to the mercy seat, take apart a model built to scale, and follow the priests through the year.</span><span class="ltbtn">Walk in <span aria-hidden="true">&rsaquo;</span></span></div></a>`;
   $('#vCards').innerHTML = cards; $('#vCardsList').innerHTML = cards;
   let tour = 0;
   document.querySelectorAll('[data-vine]').forEach(b => b.onclick = () => { clearInterval(tour); location.hash = '#vine'; });
@@ -3231,7 +3231,7 @@ function renderStories() {
     <img class="L" src="town/gallery/backdrop.webp" alt="The Story Gallery: an arcade of stone arches, each looking into a story" style="left:0;top:0;width:100%;height:100%">
     <div class="flame lant" style="left:73.644%;top:13.581%;width:1.149%;height:2.579%"></div><div class="flame lant" style="left:82.082%;top:13.512%;width:1.149%;height:2.579%"></div>
     ${arc}
-    <div class="room-title"><div class="crumb chip-crumb"><a href="#home">Home</a><i>&rsaquo;</i>Step inside a story</div><h2 class="ttl ttl-glow" style="margin-top:.2em;font-size:clamp(28px,4.2cqw,80px)">Step inside a story</h2><p class="sum ttl-glow" style="font-size:clamp(15px,1.5cqw,28px);max-width:36ch">Explore biblical scenes, discover details, and see each story on the map.</p></div>
+    <div class="room-title"><div class="crumb chip-crumb"><a href="#home">Home</a><i>&rsaquo;</i>Step inside a story</div><h2 class="ttl ttl-glow" style="margin-top:.2em;font-size:clamp(28px,4.2cqw,80px)">Step inside a story</h2><p class="sum ttl-glow" style="font-size:clamp(15px,1.5cqw,28px);max-width:36ch">The Bible&rsquo;s own stories, just as they happened. Walk in, discover the details, and see where each one took place.</p></div>
     <div class="gcards" style="left:${P(AL + 400 * k, 3200)};top:${P(ct, 1800)};width:${P(1000 * k * N, 3200)};height:${P(ch, 1800)};grid-template-columns:repeat(${N},1fr)">${cards}</div>
     <img class="olive" src="town/shared/olive_bl.webp" alt="" style="left:0;bottom:0;width:7%"><img class="olive" src="town/shared/olive_br.webp" alt="" style="right:0;bottom:0;width:7%">
   </div>`;
@@ -3409,7 +3409,7 @@ const VINE = (() => {
   }
   function show(f) {
     build(); document.body.classList.add('vine-on'); $('#vt').hidden = false;
-    document.title = 'The Vine · Lampertown'; basket(); closeCard();
+    document.title = 'The Vine Study · Lampertown'; basket(); closeCard();
     pick(f && fById[f] ? f : null); glowAll();
     requestAnimationFrame(() => { const sc = $('#vtScroll'); if (sc) sc.scrollLeft = 0; });
   }
@@ -3454,7 +3454,7 @@ const ARMOR = (() => {
         ${pegs}${hits}
         <button type="button" class="arreset" id="arReset" hidden style="${box(1600, 1090, 380, 90)}" aria-label="Start over: take the armor off and hang it back on the wall"><span>↺ Start over</span></button>
         <button type="button" class="arstair" id="arStair" style="${box(2880, 560, 320, 980)}" aria-label="Go up the stair to the wall"><span>Up to the wall ›</span></button>
-        <div class="room-title artitle"><div class="crumb chip-crumb"><a href="#home">Home</a><i>&rsaquo;</i><a href="#garden">Uncover a treasure</a><i>&rsaquo;</i>The Armor</div>
+        <div class="room-title artitle"><div class="crumb chip-crumb"><a href="#home">Home</a><i>&rsaquo;</i><a href="#garden">Uncover a treasure</a><i>&rsaquo;</i>The Armor of God Study</div>
           <h2 class="ttl">The Armory</h2><div class="arsub">Put on the whole armour of God, one piece at a time, in Paul’s order.</div><a class="ltbtn sm arpres" hidden href="armor-present.html" target="_blank" rel="noopener" title="Teach the Armor of God to a class on a TV or projector, with your own notes">Present to a class ›</a></div>
       </div>
       <div class="arbar" id="arBar">${ORDER.map(id => iconBtn(id, 'arib')).join('')}${iconBtn('prayer', 'arib')}</div>
@@ -3468,7 +3468,7 @@ const ARMOR = (() => {
         <img class="L" src="${A}soldier_back.webp" alt="" style="${at('soldier_back')}">
         <div class="ardart" id="arDart" hidden><span class="arlie" id="arLie"></span><img src="${A}dart.webp" alt=""></div>
         <img class="L arflash" id="arFlash" src="${A}flash.webp" alt="" style="${box(1100, 870, 200, 200)}">
-        <div class="room-title artitle w"><div class="crumb chip-crumb"><a href="#home">Home</a><i>&rsaquo;</i><a href="#garden">Uncover a treasure</a><i>&rsaquo;</i><a href="#armor">The Armor</a><i>&rsaquo;</i>The Wall</div>
+        <div class="room-title artitle w"><div class="crumb chip-crumb"><a href="#home">Home</a><i>&rsaquo;</i><a href="#garden">Uncover a treasure</a><i>&rsaquo;</i><a href="#armor">The Armor of God Study</a><i>&rsaquo;</i>The Wall</div>
           <h2 class="ttl">The Wall</h2><div class="arsub">“…that ye may be able to withstand in the evil day, and having done all, to stand.” <span>Ephesians 6:13</span></div><a class="ltbtn sm arpres" hidden href="armor-present.html#wall" target="_blank" rel="noopener" title="Teach the Armor of God to a class on a TV or projector, with your own notes">Present to a class ›</a></div>
       </div>
       <div class="arbar w" id="arWBar"><p class="arwhint" id="arWHint" hidden></p>${ORDER.map(id => iconBtn(id, 'arwb')).join('')}${iconBtn('prayer', 'arwb')}</div>
@@ -3748,9 +3748,9 @@ requestAnimationFrame(() => { openDrawer(drawerOpen); tlD.build(); route(true); 
   <div class="tour">
     <section><img src="town/home/card_people.webp" alt=""><div><h3>Meet the people</h3><p>In the Courtyard of Lives you can open one great family tree from Adam to Jesus, follow a person&rsquo;s whole life step by step, and meet the women of faith.</p>
       <p class="try"><b>Try:</b> <a href="#line" data-close>Light Jesus&rsquo; line from Adam</a> &middot; <a href="#life-abraham" data-close>Follow Abraham from Ur to Canaan</a> &middot; <a href="#tree-ruth" data-close>See where Ruth fits in David&rsquo;s family</a></p></div></section>
-    <section><img src="town/home/card_story.webp" alt=""><div><h3>Step inside a story</h3><p>In the Story Gallery each archway opens a scene you can walk into: tap, drag and watch the story unfold, then see where it happened.</p>
+    <section><img src="town/home/card_story.webp" alt=""><div><h3>Step inside a story</h3><p>In the Story Gallery each archway opens a true story from the Bible, told just as it happened, in a scene you can walk into: tap, drag and watch the story unfold, then see where it happened.</p>
       <p class="try"><b>Try:</b> <a href="exodus/index.html#s-red-sea" target="_blank" rel="noopener">Part the Red Sea yourself</a> &middot; <a href="parable-village/index.html" target="_blank" rel="noopener">Find the parables hidden in a Galilee village</a> &middot; <a href="passion-week/index.html" target="_blank" rel="noopener">Walk Passion Week hour by hour</a></p></div></section>
-    <section><img src="town/home/card_truth.webp" alt=""><div><h3>Uncover a treasure</h3><p>In the Seeker&rsquo;s Garden, studies of the things God uses to teach us: tap a fruit of the Spirit on the Vine to see every story where it is lived out, put on the Armor of God, or walk through the Tabernacle. Next door, the Library holds all 66 books of the Bible: take one off the shelf to see its main stories.</p>
+    <section><img src="town/home/card_truth.webp" alt=""><div><h3>Uncover a treasure</h3><p>In the Seeker&rsquo;s Garden every treasure is a Bible study you can take up and work through, one lesson at a time. Trace the fruit of the Spirit in the Vine Study, put on each piece in the Armor of God Study, walk the Tabernacle Study from the gate to the mercy seat, or draw from the Well Study. The Library Study holds all 66 books of the Bible: take one off the shelf to learn who wrote it, why, and what happens in it.</p>
       <p class="try"><b>Try:</b> <a href="#garden" data-close>Pick a fruit on the vine</a> &middot; <a href="library/index.html" target="_blank" rel="noopener">Open the Library shelf</a></p></div></section>
     <section><img src="town/home/card_time.webp" alt=""><div><h3>Walk through time</h3><p>In the Biblical Map Room, slide through 23 chapters from Creation to the early church. Places light up as you go, and you can see who was alive at the same time.</p>
       <p class="try"><b>Try:</b> <a href="#ch-exodus" data-close>See who was alive during the Exodus</a> &middot; <a href="#person-paul" data-close>Trace Paul&rsquo;s journeys on the map</a></p></div></section>
@@ -3820,8 +3820,8 @@ requestAnimationFrame(() => { openDrawer(drawerOpen); tlD.build(); route(true); 
   <p class="dlgsmall">Then pick a path and begin. Exploring Lampertown is always free.</p>
   <ul class="dlgways">
     <li><a href="#people" data-close><b>Meet the people</b><span>The Courtyard of Lives: family trees and whole lives</span></a></li>
-    <li><a href="#stories" data-close><b>Step inside a story</b><span>The Story Gallery: the Exodus, miracles, Paul&rsquo;s journeys</span></a></li>
-    <li><a href="#garden" data-close><b>Uncover a treasure</b><span>The Seeker&rsquo;s Garden: the Library, the Vine, the Well</span></a></li>
+    <li><a href="#stories" data-close><b>Step inside a story</b><span>The Story Gallery: Bible stories as they happened, like the Exodus, the miracles and Paul&rsquo;s journeys</span></a></li>
+    <li><a href="#garden" data-close><b>Uncover a treasure</b><span>The Seeker&rsquo;s Garden: Bible studies, like the Library, Vine and Well Studies</span></a></li>
     <li><a href="#time" data-close><b>Walk through time</b><span>The Biblical Map Room, from Creation to the early church</span></a></li>
   </ul>
 </dialog>
@@ -4055,14 +4055,14 @@ requestAnimationFrame(() => { openDrawer(drawerOpen); tlD.build(); route(true); 
       ['Follow a Life', 'One person\'s life, step by step and place by place', '#lives'],
       ['Women of Faith', 'Mothers, prophetesses, queens and followers', '#women'],
       ['Jesus\' line', 'From Adam to Jesus, generation by generation', '#line']]},
-    {t: 'Step inside a story', sub: 'The Story Gallery', img: 'card_story', items: pieces.map(s => [s.title, GLINE[s.link] || s.place, L[s.link] + (s.hash || ''), 1])},
-    {t: 'Uncover a treasure', sub: 'The Seeker\u2019s Garden', img: 'card_truth', items: [
-      ['The Vine', 'The fruit of the Spirit in biblical lives', '#vine'],
-      ['The Library', 'All 66 books on one shelf, with their stories', L.library || 'library/index.html', 1],
+    {t: 'Step inside a story', sub: 'The Story Gallery \u00b7 Bible stories', img: 'card_story', items: pieces.map(s => [s.title, GLINE[s.link] || s.place, L[s.link] + (s.hash || ''), 1])},
+    {t: 'Uncover a treasure', sub: 'The Seeker\u2019s Garden \u00b7 Bible studies', img: 'card_truth', items: [
+      ['The Vine Study', 'The fruit of the Spirit, lived out across the Bible', '#vine'],
+      ['The Library Study', 'All 66 books: who wrote them, why, and what happens in each', L.library || 'library/index.html', 1],
       ['The Scroll of Remembrance', 'Flashcards and a quiz on the Library', (L.library || 'library/index.html') + '#scroll', 1],
-      ['The Armor of God', 'Ephesians 6, piece by piece', '#armor'],
-      ['The Tabernacle', 'From the gate to the mercy seat', '#tabernacle'],
-      ['The Well', 'Bible stories at wells, then and now', 'well/index.html']]},
+      ['The Armor of God Study', 'Ephesians 6, one piece at a time', '#armor'],
+      ['The Tabernacle Study', 'What every piece meant, from the gate to the mercy seat', '#tabernacle'],
+      ['The Well Study', 'Where God met His people at wells, then and now', 'well/index.html']]},
     {t: 'Walk through time', sub: 'The Biblical Map Room', img: 'card_time', href: '#time',
       note: `The map of Bible places in ${CH.length} chapters, from Creation to the early church. Tap the card to open it.`}
   ];
