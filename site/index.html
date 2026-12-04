@@ -839,6 +839,14 @@ body.p-shelf #shelf .intro{display:none}
 .cycard span{font-family:var(--town);font-size:clamp(16px,1.15vw,19px);font-weight:600;line-height:1.3;color:#4a3519}
 .cycard .who{font-family:var(--body);font-size:12.5px;font-weight:700;color:#7a5a30}
 .cycard .ltbtn{align-self:flex-start;margin-top:auto;font-size:18px;padding:8px 18px}
+/* more to come: the next stories and studies, in the same rows as the Courtyard's planned collections */
+.plan50{background:url(town/shared/parchment_tile.webp) center/420px repeat;color:var(--ink);padding:clamp(4px,1vw,14px) clamp(16px,2.4vw,40px) clamp(22px,3vw,44px);border-top:1px solid #c9a86c}
+.plan50 .cymore{margin-top:clamp(14px,2vw,26px)}
+.plan50 .p50intro{text-align:center;font-family:var(--town);font-style:italic;font-weight:600;font-size:clamp(16px,1.25vw,21px);color:#4a3519;margin:-4px auto 6px;max-width:60ch}
+.plan50 .p50g{display:flex;align-items:baseline;gap:10px;margin:clamp(16px,1.8vw,26px) 0 10px;font-family:var(--town);font-weight:700;font-size:clamp(18px,1.35vw,23px);color:#5a3d17}
+.plan50 .p50g small{font-family:var(--body);font-size:12px;font-weight:700;color:#8a6c40}
+.plan50 .p50g::after{content:"";flex:1;border-top:1px dotted #b89a66}
+body.vine-on #gardenPlan,body.armor-on #gardenPlan,body.tab-on #gardenPlan{display:none!important}
 .cymore{display:flex;align-items:center;gap:18px;margin:clamp(22px,3vw,40px) 0 14px;font-family:var(--town);font-style:italic;font-weight:600;font-size:clamp(24px,2vw,34px);color:#3b2812}
 .cymore::before,.cymore::after{content:"";flex:1;border-top:1px solid #a88a58}
 .cyplan{display:grid;grid-template-columns:repeat(3,1fr);gap:12px clamp(12px,1.6vw,24px)}
@@ -1676,6 +1684,7 @@ details.mirs.lbs summary::before{transform:none;border-radius:50%;background:#8a
   <section class="view" id="v-stories" role="tabpanel" aria-labelledby="sName" hidden>
     <div class="sgal bleed" id="gal"></div>
     <div class="gal-list" id="galList"></div>
+    <div class="plan50" id="galPlan"></div>
   </section>
 
   <section class="view" id="v-garden" role="tabpanel" aria-labelledby="sName" hidden>
@@ -1720,6 +1729,7 @@ details.mirs.lbs summary::before{transform:none;border-radius:50%;background:#8a
       <div class="fpanel fp-list" id="fpList" hidden></div>
       <div class="vcards vlist" id="vCardsList"></div>
       <div class="vverse"><div><q>But the fruit of the Spirit is love, joy, peace, longsuffering, gentleness, goodness, faith, meekness, temperance: against such there is no law.</q><cite>Galatians 5:22&ndash;23 &middot; KJV</cite></div><hr><div><q>I am the vine, ye are the branches.</q><cite>John 15:5 &middot; KJV</cite></div></div>
+      <div class="plan50" id="gardenPlan"></div>
     </div>
   </section>
 
@@ -4042,6 +4052,16 @@ requestAnimationFrame(() => { openDrawer(drawerOpen); tlD.build(); route(true); 
   if(window.ResizeObserver) new ResizeObserver(place).observe(scene);
   window.addEventListener('resize',place);
   place();
+})();
+</script>
+<script src="plan50.js"></script>
+<script>
+(() => {
+  const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[c]);
+  const draw = (el, groups, head, intro) => { if (!el || !groups) return; const n = groups.reduce((a, g) => a + g[1].length, 0);
+    el.innerHTML = `<div class="cymore">${head}</div><p class="p50intro">${intro.replace('{n}', n)}</p>` + groups.map(([g, items]) => `<div class="p50g">${esc(g)}<small>${items.length}</small></div><div class="cyplan">${items.map(([id, t, sub, img]) => `<div class="cyrow" data-plan="${id}"><img src="${img}" alt="" loading="lazy"><b>${esc(t)}<small>${esc(sub)}</small></b><em>Planned</em></div>`).join('')}</div>`).join(''); };
+  draw(document.getElementById('galPlan'), window.PLAN_STORIES, 'More stories to come', '{n} more Bible stories are being prepared for the gallery, from Creation to the New Jerusalem.');
+  draw(document.getElementById('gardenPlan'), window.PLAN_STUDIES, 'More studies to come', '{n} more Bible studies are being planted in the garden, each one to follow lesson by lesson.');
 })();
 </script>
 <script src="bible-refs.js"></script>
