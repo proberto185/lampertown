@@ -751,6 +751,14 @@ body.study.st-in .hslist{opacity:1}
 .hslist a:hover,.hslist a:focus-visible{background:rgba(201,161,74,.2);color:#fff;outline:none}
 .hsnote{margin:10px 0 0;padding:0 12px;color:#b5a888;font:600 clamp(13px,.9vw,15px)/1.45 Nunito,system-ui,sans-serif;opacity:0;transition:opacity .4s .55s}
 body.study.st-in .hsnote{opacity:1}
+.hssoon{margin:18px 0 0;padding-top:12px;border-top:1px dashed rgba(201,161,74,.45);opacity:0;transition:opacity .4s .7s}
+body.study.st-in .hssoon{opacity:1}
+.hssoonh{display:flex;align-items:baseline;gap:8px;padding:0 12px;font-family:var(--town);font-weight:700;font-size:clamp(17px,1.25vw,21px);color:var(--gold2)}
+.hssoonh small{font:700 12px Nunito,system-ui,sans-serif;color:#1d1608;background:#c9a14a;border-radius:999px;padding:1px 8px}
+.hssoong{margin:14px 12px 2px;font:800 clamp(11px,.78vw,13px) Nunito,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#a58c5c}
+.hslist.soon{margin-top:2px}
+.hsplan{display:block;padding:5px 12px;color:#b9ad92;font-family:var(--town);font-weight:600;font-size:clamp(15px,1.05vw,18px);line-height:1.2}
+.hsplan span{display:block;font:600 clamp(11px,.78vw,13px) Nunito,system-ui,sans-serif;color:#877c66;margin-top:1px}
 @media (max-width:1100px){.hsgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:760px),(max-aspect-ratio:4/5){
   body.study #home{background:#141a2a}
@@ -4088,8 +4096,8 @@ requestAnimationFrame(() => { openDrawer(drawerOpen); tlD.build(); route(true); 
       ['Follow a Life', 'One person\'s life, step by step and place by place', '#lives'],
       ['Women of Faith', 'Mothers, prophetesses, queens and followers', '#women'],
       ['Jesus\' line', 'From Adam to Jesus, generation by generation', '#line']]},
-    {t: 'Step inside a story', sub: 'The Story Gallery \u00b7 Bible stories', img: 'card_story', items: pieces.map(s => [s.title, GLINE[s.link] || s.place, L[s.link] + (s.hash || ''), 1])},
-    {t: 'Follow a study', sub: 'The Study Garden', img: 'card_truth', items: [
+    {t: 'Step inside a story', sub: 'The Story Gallery \u00b7 Bible stories', img: 'card_story', plan: window.PLAN_STORIES, planHref: '#stories', planKind: 'Story coming soon', items: pieces.map(s => [s.title, GLINE[s.link] || s.place, L[s.link] + (s.hash || ''), 1])},
+    {t: 'Follow a study', sub: 'The Study Garden', img: 'card_truth', plan: window.PLAN_STUDIES, planHref: '#garden', planKind: 'Study coming soon', items: [
       ['The Vine Study', 'The fruit of the Spirit, lived out across the Bible', '#vine'],
       ['The Library Study', 'All 66 books: who wrote them, why, and what happens in each', L.library || 'library/index.html', 1],
       ['The Scroll of Remembrance', 'Flashcards and a quiz on the Library', (L.library || 'library/index.html') + '#scroll', 1],
@@ -4104,13 +4112,17 @@ requestAnimationFrame(() => { openDrawer(drawerOpen); tlD.build(); route(true); 
     const head = `<img src="town/home/${c.img}.webp" alt=""><span><b>${esc2(c.t)}</b><small>${esc2(c.sub)}</small></span>`;
     return `<div class="hscol">${c.href ? `<a class="hshead" href="${c.href}">${head}<i aria-hidden="true">&rsaquo;</i></a>` : `<div class="hshead" role="heading" aria-level="2">${head}</div>`}`
       + (c.items ? `<ul class="hslist">${c.items.map(i => `<li>${link(i[0], i[1], i[2], i[3])}</li>`).join('')}</ul>` : '')
-      + (c.note ? `<p class="hsnote">${esc2(c.note)}</p>` : '') + '</div>';
+      + (c.note ? `<p class="hsnote">${esc2(c.note)}</p>` : '')
+      + (c.plan && c.plan.length ? `<div class="hssoon"><div class="hssoonh">Coming soon<small>${c.plan.reduce((a, g) => a + g[1].length, 0)}</small></div>`
+        + c.plan.map(([g, its]) => `<div class="hssoong">${esc2(g)}</div><ul class="hslist soon">${its.map(i => `<li><span class="hsplan">${esc2(i[1])}<span>${esc2(i[2])}</span></span></li>`).join('')}</ul>`).join('') + '</div>' : '')
+      + '</div>';
   }).join('');
 
   // ----- search index -----
   const IX = [];
   const add = (t, kind, h, extra, nt, w) => IX.push({t, kind, h, nt, w: w || 0, lt: t.toLowerCase(), lx: (extra || '').toLowerCase()});
   COLS.forEach(c => (c.items || []).forEach(i => add(i[0], c.t, i[2], i[1], i[3], 3)));
+  COLS.forEach(c => (c.plan || []).forEach(([g, its]) => its.forEach(i => add(i[1], c.planKind, c.planHref, i[2] + ' ' + g, 0, 0))));
   add('Walk through time', 'The Map Room', '#time', 'map biblical map room timeline chapters places', 0, 3);
   const pName = id => (pById[id] || {}).name || '';
   S.forEach(s => { if (pieces.includes(s)) return; add(s.title, 'Story on the map', '#story-' + s.id, [s.ref, s.place, (s.people || []).map(pName).join(' '), s.sum].join(' '), 0, 1); });
