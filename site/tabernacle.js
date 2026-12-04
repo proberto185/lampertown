@@ -116,7 +116,7 @@
       </div>
       <div class="tbwrap" id="tbWalk">
         <div class="tst" id="tbst"><div class="tbcam"><div class="tbzoom" id="tbZoom">${scenes}${hots}</div></div>
-          <div class="room-title tbtitle"><div class="crumb chip-crumb"><a href="#home">Home</a><i>&rsaquo;</i><a href="#garden">Uncover a treasure</a><i>&rsaquo;</i>The Tabernacle Study</div>
+          <div class="room-title tbtitle"><div class="crumb chip-crumb"><a href="#home">Home</a><i>&rsaquo;</i><a href="#garden">Follow a study</a><i>&rsaquo;</i>The Tabernacle Study</div>
             <h2 class="ttl" id="tbTitle">The Tabernacle Study</h2><div class="tbsub" id="tbSub">Walk from the gate to the mercy seat.</div></div>
         </div>
         <div class="tbbar" id="tbBar"><button type="button" class="tbib camp" data-st="camp" aria-label="The camp"><span>Camp</span></button>${ICONS.map(s => `<button type="button" class="tbib" data-st="${s.id}" aria-label="${esc(s.name)}"><img src="${A}icon_${s.icon}.webp" alt=""><b>${esc(SHORT[s.id])}</b></button>`).join('')}</div>
