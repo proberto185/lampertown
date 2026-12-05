@@ -51,7 +51,7 @@ button{font:inherit;color:inherit}
 .seal:focus-visible img{filter:drop-shadow(0 0 0 #1c2c4d) drop-shadow(0 0 6px #1c2c4d)}
 .era{position:absolute;transform:translateX(-4px);font:italic 700 clamp(11px,1.5vh,17px) Alegreya,serif;color:#6a3a12;white-space:nowrap;pointer-events:none;border-left:2px solid #8a4a1f88;padding-left:6px;line-height:1.1}
 .era small{display:block;font:600 clamp(9px,1.2vh,13px) 'Alegreya Sans',sans-serif;font-style:normal;color:#8a6a40}
-#tip{position:absolute;z-index:20;max-width:300px;background:#2b1a0aee;color:#fff3d6;border:1px solid #c9973f;border-radius:10px;padding:8px 12px;font:15px/1.35 'Alegreya Sans',sans-serif;pointer-events:none;opacity:0;transition:opacity .15s}
+#tip{position:absolute;z-index:30;max-width:300px;background:#2b1a0aee;color:#fff3d6;border:1px solid #c9973f;border-radius:10px;padding:8px 12px;font:15px/1.35 'Alegreya Sans',sans-serif;pointer-events:none;opacity:0;transition:opacity .15s}
 #tip.on{opacity:1}#tip b{display:block;font:700 16px Alegreya,serif;color:#ffe3a0}
 .stTitle{position:absolute;right:2%;top:3%;max-width:40%;text-align:right;background:#2b1a0a99;padding:8px 14px;border-radius:12px;border:1px solid #c9973f66;font:700 clamp(15px,2.3vw,30px) Cinzel,serif;color:#fff3d6;text-shadow:0 1px 3px #000;pointer-events:none}
 .stTitle span{display:block;font:italic clamp(11px,1.15vw,15px) Alegreya,serif;margin-top:4px}
@@ -147,7 +147,30 @@ button{font:inherit;color:inherit}
 @media(max-width:720px){.lrow{grid-template-columns:24px 1fr}.lrow .w{grid-column:2;text-align:left}}
 .empty{color:var(--muted);font-style:italic}
 footer{margin:30px 0 40px;font:14px 'Alegreya Sans',sans-serif;color:var(--muted)}
-@media(prefers-reduced-motion:reduce){#kArt .zoom{animation:none}#race.on i{animation-duration:.01s}.view{transition:none}}
+/* the rainbow of promises */
+#vArcs{background:radial-gradient(ellipse at 50% 40%,#fbf0d4,#f1dcae 70%,#e2c48c);overflow:hidden}
+#vArcs svg{position:absolute;left:0;top:0;width:100%;height:100%}
+.arcT{position:absolute;left:50%;top:3%;transform:translateX(-50%);text-align:center;width:70%;pointer-events:none}
+.arcT h2{font-size:clamp(17px,2.4vw,32px);margin:0;color:#5a1208}
+.arcT p{margin:2px 0 0;font:italic clamp(11px,1.2vw,16px) Alegreya,serif;color:#6f5a3a}
+.arcBtns{position:absolute;right:2%;top:3%;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:26%;z-index:3}
+.arcBtns .chip{box-shadow:none}
+.arcKey{position:absolute;left:2%;bottom:2.5%;right:2%;text-align:center;font:600 clamp(11px,1.15vw,15px) 'Alegreya Sans',sans-serif;color:#6f5a3a;pointer-events:none}
+.arcKey i{display:inline-block;width:22px;height:4px;border-radius:2px;vertical-align:middle;margin:0 5px 0 12px}
+.arc path.v{fill:none;stroke-linecap:round;transition:stroke-width .15s,stroke-opacity .2s}
+.arc path.h{fill:none;stroke:transparent;stroke-width:16;pointer-events:stroke;cursor:pointer}
+#arcSvg.hov .arc path.v{stroke-opacity:.16}
+#arcSvg .arc.on path.v{stroke-opacity:1!important;stroke-width:5}
+.arc.draw path.v{stroke-dasharray:1;stroke-dashoffset:1;animation:drawArc 1.4s ease-out forwards}
+@keyframes drawArc{to{stroke-dashoffset:0}}
+@media(max-width:720px){.arcT{width:94%;top:10%}.arcBtns{max-width:none;right:2%;top:2.5%;flex-wrap:nowrap}.arcBtns .chip{font-size:12px;padding:5px 9px}#vArcs .back{font-size:13px;padding:5px 10px}.arcKey{font-size:12px}}
+/* the time bar under each knot */
+.tbar{margin:6px 0 4px}
+.tbar svg{width:100%;height:auto;display:block}
+.tbar .span{transform-origin:left center;transform:scaleX(0);transition:transform 1.6s cubic-bezier(.4,0,.2,1)}
+.tbar.go .span{transform:scaleX(1)}
+.tbar .kd{opacity:0;transition:opacity .4s 1.4s}.tbar.go .kd{opacity:1}
+@media(prefers-reduced-motion:reduce){.arc.draw path.v{animation:none;stroke-dashoffset:0}.tbar .span{transition:none}#kArt .zoom{animation:none}#race.on i{animation-duration:.01s}.view{transition:none}}
 </style>
 </head>
 <body>
@@ -178,9 +201,18 @@ footer{margin:30px 0 40px;font:14px 'Alegreya Sans',sans-serif;color:var(--muted
     <span class="count" id="count"></span>
     <button class="arrow" type="button" id="left" aria-label="Scroll back toward Eden">‹</button>
     <button class="arrow" type="button" id="right" aria-label="Scroll on toward the cross">›</button>
+    <button class="chip" type="button" id="toArcs"><img src="ui/token_all.webp" alt="">Every promise at once</button>
     <button class="chip" type="button" id="toEnd"><img src="ui/icon_red_thread.webp" alt="">The end of the thread ›</button>
    </div>
-   <div id="tip" role="tooltip"></div>
+  </div>
+  <div id="tip" role="tooltip"></div>
+
+  <div class="view off" id="vArcs">
+   <button class="back" type="button" data-back>‹ Back to the thread</button>
+   <div class="arcT"><h2>Every promise at once</h2><p id="arcSub"></p></div>
+   <div class="arcBtns"><button class="chip" type="button" data-ord="bible" aria-pressed="true">Bible order</button><button class="chip" type="button" data-ord="time" aria-pressed="false">Time order</button></div>
+   <svg id="arcSvg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" aria-label="Arcs from each promise to its keeping"></svg>
+   <div class="arcKey"><i style="background:#b3222c"></i>Promises about Christ<i style="background:#c9973f"></i>God keeps His word · Tap an arc to open it</div>
   </div>
 
   <div class="view off" id="vKnot" aria-live="polite">
@@ -211,6 +243,7 @@ footer{margin:30px 0 40px;font:14px 'Alegreya Sans',sans-serif;color:var(--muted
    <div class="vbox"><div class="lab">The promise <span id="pYm"></span></div><blockquote id="pMt"></blockquote><div class="refs" id="pMr"></div></div>
    <div class="vbox"><div class="lab">The promise kept <span id="pYk"></span></div><blockquote id="pKt"></blockquote><div class="refs" id="pKr"></div></div>
   </div>
+  <div class="tbar" id="tbar" aria-hidden="true"></div>
   <div class="waited" id="pW"></div>
   <p class="note" id="pNote" hidden></p>
   <div class="prow">
@@ -283,7 +316,7 @@ function size() {
   pano.style.setProperty('--ks', Math.max(22, Math.round(h * .052)) + 'px');
   pano.style.setProperty('--ss', Math.round(h * .12) + 'px');
 }
-addEventListener('resize', size); size();
+addEventListener('resize', () => { size(); if (typeof drawArcs === 'function' && !$('#vArcs').classList.contains('off')) drawArcs(false); }); size();
 
 // filters
 let filt = 'all';
@@ -294,6 +327,7 @@ function setFilter(f) {
   $$('[data-lf]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lf === f));
   $$('.knot,.seal').forEach(b => b.classList.toggle('dim', !shown(byId[b.dataset.id])));
   drawList(); count();
+  if (!$('#vArcs').classList.contains('off')) drawArcs(false);
 }
 $$('[data-f]').forEach(b => b.onclick = () => setFilter(b.dataset.f));
 $$('[data-lf]').forEach(b => b.onclick = () => setFilter(b.dataset.lf));
@@ -326,9 +360,12 @@ $('#right').onclick = () => sc.scrollBy({left: sc.clientWidth * .7, behavior: 's
 sc.addEventListener('wheel', e => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && !e.ctrlKey) { sc.scrollLeft += e.deltaY; e.preventDefault(); } }, {passive: false});
 
 // ---------- views ----------
-function show(v) { ['#vThread', '#vKnot', '#vEnd'].forEach(s => $(s).classList.toggle('off', s !== v)); hideTip(); }
+function show(v) { ['#vThread', '#vKnot', '#vEnd', '#vArcs'].forEach(s => $(s).classList.toggle('off', s !== v)); hideTip(); }
 $$('[data-back]').forEach(b => b.onclick = back);
+let fromArcs = false;
 function back() {
+  if (fromArcs && !$('#vKnot').classList.contains('off')) { fromArcs = false; cur = null; $('#panel').hidden = true; setHash(''); show('#vArcs'); return; }
+  fromArcs = false;
   show('#vThread'); $('#panel').hidden = true; cur = null; setHash('');
   const kb = cur0 && $(`.knot[data-id="${cur0.id}"]`); if (kb) { centerOn(cur0); kb.focus({preventScroll: true}); }
 }
@@ -396,11 +433,12 @@ function panel(k) {
   const pk = $('#pK'); pk.textContent = k.k === 's' ? 'Scarlet knot · about Christ' : 'Gold knot · God keeps His word'; pk.className = 'kind ' + k.k;
   $('#pEcho').hidden = !k.echo; $('#pEcho').textContent = k.echo || '';
   $('#pYm').textContent = k.ymL ? '· about ' + k.ymL : ''; $('#pYk').textContent = k.ykL ? '· ' + (k.yk < 0 ? 'about ' : '') + k.ykL : '';
-  $('#pMt').textContent = '“' + k.mt + '”'; $('#pMr').textContent = k.mq + (k.made !== k.mq.replace('Psalm', 'Ps') ? ' · see also ' + k.made : '');
-  $('#pKt').textContent = '“' + k.kt + '”'; $('#pKr').textContent = k.kq + ' · see also ' + k.kept;
+  $('#pMt').textContent = '“' + k.mt + '”'; $('#pMr').textContent = k.mq + (/[;,–(]|\d+[–-]/.test(k.made) ? ' · see also ' + k.made : '');
+  $('#pKt').textContent = '“' + k.kt + '”'; $('#pKr').textContent = k.kq + (/[;,–(]/.test(k.kept) ? ' · see also ' + k.kept : '');
   $('#pW').textContent = k.w || '';
   $('#pNote').hidden = !k.note; $('#pNote').textContent = k.note ? 'For teachers: ' + k.note : '';
   const ex = $('#pEx'); ex.href = k.ex; ex.textContent = k.exL + ' ›';
+  timeBar(k);
 }
 function step(d) {
   if (!cur) return; const v = K.filter(shown); let j = v.indexOf(cur);
@@ -418,6 +456,77 @@ addEventListener('keydown', e => {
   if (cur && !$('#vKnot').classList.contains('off')) { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); }
 });
 
+
+// ---------- every promise at once: the rainbow ----------
+const BOOKS = window.BOOKS, TOTC = BOOKS.reduce((a, b) => a + b[1], 0), BST = []; BOOKS.reduce((a, b, i) => (BST[i] = a, a + b[1]), 0);
+const SECS = [[0, 5, '#7a2420', 'The Law'], [5, 17, '#2f5a32', 'History'], [17, 22, '#5a2f62', 'Poetry'], [22, 27, '#24406e', 'Major Prophets'], [27, 39, '#3e5f80', 'Minor Prophets'],
+  [39, 44, '#a8701f', 'Gospels & Acts'], [44, 57, '#8a4a22', 'Paul'], [57, 65, '#2c6460', 'Letters'], [65, 66, '#5a5a5a', 'Rev.']];
+const AX0 = 60, AX1 = 1540, Y0 = -4004, Y1 = 70; let BASE = 770, TALL = false, FS = 1;
+const tX = y => AX0 + (AX1 - AX0) * (y - Y0) / (Y1 - Y0);
+let ord = 'bible';
+function arcEnds(k) {
+  if (ord === 'bible') return [AX0 + (AX1 - AX0) * k.mp, AX0 + (AX1 - AX0) * k.kp];
+  const a = yOf(k), b = k.yk != null ? k.yk : Y1; return [tX(a), tX(b)];
+}
+function drawArcs(anim) {
+  const svgA = $('#arcSvg'); let base = '';
+  TALL = stage.clientHeight > stage.clientWidth; const VH = TALL ? 1700 : 900; BASE = VH - (TALL ? 260 : 130); FS = TALL ? 2.3 : 1;
+  svgA.setAttribute('viewBox', `0 0 1600 ${VH}`);
+  if (ord === 'bible') {
+    BOOKS.forEach((b, i) => { const x = AX0 + (AX1 - AX0) * BST[i] / TOTC, w = (AX1 - AX0) * b[1] / TOTC; const sec = SECS.find(r => i >= r[0] && i < r[1]);
+      base += `<rect x="${x.toFixed(1)}" y="${BASE + 6}" width="${Math.max(1, w - 1.2).toFixed(1)}" height="${18 * (TALL ? 1.8 : 1)}" fill="${sec[2]}"><title>${esc(b[0])}</title></rect>`; });
+    SECS.forEach(r => { const x0 = AX0 + (AX1 - AX0) * BST[r[0]] / TOTC, x1 = AX0 + (AX1 - AX0) * (BST[r[1] - 1] + BOOKS[r[1] - 1][1]) / TOTC;
+      const nm = TALL ? ({'Major Prophets': 'Prophets', 'Gospels & Acts': 'Gospels'})[r[3]] || r[3] : r[3];
+      if (x1 - x0 > (TALL ? 140 : 100)) base += `<text x="${((x0 + x1) / 2).toFixed(0)}" y="${BASE + 30 + 22 * FS}" text-anchor="middle" font-family="Alegreya Sans,sans-serif" font-size="${19 * FS}" font-weight="700" fill="${r[2]}">${nm}</text>`; });
+    base += `<text x="${AX0}" y="${BASE + 40 + 44 * FS}" font-family="Alegreya,serif" font-style="italic" font-size="${20 * FS}" fill="#6f5a3a">Genesis</text><text x="${AX1}" y="${BASE + 40 + 44 * FS}" text-anchor="end" font-family="Alegreya,serif" font-style="italic" font-size="${20 * FS}" fill="#6f5a3a">Revelation</text>`;
+    $('#arcSub').textContent = 'Each arc runs from the chapter where God made a promise to the chapter where it was kept.';
+  } else {
+    base += `<line x1="${AX0}" y1="${BASE + 10}" x2="${AX1}" y2="${BASE + 10}" stroke="#7a4a1f" stroke-width="3"/>`;
+    (TALL ? [[-4004, 'Creation'], [-1921, 'Abraham'], [-1055, 'David'], [-4, 'Jesus']] : [[-4004, 'Creation'], [-2348, 'The flood'], [-1921, 'Abraham'], [-1491, 'Moses'], [-1055, 'David'], [-588, 'Exile'], [-4, 'Jesus']]).forEach(([y, t]) => {
+      const x = tX(y); base += `<line x1="${x}" y1="${BASE + 2}" x2="${x}" y2="${BASE + 20}" stroke="#7a4a1f" stroke-width="3"/><text x="${x}" y="${BASE + 26 + 20 * FS}" text-anchor="${y === -4004 ? 'start' : y === -4 ? 'end' : 'middle'}" font-family="Alegreya Sans,sans-serif" font-weight="700" font-size="${20 * FS}" fill="#5a2a0e">${t}</text><text x="${x}" y="${BASE + 30 + 42 * FS}" text-anchor="${y === -4004 ? 'start' : y === -4 ? 'end' : 'middle'}" font-family="Alegreya Sans,sans-serif" font-size="${16 * FS}" fill="#8a6a40">${y < 0 ? -y + ' BC' : 'AD ' + y}</text>`; });
+    const cx = tX(33); base += `<g transform="translate(${cx} ${BASE - 2})"><rect x="-3" y="-44" width="6" height="46" fill="#3b2408"/><rect x="-15" y="-34" width="30" height="6" fill="#3b2408"/></g>`;
+    $('#arcSub').textContent = 'The same promises in time order: from Eden to the cross, every scarlet thread comes down on Jesus.';
+  }
+  const list = K.filter(shown).map(k => { const [a, b] = arcEnds(k); return {k, a, b: Math.abs(b - a) < 3 ? a + 3 : b}; }).sort((p, q) => Math.abs(q.b - q.a) - Math.abs(p.b - p.a));
+  const arcs = list.map(({k, a, b}, j) => { const span = Math.abs(b - a), h = TALL ? Math.min(1180, span * .85 + 20) : Math.min(640, span * .5 + 14), d = `M${a.toFixed(1)} ${BASE} Q${((a + b) / 2).toFixed(1)} ${(BASE - 2 * h).toFixed(1)} ${b.toFixed(1)} ${BASE}`;
+    const col = k.k === 's' ? '#b3222c' : '#c9973f';
+    return `<g class="arc${anim ? ' draw' : ''}" data-id="${k.id}"><path class="v" d="${d}" stroke="${col}" stroke-width="${TALL ? 3.4 : 2.2}" stroke-opacity="${k.k === 's' ? .62 : .8}" pathLength="1" style="animation-delay:${anim ? (j * 6) : 0}ms"/><path class="h" d="${d}"><title>${esc(k.t)}</title></path></g>`; }).join('');
+  svgA.innerHTML = base + arcs;
+  $$('[data-ord]').forEach(b => b.setAttribute('aria-pressed', b.dataset.ord === ord));
+}
+function toArcs() { cur = null; $('#panel').hidden = true; setHash(''); show('#vArcs'); drawArcs(true); }
+$('#toArcs').onclick = toArcs;
+$$('[data-ord]').forEach(b => b.onclick = () => { ord = b.dataset.ord; drawArcs(true); });
+const arcSvg = $('#arcSvg');
+function arcTip(g, ev) {
+  const k = byId[g.dataset.id], s = stage.getBoundingClientRect();
+  arcSvg.classList.add('hov'); $$('.arc.on').forEach(x => x.classList.remove('on')); g.classList.add('on'); g.parentNode.appendChild(g);
+  tip.innerHTML = `<b>${esc(k.t)}</b>Promise: ${esc(k.mq)}${k.ymL ? ' · ' + k.ymL : ''}<br>Kept: ${esc(k.kq)}${k.ykL ? ' · ' + k.ykL : ''}`; tip.classList.add('on');
+  let left = ev.clientX - s.left - tip.offsetWidth / 2; left = Math.max(8, Math.min(s.width - tip.offsetWidth - 8, left));
+  let top = ev.clientY - s.top - tip.offsetHeight - 16; if (top < 8) top = ev.clientY - s.top + 18;
+  tip.style.left = left + 'px'; tip.style.top = top + 'px';
+}
+arcSvg.addEventListener('pointermove', e => { const g = e.target.closest('.arc'); if (g && e.pointerType === 'mouse') arcTip(g, e); else if (!g) { arcSvg.classList.remove('hov'); $$('.arc.on').forEach(x => x.classList.remove('on')); hideTip(); } });
+arcSvg.addEventListener('pointerleave', () => { arcSvg.classList.remove('hov'); hideTip(); });
+arcSvg.addEventListener('click', e => { const g = e.target.closest('.arc'); if (g) { hideTip(); open(byId[g.dataset.id]); fromArcs = true; } });
+
+// ---------- the time bar under each knot ----------
+const TB0 = 30, TB1 = 970, bX = y => TB0 + (TB1 - TB0) * (y - Y0) / (Y1 - Y0);
+function timeBar(k) {
+  const el = $('#tbar'); el.classList.remove('go');
+  const a = yOf(k), b = k.yk != null ? k.yk : Y1, xa = bX(a), xb = Math.max(bX(b), xa + 4), col = k.k === 's' ? '#b3222c' : '#c9973f';
+  let h = `<svg viewBox="0 0 1000 96"><line x1="${TB0}" y1="52" x2="${TB1}" y2="52" stroke="#d8c299" stroke-width="6" stroke-linecap="round"/>`;
+  [[-4004, 'Creation'], [-1921, 'Abraham'], [-1491, 'Moses'], [-1055, 'David'], [-588, 'Exile'], [-4, 'Jesus']].forEach(([y, t]) => { const x = bX(y);
+    h += `<line x1="${x}" y1="44" x2="${x}" y2="60" stroke="#b9a173" stroke-width="2"/><text x="${x}" y="84" text-anchor="${y === -4004 ? 'start' : y === -4 ? 'end' : 'middle'}" font-family="Alegreya Sans,sans-serif" font-size="15" fill="#8a6a40">${t}</text>`; });
+  h += `<rect class="span" x="${xa}" y="47" width="${xb - xa}" height="10" rx="5" fill="${col}"/>`;
+  h += `<circle cx="${xa}" cy="52" r="9" fill="${col}" stroke="#fff9ec" stroke-width="3"/><circle class="kd" cx="${xb}" cy="52" r="9" fill="#e8c37c" stroke="#7a4a1f" stroke-width="3"/>`;
+  const near = xb - xa < 140;
+  const la = `Promise${k.ymL ? ' · ' + k.ymL : ''}`, lb = `Kept${k.ykL ? ' · ' + k.ykL : ' · every day since'}`;
+  if (near) h += `<text x="${Math.min(Math.max(xa, 120), 880)}" y="28" text-anchor="middle" font-family="Alegreya Sans,sans-serif" font-weight="700" font-size="16" fill="#5a2a0e">${esc(la)} → ${esc(lb)}</text>`;
+  else h += `<text x="${xa}" y="28" text-anchor="${xa < 120 ? 'start' : 'middle'}" font-family="Alegreya Sans,sans-serif" font-weight="700" font-size="16" fill="#5a2a0e">${esc(la)}</text><text class="kd" x="${xb}" y="28" text-anchor="${xb > 880 ? 'end' : 'middle'}" font-family="Alegreya Sans,sans-serif" font-weight="700" font-size="16" fill="#5a2a0e">${esc(lb)}</text>`;
+  el.innerHTML = h + '</svg>';
+  requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('go')));
+}
 // ---------- the list of every knot ----------
 const q = $('#q');
 function drawList() {

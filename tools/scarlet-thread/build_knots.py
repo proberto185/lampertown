@@ -21,6 +21,11 @@ def verse(ref):
     t = t.strip(); t = re.sub(r'[,;:]$', '…', t)
     return t, show
 
+CH = [len(b['chapters']) for b in kjv]; TOT = sum(CH); START = [sum(CH[:i]) for i in range(66)]
+def bpos(ref):
+    m = re.match(r'^(.+?) (\d+):', ref); b = IDX[m.group(1)]
+    return round((START[b] + int(m.group(2)) - 0.5) / TOT, 5)
+
 def yr(y):
     if y is None: return ''
     return f'{-y} BC' if y < 0 else f'AD {y}'
@@ -73,6 +78,7 @@ for kind, rows in (('s', S), ('g', G)):
         elif art.startswith('I:'): o['img'] = f'img/{art[2:]}.webp'
         elif art.startswith('X:'): o['img'] = '../' + art[2:]
         if k in CAUTION: o['note'] = CAUTION[k]
+        o['mp'] = bpos(mq); o['kp'] = bpos(kq)
         out.append(o)
 
 assert len(out) == 180, len(out)
@@ -81,7 +87,8 @@ def sortkey(o):
     y = o['ym'] if o['ym'] is not None else o['yk']
     return (y, 0 if o['k'] == 'g' else 1, int(o['id'][1:]))
 out.sort(key=sortkey)
-js = ('// The Scarlet Thread Study: all 180 knots, in the order the promises were made.\n'
+js = ('window.BOOKS = ' + json.dumps([[b['name'], len(b['chapters'])] for b in kjv]) + ';\n'
+      '// The Scarlet Thread Study: all 180 knots, in the order the promises were made.\n'
       '// Built by tools/build_knots.py from the knot list (KJV text taken from a public-domain KJV, not typed by hand).\n'
       '// k: "s" = scarlet knot (about Christ), "g" = gold knot (God keeps His word). ym/yk = year made/kept (negative = BC).\n'
       'window.KNOTS = ' + json.dumps(out, ensure_ascii=False, separators=(',', ':')) + ';\n')
