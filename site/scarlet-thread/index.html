@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Scarlet Thread Study · Lampertown</title>
+<meta name="description" content="Follow one scarlet thread through the whole Bible: 180 promises God made early and kept later, from the seed of the woman in Eden to the empty tomb.">
+<meta property="og:title" content="The Scarlet Thread Study · Lampertown">
+<meta property="og:description" content="180 promises God made and kept, tied along one scarlet thread from Eden to the empty tomb.">
+<meta property="og:image" content="https://lampertown.com/town/garden/card_scarlet.webp">
+<link href="../fonts.css" rel="stylesheet">
+<style>
+:root{--parch:#f4e7c9;--panel:#fbf4e4;--ink:#2e1f0e;--muted:#6f5a3a;--line:#d8c299;--lamp:#a9661a;--brown:#7a4a1f;--gold:#e8c37c;--scarlet:#b3222c;--deep:#7c1219}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--parch);color:var(--ink);font:17px/1.55 Alegreya,Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:600;line-height:1.1;text-wrap:balance;margin:0 0 .3em}
+a{color:var(--brown)}
+button{font:inherit;color:inherit}
+.ltown-bar{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:16px;height:48px;padding:0 16px;background:linear-gradient(#1c2c4d,#14213b);border-bottom:1px solid rgba(232,195,124,.4);font-family:"Cormorant Garamond",Alegreya,Georgia,serif}
+.ltown-bar a{color:#f4e7c9;text-decoration:none}
+.ltb-brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:22px}.ltb-brand img{width:30px;height:30px}
+.ltb-here{font-style:italic;font-size:18px;opacity:.85;white-space:nowrap;color:#f4e7c9}
+.ltb-sp{flex:1}
+.ltb-back{font-size:17px;font-weight:700;white-space:nowrap;padding:5px 14px;border-radius:8px;background:linear-gradient(#8d5726,#5c3313);border:1px solid #b07c43;color:#fbefd5!important}
+@media(max-width:720px){.ltb-here{display:none}.ltb-back{font-size:15px;padding:4px 10px}.ltb-brand{font-size:19px}}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(3vw,14px)}
+.top{padding:14px 0 8px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px}
+.crumb{font:15px 'Alegreya Sans',sans-serif;color:var(--muted);width:100%}.crumb a{color:inherit}
+.top h1{font-size:clamp(28px,3.6vw,40px);margin:0}
+.sub{color:var(--muted);margin:0;flex:1 1 380px}
+/* ——— the stage ——— */
+#stage{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#2b1d10;box-shadow:0 12px 30px #0004;user-select:none;scroll-margin-top:60px}
+@media(max-width:720px){#stage{aspect-ratio:3/4}}
+.view{position:absolute;inset:0;transition:opacity .5s}
+.view.off{opacity:0;pointer-events:none;visibility:hidden}
+/* the scroll */
+#scroller{position:absolute;inset:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:#b3222c #2b1d10;cursor:grab;-webkit-overflow-scrolling:touch}
+#scroller.drag{cursor:grabbing}
+#pano{position:relative;height:100%;display:flex}
+#pano>img.pp{height:100%;width:25%;object-fit:cover;flex:none;pointer-events:none;-webkit-user-drag:none}
+#thr{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.knot{position:absolute;width:var(--ks,30px);height:var(--ks,30px);transform:translate(-50%,-50%);border:0;padding:0;background:none;cursor:pointer;border-radius:50%;transition:transform .2s,opacity .3s,filter .3s}
+.knot img{width:100%;height:100%;display:block;pointer-events:none;filter:drop-shadow(0 2px 2px #0007)}
+.knot:hover,.knot:focus-visible{transform:translate(-50%,-50%) scale(1.45);z-index:5;outline:none}
+.knot:focus-visible{box-shadow:0 0 0 3px #1c2c4d}
+.knot.seen::after{content:"";position:absolute;inset:-14%;border-radius:50%;box-shadow:0 0 0 2px #e8c37ccc,0 0 10px 3px #ffd98a88;pointer-events:none}
+.knot.dim,.seal.dim{opacity:.18;pointer-events:none;filter:grayscale(.7)}
+.seal{position:absolute;width:var(--ss,74px);height:var(--ss,74px);transform:translate(-50%,-50%);border:0;padding:0;background:none;cursor:pointer;z-index:3;transition:transform .2s,opacity .3s}
+.seal img{width:100%;height:100%;display:block;pointer-events:none;filter:drop-shadow(0 3px 4px #0008)}
+.seal:hover,.seal:focus-visible{transform:translate(-50%,-50%) scale(1.15);z-index:6;outline:none}
+.seal:focus-visible img{filter:drop-shadow(0 0 0 #1c2c4d) drop-shadow(0 0 6px #1c2c4d)}
+.era{position:absolute;transform:translateX(-4px);font:italic 700 clamp(11px,1.5vh,17px) Alegreya,serif;color:#6a3a12;white-space:nowrap;pointer-events:none;border-left:2px solid #8a4a1f88;padding-left:6px;line-height:1.1}
+.era small{display:block;font:600 clamp(9px,1.2vh,13px) 'Alegreya Sans',sans-serif;font-style:normal;color:#8a6a40}
+#tip{position:absolute;z-index:20;max-width:300px;background:#2b1a0aee;color:#fff3d6;border:1px solid #c9973f;border-radius:10px;padding:8px 12px;font:15px/1.35 'Alegreya Sans',sans-serif;pointer-events:none;opacity:0;transition:opacity .15s}
+#tip.on{opacity:1}#tip b{display:block;font:700 16px Alegreya,serif;color:#ffe3a0}
+.stTitle{position:absolute;right:2%;top:3%;max-width:40%;text-align:right;background:#2b1a0a99;padding:8px 14px;border-radius:12px;border:1px solid #c9973f66;font:700 clamp(15px,2.3vw,30px) Cinzel,serif;color:#fff3d6;text-shadow:0 1px 3px #000;pointer-events:none}
+.stTitle span{display:block;font:italic clamp(11px,1.15vw,15px) Alegreya,serif;margin-top:4px}
+@media(max-width:720px){.stTitle{max-width:70%;font-size:16px}}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid #a9661a;border-radius:999px;padding:4px 13px 4px 5px;font:700 clamp(12px,1.3vw,15px) 'Alegreya Sans',sans-serif;background:linear-gradient(#f2c063,#c98a2c);color:#2b1a0a;cursor:pointer;box-shadow:0 2px 6px #0006;white-space:nowrap}
+.chip img{width:clamp(20px,2.3vw,30px);height:auto}
+.chip.plain{padding:6px 13px;background:linear-gradient(#fbf0d6,#e8cf9c)}
+.chip[aria-pressed="true"]{background:linear-gradient(#7c1219,#b3222c);color:#fff3d6;border-color:#e8c37c}
+.tools{position:absolute;left:2%;right:2%;bottom:3%;display:flex;flex-wrap:wrap;gap:8px;align-items:center;pointer-events:none}
+.tools>*{pointer-events:auto}
+.tools .sp{flex:1;pointer-events:none}
+.count{font:700 clamp(12px,1.25vw,15px) 'Alegreya Sans',sans-serif;color:#fff3d6;background:#2b1a0aaa;border-radius:999px;padding:5px 12px;pointer-events:none}
+.arrow{width:clamp(34px,3.6vw,44px);height:clamp(34px,3.6vw,44px);border-radius:50%;border:1px solid #c9973f;background:#2b1a0acc;color:#ffe3a0;font:700 22px/1 Alegreya,serif;cursor:pointer;display:grid;place-items:center}
+@media(max-width:720px){.tools{bottom:2%}.count{display:none}}
+/* the knot view */
+.back{position:absolute;left:2%;top:3%;z-index:9;border:1px solid #c9973f;border-radius:999px;background:#2b1a0acc;color:#ffe3a0;font:700 15px 'Alegreya Sans',sans-serif;padding:6px 14px;cursor:pointer}
+#kArt{position:absolute;inset:0;overflow:hidden;background:#1d130a}
+#kArt .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 45%}
+#kArt .zoom{animation:kb 16s ease-out forwards}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.08)}}
+#kArt .b{opacity:0;transition:opacity 1.1s}
+#kArt.kept .b{opacity:1}
+#kArt.cmp .b{opacity:1;transition:none;clip-path:inset(0 0 0 var(--cut,50%))}
+#divider{position:absolute;top:0;bottom:0;left:var(--cut,50%);width:4%;transform:translateX(-50%);display:none;cursor:ew-resize;touch-action:none;z-index:4}
+#kArt.cmp~#divider{display:block}
+#divider img.line{position:absolute;left:50%;top:0;height:100%;width:auto;transform:translateX(-50%);pointer-events:none}
+#divider img.h{position:absolute;left:50%;top:50%;width:clamp(36px,5vw,64px);transform:translate(-50%,-50%);pointer-events:none;filter:drop-shadow(0 2px 4px #000a)}
+.tag{position:absolute;top:13%;font:700 clamp(12px,1.3vw,16px) 'Alegreya Sans',sans-serif;background:#2b1a0acc;color:#ffe3a0;padding:4px 12px;border-radius:999px;border:1px solid #c9973f88;z-index:3;transition:opacity .5s}
+.tag.l{left:2%}.tag.r{right:2%}
+#race{position:absolute;left:0;right:0;top:9%;height:clamp(6px,1.3%,11px);background:repeating-linear-gradient(115deg,#c42a34 0 7px,#8e1a22 7px 11px);box-shadow:0 2px 6px #000a,0 0 0 1px #5a0d1288;opacity:0;transition:opacity .3s;z-index:3;pointer-events:none}
+#race.on{opacity:1}
+#race i{position:absolute;top:-250%;bottom:-250%;left:-20%;width:20%;background:radial-gradient(closest-side,#fff6d8,#ffcf6acc 35%,#ff6a3a55 65%,transparent);mix-blend-mode:screen}
+#race.on i{animation:race 1.7s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes race{to{left:100%}}
+#plate{position:absolute;left:2%;bottom:3%;width:clamp(220px,30%,360px);aspect-ratio:900/320;background:url(ui/counter_plate.webp) center/100% 100% no-repeat;z-index:5;color:#3b2408;font:700 clamp(11px,1.2vw,15px)/1.15 'Alegreya Sans',sans-serif;text-shadow:0 1px 0 #ffe9b0}
+#plate .pt{position:absolute;left:27%;right:6%;top:14%;bottom:14%;display:flex;align-items:center;justify-content:center;text-align:center}
+#plate b{display:block;font:700 clamp(17px,2.1vw,28px)/1 Cinzel,serif}
+#plate.word{font-size:clamp(11px,1.2vw,15px)}
+.kbtns{position:absolute;right:2%;bottom:3%;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;z-index:6;max-width:62%}
+@media(max-width:720px){#plate{width:58%;bottom:13%}.kbtns{max-width:96%;right:2%;bottom:2%}}
+/* the scripture card */
+.card{position:absolute;left:50%;top:50%;height:86%;aspect-ratio:1.6;transform:translate(-50%,-50%);background:url(ui/knot_card.webp) center/100% 100% no-repeat;padding:6.5% 7.5% 6% 9%;display:flex;flex-direction:column;justify-content:center;gap:2.2%;color:#2e1f0e;max-width:96%}
+.card.g{background-image:url(ui/knot_card_gold.webp)}
+.card .cs{position:absolute;left:4.3%;top:8.2%;width:10.6%}
+.card h3{font-size:clamp(15px,2.1vw,28px);margin:0 0 1%;padding-left:6%}
+.card .vq{font-size:clamp(11px,1.32vw,18px);line-height:1.35;margin:0}
+.card .vq cite{display:block;font:700 clamp(10px,1.05vw,14px) 'Alegreya Sans',sans-serif;font-style:normal;color:#7a4a1f;text-transform:uppercase;letter-spacing:.06em}
+.card .arr{font:700 clamp(10px,1.05vw,14px) 'Alegreya Sans',sans-serif;color:#b3222c;text-transform:uppercase;letter-spacing:.08em}
+.card.g .arr{color:#8a6312}
+@media(max-width:720px){.card,.card.g{height:auto;width:94%;aspect-ratio:auto;min-height:66%;background:#f6e4bd;border-radius:10px;box-shadow:inset 0 0 0 7px #f6e4bd,inset 0 0 0 9px #b3222c99,0 6px 18px #0008;padding:16% 7% 8%}.card.g{box-shadow:inset 0 0 0 7px #f6e4bd,inset 0 0 0 9px #c9973f,0 6px 18px #0008}.card .cs{left:4%;top:3%;width:16%}.card .vq{font-size:14px}.card h3{font-size:18px;padding-left:0}}
+/* the finale */
+#vEnd img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.endBox{position:absolute;left:50%;top:4%;transform:translateX(-50%);width:min(88%,720px);text-align:center;color:#2b1a0a;padding:14px 20px;background:rgba(251,244,228,.82);border:1px solid #c9973f88;border-radius:14px;box-shadow:0 6px 18px #0003}
+.endBox h2{font-size:clamp(20px,3vw,40px);margin:0 0 .2em;color:#5a1208;text-shadow:0 1px 0 #fff8}
+.endBox p{margin:0 0 .6em;font:italic clamp(14px,1.6vw,21px)/1.35 Alegreya,serif;text-shadow:0 1px 0 #fff8}
+.endBox .chip{margin:4px}
+/* the panel under the stage */
+#panel{margin:16px 0 0;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px clamp(14px,2.4vw,28px)}
+#panel .ph{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+#panel h2{font-size:clamp(22px,2.6vw,30px);margin:0}
+.kind{font:700 13px 'Alegreya Sans',sans-serif;text-transform:uppercase;letter-spacing:.08em;border-radius:999px;padding:3px 10px;background:#b3222c;color:#fff3d6}
+.kind.g{background:#c9973f;color:#2b1a0a}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:12px 0}
+@media(max-width:720px){.two{grid-template-columns:1fr}}
+.vbox{background:#fff9ec;border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.vbox .lab{font:700 13px 'Alegreya Sans',sans-serif;text-transform:uppercase;letter-spacing:.08em;color:#7a4a1f}
+.vbox .lab span{color:var(--muted);font-weight:400;text-transform:none;letter-spacing:0}
+.vbox blockquote{margin:6px 0 4px;font-size:18px}
+.vbox .refs{font:15px 'Alegreya Sans',sans-serif;color:var(--muted)}
+.echo{font-style:italic;margin:0 0 8px}
+.note{font:15px 'Alegreya Sans',sans-serif;background:#f3e2bd;border-left:4px solid #a9661a;padding:8px 12px;border-radius:0 8px 8px 0;margin:8px 0}
+.prow{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;align-items:center}
+.btn{display:inline-block;border:1px solid #7a4a1f;border-radius:10px;padding:8px 16px;background:linear-gradient(#8d5726,#5c3313);color:#fbefd5;font:700 16px 'Alegreya Sans',sans-serif;cursor:pointer;text-decoration:none}
+.btn.ghost{background:#fff9ec;color:var(--brown)}
+.waited{font:700 16px 'Alegreya Sans',sans-serif;color:#7c1219}
+/* the list of every knot */
+#listSec{margin:28px 0 10px}
+#listSec h2{font-size:clamp(22px,2.6vw,30px)}
+.lctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 12px}
+.lctl input{flex:1 1 220px;font:16px 'Alegreya Sans',sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:#fff9ec}
+.lctl .chip{box-shadow:none}
+.lgrp h3{font-size:19px;margin:18px 0 6px;color:#5a2a0e;border-bottom:1px solid var(--line);padding-bottom:4px}
+.lrow{display:grid;grid-template-columns:28px 1fr auto;gap:4px 12px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px dashed #e2d0a8;background:none;padding:8px 4px;cursor:pointer}
+.lrow:hover,.lrow:focus-visible{background:#fff6e0;outline:none}
+.lrow img{width:26px;height:26px}
+.lrow b{font:700 17px Alegreya,serif}
+.lrow .r{font:14px 'Alegreya Sans',sans-serif;color:var(--muted)}
+.lrow .w{font:600 13px 'Alegreya Sans',sans-serif;color:#7c1219;text-align:right}
+.lrow.seen b::after{content:" ✓";color:#a9661a}
+@media(max-width:720px){.lrow{grid-template-columns:24px 1fr}.lrow .w{grid-column:2;text-align:left}}
+.empty{color:var(--muted);font-style:italic}
+footer{margin:30px 0 40px;font:14px 'Alegreya Sans',sans-serif;color:var(--muted)}
+@media(prefers-reduced-motion:reduce){#kArt .zoom{animation:none}#race.on i{animation-duration:.01s}.view{transition:none}}
+</style>
+</head>
+<body>
+<nav class="ltown-bar" aria-label="Lampertown"><a class="ltb-brand" href="../index.html#home"><img src="data:image/webp;base64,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" alt="">Lampertown</a><span class="ltb-here">The Scarlet Thread Study</span><span class="ltb-sp"></span><a class="ltb-back" href="../index.html#garden">&lsaquo; Back to the Study Garden</a></nav>
+<main class="wrap">
+ <div class="top">
+  <div class="crumb"><a href="../index.html#home">Home</a> › <a href="../index.html#garden">Follow a study</a> › The Scarlet Thread Study</div>
+  <h1>The Scarlet Thread Study</h1>
+  <p class="sub">One scarlet thread runs through the whole Bible. Every knot is a promise God made early and kept later. Tap a knot to see the promise, then pull the thread to see it kept.</p>
+ </div>
+
+ <div id="stage" aria-label="The Scarlet Thread">
+  <div class="view" id="vThread">
+   <div id="scroller" tabindex="0" aria-label="The scroll, from Eden at dawn on the left to the cross at sunset on the right. Scroll sideways to follow the thread.">
+    <div id="pano">
+     <img class="pp" src="pano/pano_1.webp" alt="" draggable="false"><img class="pp" src="pano/pano_2.webp" alt="" draggable="false"><img class="pp" src="pano/pano_3.webp" alt="" draggable="false"><img class="pp" src="pano/pano_4.webp" alt="" draggable="false">
+     <svg id="thr" viewBox="0 0 7111 1000" preserveAspectRatio="none" aria-hidden="true"></svg>
+     <div id="eras"></div>
+     <div id="knots"></div>
+    </div>
+   </div>
+   <div class="stTitle">The Scarlet Thread Study<span>“For all the promises of God in him are yea, and in him Amen.” 2 Corinthians 1:20</span></div>
+   <div class="tools">
+    <button class="chip" type="button" data-f="all" aria-pressed="true"><img src="ui/token_all.webp" alt="">All 180</button>
+    <button class="chip" type="button" data-f="s" aria-pressed="false"><img src="ui/token_scarlet.webp" alt="">About Christ</button>
+    <button class="chip" type="button" data-f="g" aria-pressed="false"><img src="ui/token_gold.webp" alt="">God keeps His word</button>
+    <span class="sp"></span>
+    <span class="count" id="count"></span>
+    <button class="arrow" type="button" id="left" aria-label="Scroll back toward Eden">‹</button>
+    <button class="arrow" type="button" id="right" aria-label="Scroll on toward the cross">›</button>
+    <button class="chip" type="button" id="toEnd"><img src="ui/icon_red_thread.webp" alt="">The end of the thread ›</button>
+   </div>
+   <div id="tip" role="tooltip"></div>
+  </div>
+
+  <div class="view off" id="vKnot" aria-live="polite">
+   <button class="back" type="button" data-back>‹ Back to the thread</button>
+   <div id="kArt"></div>
+   <div id="divider" role="slider" aria-label="Slide between the promise and the promise kept" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><img class="line" src="ui/mirror_divider.webp" alt=""><img class="h" src="ui/divider_handle.webp" alt=""></div>
+   <div id="race"><i></i></div>
+   <div id="plate"></div>
+   <div class="kbtns" id="kbtns"></div>
+  </div>
+
+  <div class="view off" id="vEnd">
+   <img class="ph" src="img/scarlet_finale.webp" alt="The end of the scroll in morning light. The lamb clasp lies open, and the scarlet thread runs off the scroll toward you, down a path to a lit lamp post.">
+   <button class="back" type="button" data-back>‹ Back to the thread</button>
+   <div class="endBox">
+    <h2>Every promise, kept</h2>
+    <p>“For all the promises of God in him are yea, and in him Amen, unto the glory of God by us.” 2 Corinthians 1:20</p>
+    <p>The thread runs off the scroll and comes to you. The same God who kept every one of these promises offers you His promise today.</p>
+    <a class="chip" href="../way-home/index.html"><img src="ui/icon_red_thread.webp" alt="">Walk The Way Home ›</a>
+   </div>
+  </div>
+ </div>
+
+ <section id="panel" hidden aria-live="polite">
+  <div class="ph"><h2 id="pT"></h2><span class="kind" id="pK"></span></div>
+  <p class="echo" id="pEcho" hidden></p>
+  <div class="two">
+   <div class="vbox"><div class="lab">The promise <span id="pYm"></span></div><blockquote id="pMt"></blockquote><div class="refs" id="pMr"></div></div>
+   <div class="vbox"><div class="lab">The promise kept <span id="pYk"></span></div><blockquote id="pKt"></blockquote><div class="refs" id="pKr"></div></div>
+  </div>
+  <div class="waited" id="pW"></div>
+  <p class="note" id="pNote" hidden></p>
+  <div class="prow">
+   <button class="btn ghost" id="prev" type="button">‹ Previous knot</button>
+   <button class="btn" id="next" type="button">Next knot ›</button>
+   <a class="btn ghost" id="pEx"></a>
+  </div>
+ </section>
+
+ <section id="listSec" aria-labelledby="lh">
+  <h2 id="lh">Every knot on the thread</h2>
+  <p class="sub">All 180 promises in the order they were made. Scarlet knots are promises about Christ, kept in Jesus. Gold knots are promises God kept within the Old Testament story.</p>
+  <div class="lctl">
+   <input id="q" type="search" placeholder="Search a promise, a book or a name" aria-label="Search the knots">
+   <button class="chip plain" type="button" data-lf="all" aria-pressed="true">All</button>
+   <button class="chip plain" type="button" data-lf="s" aria-pressed="false">About Christ</button>
+   <button class="chip plain" type="button" data-lf="g" aria-pressed="false">God keeps His word</button>
+  </div>
+  <div id="list"></div>
+ </section>
+ <footer>Scripture is from the King James Version. The years follow Archbishop Ussher’s dates, the same dates used across Lampertown’s timeline, and are approximate for many of the Psalms and prophets.</footer>
+</main>
+<script src="knots.js"></script>
+<script>
+(() => {
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const K = window.KNOTS, N = K.length, byId = {};
+K.forEach((k, i) => { k.i = i; byId[k.id] = k; });
+const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[c]);
+// remembered knots (this browser only)
+const SKEY = 'lt-scarlet-seen';
+let seen = new Set();
+try { seen = new Set(JSON.parse(localStorage.getItem(SKEY) || '[]')); } catch (e) {}
+const save = () => { try { localStorage.setItem(SKEY, JSON.stringify([...seen])); } catch (e) {} };
+
+// ---------- eras along the scroll ----------
+const ERAS = [[-9999, 'In the beginning', 'Eden and the flood'], [-2000, 'The fathers', 'Abraham to Joseph'], [-1500, 'Moses', 'Egypt and the wilderness'],
+  [-1451, 'Into the land', 'Joshua and the judges'], [-1100, 'The kings', 'Samuel, David and the psalms'], [-990, 'The divided kingdom', 'Elijah, Elisha and the prophets'],
+  [-700, 'Exile and return', 'Babylon, Persia and home again'], [-10, 'The Christ', 'His birth, death and resurrection']];
+const yOf = k => k.ym != null ? k.ym : k.yk;
+const eraOf = k => { let e = 0; ERAS.forEach((r, j) => { if (yOf(k) >= r[0]) e = j; }); return e; };
+
+// ---------- the thread and knots ----------
+const X0 = .03, X1 = .97, TY = .565, AMP = .022, LANE = .1;
+const xOf = i => X0 + (X1 - X0) * i / (N - 1);
+const tY = x => TY + AMP * Math.sin(x * Math.PI * 2 * 11);
+K.forEach(k => { k.x = xOf(k.i); k.lane = k.hero ? 0 : (k.i % 2); k.y = tY(k.x) + (k.lane ? LANE : 0); });
+let lastHx = -1, hiUp = false;
+K.forEach(k => { if (!k.hero) return; hiUp = (k.x - lastHx < .03) ? !hiUp : false; k.sy = tY(k.x) - (hiUp ? .225 : .13); lastHx = k.x; });
+const svg = $('#thr'), W = 7111, H = 1000;
+let d = ''; for (let s = 0; s <= 600; s++) { const x = X0 - .012 + (X1 - X0 + .024) * s / 600; d += (s ? 'L' : 'M') + (x * W).toFixed(1) + ' ' + (tY(x) * H).toFixed(1); }
+let drops = '';
+K.forEach(k => { if (k.lane) drops += `<line x1="${k.x * W}" y1="${tY(k.x) * H}" x2="${k.x * W}" y2="${k.y * H}" stroke="${k.k === 's' ? '#b3222c' : '#c9973f'}" stroke-width="3.2" stroke-linecap="round"/>`;
+  if (k.hero) drops += `<line x1="${k.x * W}" y1="${tY(k.x) * H}" x2="${k.x * W}" y2="${k.sy * H}" stroke="#b3222c" stroke-width="3.2"/>`; });
+svg.innerHTML = `<path d="${d}" fill="none" stroke="#3a0a0e" stroke-opacity=".45" stroke-width="11" transform="translate(0 4)"/>${drops}
+<path d="${d}" fill="none" stroke="#b3222c" stroke-width="8.5" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#e9646a" stroke-opacity=".8" stroke-width="2.2" transform="translate(0 -2)" stroke-dasharray="14 10"/>`;
+$('#knots').innerHTML = K.map(k => {
+  const kn = `<button class="knot${seen.has(k.id) ? ' seen' : ''}" type="button" data-id="${k.id}" style="left:${(k.x * 100).toFixed(3)}%;top:${(k.y * 100).toFixed(3)}%" aria-label="${esc(k.t)} (${k.k === 's' ? 'about Christ' : 'God keeps His word'})"><img src="ui/${k.k === 's' ? 'knot_small' : 'knot_gold_small'}.webp" alt=""></button>`;
+  const se = k.hero ? `<button class="seal" type="button" data-id="${k.id}" style="left:${(k.x * 100).toFixed(3)}%;top:${(k.sy * 100).toFixed(3)}%" aria-label="${esc(k.t)}: see the promise and its mirror"><img src="ui/seal_${String(k.seal).padStart(2, '0')}.webp" alt=""></button>` : '';
+  return kn + se;
+}).join('');
+let lastE = -1;
+let lastEx = -1;
+$('#eras').innerHTML = K.map(k => { const e = eraOf(k); if (e === lastE) return ''; lastE = e; const x = Math.max(k.x, lastEx + .032); lastEx = x;
+  return `<div class="era" style="left:${(x * 100).toFixed(2)}%;top:35.5%">${ERAS[e][1]}<small>${ERAS[e][2]}</small></div>`; }).join('');
+
+const stage = $('#stage'), pano = $('#pano'), sc = $('#scroller');
+function size() {
+  const h = stage.clientHeight; pano.style.width = Math.round(h * 12800 / 1800) + 'px';
+  pano.style.setProperty('--ks', Math.max(22, Math.round(h * .052)) + 'px');
+  pano.style.setProperty('--ss', Math.round(h * .12) + 'px');
+}
+addEventListener('resize', size); size();
+
+// filters
+let filt = 'all';
+const shown = k => filt === 'all' || k.k === filt;
+function setFilter(f) {
+  filt = f;
+  $$('[data-f]').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === f));
+  $$('[data-lf]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lf === f));
+  $$('.knot,.seal').forEach(b => b.classList.toggle('dim', !shown(byId[b.dataset.id])));
+  drawList(); count();
+}
+$$('[data-f]').forEach(b => b.onclick = () => setFilter(b.dataset.f));
+$$('[data-lf]').forEach(b => b.onclick = () => setFilter(b.dataset.lf));
+function count() { const v = K.filter(shown); $('#count').textContent = `${v.filter(k => seen.has(k.id)).length} of ${v.length} knots followed`; }
+
+// tooltip
+const tip = $('#tip');
+function showTip(b) {
+  const k = byId[b.dataset.id], r = b.getBoundingClientRect(), s = stage.getBoundingClientRect();
+  tip.innerHTML = `<b>${esc(k.t)}</b>Promise: ${esc(k.made)}${k.ymL ? ' · ' + k.ymL : ''}<br>Kept: ${esc(k.kept)}${k.ykL ? ' · ' + k.ykL : ''}`;
+  tip.classList.add('on');
+  let left = r.left - s.left + r.width / 2 - tip.offsetWidth / 2; left = Math.max(8, Math.min(s.width - tip.offsetWidth - 8, left));
+  let top = r.top - s.top - tip.offsetHeight - 10; if (top < 8) top = r.bottom - s.top + 10;
+  tip.style.left = left + 'px'; tip.style.top = top + 'px';
+}
+const hideTip = () => tip.classList.remove('on');
+$('#knots').addEventListener('pointerover', e => { const b = e.target.closest('.knot,.seal'); if (b && e.pointerType === 'mouse') showTip(b); });
+$('#knots').addEventListener('pointerout', hideTip);
+$('#knots').addEventListener('focusin', e => { const b = e.target.closest('.knot,.seal'); if (b) showTip(b); });
+$('#knots').addEventListener('focusout', hideTip);
+
+// drag to scroll (a click on a knot still opens it)
+let drag = null, moved = false;
+sc.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; drag = {x: e.clientX, s: sc.scrollLeft}; moved = false; });
+addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x; if (Math.abs(dx) > 5) { moved = true; sc.classList.add('drag'); hideTip(); } if (moved) sc.scrollLeft = drag.s - dx; });
+addEventListener('pointerup', () => { drag = null; sc.classList.remove('drag'); });
+$('#knots').addEventListener('click', e => { const b = e.target.closest('.knot,.seal'); if (!b || moved) { moved = false; return; } open(byId[b.dataset.id]); });
+$('#left').onclick = () => sc.scrollBy({left: -sc.clientWidth * .7, behavior: 'smooth'});
+$('#right').onclick = () => sc.scrollBy({left: sc.clientWidth * .7, behavior: 'smooth'});
+sc.addEventListener('wheel', e => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && !e.ctrlKey) { sc.scrollLeft += e.deltaY; e.preventDefault(); } }, {passive: false});
+
+// ---------- views ----------
+function show(v) { ['#vThread', '#vKnot', '#vEnd'].forEach(s => $(s).classList.toggle('off', s !== v)); hideTip(); }
+$$('[data-back]').forEach(b => b.onclick = back);
+function back() {
+  show('#vThread'); $('#panel').hidden = true; cur = null; setHash('');
+  const kb = cur0 && $(`.knot[data-id="${cur0.id}"]`); if (kb) { centerOn(cur0); kb.focus({preventScroll: true}); }
+}
+function centerOn(k) { sc.scrollLeft = k.x * pano.offsetWidth - sc.clientWidth / 2; }
+function setHash(h) { try { history.replaceState(null, '', h ? '#knot=' + h : location.pathname + location.search); } catch (e) {} }
+
+let cur = null, cur0 = null, raceT = 0, countT = 0;
+const kArt = $('#kArt'), plate = $('#plate'), kb = $('#kbtns');
+function yearsN(k) { const m = /about ([\d,]+) years/.exec(k.w || ''); return m ? +m[1].replace(/,/g, '') : null; }
+function setPlate(k, animate) {
+  clearInterval(countT);
+  const n = yearsN(k);
+  if (n == null) { plate.className = 'word'; plate.innerHTML = '<div class="pt">' + esc(k.w || '') + '</div>'; return; }
+  plate.className = '';
+  const paint = v => plate.innerHTML = `<div class="pt"><span><b>${Math.round(v).toLocaleString()}</b>${n === 1 ? 'year' : 'years'} waited</span></div>`;
+  if (!animate) { paint(n); return; }
+  const t0 = performance.now(); paint(0);
+  countT = setInterval(() => { const p = Math.min(1, (performance.now() - t0) / 1700); paint(n * (1 - Math.pow(1 - p, 3))); if (p >= 1) clearInterval(countT); }, 30);
+}
+function open(k) {
+  cur = cur0 = k; clearTimeout(raceT); clearInterval(countT);
+  seen.add(k.id); save(); const kn = $(`.knot[data-id="${k.id}"]`); if (kn) kn.classList.add('seen');
+  setHash(k.id); show('#vKnot');
+  kArt.className = ''; $('#race').classList.remove('on'); kb.innerHTML = '';
+  if (k.hero) {
+    kArt.innerHTML = `<img class="ph a zoom" src="${k.a}" alt="${esc(k.t)}: the promise"><img class="ph b" src="${k.b}" alt="${esc(k.t)}: the promise kept"><span class="tag l" id="tagA">The promise · ${esc(k.mq)}</span><span class="tag r" id="tagB" style="opacity:0">The promise kept · ${esc(k.kq)}</span>`;
+    plate.className = 'word'; plate.innerHTML = '<div class="pt">Pull the thread to see how long they waited</div>';
+    kb.innerHTML = `<button class="chip" type="button" id="pull"><img src="ui/icon_red_thread.webp" alt="">Pull the thread ›</button><button class="chip plain" type="button" id="cmp">Side by side</button>`;
+    $('#pull').onclick = pull; $('#cmp').onclick = compare;
+  } else if (k.img) {
+    kArt.innerHTML = `<img class="ph zoom" src="${esc(k.img)}" alt="${esc(k.t)}">`;
+    setPlate(k, true);
+  } else {
+    kArt.innerHTML = `<div class="card ${k.k}"><img class="cs" src="ui/seal_${k.k === 's' ? 'scarlet' : 'gold'}_generic.webp" alt=""><h3>${esc(k.t)}</h3>
+      <p class="vq">“${esc(k.mt)}”<cite>${esc(k.mq)}</cite></p><div class="arr">↓ ${esc(k.w || 'Kept')}</div><p class="vq">“${esc(k.kt)}”<cite>${esc(k.kq)}</cite></p></div>`;
+    setPlate(k, true);
+  }
+  panel(k); count(); markList();
+}
+function pull() {
+  const k = cur; if (!k || !k.hero) return;
+  if (kArt.classList.contains('kept') && !kArt.classList.contains('cmp')) { kArt.classList.remove('kept'); $('#tagA').style.opacity = 1; $('#tagB').style.opacity = 0; $('#pull').lastChild.textContent = 'Pull the thread ›'; plate.className = 'word'; plate.innerHTML = '<div class="pt">Pull the thread to see how long they waited</div>'; return; }
+  kArt.classList.remove('cmp'); const r = $('#race'); r.classList.remove('on'); void r.offsetWidth; r.classList.add('on');
+  setPlate(k, true);
+  raceT = setTimeout(() => { kArt.classList.add('kept'); kArt.querySelector('.b').classList.add('zoom'); $('#tagA').style.opacity = 0; $('#tagB').style.opacity = 1; r.classList.remove('on'); $('#pull').lastChild.textContent = 'See the promise again'; }, 1500);
+}
+function compare() {
+  clearTimeout(raceT); $('#race').classList.remove('on');
+  const on = !kArt.classList.contains('cmp');
+  kArt.classList.toggle('cmp', on); kArt.classList.remove('kept');
+  $('#tagA').style.opacity = 1; $('#tagB').style.opacity = on ? 1 : 0;
+  $('#cmp').textContent = on ? 'One at a time' : 'Side by side';
+  if (on) { setCut(50); setPlate(cur, false); }
+}
+const dv = $('#divider');
+function setCut(p) { p = Math.max(0, Math.min(100, p)); stage.style.setProperty('--cut', p + '%'); dv.setAttribute('aria-valuenow', Math.round(p)); }
+dv.addEventListener('pointerdown', e => { dv.setPointerCapture(e.pointerId); const mv = ev => { const r = stage.getBoundingClientRect(); setCut((ev.clientX - r.left) / r.width * 100); };
+  mv(e); dv.onpointermove = mv; dv.onpointerup = () => dv.onpointermove = null; });
+dv.addEventListener('keydown', e => { const v = +dv.getAttribute('aria-valuenow'); if (e.key === 'ArrowLeft') { setCut(v - 5); e.preventDefault(); e.stopPropagation(); } if (e.key === 'ArrowRight') { setCut(v + 5); e.preventDefault(); e.stopPropagation(); } });
+
+function panel(k) {
+  const p = $('#panel'); p.hidden = false;
+  $('#pT').textContent = k.t;
+  const pk = $('#pK'); pk.textContent = k.k === 's' ? 'Scarlet knot · about Christ' : 'Gold knot · God keeps His word'; pk.className = 'kind ' + k.k;
+  $('#pEcho').hidden = !k.echo; $('#pEcho').textContent = k.echo || '';
+  $('#pYm').textContent = k.ymL ? '· about ' + k.ymL : ''; $('#pYk').textContent = k.ykL ? '· ' + (k.yk < 0 ? 'about ' : '') + k.ykL : '';
+  $('#pMt').textContent = '“' + k.mt + '”'; $('#pMr').textContent = k.mq + (k.made !== k.mq.replace('Psalm', 'Ps') ? ' · see also ' + k.made : '');
+  $('#pKt').textContent = '“' + k.kt + '”'; $('#pKr').textContent = k.kq + ' · see also ' + k.kept;
+  $('#pW').textContent = k.w || '';
+  $('#pNote').hidden = !k.note; $('#pNote').textContent = k.note ? 'For teachers: ' + k.note : '';
+  const ex = $('#pEx'); ex.href = k.ex; ex.textContent = k.exL + ' ›';
+}
+function step(d) {
+  if (!cur) return; const v = K.filter(shown); let j = v.indexOf(cur);
+  if (j < 0) j = d > 0 ? -1 : v.length; j += d;
+  if (j >= v.length) { toEnd(); return; } if (j < 0) return;
+  open(v[j]); stage.scrollIntoView({behavior: 'smooth', block: 'nearest'});
+}
+$('#prev').onclick = () => step(-1); $('#next').onclick = () => step(1);
+function toEnd() { cur = null; $('#panel').hidden = true; show('#vEnd'); setHash(''); }
+$('#toEnd').onclick = toEnd;
+addEventListener('keydown', e => {
+  if (e.target.closest('input,textarea')) return;
+  if (e.key === 'Escape' && $('#vThread').classList.contains('off')) back();
+  if (cur && !$('#vKnot').classList.contains('off')) { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); }
+});
+
+// ---------- the list of every knot ----------
+const q = $('#q');
+function drawList() {
+  const t = q.value.trim().toLowerCase(); let html = '', last = -1, open = false, any = false;
+  K.forEach(k => {
+    if (!shown(k)) return;
+    if (t && !(k.t + ' ' + k.made + ' ' + k.kept + ' ' + k.mt + ' ' + k.kt + ' ' + k.mq + ' ' + k.kq).toLowerCase().includes(t)) return;
+    const e = eraOf(k);
+    if (e !== last) { if (open) html += '</div>'; html += `<div class="lgrp"><h3>${ERAS[e][1]} <small style="font:15px 'Alegreya Sans',sans-serif;color:#8a6a40">${ERAS[e][2]}</small></h3>`; open = true; last = e; }
+    any = true;
+    html += `<button class="lrow${seen.has(k.id) ? ' seen' : ''}" type="button" data-id="${k.id}"><img src="ui/${k.k === 's' ? 'knot_small' : 'knot_gold_small'}.webp" alt=""><span><b>${esc(k.t)}</b><br><span class="r">Promise: ${esc(k.made)}${k.ymL ? ' (' + k.ymL + ')' : ''} · Kept: ${esc(k.kept)}${k.ykL ? ' (' + k.ykL + ')' : ''}</span></span><span class="w">${esc(k.w)}</span></button>`;
+  });
+  if (open) html += '</div>';
+  $('#list').innerHTML = any ? html : '<p class="empty">No knots match that search.</p>';
+}
+function markList() { $$('.lrow').forEach(r => r.classList.toggle('seen', seen.has(r.dataset.id))); }
+q.addEventListener('input', drawList);
+$('#list').addEventListener('click', e => { const r = e.target.closest('.lrow'); if (!r) return; const k = byId[r.dataset.id]; centerOn(k); open(k); stage.scrollIntoView({behavior: 'smooth', block: 'start'}); });
+
+drawList(); count();
+// a link straight to one knot: #knot=S63
+function fromHash() { const m = /knot=([SG]\d+)/i.exec(location.hash); if (m && byId[m[1].toUpperCase()]) { const k = byId[m[1].toUpperCase()]; if (cur !== k) requestAnimationFrame(() => { centerOn(k); open(k); }); } }
+fromHash(); addEventListener('hashchange', fromHash);
+})();
+</script>
+</body>
+</html>

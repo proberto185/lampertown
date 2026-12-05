@@ -3236,6 +3236,7 @@ new MutationObserver(() => { $('#card').scrollTop = 0; }).observe($('#card'), {c
   const cards = `<button class="vcard big" data-vine><img src="town/garden/card_vine.webp" alt=""><div><em>Study</em><b>The Vine Study</b><span>Explore the fruit of the Spirit through biblical lives and stories.</span><span class="ltbtn">Explore the fruit <span aria-hidden="true">&rsaquo;</span></span></div></button>
     <a class="vcard big" href="${lib}"><img src="town/garden/card_library.webp" alt=""><div><em>Study</em><b>The Library Study</b><span>All 66 books on one shelf. Take one down, see its stories, and remember what you learn.</span><span class="ltbtn">Open the Library <span aria-hidden="true">&rsaquo;</span></span></div></a>
     <a class="vcard big" href="#armor"><img src="town/garden/card_armor.webp" alt=""><div><em>Study</em><b>The Armor of God Study</b><span>Ephesians 6. Put on each piece, then stand on the wall against the fiery darts.</span><span class="ltbtn">Put on the armor <span aria-hidden="true">&rsaquo;</span></span></div></a>
+    <a class="vcard big" href="scarlet-thread/index.html"><img src="town/garden/card_scarlet.webp" alt=""><div><em>Study</em><b>The Scarlet Thread Study</b><span>Follow one scarlet thread through the whole Bible: 180 promises God made early and kept later, from Eden to the empty tomb.</span><span class="ltbtn">Follow the thread <span aria-hidden="true">&rsaquo;</span></span></div></a>
     <a class="vcard big" href="well/index.html"><img src="town/garden/card_well.webp" alt=""><div><em>Study</em><b>The Well Study</b><span>Lower the bucket into nine stories where God met His people at a well, from Hagar to Jesus, with then-and-now photos of the real sites.</span><span class="ltbtn">Draw from the well <span aria-hidden="true">&rsaquo;</span></span></div></a>
     <a class="vcard big" href="#tabernacle"><img src="town/garden/card_tabernacle.webp" alt=""><div><em>Study</em><b>The Tabernacle Study</b><span>Walk from the gate to the mercy seat, take apart a model built to scale, and follow the priests through the year.</span><span class="ltbtn">Walk in <span aria-hidden="true">&rsaquo;</span></span></div></a>`;
   $('#vCards').innerHTML = cards; $('#vCardsList').innerHTML = cards;
@@ -4120,7 +4121,8 @@ requestAnimationFrame(() => { openDrawer(drawerOpen); tlD.build(); route(true); 
       ['The Scroll of Remembrance', 'Flashcards and a quiz on the Library', (L.library || 'library/index.html') + '#scroll', 1],
       ['The Armor of God Study', 'Ephesians 6, one piece at a time', '#armor'],
       ['The Tabernacle Study', 'What every piece meant, from the gate to the mercy seat', '#tabernacle'],
-      ['The Well Study', 'Where God met His people at wells, then and now', 'well/index.html']]},
+      ['The Well Study', 'Where God met His people at wells, then and now', 'well/index.html'],
+      ['The Scarlet Thread Study', '180 promises God made early and kept later', 'scarlet-thread/index.html']]},
     {t: 'Walk through time', sub: 'The Biblical Map Room', img: 'card_time', href: '#time',
       note: `The map of Bible places in ${CH.length} chapters, from Creation to the early church. Tap the card to open it.`}
   ];
