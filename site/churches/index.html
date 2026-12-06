@@ -36,7 +36,7 @@ button{font:inherit;color:inherit}
  <div class="top">
   <div class="crumb"><a href="../index.html#home">Home</a> › <a href="../index.html#garden">Follow a study</a> › The Seven Churches Study</div>
   <h1>The Seven Churches Study</h1>
-  <p class="sub">The seven letters of Revelation 2–3, read on the map where they were first delivered. Choose a lampstand to open its church.</p>
+  <p class="sub">The seven letters of Revelation 2–3, read on the map where they were first delivered. Begin with John on Patmos, then choose a church by name.</p>
  </div>
 
 <style>
@@ -57,8 +57,15 @@ button{font:inherit;color:inherit}
 .flame{position:absolute;pointer-events:none}
 .flame::before{content:"";position:absolute;left:50%;top:58%;width:480%;height:320%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(255,196,110,.5),rgba(255,170,70,.16) 55%,transparent);mix-blend-mode:screen;opacity:var(--fl,.85)}
 .flame:not(.gl)::before{display:none}
-.tl{position:absolute;transform:translate(0,-50%);font:700 clamp(9px,1.15vw,16px) Cinzel,serif;color:#3a2410;letter-spacing:.04em;white-space:nowrap;pointer-events:none;text-shadow:0 0 3px #f3e3bf,0 0 6px #f3e3bf,0 0 10px #f3e3bf}
-.tl.lft{transform:translate(-100%,-50%)}
+.tl{position:absolute;transform:translate(0,-50%);font:700 clamp(9px,1.15vw,16px) Cinzel,serif;color:#3a2410;letter-spacing:.04em;white-space:nowrap;pointer-events:none;border:0;background:none;padding:0;text-align:left;text-shadow:0 0 3px #f3e3bf,0 0 6px #f3e3bf,0 0 10px #f3e3bf}
+.tl.lft{transform:translate(-100%,-50%);text-align:right}
+button.tl{pointer-events:auto;cursor:pointer;border-radius:4px}
+button.tl:focus-visible{outline:2px solid #1c2c4d;outline-offset:3px}
+button.tl.wait{animation:namePulse 2.4s ease-in-out infinite}
+button.tl.next{animation:namePulse 1.4s ease-in-out infinite;color:#5a2a00}
+button.tl.seen{color:#5a3a12;text-shadow:0 0 3px #f3e3bf,0 0 8px #ffd27a,0 0 14px #f3c35c}
+button.tl:hover{color:#7a3a00;text-shadow:0 0 3px #f3e3bf,0 0 10px #ffd27a,0 0 18px #ffb340}
+@keyframes namePulse{0%,100%{text-shadow:0 0 3px #f3e3bf,0 0 6px #f3e3bf,0 0 10px #f3e3bf}50%{text-shadow:0 0 3px #f3e3bf,0 0 10px #ffd27a,0 0 22px #ffb340,0 0 30px #ffcf70}}
 .tl small{display:block;font:italic 400 .72em Alegreya,serif;letter-spacing:0;color:#5c4022}
 .tl.minor{font:italic 600 clamp(8px,.9vw,13px) Alegreya,serif;letter-spacing:0;color:#4c3518}
 #token{position:absolute;width:3.4%;aspect-ratio:1;transform:translate(-50%,-50%);transition:left 1.6s ease,top 1.6s ease;pointer-events:none;filter:drop-shadow(1px 3px 3px #0008)}
@@ -66,11 +73,20 @@ button{font:inherit;color:inherit}
 .mapTitle b{display:block;font:700 clamp(15px,2.3vw,32px) Cinzel,serif;letter-spacing:.03em;text-shadow:0 0 8px #f3e3bf}
 .mapTitle span{display:block;font:italic clamp(10px,1.15vw,16px)/1.35 Alegreya,serif;margin-top:6px;color:#4f381d;text-shadow:0 0 6px #f3e3bf}
 .mapTitle cite{display:block;font:700 clamp(9px,.95vw,13px) 'Alegreya Sans',sans-serif;font-style:normal;margin-top:4px;color:#6e4019}
-.mapBtns{position:absolute;right:24.5%;bottom:9%;display:flex;flex-direction:column;align-items:flex-end;gap:.55vw}
+.mapBtns{position:absolute;right:14.6%;top:23.5%;display:flex;flex-direction:column;align-items:flex-end;gap:.55vw}
 .chip{display:inline-flex;align-items:center;gap:6px;border:1px solid #8a5a22;border-radius:6px;padding:.45em 1em;font:700 clamp(10px,1.1vw,15px) 'Alegreya Sans',sans-serif;background:linear-gradient(#f6e7c4,#e2c690);color:#2a1c0e;cursor:pointer;box-shadow:0 2px 6px #0004;text-decoration:none}
 .chip.pri{background:linear-gradient(#efc06a,#c58a2e);border-color:#8a5a22}
 .chip:hover,.chip:focus-visible{outline:none;box-shadow:0 0 0 2px #1c2c4d}
 .mapBtns2{display:none;flex-wrap:wrap;gap:8px;margin-top:10px}.mapBtns2 .chip{font-size:14px;padding:9px 12px}
+.patmos{position:absolute;left:39%;bottom:5%;width:37.5%;padding:1.1% 1.6% 1.3%;background:linear-gradient(#f8eccfee,#ecd9adee);border:1px solid #8a5a22;border-radius:6px;box-shadow:0 6px 16px #0006;color:#2a1c0e;transition:opacity .4s}
+.patmos::before{content:"";position:absolute;left:-1.6%;top:14%;border:.7vw solid transparent;border-right-color:#8a5a22;border-left:0;transform:translateX(-100%)}
+.patmos .pmk{font:700 clamp(8px,.85vw,12px) 'Alegreya Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9a5a12}
+.patmos h2{font-size:clamp(13px,1.6vw,22px);margin:.1em 0 .25em}
+.patmos p{margin:0 0 .5em;font-size:clamp(10px,.98vw,14px);line-height:1.38}
+.patmos .prow2{display:flex;flex-wrap:wrap;gap:.45vw}
+.patmos .chip{font-size:clamp(9px,.9vw,13px);padding:.4em .7em}
+.patmos.done .pmk::after{content:" · done";color:#2f6b4f}
+#stage.fileOpen .patmos{opacity:0;pointer-events:none}
 .progress{position:absolute;left:2.2%;bottom:3%;font:italic clamp(10px,1.1vw,15px) Alegreya,serif;color:#f3e3bf;text-shadow:0 1px 3px #000}
 /* the church's file: a parchment leaf over the sea */
 #file{position:absolute;left:2.4%;top:5%;bottom:5%;width:27%;background:url(../town/churches/letter_parchment.webp) center/100% 100% no-repeat;padding:5.5% 2.4% 3%;display:flex;flex-direction:column;gap:.5em;filter:drop-shadow(0 10px 18px #0009);transform:translateX(-8%);opacity:0;pointer-events:none;transition:opacity .4s,transform .4s;font-size:clamp(11px,1.12vw,15px);line-height:1.38}
@@ -168,11 +184,12 @@ button{font:inherit;color:inherit}
 #askBox p{margin:.2em 0}
 .prow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
 .btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid #8a5a22;background:linear-gradient(#efc06a,#c58a2e);color:#24180a;font:700 15px 'Alegreya Sans',sans-serif;cursor:pointer;text-decoration:none}
+.btn[hidden]{display:none}
 .btn.ghost{background:var(--panel);border-color:var(--line);color:var(--ink)}
 .btn:focus-visible,.dots button:focus-visible{outline:3px solid #1c2c4d;outline-offset:2px}
 @media(max-width:760px){
  #stage.tall{aspect-ratio:9/15}
- .mapTitle,.mapBtns,.tl small{display:none}
+ .mapTitle,.mapBtns,.tl small,.patmos{display:none}
  .mapBtns2{display:flex}
  .split{grid-template-columns:1fr;grid-template-rows:minmax(0,62%) minmax(0,38%)}
  .leaf{margin:46px 3% 2%}
@@ -192,7 +209,13 @@ button{font:inherit;color:inherit}
    <div id="lamps"></div>
    <img id="token" src="../town/churches/messenger_token.webp" alt="">
    <div class="mapTitle"><b>The Seven Churches</b><span>“The seven stars are the angels of the seven churches: and the seven candlesticks which thou sawest are the seven churches.”</span><cite>Revelation 1:20</cite></div>
-   <div class="mapBtns"><button class="chip pri" type="button" data-open="patmos">Begin on Patmos ›</button><button class="chip" type="button" data-open="chart">Compare the seven letters</button><button class="chip" type="button" data-open="door">He stands at the door</button></div>
+   <div class="mapBtns"><button class="chip" type="button" data-open="chart">Compare the seven letters</button><button class="chip" type="button" data-open="door">He stands at the door</button></div>
+   <div class="patmos" id="patmos" role="region" aria-label="Begin here: John on Patmos">
+    <div class="pmk">Begin here</div>
+    <h2>John on Patmos</h2>
+    <p>About AD 95, the aged apostle is exiled on this rocky island “for the word of God, and for the testimony of Jesus Christ.” There he sees the risen Christ among seven lampstands, and is told to write to seven churches.</p>
+    <div class="prow2"><button type="button" class="chip pri" data-pat="0">1 · An exile on Patmos</button><button type="button" class="chip" data-pat="1">2 · One like the Son of man</button><button type="button" class="chip" data-pat="2">3 · The letter goes ashore</button></div>
+   </div>
    <div class="progress" id="progress"></div>
   </div>
   <div class="view off" id="vStory" aria-live="polite"><button class="back" type="button" data-back>‹ Back to the map</button><span class="badge" id="badge"></span></div>
@@ -229,10 +252,10 @@ footer{padding:18px 0 36px;font:14px 'Alegreya Sans',sans-serif;color:var(--mute
 </style>
  <section class="about" aria-label="About this study">
   <div><h3>One pattern, seven letters</h3><p>Every letter follows the same shape: Christ introduces Himself, says “I know thy works,” commends, confronts, commands, calls every church to hear, and makes a promise to him that overcometh.</p></div>
-  <div><h3>Real cities, real pressures</h3><p>Each letter speaks to its city: a silting harbour, an earthquake, a famous fortress, a town of trade guilds. Open a church to see the background, the place then and now, and three scenes.</p></div>
+  <div><h3>Real cities, real pressures</h3><p>Each letter speaks to its city: a silting harbour, an earthquake, a famous fortress, a town of trade guilds. Open a church to read its letter, see the background and the place then and now, and step into its story.</p></div>
   <div><h3>For your group</h3><p>Nine lessons for adult classes and small groups: an overview, one per church and a closing, each built on Engage, Instruct, Apply and Assess. All Scripture is from the King James Version.</p></div>
  </section>
- <footer>Scenes are reconstructions made for this study. Historical background draws on ancient writers and archaeology; where scholars differ, it says so.</footer>
+ <footer>The story pictures are reconstructions made for this study. Historical background draws on ancient writers and archaeology; where scholars differ, it says so.</footer>
 </main>
 <script src="../flame.js"></script>
 <script src="churches-data.js"></script>
@@ -246,7 +269,7 @@ const byId = id => CH.find(c => c.id === id);
 const STORIES = {patmos: C.intro, door: C.finale}; CH.forEach(c => STORIES[c.id] = {id: c.id, title: c.name, ref: c.ref, steps: c.steps, church: c});
 const PAIRS = C.pairs || {};
 const phone = () => matchMedia('(max-width:760px)').matches;
-let seen = new Set(); try { seen = new Set(JSON.parse(localStorage.getItem('lt-churches-seen') || '[]')); } catch (e) {}
+let seen = new Set(), patDone = false; try { seen = new Set(JSON.parse(localStorage.getItem('lt-churches-seen') || '[]')); patDone = localStorage.getItem('lt-churches-patmos') === '1'; } catch (e) {}
 const save = () => { try { localStorage.setItem('lt-churches-seen', JSON.stringify([...seen])); } catch (e) {} };
 let selected = null, cur = null, step = 0, viewNow = 'vMap';
 
@@ -256,19 +279,21 @@ const LW = 2.6, LH = LW * 420 / 240 * 16 / 9;
 $('#lamps').innerHTML = CH.map(c => {
   const l = 100 * c.x / 3200, t = 100 * c.y / 1800;
   const fl = l - LW / 2 + LW * 200 / 240, ft = t - LH * (402 - 55) / 420;
-  const lab = c.label === 'l' ? `<span class="tl lft" style="left:${(l - LW * .75).toFixed(3)}%;top:${(t - LH * .45).toFixed(3)}%">${c.n}. ${esc(c.name)}<small>${esc(c.today.split(',')[0])}</small></span>`
-    : `<span class="tl" style="left:${(l + LW * .7).toFixed(3)}%;top:${(t - LH * .45).toFixed(3)}%">${c.n}. ${esc(c.name)}<small>${esc(c.today.split(',')[0])}</small></span>`;
+  const lab = `<button type="button" class="tl${c.label === 'l' ? ' lft' : ''}" data-c="${c.id}" style="left:${(c.label === 'l' ? l - LW * .75 : l + LW * .7).toFixed(3)}%;top:${(t - LH * .45).toFixed(3)}%">${c.n}. ${esc(c.name)}<small>${esc(c.today.split(',')[0])}</small></button>`;
   return `<img class="lglow" data-c="${c.id}" src="${A}lampstand_glow.webp" alt="" style="left:${l.toFixed(3)}%;top:${(t - LH * .8).toFixed(3)}%">
    <button class="lamp" type="button" data-c="${c.id}" style="left:${l.toFixed(3)}%;top:${t.toFixed(3)}%" aria-label="${c.n}. ${esc(c.name)}: ${esc(c.tag)}"><img class="off" src="${A}lampstand_unlit.webp" alt=""><img class="on" src="${A}lampstand_lit.webp" alt=""></button>
    <div class="flame" data-c="${c.id}" data-flame-calm=".4" hidden style="left:${(fl - .55).toFixed(3)}%;top:${(ft - 3.2).toFixed(3)}%;width:1.1%;height:3.6%"></div>${lab}`;
-}).join('') + C.others.map(o => `<span class="tl${o.main ? '' : ' minor'}" style="left:${PCT(o.x + o.dx, 3200)};top:${PCT(o.y + o.dy, 1800)}">${esc(o.n)}${o.main ? '<small>John\'s exile</small>' : ''}</span>`).join('');
+}).join('') + C.others.map(o => o.main ? `<button type="button" class="tl pat" data-pat="0" style="left:${PCT(o.x + o.dx, 3200)};top:${PCT(o.y + o.dy, 1800)}">${esc(o.n)}<small>John\'s exile</small></button>` : `<span class="tl minor" style="left:${PCT(o.x + o.dx, 3200)};top:${PCT(o.y + o.dy, 1800)}">${esc(o.n)}</span>`).join('');
 function paintLamps() {
   CH.forEach(c => { const on = seen.has(c.id) || selected === c.id;
     document.querySelector(`.lamp[data-c="${c.id}"]`).classList.toggle('lit', on);
     document.querySelector(`.lglow[data-c="${c.id}"]`).classList.toggle('on', on);
     document.querySelector(`.flame[data-c="${c.id}"]`).hidden = !on; });
-  const n = CH.filter(c => seen.has(c.id)).length;
-  $('#progress').textContent = n ? `${n} of 7 lampstands lit` : 'Open a church to light its lampstand';
+  const n = CH.filter(c => seen.has(c.id)).length, nx = CH.find(c => !seen.has(c.id));
+  document.querySelector('button.tl.pat').classList.toggle('wait', !patDone);
+  document.querySelectorAll('button.tl[data-c]').forEach(b => { const v = seen.has(b.dataset.c); b.classList.toggle('seen', v); b.classList.toggle('next', !v && nx && b.dataset.c === nx.id && patDone); b.classList.toggle('wait', !v && !(nx && b.dataset.c === nx.id && patDone)); });
+  $('#patmos').classList.toggle('done', patDone);
+  $('#progress').textContent = !patDone && !n ? 'Begin with John on Patmos, then choose a church by name' : n === 7 ? 'All seven lampstands are lit' : `${n} of 7 lampstands lit · next on the road: ${nx.name}`;
   if (window.LampFlame && LampFlame.scan) LampFlame.scan();
 }
 function moveToken(c) { const x = c ? c.x : 987, y = c ? c.y : 1335; $('#token').style.left = PCT(x + (c ? 64 : -70), 3200); $('#token').style.top = PCT(y + (c ? 20 : 10), 1800); }
@@ -281,6 +306,7 @@ function view(id) {
   $('#stage').classList.toggle('tall', ['vLetter', 'vChart', 'vPair'].includes(id));
   $('#panel').hidden = id !== 'vStory';
   $('#file').classList.toggle('open', id === 'vMap' && !!selected);
+  $('#stage').classList.toggle('fileOpen', id === 'vMap' && !!selected);
   if (id !== was && id !== 'vCard' && !document.documentElement.classList.contains('ltp')) { const r = $('#sw').getBoundingClientRect(); if (r.top < 48) $('#sw').scrollIntoView({behavior: 'smooth', block: 'start'}); }
 }
 const setHash = h => { try { history.replaceState(null, '', h ? '#' + h : location.pathname + location.search); } catch (e) {} };
@@ -299,21 +325,23 @@ function openFile(id) {
    <p class="now">Today: ${esc(c.today)}</p>
    <div class="acts">
     <button class="go" type="button" data-act="letter">Read the letter</button>
-    <button type="button" data-act="story">The scenes <i>${c.steps.length}</i></button>
+    <button type="button" data-act="story">Step into the story <i>${c.steps.length} pictures</i></button>
     ${PAIRS[id] ? `<button type="button" data-act="pair">Then and now</button>` : ''}
     <button type="button" data-act="chart">Compare with the others</button>
    </div>`;
-  view('vMap'); $('#file').classList.add('open');
+  view('vMap'); $('#file').classList.add('open'); $('#stage').classList.add('fileOpen');
   if (phone()) $('#file').scrollIntoView({behavior: 'smooth', block: 'nearest'});
   setHash('c-' + id);
 }
-function closeFile() { selected = null; $('#file').classList.remove('open'); paintLamps(); setHash(''); }
+function closeFile() { selected = null; $('#file').classList.remove('open'); $('#stage').classList.remove('fileOpen'); paintLamps(); setHash(''); }
 $('#file').addEventListener('click', e => {
   if (e.target.closest('#fileX')) return closeFile();
   const a = e.target.closest('[data-act]'); if (!a) return;
   ({letter: () => openLetter(selected), story: () => openStory(selected, 0), pair: () => openPair(selected), chart: () => openChart(selected)})[a.dataset.act]();
 });
-$('#lamps').addEventListener('click', e => { const b = e.target.closest('.lamp'); if (b) openFile(b.dataset.c); });
+$('#lamps').addEventListener('click', e => { const b = e.target.closest('.lamp,button.tl'); if (b) openFile(b.dataset.c); });
+document.querySelector('button.tl.pat').addEventListener('click', () => openStory('patmos', 0));
+$('#patmos').addEventListener('click', e => { const b = e.target.closest('[data-pat]'); if (b) openStory('patmos', +b.dataset.pat); });
 document.querySelectorAll('.mapBtns,.mapBtns2').forEach(m => m.addEventListener('click', e => { const b = e.target.closest('[data-open]'); if (!b) return;
   const k = b.dataset.open; if (k === 'chart') openChart(null); else openStory(k, 0); }));
 
@@ -326,7 +354,7 @@ function openLetter(id, hiPart) {
   const i = CH.indexOf(c), pv = CH[i - 1], nx = CH[i + 1];
   $('#letterSide').innerHTML = `<h3>Why it would hit home in ${esc(c.name)}</h3><dl>${c.bg.map(b => `<dt>${esc(b[0])}</dt><dd>${esc(b[1])}</dd>`).join('')}</dl>
    <ul class="key">${Object.keys(C.PARTS).map(k => `<li style="--c:var(--p-${k})"><i></i>${esc(C.PARTS[k][1])}</li>`).join('')}</ul>
-   <div class="row"><button type="button" data-go="story">The scenes ›</button>${PAIRS[id] ? '<button type="button" data-go="pair">Then and now ›</button>' : ''}<button type="button" data-go="chart">Compare all seven</button></div>
+   <div class="row"><button type="button" data-go="story">Step into the story ›</button>${PAIRS[id] ? '<button type="button" data-go="pair">Then and now ›</button>' : ''}<button type="button" data-go="chart">Compare all seven</button></div>
    <div class="row">${pv ? `<button type="button" data-l="${pv.id}">‹ ${esc(pv.name)}</button>` : ''}${nx ? `<button type="button" data-l="${nx.id}">${esc(nx.name)} ›</button>` : `<button type="button" data-go="door">He stands at the door ›</button>`}</div>`;
   view('vLetter'); setHash('letter-' + id);
 }
@@ -336,7 +364,7 @@ $('#letterSide').addEventListener('click', e => {
   ({story: () => openStory(selected, 0), pair: () => openPair(selected), chart: () => openChart(selected), door: () => openStory('door', 0)})[g.dataset.go]();
 });
 
-// ——— the scenes (photos + the reading panel under the frame) ———
+// ——— the stories (pictures + the reading panel under the frame) ———
 function openStory(sid, i) {
   const s = STORIES[sid]; if (!s) return; cur = s; step = Math.max(0, Math.min(s.steps.length - 1, i || 0));
   if (s.church) { selected = sid; seen.add(sid); save(); paintLamps(); moveToken(s.church); }
@@ -348,19 +376,20 @@ function showStep() {
   if (!img) { img = document.createElement('img'); img.className = 'ph'; box.insertBefore(img, box.firstChild); }
   const old = box.querySelector('img.ph.on');
   img.alt = `${s.title}: ${st.t}`; img.src = IMG(st.img);
+  if (s.id === 'patmos' && step === s.steps.length - 1 && !patDone) { patDone = true; try { localStorage.setItem('lt-churches-patmos', '1'); } catch (e) {} paintLamps(); }
   const done = () => { void img.offsetWidth; img.classList.add('on'); if (old && old !== img) old.classList.remove('on'); };
   if (img.complete && img.naturalWidth) done(); else img.onload = done;
   const lab = s.church ? `${s.church.n}.${step + 1}` : `${step + 1} of ${s.steps.length}`;
   $('#badge').textContent = lab;
   $('#pT').textContent = s.church ? `${s.church.n}. ${s.church.name}: ${st.t}` : `${s.title}: ${st.t}`; $('#pR').textContent = s.ref;
-  $('#dots').innerHTML = s.steps.length > 1 ? s.steps.map((x, k) => `<button type="button" data-i="${k}" aria-label="Scene ${k + 1}: ${esc(x.t)}" aria-current="${k === step}">${k + 1}</button>`).join('') : '';
+  $('#dots').innerHTML = s.steps.length > 1 ? s.steps.map((x, k) => `<button type="button" data-i="${k}" aria-label="Picture ${k + 1}: ${esc(x.t)}" aria-current="${k === step}">${k + 1}</button>`).join('') : '';
   $('#say').textContent = st.say;
   $('#verse').innerHTML = `“${esc(st.v)}”<cite>${esc(st.r)} (KJV)</cite>`;
   $('#point').innerHTML = `<b>The point:</b> ${esc(st.point)}`;
   $('#askBox').innerHTML = st.ask.map(a => `<p><b>${esc(a[0])}</b>${esc(a[1])}</p>`).join('');
   $('#prev').disabled = step === 0 && s.id === 'patmos';
   const last = step === s.steps.length - 1, ci = s.church ? CH.indexOf(s.church) : -1;
-  $('#next').textContent = !last ? 'Next scene ›' : s.id === 'patmos' ? 'To the map: open Ephesus ›' : s.church ? (CH[ci + 1] ? `Next church: ${CH[ci + 1].name} ›` : 'He stands at the door ›') : 'The Way Home ›';
+  $('#next').textContent = !last ? 'Next ›' : s.id === 'patmos' ? 'To the map: the seven churches ›' : s.church ? (CH[ci + 1] ? `Next church: ${CH[ci + 1].name} ›` : 'He stands at the door ›') : 'The Way Home ›';
   $('#toLetter').hidden = !s.church;
   setHash(`${s.id}/${step + 1}`);
 }
@@ -368,7 +397,7 @@ $('#dots').addEventListener('click', e => { const b = e.target.closest('button')
 $('#prev').onclick = () => { if (step > 0) { step--; showStep(); } else if (cur.church) openLetter(cur.id); };
 $('#next').onclick = () => {
   if (step < cur.steps.length - 1) { step++; return showStep(); }
-  if (cur.id === 'patmos') { cur = null; return openFile('ephesus'); }
+  if (cur.id === 'patmos') { cur = null; selected = null; closeFile(); paintLamps(); return view('vMap'); }
   if (cur.church) { const nx = CH[CH.indexOf(cur.church) + 1]; return nx ? openFile(nx.id) : openStory('door', 0); }
   location.href = '../way-home/index.html';
 };
@@ -398,7 +427,7 @@ function openPair(id) {
   else $('#pairArea').innerHTML = `<div class="tn"><img src="${IMG(p.now)}" alt="${esc(p.t)} today"><img class="th" src="${IMG(p.thn)}" alt="${esc(p.t)} in the 1st century (a reconstruction)"><div class="bar"></div><div class="knob" aria-hidden="true"></div><span class="tg tgl">AD 95</span><span class="tg tgr">Today</span><input type="range" min="0" max="100" value="50" aria-label="Compare the 1st century with today"></div>`;
   const tn = $('#pairArea .tn'); if (tn) { const r = tn.querySelector('input'); const set = () => tn.style.setProperty('--x', r.value + '%'); r.addEventListener('input', set); set(); }
   $('#pairSide').innerHTML = `<h3>${esc(p.t)}</h3><p>${esc(p.x)}</p><p class="cred">${p.two ? 'The 1st-century view is a reconstruction.' : 'Drag the brass handle. The 1st-century view is a reconstruction made from the real photo.'}</p><p class="cred">Photo: <a href="${p.cr[3]}" target="_blank" rel="noopener">${esc(p.cr[0])}</a>, ${esc(p.cr[1])}, ${esc(p.cr[2])}</p>
-   <div class="row"><button type="button" data-go="letter">Read the letter ›</button><button type="button" data-go="story">The scenes ›</button></div>`;
+   <div class="row"><button type="button" data-go="letter">Read the letter ›</button><button type="button" data-go="story">Step into the story ›</button></div>`;
   view('vPair'); requestAnimationFrame(fitPair); setHash('then-' + id);
 }
 $('#pairSide').addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (!g) return; if (g.dataset.go === 'letter') openLetter(selected); else openStory(selected, 0); });
@@ -473,7 +502,7 @@ function go(id, i) {
 }
 if (window.LTP) LTP.register({
   piece: 'churches', stage: '#stage', aspect: '16/9',
-  hide: ['.ltown-bar', '.top', '#panel', '#file', '.about', 'footer', '.back', '.mapBtns', '.mapBtns2', '#progress'],
+  hide: ['.ltown-bar', '.top', '#panel', '#file', '.about', 'footer', '.back', '.mapBtns', '.mapBtns2', '#progress', '#patmos'],
   current: () => cur && cur.church ? cur.id : selected || 'overview',
   lessons: () => LESSONS, steps, go
 });

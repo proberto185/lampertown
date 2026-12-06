@@ -31,7 +31,7 @@ window.CHURCHES = {
     laodicea: {ar: 1.7758, now: 'now_laodicea', thn: 'then_laodicea', t: 'Syria Street, Laodicea', x: 'Laodicea\'s main colonnaded street, re-erected column by column since excavations began in 2002.', cr: ['Rigorius', '2024', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Laodicea_Syria-Street_20240929_085448.jpg']}
   },
   // ——— the opening: Revelation 1 ———
-  intro: {id: 'patmos', title: 'The Revelation on Patmos', ref: 'Revelation 1:9–20', steps: [
+  intro: {id: 'patmos', title: 'Revelation 1', ref: 'Revelation 1:9–20', steps: [
     {img: '00_patmos', t: 'An exile on Patmos',
      say: 'Around AD 95, under the emperor Domitian, the apostle John is an old man banished to Patmos, a small rocky island off the coast of Asia, "for the word of God, and for the testimony of Jesus Christ."',
      v: 'I John, who also am your brother, and companion in tribulation, and in the kingdom and patience of Jesus Christ, was in the isle that is called Patmos, for the word of God, and for the testimony of Jesus Christ.', r: 'Revelation 1:9',
