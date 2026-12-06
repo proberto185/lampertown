@@ -93,6 +93,8 @@ button.tl:hover{color:#7a3a00;text-shadow:0 0 3px #f3e3bf,0 0 10px #ffd27a,0 0 1
 .patmos .chip{font-size:clamp(9px,.9vw,13px);padding:.4em .7em}
 .patmos.done .pmk::after{content:" · done";color:#2f6b4f}
 #stage.fileOpen .patmos{opacity:0;pointer-events:none}
+.progress #restart{all:unset;cursor:pointer;margin-left:.8em;text-decoration:underline;font-style:normal;font-weight:700;color:#ffd98a}
+.progress #restart[hidden]{display:none}
 .progress{position:absolute;left:2.2%;bottom:3%;font:italic clamp(10px,1.1vw,15px) Alegreya,serif;color:#f3e3bf;text-shadow:0 1px 3px #000}
 /* the church's file: a parchment leaf over the sea */
 #file{position:absolute;left:2.4%;top:5%;bottom:5%;width:27%;background:url(../town/churches/letter_parchment.webp) center/100% 100% no-repeat;padding:5.5% 2.4% 3%;display:flex;flex-direction:column;gap:.5em;filter:drop-shadow(0 10px 18px #0009);transform:translateX(-8%);opacity:0;pointer-events:none;transition:opacity .4s,transform .4s;font-size:clamp(11px,1.12vw,15px);line-height:1.38}
@@ -222,7 +224,7 @@ button.tl:hover{color:#7a3a00;text-shadow:0 0 3px #f3e3bf,0 0 10px #ffd27a,0 0 1
     <p>About AD 95, the aged apostle is exiled on this rocky island “for the word of God, and for the testimony of Jesus Christ.” There he sees the risen Christ among seven lampstands, and is told to write to seven churches.</p>
     <div class="prow2"><button type="button" class="chip pri" data-pat="0">Begin: An exile on Patmos ›</button></div>
    </div>
-   <div class="progress" id="progress"></div>
+   <div class="progress"><span id="progress"></span> <button type="button" id="restart">Start the road over</button></div>
   </div>
   <div class="view off" id="vStory" aria-live="polite"><button class="back" type="button" data-back>‹ Back to the map</button><span class="badge" id="badge"></span></div>
   <div class="view off desk" id="vLetter"><button class="back" type="button" data-back>‹ Back to the map</button><div class="split"><div class="leaf"><div class="leafIn" id="leafIn"></div></div><div class="side" id="letterSide"></div></div></div>
@@ -276,6 +278,7 @@ const STORIES = {patmos: C.intro, door: C.finale}; CH.forEach(c => STORIES[c.id]
 const PAIRS = C.pairs || {};
 const phone = () => matchMedia('(max-width:760px)').matches;
 let seen = new Set(), patDone = false; try { seen = new Set(JSON.parse(localStorage.getItem('lt-churches-seen') || '[]')); patDone = localStorage.getItem('lt-churches-patmos') === '1'; } catch (e) {}
+if (seen.size) patDone = true; // anyone who has already opened a church is past Patmos
 const save = () => { try { localStorage.setItem('lt-churches-seen', JSON.stringify([...seen])); } catch (e) {} };
 let selected = null, cur = null, step = 0, viewNow = 'vMap';
 
@@ -300,6 +303,7 @@ function paintLamps() {
   document.querySelectorAll('button.tl[data-c]').forEach(b => { const v = seen.has(b.dataset.c); b.classList.toggle('seen', v); b.classList.toggle('next', !v && nx && b.dataset.c === nx.id && patDone); b.classList.remove('wait'); });
   document.querySelectorAll('.lglow').forEach(g => g.classList.toggle('next', !!(patDone && nx && g.dataset.c === nx.id)));
   $('#patmos').classList.toggle('done', patDone);
+  $('#restart').hidden = !patDone && !n;
   $('#progress').textContent = !patDone && !n ? 'Begin with John on Patmos, then choose a church by name' : n === 7 ? 'All seven lampstands are lit' : `${n} of 7 lampstands lit · next on the road: ${nx.name}`;
   if (window.LampFlame && LampFlame.scan) LampFlame.scan();
 }
@@ -348,6 +352,7 @@ $('#file').addEventListener('click', e => {
 });
 $('#lamps').addEventListener('click', e => { const b = e.target.closest('.lamp,button.tl'); if (b) openFile(b.dataset.c); });
 document.querySelector('button.tl.pat').addEventListener('click', () => openStory('patmos', 0));
+$('#restart').onclick = () => { seen.clear(); patDone = false; selected = null; save(); try { localStorage.removeItem('lt-churches-patmos'); } catch (e) {} closeFile(); moveToken(null); paintLamps(); };
 $('#patmos').addEventListener('click', e => { const b = e.target.closest('[data-pat]'); if (b) openStory('patmos', +b.dataset.pat); });
 document.querySelectorAll('.mapBtns,.mapBtns2').forEach(m => m.addEventListener('click', e => { const b = e.target.closest('[data-open]'); if (!b) return;
   const k = b.dataset.open; if (k === 'chart') openChart(null); else openStory(k, 0); }));
@@ -509,7 +514,7 @@ function go(id, i) {
 }
 if (window.LTP) LTP.register({
   piece: 'churches', stage: '#stage', aspect: '16/9',
-  hide: ['.ltown-bar', '.top', '#panel', '#file', '.about', 'footer', '.back', '.mapBtns', '.mapBtns2', '#progress', '#patmos'],
+  hide: ['.ltown-bar', '.top', '#panel', '#file', '.about', 'footer', '.back', '.mapBtns', '.mapBtns2', '.progress', '#patmos'],
   current: () => cur && cur.church ? cur.id : selected || 'overview',
   lessons: () => LESSONS, steps, go
 });
