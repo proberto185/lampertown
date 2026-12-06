@@ -11,6 +11,7 @@ window.LINKS = {
   exodus: "exodus/index.html",
   creation: "creation/index.html",
   fall: "fall/index.html",
+  christmas: "christmas/index.html",
   library: "library/index.html"
 };
 
@@ -142,9 +143,10 @@ window.STORIES = [
    people:["nehemiah"],themes:["faith"],ref:"Nehemiah 6:15",verse:"So the wall was finished in the twenty and fifth day of the month Elul, in fifty and two days.",
    sum:"Nehemiah leads the returned exiles to rebuild Jerusalem's walls in fifty-two days."},
   // Life of Jesus
-  {id:"bethlehem",art:"village",y:-5,era:"jesus",title:"Born in Bethlehem",place:"Bethlehem",lon:35.2,lat:31.705,
+  {id:"bethlehem",art:"village",y:-5,era:"jesus",title:"The Christmas Story",place:"Bethlehem",lon:35.2,lat:31.705,
    people:["jesus"],themes:["joy"],ref:"Luke 2:11",verse:"For unto you is born this day in the city of David a Saviour, which is Christ the Lord.",
-   sum:"Jesus is born in David's town, and angels announce it to shepherds in the fields."},
+   sum:"The birth of Jesus told twice: Mary's account from Luke and Joseph's account from Matthew, in photographs, from Gabriel's visit to the wise men, with two family trees and the history behind the text.",
+   built:true,link:"christmas",cta:"Step into the Christmas Story"},
   {id:"nazareth",art:"village",y:8,era:"jesus",title:"Growing Up in Nazareth",place:"Nazareth",lon:35.3,lat:32.7,
    people:["jesus"],themes:[],ref:"Luke 2:52",verse:"And Jesus increased in wisdom and stature, and in favour with God and man.",
    sum:"Jesus grows up in a small hill town in Galilee."},
