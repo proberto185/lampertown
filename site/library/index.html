@@ -921,7 +921,7 @@ function buildBook(cfg) {
   return pg;
 }
 const BOOKPAGES = {
-  0: buildBook({ title: 'GENESIS', subtitle: 'The Book of Beginnings', place: 'Book 1 of 5 in the Law · Book 1 of 66', img: 'gen', link: '', stories: GEN.map((s) => s.concat([''])), endText: "Genesis ends in Egypt, with Joseph's bones waiting for the day God would bring His people home.", next: 'The story continues in Exodus.' }),
+  0: buildBook({ title: 'GENESIS', subtitle: 'The Book of Beginnings', place: 'Book 1 of 5 in the Law · Book 1 of 66', img: 'gen', link: '../', stories: GEN.map((s, i) => s.concat([['creation/index.html', 'fall/index.html'][i] || ''])), endText: "Genesis ends in Egypt, with Joseph's bones waiting for the day God would bring His people home.", next: 'The story continues in Exodus.' }),
   1: buildBook({ title: 'EXODUS', subtitle: 'The Book of Deliverance', place: 'Book 2 of 5 in the Law · Book 2 of 66', img: 'ex', link: '../exodus/index.html#s-', stories: EXO, endText: "Exodus ends with the glory of the Lord filling the tabernacle: God dwelling in the middle of His people.", next: 'The story continues in Leviticus.' }),
   2: buildBook({ title: 'LEVITICUS', subtitle: 'The Book of Holiness', place: 'Book 3 of 5 in the Law · Book 3 of 66', img: 'lev', link: '', stories: LEV, endText: 'Leviticus closes with God\'s promises and warnings, and the reminder that the land and its people belong to Him.', next: 'The story continues in Numbers.' }),
   3: buildBook({ title: 'NUMBERS', subtitle: 'The Book of the Wilderness', place: 'Book 4 of 5 in the Law · Book 4 of 66', img: 'num', link: '', stories: NUM, endText: 'Numbers ends with the new generation camped on the plains of Moab, at the edge of the promised land.', next: 'The story continues in Deuteronomy.' }),

@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Fall · Lampertown</title>
+<meta name="description" content="Genesis 3 in photographs: the serpent, the fruit, the hiding, the first promise and the flaming sword, step by step, with the words of the King James Bible.">
+<link href="../fonts.css" rel="stylesheet">
+<style>
+/* The Fall: the same night-and-gold palette as Creation, cooled toward dusk. Same Lampertown bar and fonts. */
+:root{--bg:#07080c;--panel:#10131b;--panel2:#161a25;--ink:#ece4d2;--muted:#9a937f;--line:#2b2f3c;--gold:#e8c37c;--lamp:#f0a845;--blue:#7fa6d8}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 600px at 50% -200px,#1d1a2c 0%,var(--bg) 70%) var(--bg);color:var(--ink);font:17px/1.6 Alegreya,Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:600;line-height:1.12;text-wrap:balance;margin:0 0 .3em}
+a{color:var(--gold)}
+button{font:inherit;color:inherit;cursor:pointer}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.ltown-bar{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:16px;height:48px;padding:0 16px;background:linear-gradient(#1c2c4d,#14213b);border-bottom:1px solid rgba(232,195,124,.4);font-family:"Cormorant Garamond",Georgia,serif;color:#f4e7c9}
+.ltown-bar a{color:#f4e7c9;text-decoration:none}
+.ltb-brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:22px}.ltb-brand img{width:30px;height:30px}
+.ltb-here{font-style:italic;font-size:18px;opacity:.85;white-space:nowrap}
+.ltb-sp{flex:1}
+.ltb-back{font-size:17px;font-weight:700;white-space:nowrap;padding:5px 14px;border-radius:8px;background:linear-gradient(#8d5726,#5c3313);border:1px solid #b07c43;color:#fbefd5!important}
+@media(max-width:720px){.ltb-here{display:none}.ltb-back{font-size:15px;padding:4px 10px}.ltb-brand{font-size:19px}}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(3vw,14px)}
+.top{padding:14px 0 10px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px}
+.crumb{font:15px 'Alegreya Sans',sans-serif;color:var(--muted);width:100%}.crumb a{color:inherit}
+.top h1{font-size:clamp(28px,3.6vw,40px);margin:0;letter-spacing:.04em}
+.sub{color:var(--muted);margin:0;flex:1 1 380px}
+
+/* the stage */
+#stage{position:relative;width:100%;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000;box-shadow:0 18px 50px #000a;user-select:none;touch-action:pan-y}
+.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s ease}
+.ph.on{opacity:1}
+.ph.zoom{animation:kb 18s linear forwards}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.08)}}
+#void{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity 1s;pointer-events:none}
+#void.on{opacity:1}
+#type{font:600 clamp(20px,4.2vw,58px) Cinzel,serif;letter-spacing:.12em;color:#f3ead6;text-shadow:0 0 24px #fff3}
+#type::after{content:"";display:inline-block;width:.06em;height:.9em;margin-left:.08em;background:#f3ead6;vertical-align:-.08em;animation:blink 1s steps(1) infinite}
+#type.done::after{display:none}
+@keyframes blink{50%{opacity:0}}
+#cap{position:absolute;left:0;right:0;bottom:0;padding:9% 6% 3.2%;background:linear-gradient(transparent,#000c 45%,#000e);text-align:center;transition:opacity .8s}
+#cap.off{opacity:0}
+#cap .day{font:700 clamp(10px,1.15vw,15px) 'Alegreya Sans',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+#cap p{margin:.25em auto 0;max-width:62em;font-size:clamp(13px,1.75vw,24px);line-height:1.38;color:#f6efe0;text-shadow:0 1px 6px #000}
+#cap cite{display:block;margin-top:.35em;font:italic clamp(10px,1.1vw,15px) Alegreya,serif;color:#cdbf9e}
+#chip{position:absolute;left:2.2%;top:3.5%;font:700 clamp(10px,1.1vw,14px) 'Alegreya Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#f3e7c8;background:#0008;border:1px solid #fff2;border-radius:999px;padding:.35em 1em;backdrop-filter:blur(4px);transition:opacity .6s}
+#good{position:absolute;right:2.2%;top:3.5%;display:flex;align-items:center;gap:.5em;font:700 clamp(10px,1.1vw,14px) 'Alegreya Sans',sans-serif;letter-spacing:.08em;color:#f3e7c8;background:#0008;border:1px solid #fff2;border-radius:999px;padding:.35em .9em;backdrop-filter:blur(4px);transition:opacity .6s}
+#good i{display:inline-block;width:.75em;height:.75em;border-radius:50%;border:1px solid var(--gold);transition:background .5s,box-shadow .5s}
+#good i.on{background:var(--gold);box-shadow:0 0 8px var(--gold)}
+#good b{min-width:5.6em;text-align:right}
+#good.very{border-color:var(--gold);box-shadow:0 0 18px #e8c37c66}
+#good.very b{color:var(--gold)}
+#card{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:4% 8%;background:#000a;opacity:0;pointer-events:none;transition:opacity .9s;text-align:center}
+#card.on{opacity:1;pointer-events:auto}
+#card .k{font:700 clamp(10px,1.2vw,15px) 'Alegreya Sans',sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:.6em}
+#card h2{font-size:clamp(18px,3vw,40px);color:#fbf3e2;margin-bottom:.5em}
+#card blockquote{margin:.5em auto;max-width:44em;font-size:clamp(12px,1.6vw,22px);line-height:1.42;color:#f2ead8}
+#card blockquote cite{display:block;font-size:.75em;font-style:italic;color:#cdbf9e;margin-top:.15em}
+#card .mem{font-size:clamp(16px,2.6vw,36px);line-height:1.35;font-family:Alegreya,serif;color:#fff6e4}
+.nav{position:absolute;top:50%;transform:translateY(-50%);width:clamp(32px,4vw,52px);aspect-ratio:1;border-radius:50%;border:1px solid #fff3;background:#0007;color:#fff;font-size:clamp(16px,2vw,26px);display:flex;align-items:center;justify-content:center;opacity:.55;transition:opacity .3s}
+.nav:hover,.nav:focus-visible{opacity:1}
+#prev{left:1.4%}#next{right:1.4%}
+.nav[disabled]{visibility:hidden}
+
+/* controls under the stage */
+.dial{display:flex;align-items:center;gap:6px;margin:16px 0 6px;flex-wrap:wrap}
+.dial .lbl{font:700 13px 'Alegreya Sans',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-right:6px}
+.dial button{flex:1 1 0;min-width:56px;padding:8px 4px;border-radius:8px;border:1px solid var(--line);background:var(--panel);font:700 14px 'Alegreya Sans',sans-serif;color:var(--muted);transition:all .3s;position:relative}
+.dial button small{display:block;font-weight:400;font-size:11.5px;letter-spacing:.02em}
+.dial button.past{color:var(--ink);border-color:#4a4636}
+.dial button.on{color:#1a1206;background:linear-gradient(#f2d08e,#d49b45);border-color:#f2d08e}
+.strip{display:flex;gap:6px;overflow-x:auto;padding:8px 2px 12px;scrollbar-width:thin}
+.strip button{flex:0 0 auto;width:112px;border:2px solid transparent;border-radius:7px;padding:0;background:#000;overflow:hidden;position:relative;opacity:.6;transition:opacity .3s,border-color .3s}
+.strip button img,.strip button .blk{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#000}
+.strip button .blk{display:flex;align-items:center;justify-content:center;font:600 11px Cinzel,serif;color:#d9cfb6}
+.strip button span{position:absolute;left:0;right:0;bottom:0;font:700 10.5px 'Alegreya Sans',sans-serif;color:#fff;background:linear-gradient(transparent,#000c);padding:8px 5px 3px;text-align:left}
+.strip button.on{opacity:1;border-color:var(--gold)}
+.strip button:hover{opacity:1}
+
+/* the step's teaching notes */
+.notes{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;margin:6px 0 34px}
+@media(max-width:860px){.notes{grid-template-columns:1fr}}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 20px}
+.box h3{font-size:19px;color:var(--gold);margin-bottom:.4em}
+.box .k{font:700 12px 'Alegreya Sans',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.q{margin:.55em 0;display:flex;gap:10px;align-items:baseline}
+.q b{flex:none;font:800 11px 'Alegreya Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:#2a2f40;color:#cfd9f0}
+.q b.Wonder{background:#3a2c46;color:#e5d2f5}.q b.Connect{background:#213c35;color:#c8f0e0}.q b.Live{background:#45311a;color:#f7dcb4}.q b.Notice{background:#22314a;color:#cfe0fa}
+.word{display:flex;gap:16px;align-items:flex-start}
+.word .heb{flex:none;font:600 34px/1 "Times New Roman",serif;color:var(--gold);direction:rtl;padding-top:6px}
+.word h4{margin:0;font:700 20px Cinzel,serif}
+.word h4 small{font:italic 15px Alegreya,serif;color:var(--muted);margin-left:6px}
+.word p{margin:.3em 0 0}
+
+section.part{margin:40px 0}
+section.part>h2{font-size:clamp(22px,2.6vw,30px);color:#f3e7c8}
+section.part>p.lead{color:var(--muted);max-width:52em;margin-top:0}
+
+/* frame and fill */
+.ff{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:760px){.ff{grid-template-columns:1fr}}
+.pair{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-align:left;padding:0;transition:border-color .3s,transform .3s}
+.pair:hover{border-color:#5a5440}
+.pair .imgs{position:relative;aspect-ratio:16/9}
+.pair .imgs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .9s}
+.pair .imgs img.fill{opacity:0}
+.pair.on .imgs img.fill{opacity:1}
+.pair .tx{padding:12px 16px 14px}
+.pair .tx .row{display:flex;justify-content:space-between;gap:10px;font-size:15.5px;line-height:1.4}
+.pair .tx .row div{flex:1}
+.pair .tx b{display:block;font:700 12px 'Alegreya Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.pair.on .tx .f b,.pair:not(.on) .tx .m b{color:var(--gold)}
+.ffbar{display:flex;gap:10px;margin:0 0 14px;flex-wrap:wrap}
+.tog{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:7px 16px;font:700 14px 'Alegreya Sans',sans-serif;color:var(--muted)}
+.tog.on{background:linear-gradient(#f2d08e,#d49b45);color:#1a1206;border-color:#f2d08e}
+.ffnote{margin-top:14px;color:var(--muted);font-size:16px}
+
+/* before and after */
+.ba{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000;user-select:none;touch-action:none;cursor:ew-resize}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ba .after{clip-path:inset(0 0 0 var(--x,50%))}
+.ba .bar{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;background:#fff;box-shadow:0 0 10px #000}
+.ba .bar::after{content:"\2039\00a0\203A";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#000b;border:2px solid #fff;color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;line-height:1}
+.ba .lab{position:absolute;top:12px;font:700 13px 'Alegreya Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;background:#000a;color:#fff;border-radius:999px;padding:4px 12px}
+.ba .lab.l{left:12px}.ba .lab.r{right:12px}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+
+/* word cards */
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.wcard{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;perspective:800px;text-align:left;min-height:210px;position:relative}
+.wcard .heb{font:600 40px/1 "Times New Roman",serif;color:var(--gold);direction:rtl;text-align:right}
+.wcard h4{margin:.4em 0 0;font:700 21px Cinzel,serif}
+.wcard h4 small{font:italic 15px Alegreya,serif;color:var(--muted);margin-left:6px}
+.wcard .v{font-size:14.5px;color:var(--muted);margin:.2em 0 .5em}
+.wcard p{margin:0;font-size:16px}
+
+/* look and took */
+.lt{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:860px){.lt{grid-template-columns:1fr}}
+.lt .box p{margin:.4em 0}
+.lt blockquote{margin:.6em 0;padding-left:14px;border-left:3px solid var(--gold);font-size:17.5px}
+.lt blockquote cite{display:block;font-size:14px;color:var(--muted)}
+.btn{display:inline-block;margin-top:8px;padding:8px 18px;border-radius:999px;background:linear-gradient(#f2d08e,#d49b45);color:#1a1206!important;font:800 15px 'Alegreya Sans',sans-serif;text-decoration:none}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:18px 0 40px;color:var(--muted);font-size:15px}
+
+/* three voices */
+.voices{display:grid;grid-template-columns:minmax(110px,.6fr) repeat(3,1fr);gap:8px}
+@media(max-width:760px){.voices{grid-template-columns:1fr}.voices .vh:first-child{display:none}}
+.voices .vh{font:700 13px 'Alegreya Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);padding:4px 6px}
+.voices .vh small{display:block;font:italic 14px Alegreya,serif;letter-spacing:0;text-transform:none;color:var(--muted)}
+.voices .vh.serp{color:#b9c48a}
+.voices .vr{font:700 13px 'Alegreya Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:14px 6px}
+.voices .vc{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:16.5px;line-height:1.45}
+.voices .vc.serp{border-color:#3d4430}
+.voices mark{background:none;color:inherit;transition:background .5s,color .5s;border-radius:3px;padding:0 2px}
+.voices.show mark{background:#e8c37c;color:#1a1206}
+/* three coverings */
+.cvr .tx b{display:block;font:700 13px 'Alegreya Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.cvr .q2{font-size:16px;line-height:1.45;margin:.35em 0 .2em;opacity:.55;transition:opacity .5s}
+.cvr small{color:var(--muted);font-style:italic}
+.cvr.on{border-color:var(--gold)}.cvr.on .tx b{color:var(--gold)}.cvr.on .q2{opacity:1}
+/* blame chain */
+.chain{display:flex;flex-direction:column;gap:10px;max-width:780px}
+.chain .link{display:none;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:10px;padding:12px 16px;animation:rise .5s ease}
+.chain .link:nth-child(even){margin-left:clamp(14px,5vw,60px);border-left-color:#8fa6c9}
+.chain .link.on{display:block}
+.chain .link.end{border-left-color:#b9c48a;margin-left:0}
+.chain .link b{font:700 12.5px 'Alegreya Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.chain .link p{margin:.3em 0 .1em;font-size:19px;line-height:1.4}
+.chain .link cite{font-size:14px;color:var(--muted)}
+.chain .tog{align-self:flex-start}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.lt .btn{margin-right:8px}
+</style>
+</head>
+<body>
+<nav class="ltown-bar" aria-label="Lampertown"><a class="ltb-brand" href="../index.html#home"><img src="data:image/webp;base64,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" alt="">Lampertown</a><span class="ltb-here">The Fall</span><span class="ltb-sp"></span><a class="ltb-back" href="../index.html#stories">&lsaquo; Back to the Story Gallery</a></nav>
+<main class="wrap">
+ <div class="top">
+  <div class="crumb"><a href="../index.html#home">Home</a> › <a href="../index.html#stories">Step inside a story</a> › The Fall</div>
+  <h1>The Fall</h1>
+  <p class="sub">Genesis 3, from the serpent in the tree to the flaming sword at the east of the garden. Use the arrows, the keys, or swipe.</p>
+ </div>
+
+ <div id="stage" aria-roledescription="slideshow" aria-label="The Fall, step by step">
+  <img class="ph" id="phA" alt="">
+  <img class="ph" id="phB" alt="">
+  <div id="card"></div>
+  <div id="chip"></div>
+  <div id="cap"><div class="day"></div><p></p><cite></cite></div>
+  <button class="nav" id="prev" aria-label="Previous step">&lsaquo;</button>
+  <button class="nav" id="next" aria-label="Next step">&rsaquo;</button>
+ </div>
+
+ <div class="dial" id="dial" aria-label="Jump to a part of the story"><span class="lbl">The story</span></div>
+ <div class="strip" id="strip" aria-label="All steps"></div>
+
+ <div class="notes">
+  <div class="box" id="askBox"><div class="k" id="askK">Step 1 of 14</div><h3 id="askT"></h3><div id="askQ"></div></div>
+  <div class="box" id="wordBox"></div>
+ </div>
+
+ <section class="part" id="voices">
+  <h2>Three voices, one command</h2>
+  <p class="lead">God gave Adam one command (Genesis 2:16–17). Then the woman and the serpent each put it in their own words (3:1–5). Read across each row and tap the button to see what changed.</p>
+  <div class="ffbar"><button class="tog" id="vTog">Show what changed</button></div>
+  <div class="voices" id="vGrid"></div>
+  <p class="ffnote" id="vNote" hidden>The woman left out “freely” and added “neither shall ye touch it.” The serpent turned God’s gift of every tree into a question, and turned “thou shalt surely die” into “ye shall not surely die.”</p>
+ </section>
+
+ <section class="part" id="cover">
+  <h2>Three coverings</h2>
+  <p class="lead">Follow what they wear through Genesis 2 and 3. Tap each one.</p>
+  <div class="ff" id="cv"></div>
+  <p class="ffnote">They covered themselves with leaves they sewed. God covered them with coats He made. Scripture never says which animal the skins came from, so the picture doesn’t show one.</p>
+ </section>
+
+ <section class="part" id="blame">
+  <h2>“Where art thou?”</h2>
+  <p class="lead">God asks the questions in Genesis 3:9–13. Tap to follow each answer.</p>
+  <div class="chain" id="chain"></div>
+ </section>
+
+ <section class="part" id="slider">
+  <h2>Same garden, another hour</h2>
+  <p class="lead">Drag the line.</p>
+  <div class="ffbar" id="baPick"></div>
+  <div class="ba" id="ba"><img id="baL" alt=""><img class="after" id="baR" alt=""><div class="bar"></div><span class="lab l" id="baLl"></span><span class="lab r" id="baRl"></span><input type="range" min="0" max="100" value="50" aria-label="Compare the two pictures"></div>
+ </section>
+
+ <section class="part" id="words">
+  <h2>Words from the Hebrew</h2>
+  <p class="lead">Genesis was first written in Hebrew. A few of its words in this chapter carry more than one English word can hold.</p>
+  <div class="words" id="wordGrid"></div>
+ </section>
+
+ <section class="part" id="look">
+  <h2>Look, and take it home</h2>
+  <div class="lt">
+   <div class="box"><div class="k">Look · The promise kept</div>
+    <blockquote>Wherefore, as by one man sin entered into the world, and death by sin; and so death passed upon all men, for that all have sinned.<cite>Romans 5:12</cite></blockquote>
+    <blockquote>For as by one man’s disobedience many were made sinners, so by the obedience of one shall many be made righteous.<cite>Romans 5:19</cite></blockquote>
+    <blockquote>But when the fulness of the time was come, God sent forth his Son, made of a woman.<cite>Galatians 4:4</cite></blockquote>
+    <blockquote>And the soldiers platted a crown of thorns, and put it on his head.<cite>John 19:2</cite></blockquote>
+    <p>The first promise in the Bible comes in the middle of the curse: the seed of the woman would bruise the serpent’s head. Jesus is that seed, “made of a woman.” He wore the curse’s thorns on His head, and by His obedience many are made righteous.</p>
+    <a class="btn" href="../way-home/index.html">Walk The Way Home ›</a>
+    <a class="btn" href="../scarlet-thread/index.html#knot=S1">The first knot in the Scarlet Thread ›</a>
+   </div>
+   <div class="box"><div class="k">Took · Memory verse</div>
+    <p style="font-size:24px;line-height:1.4;margin-top:.6em">“And I will put enmity between thee and the woman, and between thy seed and her seed; it shall bruise thy head, and thou shalt bruise his heel.”</p>
+    <p style="color:var(--muted)">Genesis 3:15</p>
+    <p><b>This week:</b> notice the moment you want to hide something or blame someone else. Stop, and come out into the light: tell God the truth, the way Adam and Eve didn’t.</p>
+   </div>
+  </div>
+ </section>
+ <footer>Scripture: King James Version. Pictures are photographic illustrations; where the text is silent they show only what it says. The fruit is not named in Genesis, so it is not shown as any fruit known today. <a href="../creation/index.html">‹ Back to Creation</a></footer>
+</main>
+
+<script src="../present-kit.js"></script>
+<script>
+(() => {
+const P = 'photos/', CP = '../creation/photos/';
+// Each story step: picture, label, KJV caption, reference, part of the story
+const S = [
+ {img:'01', t:'The serpent', part:0, cap:'Now the serpent was more subtil than any beast of the field which the LORD God had made.', ref:'Genesis 3:1'},
+ {img:'02', t:'“Yea, hath God said?”', part:0, cap:'And he said unto the woman, Yea, hath God said, Ye shall not eat of every tree of the garden? … And the serpent said unto the woman, Ye shall not surely die.', ref:'Genesis 3:1, 4'},
+ {img:'03', t:'She took', part:0, cap:'And when the woman saw that the tree was good for food, and that it was pleasant to the eyes, and a tree to be desired to make one wise, she took of the fruit thereof, and did eat,', ref:'Genesis 3:6'},
+ {img:'04', t:'He did eat', part:0, cap:'… and gave also unto her husband with her; and he did eat.', ref:'Genesis 3:6'},
+ {img:'05', t:'Eyes opened', part:1, cap:'And the eyes of them both were opened, and they knew that they were naked; and they sewed fig leaves together, and made themselves aprons.', ref:'Genesis 3:7'},
+ {img:'06', t:'They hid', part:1, cap:'And they heard the voice of the LORD God walking in the garden in the cool of the day: and Adam and his wife hid themselves from the presence of the LORD God amongst the trees of the garden.', ref:'Genesis 3:8'},
+ {img:'07', t:'“Where art thou?”', part:1, cap:'And the LORD God called unto Adam, and said unto him, Where art thou? … The woman whom thou gavest to be with me, she gave me of the tree … The serpent beguiled me, and I did eat.', ref:'Genesis 3:9, 12–13'},
+ {img:'08', t:'The serpent cursed', part:2, cap:'Because thou hast done this, thou art cursed above all cattle, and above every beast of the field; upon thy belly shalt thou go, and dust shalt thou eat all the days of thy life.', ref:'Genesis 3:14'},
+ {img:'09', t:'The first promise', part:2, cap:'And I will put enmity between thee and the woman, and between thy seed and her seed; it shall bruise thy head, and thou shalt bruise his heel.', ref:'Genesis 3:15'},
+ {img:'10', t:'Thorns and thistles', part:2, cap:'Cursed is the ground for thy sake … Thorns also and thistles shall it bring forth to thee … In the sweat of thy face shalt thou eat bread, till thou return unto the ground … for dust thou art, and unto dust shalt thou return.', ref:'Genesis 3:17–19'},
+ {img:'11', t:'Coats of skins', part:3, cap:'And Adam called his wife\'s name Eve; because she was the mother of all living. Unto Adam also and to his wife did the LORD God make coats of skins, and clothed them.', ref:'Genesis 3:20–21'},
+ {img:'12', t:'Driven out', part:3, cap:'So he drove out the man; and he placed at the east of the garden of Eden Cherubims, and a flaming sword which turned every way, to keep the way of the tree of life.', ref:'Genesis 3:24'},
+ {img:'09', t:'Look', part:4, card:'look', cap:'For as by one man\'s disobedience many were made sinners, so by the obedience of one shall many be made righteous.', ref:'Romans 5:19'},
+ {img:'12', t:'Took', part:4, card:'took', cap:'And I will put enmity between thee and the woman, and between thy seed and her seed; it shall bruise thy head, and thou shalt bruise his heel.', ref:'Genesis 3:15'}
+];
+const PARTS = [['The temptation','3:1–6'], ['Hiding','3:7–13'], ['The sentence','3:14–19'], ['Sent out','3:20–24'], ['Look & Took','']];
+
+// Hebrew words, and the step each belongs to
+const W = {
+ arum:{heb:'עָרוּם · עֲרוּמִּים', w:'arum · arummim', m:'subtil · naked', v:'Genesis 3:1; 2:25', p:'The last verse of chapter 2 says they were arummim, naked, and not ashamed. The very next verse calls the serpent arum, subtil. In Hebrew the two words sound almost the same: the story turns on a play on words.'},
+ nachash:{heb:'נָחָשׁ', w:'nachash', m:'serpent', v:'Genesis 3:1', p:'The ordinary Hebrew word for a snake. Genesis calls it a beast of the field that God had made. Revelation names who was speaking through it: “that old serpent, called the Devil, and Satan” (Revelation 12:9).'},
+ ayyeka:{heb:'אַיֶּכָּה', w:'ayyekkah', m:'where art thou?', v:'Genesis 3:9', p:'One short word in Hebrew. God knew where Adam was. The question was an invitation to come out and answer, and the first words God speaks after the fall are a call, not a sentence.'},
+ zera:{heb:'זֶרַע', w:'zera', m:'seed', v:'Genesis 3:15', p:'Seed, offspring, descendants. It can mean many people or one person. Paul makes the point that the promise looked to one: “not, And to seeds, as of many; but as of one, And to thy seed, which is Christ” (Galatians 3:16).'},
+ kerub:{heb:'כְּרֻבִים', w:'kerubim', m:'cherubims', v:'Genesis 3:24', p:'Heavenly beings who guard God\'s holy presence. Later, two golden cherubims with outstretched wings were made on the mercy seat of the ark (Exodus 25:20), and cherubims were woven into the veil before the holiest place.'}
+};
+const WSTEP = {0:'arum',1:'nachash',6:'ayyeka',8:'zera',11:'kerub'};
+
+// Teaching content (Lampertown Teaching Pattern; questions pitched at teens)
+const T = window.FALL_TEACH = {
+ big:'Sin came into the world when the first people doubted God\'s word and disobeyed it; but in the same chapter God promised the One who would crush the serpent.',
+ hook:'Think of a time you did something you knew was wrong. What was the first thing you wanted to do afterward: tell someone, hide it, or blame someone else?',
+ why:'Genesis 3 explains why the world is beautiful and broken at the same time, why we hide and blame, and why we die. It also holds the first promise of a Saviour, the first thread of the gospel.',
+ read:['Genesis 2:25–3:1','Genesis 3:1–5','Genesis 3:6','Genesis 3:6','Genesis 3:7','Genesis 3:8','Genesis 3:9–13','Genesis 3:14','Genesis 3:15','Genesis 3:16–19','Genesis 3:20–21','Genesis 3:22–24'],
+ say:['The garden is the same one God made in Genesis 2: every tree good for food, and the two trees in the middle. They were naked and not ashamed. And in the branches of one tree there is a serpent, the most subtil beast God had made.',
+  'The serpent\'s first words are a question about what God said. Then he contradicts God outright: “Ye shall not surely die.” He promises their eyes will be opened and they will be as gods.',
+  'Look at what she saw: good for food, pleasant to the eyes, desired to make one wise. Every one of those things was true of the fruit. The problem was not the fruit; it was that God had said no.',
+  'Genesis says Adam was “with her.” He was there. She gave it to him, and he ate.',
+  'Their eyes were opened, as the serpent said, but what they saw was that they were naked. The first thing they did was try to cover themselves, with leaves they sewed together.',
+  'In the cool of the day they heard the LORD God walking in the garden, and they hid from Him among the very trees He had planted for them.',
+  'God asks questions He already knows the answers to. Adam blames the woman, and God who gave her. The woman blames the serpent. Nobody says “I did it.”',
+  'God speaks to the serpent first and does not ask it a single question. It is cursed above every beast: on its belly, eating dust.',
+  'In the middle of the curse comes a promise. The woman\'s seed and the serpent will be enemies. The serpent will bruise His heel, but He will bruise the serpent\'s head. This is the first promise of the Saviour in the Bible.',
+  'To the woman God says childbirth will come with sorrow (3:16). To Adam: the ground is cursed. It will bring thorns and thistles, he will work in sweat, and he will return to the dust he was made from.',
+  'Adam names his wife Eve, “mother of all living,” right after hearing they will die. Then God Himself makes them coats of skins and clothes them. The leaves they made are not enough; God covers them.',
+  'God sends them out of the garden so they cannot eat from the tree of life and live for ever in their sin. Cherubims and a turning, flaming sword keep the way to the tree of life.'],
+ point:['Find the serpent. It is up in the left one of the two trees in the middle of the garden. Can you spot it?',
+  'Point to the serpent on the branch, facing the woman, and to the man standing with her.',
+  'Point to the fruit. Notice it is not an apple: Genesis never names the fruit.',
+  'Point to the bite already taken, as she passes the fruit to him.',
+  'Point to the fig leaves and the stitches.',
+  'Point to the wind bending the trees and the light moving among them. Can you see Adam and Eve? That is the point: they hid.',
+  'Point to his hand pointing at her, and her hand pointing at the serpent.',
+  'Point to the serpent now flat in the dust, where in the first picture it was up in the tree.',
+  'Point to the heel and the serpent\'s head. Both are bruised. Which wound would be worse: a bruised heel, or a bruised head?',
+  'Point to the thorns, the cracked ground and the drop of sweat.',
+  'Point to the coats God made, and the fig-leaf aprons left lying on the grass.',
+  'Point to the two cherubims and the flaming sword between them, and to Adam and Eve outside, looking back.'],
+ ask:[[['Notice','What two words in Genesis 2:25 and 3:1 does the Hebrew make sound alike? (See the word card.)'],['Wonder','Why do you think Genesis tells us the serpent was made by God before it tells us what it said?']],
+  [['Notice','Compare the serpent\'s question with what God actually said in 2:16–17. What did the serpent change?'],['Wonder','Why do you think the serpent started with a question instead of a lie?']],
+  [['Notice','List the three things she saw about the tree. Were any of them false?'],['Connect','1 John 2:16 names “the lust of the flesh, and the lust of the eyes, and the pride of life.” How do those line up with verse 6?']],
+  [['Notice','Where was Adam when this happened?'],['Wonder','Why do you think Adam said nothing?']],
+  [['Notice','The serpent said their eyes would be opened. They were. What did they see?'],['Wonder','Why do you think covering themselves was the first thing they did?']],
+  [['Notice','Where did they hide, and from whom?'],['Live','What are the “trees” people hide behind from God today?']],
+  [['Notice','Who does Adam blame? Who does Eve blame? Who does God not ask at all?'],['Live','When you get caught, what is your first instinct: own it, hide it, or blame someone?']],
+  [['Notice','How is the serpent different from the first picture?']],
+  [['Notice','Who will bruise whose head, and whose heel?'],['Connect','Galatians 4:4 says God sent His Son “made of a woman.” Who is the seed of the woman?']],
+  [['Notice','What grows from the cursed ground?'],['Connect','What did the soldiers put on Jesus\' head in John 19:2? Why might that matter after reading Genesis 3:18?']],
+  [['Notice','Who made the coats of skins, and who made the aprons?'],['Wonder','Why weren\'t the leaves enough?']],
+  [['Notice','What are the cherubims guarding?'],['Wonder','Was sending them out only a punishment, or could it also be a mercy? Read 3:22.']]],
+ look:'Romans 5 tells Genesis 3 from the other end: by one man sin entered the world, and death by sin; by the obedience of one many are made righteous (5:12, 19). The seed of the woman is Jesus, “made of a woman” (Galatians 4:4). He wore the curse\'s thorns as a crown (John 19:2), His heel was bruised at the cross, and by His death and rising He crushed the serpent\'s head.',
+ connect:[['Connect','Romans 5:19 sets two men side by side. Who are they, and what did each one bring into the world?'],['Connect','In Genesis 3, God covered Adam and Eve with clothing He made. How does God cover a sinner today? (Read Isaiah 61:10.)']],
+ live:['Live','Is there something you are hiding from God right now, or someone you are blaming? What would it look like to come out from behind the trees and tell Him the truth?'],
+ home:'This week, notice the moment you want to hide something or blame someone else. Stop, and come out into the light: tell God the truth, the way Adam and Eve didn\'t. Learn Genesis 3:15 by heart.',
+ pray:'Thank God that He came looking for Adam and Eve, and that He keeps His promise. Confess to Him anything you have been hiding, and thank Him for Jesus, the seed of the woman who crushed the serpent\'s head.',
+ deeper:[['The Way Home', '../way-home/index.html'], ['The Scarlet Thread: the seed of the woman', '../scarlet-thread/index.html#knot=S1'], ['Creation', '../creation/index.html'], ['Genesis in the Library', '../present.html?p=library#b1/1']]
+};
+
+const $ = x => document.querySelector(x), stage = $('#stage');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const src = n => P + n + '.webp', thumb = n => P + n + '_t.webp';
+let cur = -1, front = $('#phA'), back = $('#phB');
+
+// story parts and strip
+$('#dial').insertAdjacentHTML('beforeend', PARTS.map(([p, r], i) => `<button data-d="${i}">${p}<small>${r || 'Jesus'}</small></button>`).join(''));
+$('#dial').querySelectorAll('button').forEach(b => b.onclick = () => show(S.findIndex(s => s.part === +b.dataset.d)));
+$('#strip').innerHTML = S.map((s, i) => `<button data-i="${i}" aria-label="Step ${i + 1}: ${esc(s.t)}">${!s.card ? `<img src="${thumb(s.img)}" alt="" loading="lazy">` : `<div class="blk">${s.t}</div>`}<span>${i + 1} · ${esc(s.t)}</span></button>`).join('');
+$('#strip').querySelectorAll('button').forEach(b => b.onclick = () => show(+b.dataset.i));
+
+function card(s) {
+  if (s.card === 'look') return `<div><div class="k">Look · The promise kept</div><h2>“Made of a woman”</h2>
+    <blockquote>For as by one man's disobedience many were made sinners, so by the obedience of one shall many be made righteous.<cite>Romans 5:19</cite></blockquote>
+    <blockquote>But when the fulness of the time was come, God sent forth his Son, made of a woman.<cite>Galatians 4:4</cite></blockquote></div>`;
+  return `<div><div class="k">Took · Memory verse</div><p class="mem">“And I will put enmity between thee and the woman, and between thy seed and her seed; it shall bruise thy head, and thou shalt bruise his heel.”</p><blockquote><cite>Genesis 3:15</cite></blockquote></div>`;
+}
+function show(i, opt = {}) {
+  i = Math.max(0, Math.min(S.length - 1, i)); if (i === cur && !opt.force) return;
+  cur = i; const s = S[i];
+  const want = src(s.img);
+  if (!front.classList.contains('on') || !front.src.endsWith(want)) {
+    back.classList.remove('on', 'zoom'); back.src = want; void back.offsetWidth;
+    back.style.transformOrigin = i === 0 ? '42% 42%' : ['50% 50%', '30% 40%', '70% 45%', '50% 70%'][i % 4];
+    const go = () => { back.classList.add('on', 'zoom'); front.classList.remove('on'); [front, back] = [back, front]; };
+    back.complete ? go() : (back.onload = go);
+  }
+  $('#card').innerHTML = s.card ? card(s) : ''; $('#card').classList.toggle('on', !!s.card);
+  $('#chip').textContent = s.t; $('#chip').style.opacity = s.card ? 0 : 1;
+  $('#cap').classList.toggle('off', !!s.card);
+  $('#cap .day').textContent = PARTS[s.part][0];
+  $('#cap p').textContent = s.cap; $('#cap cite').textContent = s.ref;
+  $('#prev').disabled = i === 0; $('#next').disabled = i === S.length - 1;
+  $('#dial').querySelectorAll('button').forEach(b => { const d = +b.dataset.d; b.classList.toggle('on', d === s.part); b.classList.toggle('past', d < s.part); });
+  $('#strip').querySelectorAll('button').forEach((b, k) => b.classList.toggle('on', k === i));
+  const sb = $('#strip').children[i]; if (sb && !opt.quiet) sb.scrollIntoView({block: 'nearest', inline: 'center', behavior: 'smooth'});
+  $('#askK').textContent = `Step ${i + 1} of ${S.length} · ${s.ref}`;
+  $('#askT').textContent = s.card === 'look' ? 'Look: what this shows us' : s.card === 'took' ? 'Took: take it home' : s.t;
+  const qs = s.card === 'look' ? T.connect : s.card === 'took' ? [T.live] : T.ask[i];
+  $('#askQ').innerHTML = (s.card ? `<p>${esc(s.card === 'look' ? T.look : T.home)}</p>` : `<p>${esc(T.say[i])}</p>`) + qs.map(([l, q]) => `<div class="q"><b class="${l}">${l}</b><span>${esc(q)}</span></div>`).join('');
+  const w = W[WSTEP[i]];
+  $('#wordBox').innerHTML = w ? `<div class="k">The Hebrew word</div><div class="word" style="margin-top:8px"><div class="heb">${w.heb}</div><div><h4>${esc(w.w)}<small>“${esc(w.m)}”</small></h4><p>${esc(w.p)}</p></div></div>`
+    : `<div class="k">Point at the picture</div><p style="margin:.5em 0 0">${esc(s.card ? (s.card === 'look' ? 'The heel and the head. The promise God made in the garden, He kept at the cross.' : 'Outside the garden, looking back. Read the memory verse together twice, then say it without looking.') : T.point[i])}</p>`;
+  const n = S[i + 1]; if (n) (new Image).src = src(n.img);
+  if (!opt.quiet) try { history.replaceState(null, '', '#' + (i + 1)); } catch (e) {}
+}
+$('#prev').onclick = () => show(cur - 1); $('#next').onclick = () => show(cur + 1);
+stage.addEventListener('click', e => { if (e.target.closest('button,a')) return; const r = stage.getBoundingClientRect(); show(cur + ((e.clientX - r.left) < r.width / 3 ? -1 : 1)); });
+addEventListener('keydown', e => {
+  if (e.target.closest('input,textarea,select')) return;
+  if (e.key === 'ArrowRight' || e.key === 'PageDown') { show(cur + 1); e.preventDefault(); }
+  else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { show(cur - 1); e.preventDefault(); }
+  else if (e.key === 'Home') show(0); else if (e.key === 'End') show(S.length - 1);
+});
+let tx = null; stage.addEventListener('touchstart', e => tx = e.touches[0].clientX, {passive: true});
+stage.addEventListener('touchend', e => { if (tx === null) return; const d = e.changedTouches[0].clientX - tx; tx = null; if (Math.abs(d) > 40) show(cur + (d < 0 ? 1 : -1)); });
+
+// three voices
+const V = [['What God allowed', 'Of every tree of the garden thou mayest <mark>freely</mark> eat', 'We may eat of the fruit of the trees of the garden', 'Yea, hath God said, Ye shall <mark>not eat of every tree</mark> of the garden?'],
+           ['What God forbade', 'Of the tree of the knowledge of good and evil, thou shalt not eat of it', 'Of the fruit of the tree which is in the midst of the garden … Ye shall not eat of it, <mark>neither shall ye touch it</mark>', 'For God doth know that in the day ye eat thereof, then your eyes shall be opened, and <mark>ye shall be as gods</mark>'],
+           ['What would happen', 'In the day that thou eatest thereof thou shalt <mark>surely die</mark>', '<mark>Lest</mark> ye die', 'Ye shall <mark>not surely die</mark>']];
+$('#vGrid').innerHTML = `<div class="vh"></div><div class="vh">God said<small>Genesis 2:16–17</small></div><div class="vh">The woman said<small>Genesis 3:2–3</small></div><div class="vh serp">The serpent said<small>Genesis 3:1, 4–5</small></div>`
+  + V.map(r => `<div class="vr">${r[0]}</div>` + r.slice(1).map((c, k) => `<div class="vc${k === 2 ? ' serp' : ''}">“${c}”</div>`).join('')).join('');
+$('#vTog').onclick = () => { const on = $('#vGrid').classList.toggle('show'); $('#vTog').classList.toggle('on', on); $('#vNote').hidden = !on; $('#vTog').textContent = on ? 'Hide the changes' : 'Show what changed'; };
+
+// three coverings
+const CV = [[CP + '13.webp', 'Naked, and not ashamed', 'Genesis 2:25', 'And they were both naked, the man and his wife, and were not ashamed.'],
+            [src('05'), 'Aprons they made', 'Genesis 3:7', 'They sewed fig leaves together, and made themselves aprons.'],
+            [src('11'), 'Coats God made', 'Genesis 3:21', 'Unto Adam also and to his wife did the LORD God make coats of skins, and clothed them.']];
+$('#cv').innerHTML = CV.map(([im, t, r, q], i) => `<button class="pair cvr" data-i="${i}"><div class="imgs"><img src="${im}" alt="" loading="lazy"></div>
+  <div class="tx"><b>${i + 1} · ${t}</b><div class="q2">“${q}”</div><small>${r}</small></div></button>`).join('');
+document.querySelectorAll('.cvr').forEach(p => p.onclick = () => { document.querySelectorAll('.cvr').forEach(x => x.classList.toggle('on', x === p)); });
+
+// the blame chain
+const CH = [['God asks the man', 'Where art thou?', 'Genesis 3:9'],
+            ['The man answers', 'I heard thy voice in the garden, and I was afraid, because I was naked; and I hid myself.', 'Genesis 3:10'],
+            ['God asks', 'Who told thee that thou wast naked? Hast thou eaten of the tree, whereof I commanded thee that thou shouldest not eat?', 'Genesis 3:11'],
+            ['The man blames the woman, and God', 'The woman whom thou gavest to be with me, she gave me of the tree, and I did eat.', 'Genesis 3:12'],
+            ['God asks the woman', 'What is this that thou hast done?', 'Genesis 3:13'],
+            ['The woman blames the serpent', 'The serpent beguiled me, and I did eat.', 'Genesis 3:13'],
+            ['God asks the serpent', 'Nothing. God asks the serpent no question at all. He pronounces its curse, and in it, the promise of the woman\'s seed.', 'Genesis 3:14–15']];
+let chN = 1;
+const chDraw = () => { $('#chain').innerHTML = CH.map(([w, q, r], i) => `<div class="link${i < chN ? ' on' : ''}${i === CH.length - 1 ? ' end' : ''}"><b>${w}</b><p>${i === CH.length - 1 ? esc(q) : '“' + esc(q) + '”'}</p><cite>${r}</cite></div>`).join('')
+  + (chN < CH.length ? `<button class="tog on" id="chNext">Next answer ›</button>` : `<button class="tog" id="chNext">Start again</button>`);
+  $('#chNext').onclick = () => { chN = chN < CH.length ? chN + 1 : 1; chDraw(); }; };
+chDraw();
+
+// before and after (the garden plate shares one camera)
+const BA = [['01', '06', 'The garden', 'The cool of the day'], ['01', '10', 'The garden', 'Cursed ground'], ['04', '07', 'He did eat', 'The blame']];
+const ba = $('#ba'), rng = ba.querySelector('input');
+$('#baPick').innerHTML = BA.map((x, i) => `<button class="tog${i ? '' : ' on'}" data-i="${i}">${x[2]} → ${x[3]}</button>`).join('');
+const baSet = i => { const [l, r, ll, rl] = BA[i]; $('#baL').src = src(l); $('#baR').src = src(r); $('#baLl').textContent = ll; $('#baRl').textContent = rl;
+  $('#baPick').querySelectorAll('button').forEach((b, k) => b.classList.toggle('on', k === i)); };
+$('#baPick').querySelectorAll('button').forEach(b => b.onclick = () => baSet(+b.dataset.i));
+rng.oninput = () => ba.style.setProperty('--x', rng.value + '%'); baSet(0);
+
+// word cards
+$('#wordGrid').innerHTML = Object.values(W).map(w => `<div class="wcard"><div class="heb">${w.heb}</div><h4>${esc(w.w)}<small>“${esc(w.m)}”</small></h4><div class="v">${esc(w.v)}</div><p>${esc(w.p)}</p></div>`).join('');
+
+// start where the link says (#5 = step 5)
+const h = parseInt(location.hash.slice(1), 10);
+show(h >= 1 && h <= S.length ? h - 1 : 0, {quiet: true});
+addEventListener('hashchange', () => { const k = parseInt(location.hash.slice(1), 10); if (k >= 1 && k <= S.length) show(k - 1, {quiet: true}); });
+
+// presenter mode: one lesson, 14 steps
+const qsOf = i => S[i].card === 'look' ? T.connect : S[i].card === 'took' ? [T.live] : (i === 0 ? [['Hook', T.hook], ...T.ask[0]] : T.ask[i]);
+const moreOf = i => { const w = W[WSTEP[i]], s = S[i];
+  let h = s.card ? '' : `<h4>Point</h4><p>${esc(T.point[i])}</p><h4>Read</h4><p>${esc(T.read[i])}</p>`;
+  if (i === 0) h = `<h4>Big Idea</h4><p>${esc(T.big)}</p><h4>Why it matters</h4><p>${esc(T.why)}</p>` + h;
+  if (w) h += `<h4>Hebrew: ${esc(w.w)} (“${esc(w.m)}”)</h4><p>${esc(w.p)}</p>`;
+  if (s.card === 'took') h += `<h4>Take-home</h4><p>${esc(T.home)}</p><h4>Pray</h4><p>${esc(T.pray)}</p>`;
+  if (s.card === 'look') h += `<h4>Big Idea</h4><p>${esc(T.big)}</p>`;
+  return h; };
+if (window.LTP) LTP.register({
+  piece: 'fall', stage: '#stage', aspect: '16/9',
+  hide: ['.ltown-bar', '.top', '.dial', '.strip', '.notes', 'section.part', 'footer', '.nav'],
+  current: () => 'fall',
+  lessons: () => [{id: 'fall', title: 'The Fall', sub: 'Genesis 3 · The serpent, the fruit and the first promise'}],
+  steps: () => S.map((s, i) => ({id: 's' + (i + 1), title: s.t, cap: s.cap, ref: s.ref,
+    read: s.card === 'look' ? T.look : s.card === 'took' ? T.home : T.say[i], ask: qsOf(i), more: moreOf(i)})),
+  go: (l, i) => show(i, {quiet: true})
+});
+})();
+</script>
+<script src="/hit.js" defer></script>
+</body>
+</html>

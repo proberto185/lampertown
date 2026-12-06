@@ -33,6 +33,8 @@ async () => {
 """
 
 PIECES = [  # presenter key, page, name, where it opens normally
+    ('creation', 'creation/index.html', 'Creation', 'creation/index.html'),
+    ('fall', 'fall/index.html', 'The Fall', 'fall/index.html'),
     ('exodus', 'exodus/index.html', 'The Exodus', 'exodus/index.html'),
     ('paul', 'pauls-journeys/index.html', "Paul's Journeys", 'pauls-journeys/index.html'),
     ('passion', 'passion-week/index.html', 'Passion Week', 'passion-week/index.html'),

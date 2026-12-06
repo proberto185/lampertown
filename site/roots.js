@@ -10,6 +10,7 @@ window.LINKS = {
   miracles: "life-of-jesus/index.html",
   exodus: "exodus/index.html",
   creation: "creation/index.html",
+  fall: "fall/index.html",
   library: "library/index.html"
 };
 
@@ -42,7 +43,11 @@ window.STORIES = [
    built:true,link:"creation",cta:"Step into Creation"},
   {id:"eden",art:"palm_grove",y:-4004,era:"creation",title:"The Garden of Eden",place:"Eden, between the rivers (location unknown)",lon:46.7,lat:31.0,
    people:[],themes:[],ref:"Genesis 2:8",verse:"And the LORD God planted a garden eastward in Eden; and there he put the man whom he had formed.",
-   sum:"God makes the first man and woman and places them in a garden watered by four rivers, two of them the Tigris and the Euphrates."},
+   sum:"God makes the first man and woman and places them in a garden watered by a river that, after it leaves the garden, parts into four heads, among them the Hiddekel and the Euphrates."},
+  {id:"fall",art:"palm_grove",y:-4003.9,era:"creation",title:"The Fall",place:"The garden, east in Eden (location unknown)",lon:46.75,lat:30.9,
+   people:["adam","eve"],themes:[],ref:"Genesis 3:15",verse:"And I will put enmity between thee and the woman, and between thy seed and her seed; it shall bruise thy head, and thou shalt bruise his heel.",
+   sum:"The serpent, the fruit, the hiding and the first promise of a Saviour: Genesis 3 in photographs, step by step, with the Hebrew words and questions for teens.",
+   built:true,link:"fall",cta:"Step into The Fall"},
   {id:"ararat",art:"ark",y:-2347,era:"creation",title:"The Ark Comes to Rest",place:"Mountains of Ararat",lon:44.3,lat:39.7,
    people:["noah"],themes:["faith"],ref:"Genesis 8:4",verse:"And the ark rested in the seventh month, on the seventeenth day of the month, upon the mountains of Ararat.",
    sum:"After the flood, Noah's ark settles in the mountains, and God sets His rainbow in the clouds as a promise."},
