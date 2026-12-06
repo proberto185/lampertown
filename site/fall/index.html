@@ -345,7 +345,7 @@ const T = window.FALL_TEACH = {
 const $ = x => document.querySelector(x), stage = $('#stage');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const src = n => P + n + '.webp', thumb = n => P + n + '_t.webp';
-let cur = -1, front = $('#phA'), back = $('#phB');
+let swapTok = 0, cur = -1, front = $('#phA'), back = $('#phB');
 
 // story parts and strip
 $('#dial').insertAdjacentHTML('beforeend', PARTS.map(([p, r], i) => `<button data-d="${i}">${p}<small>${r || 'Jesus'}</small></button>`).join(''));
@@ -364,10 +364,12 @@ function show(i, opt = {}) {
   cur = i; const s = S[i];
   const want = src(s.img);
   if (!front.classList.contains('on') || !front.src.endsWith(want)) {
-    back.classList.remove('on', 'zoom'); back.src = want; void back.offsetWidth;
+    back.onload = null; back.classList.remove('on', 'zoom'); back.src = want; void back.offsetWidth;
     back.style.transformOrigin = i === 0 ? '42% 42%' : ['50% 50%', '30% 40%', '70% 45%', '50% 70%'][i % 4];
-    const go = () => { back.classList.add('on', 'zoom'); front.classList.remove('on'); [front, back] = [back, front]; };
-    back.complete ? go() : (back.onload = go);
+    // swap exactly once per request; a stale or repeated load event must not swap the pictures back
+    const el = back, tok = ++swapTok;
+    const go = () => { el.onload = null; if (tok !== swapTok || front === el) return; el.classList.add('on', 'zoom'); front.classList.remove('on'); back = front; front = el; };
+    el.onload = go; if (el.complete && el.naturalWidth) go();
   }
   $('#card').innerHTML = s.card ? card(s) : ''; $('#card').classList.toggle('on', !!s.card);
   $('#chip').textContent = s.t; $('#chip').style.opacity = s.card ? 0 : 1;
