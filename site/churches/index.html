@@ -279,7 +279,7 @@ const PAIRS = C.pairs || {};
 const phone = () => matchMedia('(max-width:760px)').matches;
 let seen = new Set(), patDone = false; try { seen = new Set(JSON.parse(localStorage.getItem('lt-churches-seen') || '[]')); patDone = localStorage.getItem('lt-churches-patmos') === '1'; } catch (e) {}
 if (seen.size) patDone = true; // anyone who has already opened a church is past Patmos
-const save = () => { try { localStorage.setItem('lt-churches-seen', JSON.stringify([...seen])); } catch (e) {} };
+const save = () => { if (window.LTP && LTP.on) return; try { localStorage.setItem('lt-churches-seen', JSON.stringify([...seen])); } catch (e) {} };
 let selected = null, cur = null, step = 0, viewNow = 'vMap';
 
 // ——— the lampstands on the map ———
@@ -388,7 +388,7 @@ function showStep() {
   if (!img) { img = document.createElement('img'); img.className = 'ph'; box.insertBefore(img, box.firstChild); }
   const old = box.querySelector('img.ph.on');
   img.alt = `${s.title}: ${st.t}`; img.src = IMG(st.img);
-  if (s.id === 'patmos' && !patDone) { patDone = true; try { localStorage.setItem('lt-churches-patmos', '1'); } catch (e) {} paintLamps(); }
+  if (s.id === 'patmos' && !patDone) { patDone = true; try { if (!(window.LTP && LTP.on)) localStorage.setItem('lt-churches-patmos', '1'); } catch (e) {} paintLamps(); }
   const done = () => { void img.offsetWidth; img.classList.add('on'); if (old && old !== img) old.classList.remove('on'); };
   if (img.complete && img.naturalWidth) done(); else img.onload = done;
   const lab = s.church ? `${s.church.n}.${step + 1}` : `${step + 1} of ${s.steps.length}`;
@@ -401,7 +401,7 @@ function showStep() {
   $('#askBox').innerHTML = st.ask.map(a => `<p><b>${esc(a[0])}</b>${esc(a[1])}</p>`).join('');
   $('#prev').disabled = step === 0 && s.id === 'patmos';
   const last = step === s.steps.length - 1, ci = s.church ? CH.indexOf(s.church) : -1;
-  $('#next').textContent = !last ? 'Next ›' : s.id === 'patmos' ? 'To the map: the seven churches ›' : s.church ? (CH[ci + 1] ? `Next church: ${CH[ci + 1].name} ›` : 'He stands at the door ›') : 'The Way Home ›';
+  $('#next').textContent = !last ? 'Next ›' : s.id === 'patmos' ? 'To the map: the seven churches ›' : s.church ? (CH[ci + 1] ? `Back to the map: ${CH[ci + 1].name} is next ›` : 'He stands at the door ›') : 'The Way Home ›';
   $('#toLetter').hidden = !s.church;
   setHash(`${s.id}/${step + 1}`);
 }
@@ -410,7 +410,7 @@ $('#prev').onclick = () => { if (step > 0) { step--; showStep(); } else if (cur.
 $('#next').onclick = () => {
   if (step < cur.steps.length - 1) { step++; return showStep(); }
   if (cur.id === 'patmos') { cur = null; selected = null; closeFile(); paintLamps(); return view('vMap'); }
-  if (cur.church) { const nx = CH[CH.indexOf(cur.church) + 1]; return nx ? openFile(nx.id) : openStory('door', 0); }
+  if (cur.church) { const nx = CH[CH.indexOf(cur.church) + 1]; if (!nx) return openStory('door', 0); cur = null; closeFile(); return view('vMap'); }
   location.href = '../way-home/index.html';
 };
 $('#toLetter').onclick = () => { if (cur && cur.church) openLetter(cur.id); };
