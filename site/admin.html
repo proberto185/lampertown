@@ -182,7 +182,7 @@ details.note summary{cursor:pointer;font-weight:700}
             '<li><b>Secret</b> named <code>CLERK_SECRET_KEY</code>, value: the key you copied ' + (e.clerk ? '<span class="badge b-good">already added</span>' : '') + '</li>' +
             '<li><b>Text</b> variable named <code>ADMIN_EMAILS</code>, value: the email you sign in to Lampertown with (several can be separated by commas) ' + (e.emails ? '<span class="badge b-good">already added</span>' : '') + '</li></ul></li>' +
             '<li>Deploy, then reload this page.</li></ol><p class="small muted">Your account id, if you ever need it: <code>' + esc(e.you) + '</code></p>');
-          if (e.status === 403) return state('<h1>Admin portal</h1><p>This page is only for Lampertown’s administrators. You are signed in as ' + esc($('me').textContent) + '.</p>');
+          if (e.status === 403) return state('<h1>Admin portal</h1><p>This page is only for Lampertown’s administrators. You are signed in as ' + esc($('me').textContent) + '.</p>' + (e.why ? '<p class="small muted"><b>Why:</b> ' + esc(e.why) + '</p>' : ''));
           state('<h1>Admin portal</h1><p class="b-bad">Could not load (' + esc(e.error || e.status || 'network') + '). Please reload.</p>');
         });
     });

@@ -779,21 +779,30 @@ async function clerkApi(env, path, method = 'GET') {
   return o;
 }
 const primaryEmail = u => (u.email_addresses || []).find(x => x.id === u.primary_email_address_id) || (u.email_addresses || [])[0] || null;
-const adminList = env => String(env.ADMIN_EMAILS || '').split(',').map(x => x.trim().toLowerCase()).filter(Boolean);
+const adminList = env => String(env.ADMIN_EMAILS || '').split(/[,;\s]+/).map(x => x.replace(/["'<>]/g, '').trim().toLowerCase()).filter(Boolean);
 async function adminEmail(env, user) {
   const ids = String(env.ADMIN_USERS || '').split(',').map(x => x.trim()).filter(Boolean);
-  if (ids.includes(user)) return 'admin';
+  if (ids.includes(user)) return {email: 'admin'};
   const list = adminList(env);
-  if (!env.CLERK_SECRET_KEY || !list.length) return null;
+  if (!env.CLERK_SECRET_KEY || !list.length) return {email: null, why: 'setup'};
   const c = adminCache.get(user);
-  if (c && Date.now() - c.at < 600_000) return c.email;
-  let email = null;
+  if (c && Date.now() - c.at < (c.email ? 600_000 : 15_000)) return c;
+  let out;
   try {
     const e = primaryEmail(await clerkApi(env, `/v1/users/${encodeURIComponent(user)}`));
-    if (e && e.verification && e.verification.status === 'verified' && list.includes(String(e.email_address).toLowerCase())) email = e.email_address;
-  } catch (e) { console.error('admin check', e.message); return null; }
-  adminCache.set(user, {email, at: Date.now()});
-  return email;
+    if (!e) out = {email: null, why: 'Clerk has no email on this account.'};
+    else if (!list.includes(String(e.email_address).toLowerCase())) out = {email: null, why: `This account's email isn't in ADMIN_EMAILS (the setting has ${list.length} email${list.length > 1 ? 's' : ''}; check the spelling).`};
+    else if (!e.verification || e.verification.status !== 'verified') out = {email: null, why: 'This email is not verified in Clerk yet.'};
+    else out = {email: e.email_address};
+  } catch (err) {
+    console.error('admin check', err.message);
+    out = {email: null, why: err.status === 401 || err.status === 403 ? 'Clerk refused CLERK_SECRET_KEY. Check that it is the Secret key (sk_live_…) of the production instance, copied whole.'
+      : err.status === 404 ? 'Clerk could not find this account with CLERK_SECRET_KEY. The key may belong to the development instance (sk_test_…) instead of production.'
+      : 'Could not reach Clerk (' + (err.status || err.message) + ').'};
+  }
+  out.at = Date.now();
+  adminCache.set(user, out);
+  return out;
 }
 
 let usersCache = null, usersAt = 0;
@@ -856,11 +865,11 @@ function etMidnight() {
 }
 
 async function admin(request, env, url, user) {
-  const email = await adminEmail(env, user);
+  const chk = await adminEmail(env, user), email = chk.email;
   if (!email) {
-    if (!env.ADMIN_USERS && (!env.CLERK_SECRET_KEY || !adminList(env).length))
+    if (chk.why === 'setup')
       return json({error: 'The admin portal needs two settings in Cloudflare first.', setup: true, clerk: !!env.CLERK_SECRET_KEY, emails: adminList(env).length > 0, you: user}, 503);
-    return json({error: 'This page is only for Lampertown’s administrators.'}, 403);
+    return json({error: 'This page is only for Lampertown’s administrators.', why: chk.why}, 403);
   }
   const p = url.pathname.slice('/api/admin/'.length), q = url.searchParams, M = request.method;
   const days = Math.min(Math.max(Number(q.get('days')) || 30, 1), KEEP_DAYS);
