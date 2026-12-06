@@ -423,7 +423,8 @@ function show(i, opt = {}) {
   setMap(cardOn(s) ? [] : s.map);
   $('#prev').disabled = i === 0; $('#next').disabled = i === l.steps.length - 1;
   $('#strip').querySelectorAll('button').forEach((b, k) => { b.classList.toggle('on', k === i); b.classList.toggle('past', k < i); });
-  const sb = $('#strip').children[i]; if (sb && !opt.quiet) sb.scrollIntoView({block: 'nearest', inline: 'center', behavior: 'smooth'});
+  // scroll the strip sideways only, so the page itself never jumps
+  const sb = $('#strip').children[i], st = $('#strip'); if (sb && !opt.quiet) st.scrollTo({left: sb.offsetLeft - st.offsetLeft - (st.clientWidth - sb.offsetWidth) / 2, behavior: 'smooth'});
   // teaching notes
   $('#askK').textContent = `${ACC[l.account]} · Step ${i + 1} of ${l.steps.length} · ${s.ref}`;
   $('#askT').textContent = s.kind === 'look' ? 'Look: what this shows us' : s.kind === 'took' ? 'Took: take it home' : s.t;
