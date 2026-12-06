@@ -61,8 +61,14 @@ button{font:inherit;color:inherit}
 .tl.lft{transform:translate(-100%,-50%);text-align:right}
 button.tl{pointer-events:auto;cursor:pointer;border-radius:4px}
 button.tl:focus-visible{outline:2px solid #1c2c4d;outline-offset:3px}
-button.tl.wait{animation:namePulse 2.4s ease-in-out infinite}
-button.tl.next{animation:namePulse 1.4s ease-in-out infinite;color:#5a2a00}
+button.tl.wait{animation:namePulse 1.8s ease-in-out infinite}
+button.tl.next{color:#4a2000;animation:namePulse 1.6s ease-in-out infinite}
+button.tl.wait::before,button.tl.next::before{content:"";position:absolute;inset:-35% -12%;z-index:-1;border-radius:999px;background:rgba(255,238,170,.92);box-shadow:0 0 .6vw .35vw rgba(255,226,140,.95),0 0 1.6vw .9vw rgba(255,170,40,.75),0 0 3vw 1.4vw rgba(255,150,20,.45);animation:halo 1.6s ease-in-out infinite;pointer-events:none}
+button.tl.next::after{content:"Open ›";display:block;font:700 .62em 'Alegreya Sans',sans-serif;letter-spacing:.06em;color:#7a3a00;text-shadow:0 0 4px #f3e3bf}
+button.tl{isolation:isolate}
+.lglow.next{animation:lampPulse 1.6s ease-in-out infinite}
+@keyframes halo{0%,100%{opacity:.2;transform:scale(.94)}50%{opacity:1;transform:scale(1.06)}}
+@keyframes lampPulse{0%,100%{opacity:.2}50%{opacity:1}}
 button.tl.seen{color:#5a3a12;text-shadow:0 0 3px #f3e3bf,0 0 8px #ffd27a,0 0 14px #f3c35c}
 button.tl:hover{color:#7a3a00;text-shadow:0 0 3px #f3e3bf,0 0 10px #ffd27a,0 0 18px #ffb340}
 @keyframes namePulse{0%,100%{text-shadow:0 0 3px #f3e3bf,0 0 6px #f3e3bf,0 0 10px #f3e3bf}50%{text-shadow:0 0 3px #f3e3bf,0 0 10px #ffd27a,0 0 22px #ffb340,0 0 30px #ffcf70}}
@@ -291,7 +297,8 @@ function paintLamps() {
     document.querySelector(`.flame[data-c="${c.id}"]`).hidden = !on; });
   const n = CH.filter(c => seen.has(c.id)).length, nx = CH.find(c => !seen.has(c.id));
   document.querySelector('button.tl.pat').classList.toggle('wait', !patDone);
-  document.querySelectorAll('button.tl[data-c]').forEach(b => { const v = seen.has(b.dataset.c); b.classList.toggle('seen', v); b.classList.toggle('next', !v && nx && b.dataset.c === nx.id && patDone); b.classList.toggle('wait', !v && !(nx && b.dataset.c === nx.id && patDone)); });
+  document.querySelectorAll('button.tl[data-c]').forEach(b => { const v = seen.has(b.dataset.c); b.classList.toggle('seen', v); b.classList.toggle('next', !v && nx && b.dataset.c === nx.id && patDone); b.classList.remove('wait'); });
+  document.querySelectorAll('.lglow').forEach(g => g.classList.toggle('next', !!(patDone && nx && g.dataset.c === nx.id)));
   $('#patmos').classList.toggle('done', patDone);
   $('#progress').textContent = !patDone && !n ? 'Begin with John on Patmos, then choose a church by name' : n === 7 ? 'All seven lampstands are lit' : `${n} of 7 lampstands lit · next on the road: ${nx.name}`;
   if (window.LampFlame && LampFlame.scan) LampFlame.scan();
@@ -376,7 +383,7 @@ function showStep() {
   if (!img) { img = document.createElement('img'); img.className = 'ph'; box.insertBefore(img, box.firstChild); }
   const old = box.querySelector('img.ph.on');
   img.alt = `${s.title}: ${st.t}`; img.src = IMG(st.img);
-  if (s.id === 'patmos' && step === s.steps.length - 1 && !patDone) { patDone = true; try { localStorage.setItem('lt-churches-patmos', '1'); } catch (e) {} paintLamps(); }
+  if (s.id === 'patmos' && !patDone) { patDone = true; try { localStorage.setItem('lt-churches-patmos', '1'); } catch (e) {} paintLamps(); }
   const done = () => { void img.offsetWidth; img.classList.add('on'); if (old && old !== img) old.classList.remove('on'); };
   if (img.complete && img.naturalWidth) done(); else img.onload = done;
   const lab = s.church ? `${s.church.n}.${step + 1}` : `${step + 1} of ${s.steps.length}`;
