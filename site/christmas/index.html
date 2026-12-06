@@ -32,6 +32,15 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* the thin evergreen-and-crimson rule used throughout */
 .rule{height:5px;border-top:1px solid var(--green2);border-bottom:1px solid var(--red2);opacity:.55;margin:10px 0}
 
+/* tabs across the top: The Story, then the study sections */
+.tabs{position:sticky;top:48px;z-index:50;display:flex;gap:4px;overflow-x:auto;margin:6px 0 0;padding:8px 0 0;background:var(--bg);border-bottom:1px solid var(--line);scrollbar-width:thin}
+.tabs button{flex:0 0 auto;border:1px solid var(--line);border-bottom:0;border-radius:10px 10px 0 0;background:var(--panel);padding:9px 16px 8px;text-align:left;color:var(--muted);font:600 16px Cinzel,serif;position:relative;top:1px;transition:color .3s,background .3s}
+.tabs button small{display:block;font:600 12px 'Alegreya Sans',sans-serif;letter-spacing:.04em;color:#7c7766;margin-top:1px}
+.tabs button:hover{color:#efe4cb}
+.tabs button.on{background:var(--bg);color:#f3e7c8;border-color:var(--green2);box-shadow:inset 0 3px 0 var(--red2)}
+.tabs button.on small{color:var(--green2)}
+.tabp{display:none;padding-top:14px;scroll-margin-top:130px}.tabp.on{display:block}
+.phead{margin:6px 0 16px}.phead h2{font-size:clamp(22px,2.6vw,30px);color:#f3e7c8;margin:0}.phead .lead{color:var(--muted);margin:.25em 0 0;max-width:56em}
 /* choose an account: a split picture with a sliding switch */
 :root{--jo:#7fae8d;--ma:#d0736d}
 .pick{position:relative;display:flex;height:clamp(250px,30vw,380px);border-radius:12px;overflow:hidden;background:#000;margin:14px 0 8px}
@@ -66,10 +75,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 .ptab b{font:600 16px Cinzel,serif}
 .ptab.on{color:#f3e7c8;border-color:var(--acc,#e8c37c);box-shadow:inset 0 -3px 0 var(--acc,#e8c37c)}
 #stage[data-acc=matthew] #cap .day{color:var(--jo)}#stage[data-acc=luke] #cap .day{color:var(--ma)}
-.extras{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 14px}
-.xbtn{display:inline-block;border:1px solid var(--green);background:var(--panel);border-radius:999px;padding:8px 16px;font:700 14.5px 'Alegreya Sans',sans-serif;color:var(--green2);text-decoration:none;transition:border-color .3s,color .3s}
-.xbtn:hover,.xbtn:focus-visible{border-color:var(--red2);color:#e8b3ad}
-.order{font:15px 'Alegreya Sans',sans-serif;color:var(--muted);margin:0 0 6px}
 
 /* lesson heading over the stage */
 .lhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:22px 0 10px}
@@ -212,15 +217,6 @@ section.part>p.lead{color:var(--muted);max-width:56em;margin-top:0}
 .brow .sc cite{font-size:13.5px;color:var(--muted);font-style:normal}
 .brow .bd{padding:10px 0 2px;font-size:15.8px;line-height:1.55;max-width:60em}
 .brow .go{display:block;margin:6px 0 0;font:700 13.5px 'Alegreya Sans',sans-serif;color:var(--gold);background:none;border:0;padding:0;text-align:left}
-/* folding sections */
-.fold>summary{list-style:none;cursor:pointer;position:relative;padding:14px 120px 14px 18px;background:var(--panel);border:1px solid var(--line);border-radius:12px;transition:border-color .3s}
-.fold>summary::-webkit-details-marker{display:none}
-.fold>summary:hover{border-color:#5a5440}
-.fold>summary h2{font-size:clamp(20px,2.3vw,27px);color:#f3e7c8;margin:0}
-.fold>summary .lead{color:var(--muted);margin:.2em 0 0;max-width:56em;font-size:16px}
-.fold>summary .open{position:absolute;right:18px;top:18px;font:800 14px 'Alegreya Sans',sans-serif;color:var(--gold)}
-.fold[open]>summary{border-color:var(--green2);margin-bottom:16px}
-.fold[open]>summary .open{font-size:0}.fold[open]>summary .open::after{content:"Close ×";font-size:14px}
 section.part{margin:22px 0}
 .legend{font-size:15px;color:var(--muted);margin:-6px 0 14px}
 
@@ -254,8 +250,16 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:18px 0 40px;colo
   <h1>The Christmas Story</h1>
   <p class="sub">The birth of Jesus is told twice in the Bible. Matthew tells it through Joseph; Luke tells it through Mary. Walk through each account in its own order, then see where they meet.</p>
  </div>
- <div class="rule"></div>
 
+ <nav class="tabs" id="tabs" aria-label="Sections of the Christmas Story">
+  <button data-t="story" class="on">The Story<small>Mary's account · Joseph's account</small></button>
+  <button data-t="both">Side by Side<small>What both Gospels say</small></button>
+  <button data-t="trees">Two Family Trees<small>Matthew 1 · Luke 3</small></button>
+  <button data-t="beyond">Beyond the Text<small>History, law and tradition</small></button>
+  <button data-t="myths">What the Text Doesn't Say<small>Check the familiar picture</small></button>
+ </nav>
+
+ <section class="tabp on" id="story" data-t="story">
  <div class="pick" id="pick" data-acc="luke">
   <button class="side jo" data-acc="matthew" aria-label="Joseph's account, from Matthew"><img src="photos/m1-hook.webp" alt="">
    <div class="lab"><small>Matthew</small><b>Joseph's account</b><span>His family tree, his four dreams, the wise men, King Herod and the flight into Egypt.</span></div></button>
@@ -263,14 +267,7 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:18px 0 40px;colo
    <div class="lab"><small>Luke</small><b>Mary's account</b><span>Gabriel and Zacharias, Mary and Elisabeth, the manger, the shepherds and the temple.</span></div></button>
   <div class="switch" id="switch"><button class="sl jo" data-acc="matthew">Joseph</button><span class="track" id="track" role="switch" aria-label="Switch between Joseph's account and Mary's account" tabindex="0"><span class="knob" id="knob"></span></span><button class="sl ma" data-acc="luke">Mary</button></div>
  </div>
- <p class="hint">Slide to Joseph or to Mary. The story below changes to that Gospel. To read it in the order it happened, start with Mary, Part 1.</p>
- <div class="extras">
-  <a class="xbtn" href="#both">Side by side</a>
-  <a class="xbtn" href="#trees">Two family trees</a>
-  <a class="xbtn" href="#beyond">Beyond the Text</a>
-  <a class="xbtn" href="#myths">What the text doesn't say</a>
- </div>
-
+ <p class="hint">Slide to Joseph or to Mary: everything on this tab changes to that Gospel. To read it in the order it happened, start with Mary, Part 1.</p>
  <div class="acctbar" id="acctbar"><span class="acc" id="lAcc"></span><div style="display:contents" id="ptabs"></div></div>
  <div id="stage" aria-roledescription="slideshow" aria-label="The Christmas Story, step by step">
   <img class="ph" id="phA" alt="">
@@ -289,38 +286,35 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:18px 0 40px;colo
   <div class="box" id="sideBox"></div>
  </div>
 
- <section class="part" id="both">
-  <details class="fold"><summary><h2>Side by side</h2><p class="lead">Matthew and Luke tell different parts of the story, but where they overlap they agree. Here is everything both of them say, each in its own words.</p><span class="open">Open ›</span></summary>
+ <section class="part" id="look" style="margin-top:34px">
+  <h2 id="ltH">Look, and take it home</h2>
+  <div class="lt" id="ltBox"></div>
+ </section>
+ </section>
+
+ <section class="part tabp" id="both" data-t="both">
+  <div class="phead"><h2>Side by side</h2><p class="lead">Matthew and Luke tell different parts of the story, but where they overlap they agree. Here is everything both of them say, each in its own words.</p></div>
   <div class="sbs" id="sbs"></div>
   <div class="only" id="only"></div>
-  </details>
  </section>
 
- <section class="part" id="trees">
-  <details class="fold"><summary><h2>Two family trees</h2><p class="lead">Matthew 1 and Luke 3 each give a family tree. Matthew reads forward from Abraham; Luke reads backward from Jesus all the way to Adam. Here they are, every name exactly as the King James Bible spells it, both passing through David.</p><span class="open">Open ›</span></summary>
+ <section class="part tabp" id="trees" data-t="trees">
+  <div class="phead"><h2>Two family trees</h2><p class="lead">Matthew 1 and Luke 3 each give a family tree. Matthew reads forward from Abraham; Luke reads backward from Jesus all the way to Adam. Here they are, every name exactly as the King James Bible spells it, both passing through David.</p></div>
   <div class="ffbar"><button class="tog on" id="keyTog">Show the names in both lists</button></div>
   <div id="treeBox"></div>
-  </details>
  </section>
 
- <section class="part" id="beyond">
-  <h2>Beyond the Text</h2>
-  <p class="lead">The story steps above show only what Scripture says. Here is the background behind it: the Jewish law and customs, the history and archaeology, and the theories and traditions people have built on the text. Tap a line to open it: each one starts with the verse and says what kind of claim it is.</p>
+ <section class="part tabp" id="beyond" data-t="beyond">
+  <div class="phead"><h2>Beyond the Text</h2><p class="lead">The story shows only what Scripture says. Here is the background behind it: the Jewish law and customs, the history and archaeology, and the theories and traditions people have built on the text. Tap a line to open it: each one starts with the verse and says what kind of claim it is.</p></div>
   <div class="kinds" id="kinds"></div>
   <div class="ffbar"><button class="tog" id="allTog">Open all</button></div>
   <div class="rows" id="bt"></div>
   <p class="legend" style="margin-top:16px">Real photographs of the places (the Herodium, the Grotto of the Nativity, the Nazareth house, Mary's Well and Sepphoris) are being added to these notes.</p>
  </section>
 
- <section class="part" id="myths">
-  <details class="fold"><summary><h2>What the text doesn't say</h2><p class="lead">Some of the most familiar parts of the Christmas story aren't in the Bible. Tap a card to check it against the text.</p><span class="open">Open ›</span></summary>
+ <section class="part tabp" id="myths" data-t="myths">
+  <div class="phead"><h2>What the text doesn't say</h2><p class="lead">Some of the most familiar parts of the Christmas story aren't in the Bible. Tap a card to check it against the text.</p></div>
   <div class="myths" id="mythGrid"></div>
-  </details>
- </section>
-
- <section class="part" id="look">
-  <h2 id="ltH">Look, and take it home</h2>
-  <div class="lt" id="ltBox"></div>
  </section>
  <footer>Scripture: King James Version. Pictures are photographic illustrations; they show only what the text states, and where it is silent (the number of wise men, the building around the manger) they leave the question open. Background, history and tradition are in Beyond the Text, labelled by kind. <a href="../fall/index.html">‹ The Fall</a> · <a href="../index.html#stories">The Story Gallery</a></footer>
 </main>
@@ -440,7 +434,7 @@ function show(i, opt = {}) {
     + (cards.length ? `<div class="k">Beyond the Text</div>` + cards.map(c => `<button class="btlink" data-c="${c.id}">${esc(c.t)}<em>${c.k.map(k => X.KINDS[k][0]).join(' ')}</em></button>`).join('') : '');
   $('#sideBox').querySelectorAll('.btlink').forEach(b => b.onclick = () => jumpCard(b.dataset.c));
   const n = l.steps[i + 1]; if (n) (new Image).src = src(n.img);
-  if (!opt.quiet) try { history.replaceState(null, '', '#' + l.id + '/' + (i + 1)); } catch (e) {}
+  if (!opt.quiet && tab === 'story') try { history.replaceState(null, '', '#' + l.id + '/' + (i + 1)); } catch (e) {}
 }
 const qsOf = (k, i) => { const l = L[k], T = l.teach, s = l.steps[i];
   return s.kind === 'look' ? T.connect : s.kind === 'took' ? [T.live] : (i === 0 ? [['Hook', T.hook], ...T.ask[0]] : T.ask[i]); };
@@ -508,13 +502,14 @@ function drawBT() {
       <div class="sc"><b>What Scripture says</b><q>${esc(c.q)}</q><cite>${esc(c.r)}</cite></div>
       <div class="bd"><b>${c.k.some(k => k === 'theory' || k === 'trad') ? 'What people think' : 'What we know'}</b>${esc(c.b)}</div>
       <button class="go" data-l="${L.indexOf(l)}" data-s="${c.at[1]}">See it in the story: ${l.account === 'luke' ? "Mary's" : "Joseph's"} account, Part ${l.n}, step ${c.at[1] + 1} ›</button></div></details>`; }).join('');
-  $('#bt').querySelectorAll('.go').forEach(b => b.onclick = () => { openLesson(+b.dataset.l, +b.dataset.s); stage.scrollIntoView({behavior: 'smooth', block: 'center'}); });
+  $('#bt').querySelectorAll('.go').forEach(b => b.onclick = () => { openLesson(+b.dataset.l, +b.dataset.s); setTab('story', {noScroll: true}); stage.scrollIntoView({behavior: 'smooth', block: 'center'}); });
   $('#allTog').textContent = 'Open all'; $('#allTog').classList.remove('on');
 }
 $('#allTog').onclick = () => { const open = !$('#allTog').classList.contains('on');
   $('#bt').querySelectorAll('.brow').forEach(d => d.open = open); $('#allTog').classList.toggle('on', open); $('#allTog').textContent = open ? 'Close all' : 'Open all'; };
 drawBT();
 function jumpCard(id) {
+  setTab('beyond', {noScroll: true});
   if (kind !== 'all') { kind = 'all'; $('#kinds').querySelectorAll('button').forEach(x => x.classList.toggle('on', x.dataset.k === 'all')); drawBT(); }
   const el = document.getElementById('bt-' + id); if (!el) return; el.open = true;
   el.scrollIntoView({behavior: 'smooth', block: 'center'}); el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 2200);
@@ -524,15 +519,26 @@ function jumpCard(id) {
 $('#mythGrid').innerHTML = X.MYTHS.map(([m, a, r]) => `<button class="myth"><div class="in"><div class="f"><small>Is it in the text?</small><span>${esc(m)}</span></div><div class="b">${esc(a)}<cite>${esc(r)}</cite></div></div></button>`).join('');
 $('#mythGrid').querySelectorAll('.myth').forEach(b => b.onclick = () => b.classList.toggle('on'));
 
-// ——— the buttons under the picture open their folded section ———
-document.querySelectorAll('.xbtn').forEach(a => a.onclick = e => { const sec = document.querySelector(a.getAttribute('href')); if (!sec) return;
-  e.preventDefault(); const f = sec.querySelector('details.fold'); if (f) f.open = true; sec.scrollIntoView({behavior: 'smooth', block: 'start'}); });
+// ——— tabs across the top ———
+const TABS = ['story', 'both', 'trees', 'beyond', 'myths'];
+let tab = 'story';
+function setTab(id, opt = {}) {
+  if (!TABS.includes(id)) id = 'story'; tab = id;
+  document.querySelectorAll('#tabs button').forEach(b => { const on = b.dataset.t === id; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+  document.querySelectorAll('.tabp').forEach(p => p.classList.toggle('on', p.dataset.t === id));
+  if (!opt.keepHash) try { history.replaceState(null, '', '#' + (id === 'story' ? L[li].id + '/' + (cur + 1) : id)); } catch (e) {}
+  if (!opt.noScroll) { const tb = $('#tabs'); if (tb.getBoundingClientRect().top > 60 || scrollY > tb.offsetTop) scrollTo({top: tb.offsetTop - 48, behavior: 'smooth'}); }
+}
+document.querySelectorAll('#tabs button').forEach(b => { b.setAttribute('role', 'tab'); b.onclick = () => setTab(b.dataset.t); });
+$('#tabs').setAttribute('role', 'tablist');
 
 // ——— start where the link says: #luke2/3 ———
 const fromHash = () => { const m = location.hash.slice(1).match(/^(\w+)\/(\d+)$/); if (!m) return false;
   const k = L.findIndex(l => l.id === m[1]); if (k < 0) return false; openLesson(k, +m[2] - 1, {quiet: true}); return true; };
+const fromTabHash = () => { const h = location.hash.slice(1); if (TABS.includes(h) && h !== 'story') { setTab(h, {keepHash: true, noScroll: true}); return true; } return false; };
 if (!fromHash()) openLesson(0, 0, {quiet: true});
-addEventListener('hashchange', fromHash);
+fromTabHash();
+addEventListener('hashchange', () => { if (!fromTabHash() && fromHash()) setTab('story', {keepHash: true, noScroll: true}); });
 
 // ——— presenter mode: four lessons ———
 const moreOf = (k, i) => { const l = L[k], T = l.teach, s = l.steps[i];
@@ -544,7 +550,7 @@ const moreOf = (k, i) => { const l = L[k], T = l.teach, s = l.steps[i];
   return h; };
 if (window.LTP) LTP.register({
   piece: 'christmas', stage: '#stage', aspect: '16/9',
-  hide: ['.ltown-bar', '.top', '.rule', '.pick', '.hint', '.extras', '.acctbar', '.strip', '.notes', 'section.part', 'footer', '.nav'],
+  hide: ['.ltown-bar', '.top', '.tabs', '.pick', '.hint', '.acctbar', '#look', '.strip', '.notes', 'section.part', 'footer', '.nav'],
   current: () => L[li].id,
   lessons: () => L.map(l => ({id: l.id, title: `${l.account === 'luke' ? 'Luke' : 'Matthew'} ${l.n}. ${l.title}`, sub: l.sub})),
   steps: id => { const k = L.findIndex(l => l.id === id), l = L[k], T = l.teach;
