@@ -3258,8 +3258,8 @@ new MutationObserver(() => { $('#card').scrollTop = 0; }).observe($('#card'), {c
 
 // ---------- Step inside a story: the Story Gallery ----------
 const SOON = [];
-const GVIEW = {exodus: 'exodus', parableVillage: 'parables', miracles: 'miracles', passionWeek: 'passion', paulsJourneys: 'paul'};
-const GLINE = {exodus: 'From Egypt into the wilderness.', parableVillage: 'Explore the parables of Jesus.', miracles: 'Discover the signs recorded in the Gospels.', passionWeek: 'Follow the journey to the empty tomb.', paulsJourneys: 'Follow the gospel across the ancient world.'};
+const GVIEW = {creation: 'creation', exodus: 'exodus', parableVillage: 'parables', miracles: 'miracles', passionWeek: 'passion', paulsJourneys: 'paul'};
+const GLINE = {creation: 'In the beginning God created the heaven and the earth.', exodus: 'From Egypt into the wilderness.', parableVillage: 'Explore the parables of Jesus.', miracles: 'Discover the signs recorded in the Gospels.', passionWeek: 'Follow the journey to the empty tomb.', paulsJourneys: 'Follow the gospel across the ancient world.'};
 let galBuilt = false;
 function renderStories() {
   if (galBuilt) return; galBuilt = true;
@@ -4107,7 +4107,7 @@ requestAnimationFrame(() => { openDrawer(drawerOpen); tlD.build(); route(true); 
     el.innerHTML = `<div class="cymore">${head}</div><p class="p50intro">${intro.replace('{n}', n)}</p>` + groups.map(([g, items]) => `<div class="p50g">${esc(g)}<small>${items.length}</small></div><div class="cyplan">${items.map(([id, t, sub, img]) => `<div class="cyrow" data-plan="${id}"><img src="${img}" alt="" loading="lazy"><b>${esc(t)}<small>${esc(sub)}</small></b><em>Planned</em></div>`).join('')}</div>`).join(''); };
   const gp = document.getElementById('galPlan'), pk = document.getElementById('galPeek');
   if (gp && pk && 'IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => pk.classList.toggle('gone', e.isIntersecting || e.boundingClientRect.top < 0)), {threshold: 0}).observe(gp);
-  draw(document.getElementById('galPlan'), window.PLAN_STORIES, 'More stories to come', '{n} more Bible stories are being prepared for the gallery, from Creation to the New Jerusalem.');
+  draw(document.getElementById('galPlan'), window.PLAN_STORIES, 'More stories to come', '{n} more Bible stories are being prepared for the gallery, from the Fall to the New Jerusalem.');
   draw(document.getElementById('gardenPlan'), window.PLAN_STUDIES, 'More studies to come', '{n} more Bible studies are being planted in the garden, each one to follow lesson by lesson.');
 })();
 </script>
@@ -4117,7 +4117,7 @@ requestAnimationFrame(() => { openDrawer(drawerOpen); tlD.build(); route(true); 
 (() => {
   const $ = x => document.querySelector(x), S = window.STORIES, L = window.LINKS, CH = window.CHAPTERS, PP = window.PEOPLE;
   const pById = Object.fromEntries(PP.map(p => [p.id, p]));
-  const GLINE = {exodus: 'From Egypt into the wilderness.', parableVillage: 'Explore the parables of Jesus.', miracles: 'Discover the signs recorded in the Gospels.', passionWeek: 'Follow the journey to the empty tomb.', paulsJourneys: 'Follow the gospel across the ancient world.'};
+  const GLINE = {creation: 'In the beginning God created the heaven and the earth.', exodus: 'From Egypt into the wilderness.', parableVillage: 'Explore the parables of Jesus.', miracles: 'Discover the signs recorded in the Gospels.', passionWeek: 'Follow the journey to the empty tomb.', paulsJourneys: 'Follow the gospel across the ancient world.'};
   const KEY = 'lt-home-mode', body = document.body, grid = $('#hsGrid'), q = $('#hsQ'), res = $('#hsRes');
   const esc2 = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[c]);
   const NEWTAB = ' target="_blank" rel="noopener"';

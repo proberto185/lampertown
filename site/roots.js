@@ -9,6 +9,7 @@ window.LINKS = {
   paulsJourneys: "pauls-journeys/index.html",
   miracles: "life-of-jesus/index.html",
   exodus: "exodus/index.html",
+  creation: "creation/index.html",
   library: "library/index.html"
 };
 
@@ -35,6 +36,10 @@ window.ERAS = [
 
 window.STORIES = [
   // Creation & Flood
+  {id:"creation",art:"palm_grove",y:-4004.5,era:"creation",title:"Creation",place:"In the beginning (Eden lay eastward)",lon:46.2,lat:31.5,
+   people:[],themes:[],ref:"Genesis 1:1",verse:"In the beginning God created the heaven and the earth.",
+   sum:"From total darkness to the seventh day: Genesis 1–2 in photographs, step by step, with the Hebrew words and questions for teens.",
+   built:true,link:"creation",cta:"Step into Creation"},
   {id:"eden",art:"palm_grove",y:-4004,era:"creation",title:"The Garden of Eden",place:"Eden, between the rivers (location unknown)",lon:46.7,lat:31.0,
    people:[],themes:[],ref:"Genesis 2:8",verse:"And the LORD God planted a garden eastward in Eden; and there he put the man whom he had formed.",
    sum:"God makes the first man and woman and places them in a garden watered by four rivers, two of them the Tigris and the Euphrates."},

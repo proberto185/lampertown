@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Creation · Lampertown</title>
+<meta name="description" content="Genesis 1–2 in photographs: from total darkness to the seventh day, step by step, with the words of the King James Bible.">
+<link href="../fonts.css" rel="stylesheet">
+<style>
+/* Creation: deep night, starlight and gold. Same Lampertown bar and fonts. */
+:root{--bg:#07080c;--panel:#10131b;--panel2:#161a25;--ink:#ece4d2;--muted:#9a937f;--line:#2b2f3c;--gold:#e8c37c;--lamp:#f0a845;--blue:#7fa6d8}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 600px at 50% -200px,#18203a 0%,var(--bg) 70%) var(--bg);color:var(--ink);font:17px/1.6 Alegreya,Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:600;line-height:1.12;text-wrap:balance;margin:0 0 .3em}
+a{color:var(--gold)}
+button{font:inherit;color:inherit;cursor:pointer}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.ltown-bar{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:16px;height:48px;padding:0 16px;background:linear-gradient(#1c2c4d,#14213b);border-bottom:1px solid rgba(232,195,124,.4);font-family:"Cormorant Garamond",Georgia,serif;color:#f4e7c9}
+.ltown-bar a{color:#f4e7c9;text-decoration:none}
+.ltb-brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:22px}.ltb-brand img{width:30px;height:30px}
+.ltb-here{font-style:italic;font-size:18px;opacity:.85;white-space:nowrap}
+.ltb-sp{flex:1}
+.ltb-back{font-size:17px;font-weight:700;white-space:nowrap;padding:5px 14px;border-radius:8px;background:linear-gradient(#8d5726,#5c3313);border:1px solid #b07c43;color:#fbefd5!important}
+@media(max-width:720px){.ltb-here{display:none}.ltb-back{font-size:15px;padding:4px 10px}.ltb-brand{font-size:19px}}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(3vw,14px)}
+.top{padding:14px 0 10px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px}
+.crumb{font:15px 'Alegreya Sans',sans-serif;color:var(--muted);width:100%}.crumb a{color:inherit}
+.top h1{font-size:clamp(28px,3.6vw,40px);margin:0;letter-spacing:.04em}
+.sub{color:var(--muted);margin:0;flex:1 1 380px}
+
+/* the stage */
+#stage{position:relative;width:100%;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000;box-shadow:0 18px 50px #000a;user-select:none;touch-action:pan-y}
+.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s ease}
+.ph.on{opacity:1}
+.ph.zoom{animation:kb 18s linear forwards}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.08)}}
+#void{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity 1s;pointer-events:none}
+#void.on{opacity:1}
+#type{font:600 clamp(20px,4.2vw,58px) Cinzel,serif;letter-spacing:.12em;color:#f3ead6;text-shadow:0 0 24px #fff3}
+#type::after{content:"";display:inline-block;width:.06em;height:.9em;margin-left:.08em;background:#f3ead6;vertical-align:-.08em;animation:blink 1s steps(1) infinite}
+#type.done::after{display:none}
+@keyframes blink{50%{opacity:0}}
+#cap{position:absolute;left:0;right:0;bottom:0;padding:9% 6% 3.2%;background:linear-gradient(transparent,#000c 45%,#000e);text-align:center;transition:opacity .8s}
+#cap.off{opacity:0}
+#cap .day{font:700 clamp(10px,1.15vw,15px) 'Alegreya Sans',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+#cap p{margin:.25em auto 0;max-width:62em;font-size:clamp(13px,1.75vw,24px);line-height:1.38;color:#f6efe0;text-shadow:0 1px 6px #000}
+#cap cite{display:block;margin-top:.35em;font:italic clamp(10px,1.1vw,15px) Alegreya,serif;color:#cdbf9e}
+#chip{position:absolute;left:2.2%;top:3.5%;font:700 clamp(10px,1.1vw,14px) 'Alegreya Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#f3e7c8;background:#0008;border:1px solid #fff2;border-radius:999px;padding:.35em 1em;backdrop-filter:blur(4px);transition:opacity .6s}
+#good{position:absolute;right:2.2%;top:3.5%;display:flex;align-items:center;gap:.5em;font:700 clamp(10px,1.1vw,14px) 'Alegreya Sans',sans-serif;letter-spacing:.08em;color:#f3e7c8;background:#0008;border:1px solid #fff2;border-radius:999px;padding:.35em .9em;backdrop-filter:blur(4px);transition:opacity .6s}
+#good i{display:inline-block;width:.75em;height:.75em;border-radius:50%;border:1px solid var(--gold);transition:background .5s,box-shadow .5s}
+#good i.on{background:var(--gold);box-shadow:0 0 8px var(--gold)}
+#good b{min-width:5.6em;text-align:right}
+#good.very{border-color:var(--gold);box-shadow:0 0 18px #e8c37c66}
+#good.very b{color:var(--gold)}
+#card{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:4% 8%;background:#000a;opacity:0;pointer-events:none;transition:opacity .9s;text-align:center}
+#card.on{opacity:1;pointer-events:auto}
+#card .k{font:700 clamp(10px,1.2vw,15px) 'Alegreya Sans',sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:.6em}
+#card h2{font-size:clamp(18px,3vw,40px);color:#fbf3e2;margin-bottom:.5em}
+#card blockquote{margin:.5em auto;max-width:44em;font-size:clamp(12px,1.6vw,22px);line-height:1.42;color:#f2ead8}
+#card blockquote cite{display:block;font-size:.75em;font-style:italic;color:#cdbf9e;margin-top:.15em}
+#card .mem{font-size:clamp(16px,2.6vw,36px);line-height:1.35;font-family:Alegreya,serif;color:#fff6e4}
+.nav{position:absolute;top:50%;transform:translateY(-50%);width:clamp(32px,4vw,52px);aspect-ratio:1;border-radius:50%;border:1px solid #fff3;background:#0007;color:#fff;font-size:clamp(16px,2vw,26px);display:flex;align-items:center;justify-content:center;opacity:.55;transition:opacity .3s}
+.nav:hover,.nav:focus-visible{opacity:1}
+#prev{left:1.4%}#next{right:1.4%}
+.nav[disabled]{visibility:hidden}
+
+/* controls under the stage */
+.dial{display:flex;align-items:center;gap:6px;margin:16px 0 6px;flex-wrap:wrap}
+.dial .lbl{font:700 13px 'Alegreya Sans',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-right:6px}
+.dial button{flex:1 1 0;min-width:56px;padding:8px 4px;border-radius:8px;border:1px solid var(--line);background:var(--panel);font:700 14px 'Alegreya Sans',sans-serif;color:var(--muted);transition:all .3s;position:relative}
+.dial button small{display:block;font-weight:400;font-size:11.5px;letter-spacing:.02em}
+.dial button.past{color:var(--ink);border-color:#4a4636}
+.dial button.on{color:#1a1206;background:linear-gradient(#f2d08e,#d49b45);border-color:#f2d08e}
+.strip{display:flex;gap:6px;overflow-x:auto;padding:8px 2px 12px;scrollbar-width:thin}
+.strip button{flex:0 0 auto;width:112px;border:2px solid transparent;border-radius:7px;padding:0;background:#000;overflow:hidden;position:relative;opacity:.6;transition:opacity .3s,border-color .3s}
+.strip button img,.strip button .blk{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#000}
+.strip button .blk{display:flex;align-items:center;justify-content:center;font:600 11px Cinzel,serif;color:#d9cfb6}
+.strip button span{position:absolute;left:0;right:0;bottom:0;font:700 10.5px 'Alegreya Sans',sans-serif;color:#fff;background:linear-gradient(transparent,#000c);padding:8px 5px 3px;text-align:left}
+.strip button.on{opacity:1;border-color:var(--gold)}
+.strip button:hover{opacity:1}
+
+/* the step's teaching notes */
+.notes{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;margin:6px 0 34px}
+@media(max-width:860px){.notes{grid-template-columns:1fr}}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 20px}
+.box h3{font-size:19px;color:var(--gold);margin-bottom:.4em}
+.box .k{font:700 12px 'Alegreya Sans',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.q{margin:.55em 0;display:flex;gap:10px;align-items:baseline}
+.q b{flex:none;font:800 11px 'Alegreya Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:#2a2f40;color:#cfd9f0}
+.q b.Wonder{background:#3a2c46;color:#e5d2f5}.q b.Connect{background:#213c35;color:#c8f0e0}.q b.Live{background:#45311a;color:#f7dcb4}.q b.Notice{background:#22314a;color:#cfe0fa}
+.word{display:flex;gap:16px;align-items:flex-start}
+.word .heb{flex:none;font:600 34px/1 "Times New Roman",serif;color:var(--gold);direction:rtl;padding-top:6px}
+.word h4{margin:0;font:700 20px Cinzel,serif}
+.word h4 small{font:italic 15px Alegreya,serif;color:var(--muted);margin-left:6px}
+.word p{margin:.3em 0 0}
+
+section.part{margin:40px 0}
+section.part>h2{font-size:clamp(22px,2.6vw,30px);color:#f3e7c8}
+section.part>p.lead{color:var(--muted);max-width:52em;margin-top:0}
+
+/* frame and fill */
+.ff{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:760px){.ff{grid-template-columns:1fr}}
+.pair{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-align:left;padding:0;transition:border-color .3s,transform .3s}
+.pair:hover{border-color:#5a5440}
+.pair .imgs{position:relative;aspect-ratio:16/9}
+.pair .imgs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .9s}
+.pair .imgs img.fill{opacity:0}
+.pair.on .imgs img.fill{opacity:1}
+.pair .tx{padding:12px 16px 14px}
+.pair .tx .row{display:flex;justify-content:space-between;gap:10px;font-size:15.5px;line-height:1.4}
+.pair .tx .row div{flex:1}
+.pair .tx b{display:block;font:700 12px 'Alegreya Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.pair.on .tx .f b,.pair:not(.on) .tx .m b{color:var(--gold)}
+.ffbar{display:flex;gap:10px;margin:0 0 14px;flex-wrap:wrap}
+.tog{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:7px 16px;font:700 14px 'Alegreya Sans',sans-serif;color:var(--muted)}
+.tog.on{background:linear-gradient(#f2d08e,#d49b45);color:#1a1206;border-color:#f2d08e}
+.ffnote{margin-top:14px;color:var(--muted);font-size:16px}
+
+/* before and after */
+.ba{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000;user-select:none;touch-action:none;cursor:ew-resize}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ba .after{clip-path:inset(0 0 0 var(--x,50%))}
+.ba .bar{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;background:#fff;box-shadow:0 0 10px #000}
+.ba .bar::after{content:"\2039\00a0\203A";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#000b;border:2px solid #fff;color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;line-height:1}
+.ba .lab{position:absolute;top:12px;font:700 13px 'Alegreya Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;background:#000a;color:#fff;border-radius:999px;padding:4px 12px}
+.ba .lab.l{left:12px}.ba .lab.r{right:12px}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+
+/* word cards */
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.wcard{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;perspective:800px;text-align:left;min-height:210px;position:relative}
+.wcard .heb{font:600 40px/1 "Times New Roman",serif;color:var(--gold);direction:rtl;text-align:right}
+.wcard h4{margin:.4em 0 0;font:700 21px Cinzel,serif}
+.wcard h4 small{font:italic 15px Alegreya,serif;color:var(--muted);margin-left:6px}
+.wcard .v{font-size:14.5px;color:var(--muted);margin:.2em 0 .5em}
+.wcard p{margin:0;font-size:16px}
+
+/* look and took */
+.lt{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:860px){.lt{grid-template-columns:1fr}}
+.lt .box p{margin:.4em 0}
+.lt blockquote{margin:.6em 0;padding-left:14px;border-left:3px solid var(--gold);font-size:17.5px}
+.lt blockquote cite{display:block;font-size:14px;color:var(--muted)}
+.btn{display:inline-block;margin-top:8px;padding:8px 18px;border-radius:999px;background:linear-gradient(#f2d08e,#d49b45);color:#1a1206!important;font:800 15px 'Alegreya Sans',sans-serif;text-decoration:none}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:18px 0 40px;color:var(--muted);font-size:15px}
+</style>
+</head>
+<body>
+<nav class="ltown-bar" aria-label="Lampertown"><a class="ltb-brand" href="../index.html#home"><img src="data:image/webp;base64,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" alt="">Lampertown</a><span class="ltb-here">Creation</span><span class="ltb-sp"></span><a class="ltb-back" href="../index.html#stories">&lsaquo; Back to the Story Gallery</a></nav>
+<main class="wrap">
+ <div class="top">
+  <div class="crumb"><a href="../index.html#home">Home</a> › <a href="../index.html#stories">Step inside a story</a> › Creation</div>
+  <h1>Creation</h1>
+  <p class="sub">Genesis 1–2, from nothing at all to the seventh day. Use the arrows, the keys, or swipe.</p>
+ </div>
+
+ <div id="stage" aria-roledescription="slideshow" aria-label="Creation, step by step">
+  <img class="ph" id="phA" alt="">
+  <img class="ph" id="phB" alt="">
+  <div id="void"><div id="type"></div></div>
+  <div id="card"></div>
+  <div id="chip"></div>
+  <div id="good" title="How many times God saw that it was good"><span>“Good”</span><i></i><i></i><i></i><i></i><i></i><i></i><b>0 of 6</b></div>
+  <div id="cap"><div class="day"></div><p></p><cite></cite></div>
+  <button class="nav" id="prev" aria-label="Previous step">&lsaquo;</button>
+  <button class="nav" id="next" aria-label="Next step">&rsaquo;</button>
+ </div>
+
+ <div class="dial" id="dial" aria-label="Jump to a day"><span class="lbl">The days</span></div>
+ <div class="strip" id="strip" aria-label="All steps"></div>
+
+ <div class="notes">
+  <div class="box" id="askBox"><div class="k" id="askK">Step 1 of 16</div><h3 id="askT"></h3><div id="askQ"></div></div>
+  <div class="box" id="wordBox"></div>
+ </div>
+
+ <section class="part" id="frame">
+  <h2>Forming, then filling</h2>
+  <p class="lead">Genesis 1:2 says the earth was “without form, and void”: shapeless and empty. Watch what God does about each. In the first three days He makes spaces; in the next three He fills those same spaces. Tap a pair, or flip them all.</p>
+  <div class="ffbar"><button class="tog on" id="ffForm">Days 1–3: forming</button><button class="tog" id="ffFill">Days 4–6: filling</button></div>
+  <div class="ff" id="ff"></div>
+  <p class="ffnote">Day 1 and Day 4 are about light. Day 2 opens the sky and the seas; Day 5 fills them with birds and fish. Day 3 raises dry land with plants; Day 6 fills the land with animals, and then man and woman.</p>
+ </section>
+
+ <section class="part" id="slider">
+  <h2>Same place, another day</h2>
+  <p class="lead">These pictures share one camera, so you can watch the land change. Drag the line.</p>
+  <div class="ffbar" id="baPick"></div>
+  <div class="ba" id="ba"><img id="baL" alt=""><img class="after" id="baR" alt=""><div class="bar"></div><span class="lab l" id="baLl"></span><span class="lab r" id="baRl"></span><input type="range" min="0" max="100" value="50" aria-label="Compare the two days"></div>
+ </section>
+
+ <section class="part" id="words">
+  <h2>Words from the Hebrew</h2>
+  <p class="lead">Genesis was first written in Hebrew. A few of its words carry more than one English word can hold.</p>
+  <div class="words" id="wordGrid"></div>
+ </section>
+
+ <section class="part" id="look">
+  <h2>Look, and take it home</h2>
+  <div class="lt">
+   <div class="box"><div class="k">Look · Who made it all</div>
+    <blockquote>In the beginning was the Word, and the Word was with God, and the Word was God. … All things were made by him; and without him was not any thing made that was made.<cite>John 1:1, 3</cite></blockquote>
+    <blockquote>For by him were all things created, that are in heaven, and that are in earth, visible and invisible … all things were created by him, and for him.<cite>Colossians 1:16</cite></blockquote>
+    <blockquote>For God, who commanded the light to shine out of darkness, hath shined in our hearts, to give the light of the knowledge of the glory of God in the face of Jesus Christ.<cite>2 Corinthians 4:6</cite></blockquote>
+    <p>John opens his Gospel with the same three words as Genesis. The Word through whom everything was made is Jesus. And the God who spoke light into the dark on Day 1 still does it in people.</p>
+    <a class="btn" href="../way-home/index.html">Walk The Way Home ›</a>
+   </div>
+   <div class="box"><div class="k">Took · Memory verse</div>
+    <p style="font-size:24px;line-height:1.4;margin-top:.6em">“So God created man in his own image, in the image of God created he him; male and female created he them.”</p>
+    <p style="color:var(--muted)">Genesis 1:27</p>
+    <p><b>This week:</b> every time you look in a mirror, say to yourself, “Made in God's image, on purpose.” Then look at one person you find hard to like and remember the same is true of them.</p>
+   </div>
+  </div>
+ </section>
+ <footer>Scripture: King James Version. Pictures are photographic illustrations; where the text is silent they show only what it says. Adam and Eve are shown naked and unashamed (Genesis 2:25), hidden by the garden itself.</footer>
+</main>
+
+<script src="../present-kit.js"></script>
+<script>
+(() => {
+const P = 'photos/';
+// Each story step: picture, label, KJV caption, reference, day (0 = before the days), goods so far
+const S = [
+ {img:null, t:'In the beginning', day:0, g:0, cap:'In the beginning God created the heaven and the earth.', ref:'Genesis 1:1'},
+ {img:'02', t:'The deep', day:0, g:0, cap:'And the earth was without form, and void; and darkness was upon the face of the deep. And the Spirit of God moved upon the face of the waters.', ref:'Genesis 1:2'},
+ {img:'03', t:'Day 1 · Light', day:1, g:1, cap:'And God said, Let there be light: and there was light. And God saw the light, that it was good: and God divided the light from the darkness.', ref:'Genesis 1:3–4'},
+ {img:'04', t:'Day 2 · The firmament', day:2, g:1, cap:'And God said, Let there be a firmament in the midst of the waters, and let it divide the waters from the waters. … And God called the firmament Heaven.', ref:'Genesis 1:6, 8'},
+ {img:'05', t:'Day 3 · Dry land', day:3, g:2, cap:'And God said, Let the waters under the heaven be gathered together unto one place, and let the dry land appear: and it was so. … and God saw that it was good.', ref:'Genesis 1:9–10'},
+ {img:'06', t:'Day 3 · Grass, herbs and trees', day:3, g:3, cap:'And the earth brought forth grass, and herb yielding seed after his kind, and the tree yielding fruit, whose seed was in itself, after his kind: and God saw that it was good.', ref:'Genesis 1:12'},
+ {img:'07', t:'Day 4 · Sun, moon and stars', day:4, g:4, cap:'And God made two great lights; the greater light to rule the day, and the lesser light to rule the night: he made the stars also. … and God saw that it was good.', ref:'Genesis 1:16, 18'},
+ {img:'08', t:'Day 5 · Great whales', day:5, g:4, cap:'And God created great whales, and every living creature that moveth, which the waters brought forth abundantly, after their kind …', ref:'Genesis 1:21'},
+ {img:'09', t:'Day 5 · Winged fowl', day:5, g:5, cap:'… and every winged fowl after his kind: and God saw that it was good. And God blessed them, saying, Be fruitful, and multiply.', ref:'Genesis 1:21–22'},
+ {img:'10', t:'Day 6 · Beasts of the earth', day:6, g:6, cap:'And God made the beast of the earth after his kind, and cattle after their kind, and every thing that creepeth upon the earth after his kind: and God saw that it was good.', ref:'Genesis 1:25'},
+ {img:'11', t:'Day 6 · Formed from the dust', day:6, g:6, cap:'And the LORD God formed man of the dust of the ground, and breathed into his nostrils the breath of life; and man became a living soul.', ref:'Genesis 2:7'},
+ {img:'12', t:'Day 6 · Naming the animals', day:6, g:6, cap:'… and brought them unto Adam to see what he would call them: and whatsoever Adam called every living creature, that was the name thereof.', ref:'Genesis 2:19'},
+ {img:'13', t:'Day 6 · The woman', day:6, g:7, cap:'And the rib, which the LORD God had taken from man, made he a woman, and brought her unto the man. … And God saw every thing that he had made, and, behold, it was very good.', ref:'Genesis 2:22; 1:31'},
+ {img:'14', t:'Day 7 · God rested', day:7, g:7, cap:'And on the seventh day God ended his work which he had made; and he rested on the seventh day from all his work which he had made.', ref:'Genesis 2:2'},
+ {img:'03', t:'Look', day:7, g:7, card:'look', cap:'All things were made by him; and without him was not any thing made that was made.', ref:'John 1:3'},
+ {img:'14', t:'Took', day:7, g:7, card:'took', cap:'So God created man in his own image, in the image of God created he him; male and female created he them.', ref:'Genesis 1:27'}
+];
+
+// Hebrew words, and the step each belongs to
+const W = {
+ bara:{heb:'בָּרָא', w:'bara', m:'created', v:'Genesis 1:1, 21, 27', p:'In the Bible this verb always has God as its subject. People make things out of other things; only God bara\'s. Chapter 1 uses it at three moments: the heavens and the earth, the great sea creatures, and man.'},
+ tohu:{heb:'תֹהוּ וָבֹהוּ', w:'tohu va-bohu', m:'without form, and void', v:'Genesis 1:2', p:'A rhyming pair: shapeless and empty. The rest of the chapter answers it. Days 1–3 give the world its form; Days 4–6 fill what was empty.'},
+ ruach:{heb:'רוּחַ', w:'ruach', m:'spirit, wind, breath', v:'Genesis 1:2', p:'One word for all three. The Spirit of God moving over the dark waters is God himself, present and at work before the first word is spoken.'},
+ raqia:{heb:'רָקִיעַ', w:'raqia', m:'firmament, expanse', v:'Genesis 1:6–8', p:'From a verb meaning to beat out or spread out, like hammered metal. God spreads out an open expanse between the waters below and the waters above, and calls it Heaven.'},
+ adamah:{heb:'אֲדָמָה', w:'adam · adamah', m:'man · ground', v:'Genesis 2:7', p:'The man (adam) is formed from the ground (adamah). His name is a reminder of what he is made of. What makes him alive is not the dust but the breath of God.'},
+ tselem:{heb:'צֶלֶם', w:'tselem', m:'image', v:'Genesis 1:26–27', p:'The word for a statue or image. In the ancient world a king set up his image where he ruled, to show whose land it was. God puts His image, people, into His world: everyone you meet carries it.'},
+ shabat:{heb:'שָׁבַת', w:'shabat', m:'rested, ceased', v:'Genesis 2:2–3', p:'God did not rest because He was tired. The word means He stopped: the work was finished. It is the root of the word Sabbath.'}
+};
+const WSTEP = {0:'bara',1:'tohu',2:'ruach',3:'raqia',7:'bara',10:'adamah',12:'tselem',13:'shabat'};
+
+// Teaching content (Lampertown Teaching Pattern; questions pitched at teens)
+const T = window.CREATION_TEACH = {
+ big:'God made everything out of nothing by His word, called it good, and made us in His image to know Him.',
+ hook:'Try to picture nothing: no light, no space, no time, not even darkness to be in. Can you? What would it take to get from that to a world?',
+ why:'Genesis 1–2 answers the biggest questions a teenager asks: where everything came from, whether it means anything, and who I am. The answer is a Person, not an accident.',
+ read:['Genesis 1:1','Genesis 1:2','Genesis 1:3–5','Genesis 1:6–8','Genesis 1:9–10','Genesis 1:11–13','Genesis 1:14–19','Genesis 1:20–21','Genesis 1:21–23','Genesis 1:24–25, 30','Genesis 2:7 (and 1:26–27)','Genesis 2:8–9, 15–20','Genesis 2:21–25; 1:31','Genesis 2:1–3'],
+ say:['Leave the screen black for a moment. Before Genesis 1:1 there was nothing at all except God. Then read the first verse slowly.',
+  'The earth exists now, but it is dark, shapeless and empty, all water. And God is right there: His Spirit moving over the face of the waters.',
+  'God speaks, and light simply is. Notice there is no sun yet; that comes on Day 4. Light comes first from God\'s word, not from a star.',
+  'God opens an expanse between waters below and waters above and calls it Heaven. Day 2 is the only day where the text does not say “good”.',
+  'God gathers the waters, and dry land rises. The same ridge and boulder you see here stay in the picture for the rest of the story.',
+  'The land fills with grass, seed plants and fruit trees, each “after his kind”, each carrying the seed for the next generation.',
+  'From high above the earth: the sun, the moon and the stars. Genesis mentions the stars in five words. All of them.',
+  'The first animals are in the sea: great whales and every creature that moves in the water. This is the second time Genesis uses the word bara.',
+  'Now the sky fills with birds, and God blesses the creatures: be fruitful and multiply. The first blessing in the Bible is on animals.',
+  'Cattle, creeping things and wild beasts. Look at the lion lying near the deer: God gave every creature green plants for food (1:30). Nothing hunts yet.',
+  'Genesis 2 zooms in on Day 6. God forms the man from the dust, then breathes His own breath into him. Dust plus the breath of God: that is what a person is.',
+  'God plants a garden eastward in Eden, with the tree of life and the tree of knowledge of good and evil in the middle, and one river watering it. He brings the animals to Adam to name.',
+  'God puts Adam to sleep, takes a rib, makes the woman and brings her to him. Adam\'s first recorded words are a poem about her. Then God looks at everything: very good.',
+  'The work is finished. God stops, blesses the seventh day and makes it holy. Creation ends not with work but with rest.'],
+ point:['Point to the blackness. This is what there was before God spoke.',
+  'Point to the faint streak of light moving on the dark water.',
+  'Point to the light. Look for the sun: there isn\'t one.',
+  'Point to the clear open space between the sea and the high veil of water above.',
+  'Point to the bare, wet rock still streaming with water.',
+  'Point to the trees. Same ridge, same boulder: now alive.',
+  'Point to the sun just rising over the edge of the earth, and the moon beside it.',
+  'Point to the whale. It is the largest animal on earth, and God made it on purpose.',
+  'Point to the flocks in the open sky above the valley.',
+  'Point to the lion resting near the grazing deer.',
+  'Point to the dust on Adam\'s chest and the light falling on his face.',
+  'Point to the two trees standing in the middle of the garden, and the one river.',
+  'Point to the white oleander. They were naked and not ashamed (2:25); the garden itself hides them here.',
+  'Point to the whole valley at rest in the evening light.'],
+ ask:[[['Wonder','If God existed before anything else, what was He doing? (John 17:24 gives a hint: the Father loved the Son “before the foundation of the world.”)']],
+  [['Notice','Name three things that are missing from this picture that will be there by the end.'],['Wonder','Why do you think the Spirit of God is there over the dark, empty waters before anything is made?']],
+  [['Notice','Where is the light coming from? Why might Genesis put light on Day 1 but the sun on Day 4?']],
+  [['Notice','Count the times “good” appears so far. Which day doesn\'t have it?'],['Wonder','Why might Day 2 be the one day not called good? (Hint: it gets finished on Day 3.)']],
+  [['Notice','What did God do with the water, and what appeared?']],
+  [['Notice','“After his kind” shows up again and again. What does that phrase tell you about how God designed living things?']],
+  [['Connect','Psalm 19:1 says “The heavens declare the glory of God.” What does a sky like this tell you about Him?'],['Wonder','Genesis spends five words on the stars. What does that say about how big God is?']],
+  [['Wonder','God made creatures no human had ever seen, deep under the sea. Who were they for?']],
+  [['Notice','What is the first thing God says to the creatures He blessed?']],
+  [['Notice','Look at the lion and the deer. What does Genesis 1:30 say every animal ate?'],['Wonder','What does that tell you about the world God made, compared to the world now?']],
+  [['Notice','What two things is the man made from?'],['Live','Dust and the breath of God. Which one do you think you forget more often about yourself?']],
+  [['Wonder','God could have named the animals Himself. Why do you think He brought them to Adam?'],['Connect','What job does God give Adam in 2:15? How is work part of God\'s good design and not a punishment?']],
+  [['Notice','After making the woman, what changes from “good” to “very good”?'],['Wonder','Genesis 2:18 is the first time God says something is “not good.” What was it, and how did He answer it?']],
+  [['Wonder','God wasn\'t tired. So why did He rest?'],['Live','What would it look like for you to stop on purpose one day a week and remember God made the world, not you?']]],
+ look:'John 1 begins with the same three words as Genesis: “In the beginning.” The Word through whom everything was made is Jesus (John 1:1–3; Colossians 1:16). And the God who said “Let there be light” on Day 1 does the same thing in a person\'s heart: He shines “in the face of Jesus Christ” (2 Corinthians 4:6).',
+ connect:[['Connect','John 1:1 starts with the same three words as Genesis 1:1. What does John say was there “in the beginning”, and what does that tell you about who Jesus is?'],['Connect','2 Corinthians 4:6 connects Day 1 to what God does in a person. What is the “darkness”, and what is the “light”?']],
+ live:['Live','You are made in God\'s image, on purpose. Where do you most need to believe that this week: in how you see yourself, or in how you treat someone else?'],
+ home:'Every time you look in a mirror this week, say “Made in God\'s image, on purpose.” Then pick one person you find hard to like, and treat them as someone who carries His image too.',
+ pray:'Thank God that He made everything, called it good, and made you on purpose. Ask Him to shine His light in any dark place in your heart.',
+ deeper:[['The Way Home', '../way-home/index.html'], ['Genesis in the Library', '../present.html?p=library#b1/0']]
+};
+
+const $ = x => document.querySelector(x), stage = $('#stage');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const src = n => P + n + '.webp', thumb = n => P + n + '_t.webp';
+let cur = -1, front = $('#phA'), back = $('#phB'), typer = null;
+const DAYS = ['Before','Day 1','Day 2','Day 3','Day 4','Day 5','Day 6','Day 7'];
+const DSUB = ['Nothing','Light','Sky & sea','Land & plants','Lights','Fish & birds','Animals & people','Rest'];
+
+// day dial and strip
+$('#dial').insertAdjacentHTML('beforeend', DAYS.map((d, i) => `<button data-d="${i}">${d}<small>${DSUB[i]}</small></button>`).join(''));
+$('#dial').querySelectorAll('button').forEach(b => b.onclick = () => show(S.findIndex(s => s.day === +b.dataset.d)));
+$('#strip').innerHTML = S.map((s, i) => `<button data-i="${i}" aria-label="Step ${i + 1}: ${esc(s.t)}">${s.img && !s.card ? `<img src="${thumb(s.img)}" alt="" loading="lazy">` : `<div class="blk">${s.card ? s.t : 'Nothing'}</div>`}<span>${i + 1} · ${esc(s.t.replace(/^Day \d · /, ''))}</span></button>`).join('');
+$('#strip').querySelectorAll('button').forEach(b => b.onclick = () => show(+b.dataset.i));
+
+function typeOn(text) {
+  clearInterval(typer); const el = $('#type'); el.textContent = ''; el.classList.remove('done'); let k = 0;
+  typer = setInterval(() => { el.textContent = text.slice(0, ++k); if (k >= text.length) { clearInterval(typer); el.classList.add('done'); } }, 110);
+}
+function card(s) {
+  if (s.card === 'look') return `<div><div class="k">Look · Who made it all</div><h2>“In the beginning was the Word”</h2>
+    <blockquote>In the beginning was the Word, and the Word was with God, and the Word was God. … All things were made by him.<cite>John 1:1, 3</cite></blockquote>
+    <blockquote>For God, who commanded the light to shine out of darkness, hath shined in our hearts.<cite>2 Corinthians 4:6</cite></blockquote></div>`;
+  return `<div><div class="k">Took · Memory verse</div><p class="mem">“So God created man in his own image, in the image of God created he him; male and female created he them.”</p><blockquote><cite>Genesis 1:27</cite></blockquote></div>`;
+}
+function show(i, opt = {}) {
+  i = Math.max(0, Math.min(S.length - 1, i)); if (i === cur && !opt.force) return;
+  cur = i; const s = S[i];
+  // picture
+  if (s.img) {
+    const want = src(s.img);
+    if (!front.classList.contains('on') || !front.src.endsWith(want)) {
+      back.classList.remove('on', 'zoom'); back.src = want; void back.offsetWidth;
+      back.style.transformOrigin = ['50% 50%', '30% 40%', '70% 45%', '50% 70%'][i % 4];
+      const go = () => { back.classList.add('on', 'zoom'); front.classList.remove('on'); [front, back] = [back, front]; };
+      back.complete ? go() : (back.onload = go);
+    }
+  } else { front.classList.remove('on'); back.classList.remove('on'); }
+  $('#void').classList.toggle('on', !s.img);
+  if (!s.img) { typeOn('In the beginning'); } else clearInterval(typer);
+  // card, chip, caption, counter
+  $('#card').innerHTML = s.card ? card(s) : ''; $('#card').classList.toggle('on', !!s.card);
+  $('#chip').textContent = s.t; $('#chip').style.opacity = s.card || i === 0 ? 0 : 1;
+  $('#cap').classList.toggle('off', !!s.card);
+  $('#cap .day').textContent = s.day ? DAYS[s.day] : (i === 0 ? '' : 'The beginning');
+  $('#cap p').textContent = s.cap; $('#cap cite').textContent = s.ref;
+  const g = Math.min(s.g, 6), very = s.g >= 7;
+  $('#good').querySelectorAll('i').forEach((e, k) => e.classList.toggle('on', k < g));
+  $('#good b').textContent = very ? 'Very good' : `${g} of 6`; $('#good').classList.toggle('very', very);
+  $('#good').style.opacity = i === 0 || s.card ? 0 : 1;
+  // controls
+  $('#prev').disabled = i === 0; $('#next').disabled = i === S.length - 1;
+  $('#dial').querySelectorAll('button').forEach(b => { const d = +b.dataset.d; b.classList.toggle('on', d === s.day && !s.card); b.classList.toggle('past', d < s.day || (s.card && d <= 7)); });
+  $('#strip').querySelectorAll('button').forEach((b, k) => b.classList.toggle('on', k === i));
+  const sb = $('#strip').children[i]; if (sb && !opt.quiet) sb.scrollIntoView({block: 'nearest', inline: 'center', behavior: 'smooth'});
+  // notes
+  $('#askK').textContent = `Step ${i + 1} of ${S.length} · ${s.ref}`;
+  $('#askT').textContent = s.card === 'look' ? 'Look: what this shows us' : s.card === 'took' ? 'Took: take it home' : s.t;
+  const qs = s.card === 'look' ? T.connect : s.card === 'took' ? [T.live] : T.ask[i];
+  $('#askQ').innerHTML = (s.card ? `<p>${esc(s.card === 'look' ? T.look : T.home)}</p>` : `<p>${esc(T.say[i])}</p>`) + qs.map(([l, q]) => `<div class="q"><b class="${l}">${l}</b><span>${esc(q)}</span></div>`).join('');
+  const w = W[WSTEP[i]];
+  $('#wordBox').innerHTML = w ? `<div class="k">The Hebrew word</div><div class="word" style="margin-top:8px"><div class="heb">${w.heb}</div><div><h4>${esc(w.w)}<small>“${esc(w.m)}”</small></h4><p>${esc(w.p)}</p></div></div>`
+    : `<div class="k">Point at the picture</div><p style="margin:.5em 0 0">${esc(s.card ? (s.card === 'look' ? 'The same light from Day 1. The God who spoke it is the One who shines in hearts.' : 'The finished world. Read the memory verse together twice, then say it without looking.') : T.point[i])}</p>`;
+  // preload the next picture
+  const n = S[i + 1]; if (n && n.img) (new Image).src = src(n.img);
+  if (!opt.quiet) try { history.replaceState(null, '', '#' + (i + 1)); } catch (e) {}
+}
+$('#prev').onclick = () => show(cur - 1); $('#next').onclick = () => show(cur + 1);
+stage.addEventListener('click', e => { if (e.target.closest('button,a')) return; const r = stage.getBoundingClientRect(); show(cur + ((e.clientX - r.left) < r.width / 3 ? -1 : 1)); });
+addEventListener('keydown', e => {
+  if (e.target.closest('input,textarea,select')) return;
+  if (e.key === 'ArrowRight' || e.key === 'PageDown') { show(cur + 1); e.preventDefault(); }
+  else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { show(cur - 1); e.preventDefault(); }
+  else if (e.key === 'Home') show(0); else if (e.key === 'End') show(S.length - 1);
+});
+let tx = null; stage.addEventListener('touchstart', e => tx = e.touches[0].clientX, {passive: true});
+stage.addEventListener('touchend', e => { if (tx === null) return; const d = e.changedTouches[0].clientX - tx; tx = null; if (Math.abs(d) > 40) show(cur + (d < 0 ? 1 : -1)); });
+
+// forming and filling
+const FF = [['03', '07', 'Day 1', 'Light, divided from darkness', 'Day 4', 'Sun, moon and stars to rule the day and night'],
+            ['04', '08', 'Day 2', 'The sky and the waters below', 'Day 5', 'Fish fill the waters, birds fill the sky'],
+            ['06', '10', 'Day 3', 'Dry land and plants', 'Day 6', 'Animals, then man and woman, fill the land']];
+$('#ff').innerHTML = FF.map(([a, b, d1, t1, d2, t2], i) => `<button class="pair" data-i="${i}"><div class="imgs"><img src="${src(a)}" alt="" loading="lazy"><img class="fill" src="${src(b)}" alt="" loading="lazy"></div>
+  <div class="tx"><div class="row"><div class="m"><b>${d1} · forming</b>${t1}</div><div class="f"><b>${d2} · filling</b>${t2}</div></div></div></button>`).join('');
+const ffSet = on => { document.querySelectorAll('.pair').forEach(p => p.classList.toggle('on', on)); $('#ffFill').classList.toggle('on', on); $('#ffForm').classList.toggle('on', !on); };
+$('#ffForm').onclick = () => ffSet(false); $('#ffFill').onclick = () => ffSet(true);
+document.querySelectorAll('.pair').forEach(p => p.onclick = () => p.classList.toggle('on'));
+
+// before and after
+const BA = [['05', '06', 'Day 3: land appears', 'Day 3: plants'], ['06', '10', 'Day 3', 'Day 6'], ['10', '14', 'Day 6', 'Day 7']];
+const ba = $('#ba'), rng = ba.querySelector('input');
+$('#baPick').innerHTML = BA.map((x, i) => `<button class="tog${i ? '' : ' on'}" data-i="${i}">${x[2]} → ${x[3]}</button>`).join('');
+const baSet = i => { const [l, r, ll, rl] = BA[i]; $('#baL').src = src(l); $('#baR').src = src(r); $('#baLl').textContent = ll; $('#baRl').textContent = rl;
+  $('#baPick').querySelectorAll('button').forEach((b, k) => b.classList.toggle('on', k === i)); };
+$('#baPick').querySelectorAll('button').forEach(b => b.onclick = () => baSet(+b.dataset.i));
+rng.oninput = () => ba.style.setProperty('--x', rng.value + '%'); baSet(0);
+
+// all the word cards
+$('#wordGrid').innerHTML = Object.values(W).map(w => `<div class="wcard"><div class="heb">${w.heb}</div><h4>${esc(w.w)}<small>“${esc(w.m)}”</small></h4><div class="v">${esc(w.v)}</div><p>${esc(w.p)}</p></div>`).join('');
+
+// start where the link says (#5 = step 5)
+const h = parseInt(location.hash.slice(1), 10);
+show(h >= 1 && h <= S.length ? h - 1 : 0, {quiet: true});
+addEventListener('hashchange', () => { const k = parseInt(location.hash.slice(1), 10); if (k >= 1 && k <= S.length) show(k - 1, {quiet: true}); });
+
+// presenter mode: one lesson, 16 steps
+const qsOf = i => S[i].card === 'look' ? T.connect : S[i].card === 'took' ? [T.live] : (i === 0 ? [['Hook', T.hook], ...T.ask[0]] : T.ask[i]);
+const moreOf = i => { const w = W[WSTEP[i]], s = S[i];
+  let h = s.card ? '' : `<h4>Point</h4><p>${esc(T.point[i])}</p><h4>Read</h4><p>${esc(T.read[i])}</p>`;
+  if (i === 0) h = `<h4>Big Idea</h4><p>${esc(T.big)}</p><h4>Why it matters</h4><p>${esc(T.why)}</p>` + h;
+  if (w) h += `<h4>Hebrew: ${esc(w.w)} (“${esc(w.m)}”)</h4><p>${esc(w.p)}</p>`;
+  if (s.card === 'took') h += `<h4>Take-home</h4><p>${esc(T.home)}</p><h4>Pray</h4><p>${esc(T.pray)}</p>`;
+  if (s.card === 'look') h += `<h4>Big Idea</h4><p>${esc(T.big)}</p>`;
+  return h; };
+if (window.LTP) LTP.register({
+  piece: 'creation', stage: '#stage', aspect: '16/9',
+  hide: ['.ltown-bar', '.top', '.dial', '.strip', '.notes', 'section.part', 'footer', '.nav'],
+  current: () => 'creation',
+  lessons: () => [{id: 'creation', title: 'Creation', sub: 'Genesis 1–2 · In the beginning to the seventh day'}],
+  steps: () => S.map((s, i) => ({id: 's' + (i + 1), title: s.t, cap: s.cap, ref: s.ref,
+    read: s.card === 'look' ? T.look : s.card === 'took' ? T.home : T.say[i], ask: qsOf(i), more: moreOf(i)})),
+  go: (l, i) => show(i, {quiet: true})
+});
+})();
+</script>
+<script src="/hit.js" defer></script>
+</body>
+</html>
