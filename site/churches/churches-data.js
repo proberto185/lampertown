@@ -20,6 +20,16 @@ window.CHURCHES = {
     ear: ['He that hath an ear', 'The call to every church'],
     win: ['To him that overcometh', 'His promise']
   },
+  // ——— then and now: a real photo of the site today, and the same view rebuilt for about AD 95 ———
+  pairs: {
+    ephesus: {ar: 1.5023, now: 'now_ephesus', thn: 'then_ephesus', t: 'The harbour street and the great theatre', x: 'This marble street ran from the harbour up to the theatre where the riot of Acts 19 took place. The sea that once reached its far end is now several kilometres away.', cr: ['Dosseman', '2011', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Ephesus_Arcadiane_(Harbour)_Street_in_2011_3614.jpg']},
+    smyrna: {ar: 1.3333, now: 'now_smyrna', thn: 'then_smyrna', t: 'The agora of Smyrna', x: 'The ruins of Smyrna\'s state agora now stand in the middle of modern İzmir. What survives was rebuilt after an earthquake in AD 178, on the site of the market the first readers knew.', cr: ['31774', '2012', 'CC0', 'https://commons.wikimedia.org/wiki/File:Agora_of_%C4%B0zmir,_July_2012.jpg']},
+    pergamos: {ar: 1.3333, now: 'now_pergamos', thn: 'then_pergamos', t: 'The theatre on the acropolis', x: 'One of the steepest theatres of the ancient world, cut into the side of Pergamum\'s acropolis. Below it today lies the town of Bergama.', cr: ['Antoloji', '2020', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Acropolis_amphitheatre_of_Pergamon_(2020).jpg']},
+    thyatira: {ar: 1.3333, now: 'now_thyatira', thn: 'then_thyatira', t: 'A colonnaded street in Thyatira', x: 'A short stretch of colonnade survives in the centre of Akhisar, lit at night. The reconstruction shows it by day as a street of workshops.', cr: ['Pragdon', '2020', 'CC0', 'https://commons.wikimedia.org/wiki/File:Columns_of_Thiatira.jpg']},
+    sardis: {ar: 1.4939, now: 'now_sardis', thn: 'then_sardis', t: 'The Temple of Artemis below the acropolis', x: 'One of the largest Ionic temples ever built, beneath the crumbling cliff of the acropolis that fell twice "as a thief". Even in antiquity the temple was never completely finished.', cr: ['simonjenkins\' photos', '2013', 'CC BY-SA 2.0', 'https://commons.wikimedia.org/wiki/File:Temple_of_Artemis_Sardis_Turkey.jpg']},
+    philadelphia: {ar: 1.4939, two: 1, now: 'now_philadelphia', thn: 'then_philadelphia', t: 'Philadelphia then and now', x: 'Today the massive brick piers of a Byzantine church of St John stand in Alaşehir. They were built centuries after John wrote, so the reconstruction shows an ordinary street of the 1st-century city instead, still shaken by earthquakes.', cr: ['simonjenkins\' photos', '2013', 'CC BY-SA 2.0', 'https://commons.wikimedia.org/wiki/File:Ala%C5%9Fehir_Church_of_St._John.jpg']},
+    laodicea: {ar: 1.7758, now: 'now_laodicea', thn: 'then_laodicea', t: 'Syria Street, Laodicea', x: 'Laodicea\'s main colonnaded street, re-erected column by column since excavations began in 2002.', cr: ['Rigorius', '2024', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Laodicea_Syria-Street_20240929_085448.jpg']}
+  },
   // ——— the opening: Revelation 1 ———
   intro: {id: 'patmos', title: 'The Revelation on Patmos', ref: 'Revelation 1:9–20', steps: [
     {img: '00_patmos', t: 'An exile on Patmos',

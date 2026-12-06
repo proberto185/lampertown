@@ -138,6 +138,9 @@ button{font:inherit;color:inherit}
 .tn .tgl{left:10px}.tn .tgr{right:10px}
 .tn input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
 .tn:focus-within .knob{outline:3px solid #fff;border-radius:50%}
+#pairArea .two{position:absolute;inset:0;display:grid;grid-template-rows:1fr 1fr;gap:4px;padding:56px 10px 10px}
+#pairArea .two figure{margin:0;position:relative;min-height:0}#pairArea .two img{width:100%;height:100%;object-fit:contain}
+#pairArea .two figcaption{position:absolute;left:8px;bottom:8px;padding:2px 10px;border-radius:999px;background:#000a;color:#fff;font:700 13px 'Alegreya Sans',sans-serif}
 .cred{font:12.5px 'Alegreya Sans',sans-serif;color:#d9c7a3}.cred a{color:#f3d79c}
 /* presenter cards */
 #vCard{display:grid;place-items:center;text-align:center;padding:6%;background:#2a1b10 url(../town/churches/chart_vellum.webp) center/100% 100%}
@@ -390,10 +393,11 @@ let pairNow = null;
 function fitPair() { const p = PAIRS[pairNow]; if (!p) return; const area = $('#pairArea'), tn = area.querySelector('.tn'); if (!tn) return;
   const ar = p.ar, aw = area.clientWidth, ah = area.clientHeight; let w = aw, h = w / ar; if (h > ah) { h = ah; w = h * ar; } tn.style.width = w + 'px'; tn.style.height = h + 'px'; }
 function openPair(id) {
-  const p = PAIRS[id], c = byId(id); if (!p) return; pairNow = id; selected = id;
-  $('#pairArea').innerHTML = `<div class="tn"><img src="${IMG(p.now)}" alt="${esc(p.t)} today"><img class="th" src="${IMG(p.thn)}" alt="${esc(p.t)} in the 1st century (a reconstruction)"><div class="bar"></div><div class="knob" aria-hidden="true"></div><span class="tg tgl">AD 95</span><span class="tg tgr">Today</span><input type="range" min="0" max="100" value="50" aria-label="Compare the 1st century with today"></div>`;
-  const tn = $('#pairArea .tn'), r = tn.querySelector('input'); const set = () => tn.style.setProperty('--x', r.value + '%'); r.addEventListener('input', set); set();
-  $('#pairSide').innerHTML = `<h3>${esc(p.t)}</h3><p>${esc(p.x)}</p><p class="cred">Drag the brass handle. The 1st-century view is a reconstruction made from the real photo.</p><p class="cred">Photo: <a href="${p.cr[3]}" target="_blank" rel="noopener">${esc(p.cr[0])}</a>, ${esc(p.cr[1])}, ${esc(p.cr[2])}</p>
+  const p = PAIRS[id], c = byId(id); if (!p) return; pairNow = p.two ? null : id; selected = id;
+  if (p.two) $('#pairArea').innerHTML = `<div class="two"><figure><img src="${IMG(p.thn)}" alt="${esc(c.name)} in the 1st century (a reconstruction)"><figcaption>About AD 95 (reconstruction)</figcaption></figure><figure><img src="${IMG(p.now)}" alt="${esc(p.t)} today"><figcaption>Today</figcaption></figure></div>`;
+  else $('#pairArea').innerHTML = `<div class="tn"><img src="${IMG(p.now)}" alt="${esc(p.t)} today"><img class="th" src="${IMG(p.thn)}" alt="${esc(p.t)} in the 1st century (a reconstruction)"><div class="bar"></div><div class="knob" aria-hidden="true"></div><span class="tg tgl">AD 95</span><span class="tg tgr">Today</span><input type="range" min="0" max="100" value="50" aria-label="Compare the 1st century with today"></div>`;
+  const tn = $('#pairArea .tn'); if (tn) { const r = tn.querySelector('input'); const set = () => tn.style.setProperty('--x', r.value + '%'); r.addEventListener('input', set); set(); }
+  $('#pairSide').innerHTML = `<h3>${esc(p.t)}</h3><p>${esc(p.x)}</p><p class="cred">${p.two ? 'The 1st-century view is a reconstruction.' : 'Drag the brass handle. The 1st-century view is a reconstruction made from the real photo.'}</p><p class="cred">Photo: <a href="${p.cr[3]}" target="_blank" rel="noopener">${esc(p.cr[0])}</a>, ${esc(p.cr[1])}, ${esc(p.cr[2])}</p>
    <div class="row"><button type="button" data-go="letter">Read the letter ›</button><button type="button" data-go="story">The scenes ›</button></div>`;
   view('vPair'); requestAnimationFrame(fitPair); setHash('then-' + id);
 }
