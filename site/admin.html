@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin · Lampertown</title>
+<link href="fonts.css" rel="stylesheet">
+<style>
+/* Lampertown admin portal: lampertown.com/admin. Everything shown comes from worker.js /api/admin/*, which answers only
+   administrators (ADMIN_EMAILS). This page itself holds no data. */
+:root{--bg:#efe2c6;--panel:#fbf4e4;--line:#d8c299;--line2:#eadcbd;--text:#2e1f0e;--muted:#6f5a3a;--lamp:#a9661a;--lamp2:#c98a35;--good:#2f6b3a;--warn:#9a6a00;--bad:#8c2f2a;
+  --display:"Cormorant Garamond",Georgia,serif;--body:Nunito,system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 var(--body)}
+.bar{display:flex;align-items:center;gap:14px;height:52px;padding:0 18px;background:linear-gradient(#1c2c4d,#14213b);border-bottom:1px solid rgba(232,195,124,.4);color:#f4e7c9;position:sticky;top:0;z-index:5}
+.bar a.home{color:#f4e7c9;text-decoration:none;display:flex;align-items:center;gap:8px;font:700 22px var(--display)}
+.bar .tag{font:800 11px var(--body);letter-spacing:.08em;text-transform:uppercase;background:rgba(232,195,124,.18);border:1px solid rgba(232,195,124,.45);border-radius:999px;padding:2px 9px}
+.bar .me{margin-left:auto;font-size:14px;opacity:.85}
+.bar button{font:700 14px var(--body);color:#f4e7c9;background:none;border:1px solid rgba(232,195,124,.5);border-radius:999px;padding:4px 13px;cursor:pointer}
+main{max-width:1240px;margin:0 auto;padding:18px 18px 60px}
+.msg{max-width:640px;margin:40px auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px 26px}
+.msg h1{font:500 34px/1.1 var(--display);margin:0 0 8px}
+.msg ol{padding-left:20px}.msg li{margin:6px 0}
+.msg code{background:#f1e3c4;border-radius:5px;padding:1px 6px;font-size:13.5px;word-break:break-all}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:14px}
+.tabs{display:flex;flex-wrap:wrap;gap:4px}
+.tabs button{font:700 14.5px var(--body);border:1px solid transparent;background:none;color:var(--muted);border-radius:10px;padding:7px 13px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--panel);border-color:var(--line);color:var(--text)}
+.tabs .n{display:inline-block;min-width:18px;margin-left:5px;padding:0 5px;border-radius:999px;background:var(--lamp);color:#fff;font-size:11.5px;text-align:center}
+.range{margin-left:auto;display:flex;gap:2px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:3px}
+.range button{font:700 13px var(--body);border:0;background:none;color:var(--muted);border-radius:7px;padding:5px 10px;cursor:pointer}
+.range button[aria-pressed="true"]{background:var(--lamp);color:#fff}
+.view[hidden]{display:none}
+.grid{display:grid;gap:14px}
+.tiles{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+.two{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;min-width:0}
+.card h2{font:600 22px/1.15 var(--display);margin:0 0 10px}
+.card h2 small{font:600 13px var(--body);color:var(--muted);margin-left:6px}
+.tile .k{font-size:13px;color:var(--muted);font-weight:700}
+.tile .v{font:800 30px/1.15 var(--body);font-variant-numeric:lining-nums tabular-nums;margin:2px 0}
+.tile .s{font-size:13px;color:var(--muted)}
+button.tile{all:unset;cursor:pointer;display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+button.tile:hover,button.tile:focus-visible{border-color:var(--lamp)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);text-align:left;font-weight:800;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:7px 8px;border-bottom:1px solid var(--line2);vertical-align:top}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.click{cursor:pointer}tr.click:hover td{background:#f6e9cc}
+.barrow{display:grid;grid-template-columns:minmax(0,1fr) 120px 48px;align-items:center;gap:10px;padding:4px 0;font-size:14px}
+.barrow .lab{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.barrow .track{height:10px;background:#efe2c6;border-radius:5px;overflow:hidden}
+.barrow .fill{height:100%;background:var(--lamp);border-radius:0 4px 4px 0}
+.barrow .n{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:220px}
+.tip{position:absolute;pointer-events:none;background:#2e1f0e;color:#fbf4e4;border-radius:8px;padding:6px 10px;font-size:13px;white-space:nowrap;transform:translate(-50%,-110%);display:none}
+.legend{display:flex;gap:14px;font-size:13px;color:var(--muted);margin-top:6px}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.badge{display:inline-block;font:800 11.5px var(--body);padding:1px 8px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.b-good{color:var(--good)}.b-warn{color:var(--warn)}.b-bad{color:var(--bad)}.b-mute{color:var(--muted)}
+.muted{color:var(--muted)}.small{font-size:13px}
+input[type=search]{font:15px var(--body);padding:7px 12px;border:1px solid var(--line);border-radius:10px;background:#fffaf0;min-width:240px}
+.btn{font:700 14px var(--body);border:1px solid var(--line);background:#fffaf0;color:var(--text);border-radius:10px;padding:6px 12px;cursor:pointer}
+.btn.pri{background:linear-gradient(#e0a44a,#a9661a);border:0;color:#24180a}
+.btn.del{color:var(--bad)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.sess{border-bottom:1px solid var(--line2);padding:10px 0}
+.sess .h{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13.5px;color:var(--muted)}
+.sess .h b{color:var(--text)}
+.path{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:6px}
+.chip{font-size:13px;background:#f3e5c6;border:1px solid var(--line2);border-radius:8px;padding:2px 8px}
+.chip small{color:var(--muted);margin-left:4px}
+.arrow{color:var(--muted);font-size:12px}
+.avatar{width:26px;height:26px;border-radius:50%;vertical-align:middle;margin-right:6px;object-fit:cover;background:#e6d4ae}
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--text);padding:0;width:min(920px,96vw);max-height:92vh}
+dialog::backdrop{background:rgba(20,33,59,.45)}
+.dhead{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--panel);z-index:1}
+.dhead h2{font:600 26px var(--display);margin:0}
+.dhead .x{margin-left:auto;font-size:26px;border:0;background:none;cursor:pointer;color:var(--muted)}
+.dbody{padding:16px 20px 24px}
+.dbody h3{font:600 20px var(--display);margin:18px 0 8px}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:4px 12px;font-size:14px}.kv dt{color:var(--muted);font-weight:700}.kv dd{margin:0}
+details.note{border:1px solid var(--line2);border-radius:10px;padding:8px 12px;margin:8px 0;background:#fffaf0}
+details.note summary{cursor:pointer;font-weight:700}
+.pre{white-space:pre-wrap;font-size:14px;background:#fbf4e4;border-left:3px solid var(--lamp2);padding:6px 10px;margin:6px 0;border-radius:0 6px 6px 0}
+.pics{display:flex;flex-wrap:wrap;gap:8px}.pics img{max-height:120px;border-radius:6px;border:1px solid var(--line)}
+.mbox{border:1px solid var(--line2);border-radius:12px;padding:12px 14px;margin-bottom:10px;background:#fffaf0}
+.mbox.done{opacity:.6}
+.mbox .h{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline}
+.mbox p{white-space:pre-wrap;margin:6px 0}
+.empty{color:var(--muted);font-style:italic;padding:8px 0}
+.scroll{overflow-x:auto}
+.note-setup{background:#fff6dc;border:1px solid #e0bf73;border-radius:12px;padding:10px 14px;margin-bottom:14px}
+@media(max-width:700px){.range{margin-left:0}.barrow{grid-template-columns:minmax(0,1fr) 70px 40px}}
+</style>
+</head>
+<body>
+<div class="bar"><a class="home" href="/">Lampertown</a><span class="tag">Admin</span><span class="me" id="me"></span><button type="button" id="out" hidden>Sign out</button></div>
+<main id="main">
+  <div class="msg" id="state"><h1>Admin portal</h1><p>Loading…</p></div>
+  <div id="app" hidden>
+    <div class="top">
+      <div class="tabs" role="tablist">
+        <button role="tab" data-v="overview" aria-selected="true">Overview</button>
+        <button role="tab" data-v="visitors">Visitors</button>
+        <button role="tab" data-v="accounts">Accounts</button>
+        <button role="tab" data-v="members">Teacher Portal</button>
+        <button role="tab" data-v="notes">Teaching notes</button>
+        <button role="tab" data-v="messages">Messages<span class="n" id="msgN" hidden></span></button>
+        <button role="tab" data-v="ai">AI use</button>
+      </div>
+      <div class="range" role="group" aria-label="Time range">
+        <button data-d="7">7 days</button><button data-d="30" aria-pressed="true">30 days</button><button data-d="90">90 days</button><button data-d="365">1 year</button>
+      </div>
+    </div>
+    <div id="warn"></div>
+    <section class="view" id="v-overview"></section>
+    <section class="view" id="v-visitors" hidden></section>
+    <section class="view" id="v-accounts" hidden></section>
+    <section class="view" id="v-members" hidden></section>
+    <section class="view" id="v-notes" hidden></section>
+    <section class="view" id="v-messages" hidden></section>
+    <section class="view" id="v-ai" hidden></section>
+  </div>
+</main>
+<dialog id="dlg"><div class="dhead"><h2 id="dT"></h2><button class="x" type="button" aria-label="Close">&times;</button></div><div class="dbody" id="dB"></div></dialog>
+<script src="clerk-session.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); };
+  var DAY = 86400000, days = 30, tab = 'overview', cache = {}, USERS = null, ME = null;
+  var fmtN = function (n) { return (n || 0).toLocaleString('en-US'); };
+  var money = function (c) { return '$' + ((c || 0) / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+  var when = function (t) { if (!t) return '—'; var d = new Date(t); return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: d.getFullYear() === new Date().getFullYear() ? undefined : 'numeric' }) + ', ' + d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }); };
+  var date = function (t) { return t ? new Date(t).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '—'; };
+  var ago = function (t) { if (!t) return 'never'; var s = (Date.now() - t) / 1000; if (s < 90) return 'just now'; if (s < 5400) return Math.round(s / 60) + ' min ago'; if (s < 129600) return Math.round(s / 3600) + ' h ago'; if (s < 45 * 86400) return Math.round(s / 86400) + ' days ago'; return date(t); };
+  var dur = function (s) { if (s == null) return ''; if (s < 60) return s + 's'; if (s < 3600) return Math.floor(s / 60) + 'm ' + (s % 60 ? (s % 60) + 's' : ''); return Math.floor(s / 3600) + 'h ' + Math.round((s % 3600) / 60) + 'm'; };
+  var etDay = function (t) { return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(t)); };
+  var COUNTRY = new Intl.DisplayNames(['en'], { type: 'region' });
+  var country = function (c) { try { return c ? COUNTRY.of(c) : 'Unknown'; } catch (e) { return c; } };
+
+  // friendly names for pages and stories
+  var PIECES = { miracles: 'Miracles', armor: 'Armor of God Study', exodus: 'Exodus', paul: "Paul's Journeys", passion: 'Passion Week', parables: 'Parable Village', library: 'Library Study', well: 'Well Study', scarlet: 'Scarlet Thread Study', tabernacle: 'Tabernacle', 'way-home': 'The Way Home' };
+  var PAGES = { '/': 'Home (the village)', '/exodus/': 'Exodus', '/library/': 'Library Study', '/life-of-jesus/': 'Life of Jesus & Miracles', '/passion-week/': 'Passion Week', '/pauls-journeys/': "Paul's Journeys",
+    '/parable-village/': 'Parable Village', '/scarlet-thread/': 'Scarlet Thread Study', '/way-home/': 'The Way Home', '/well/': 'The Well Study', '/teach': 'Teacher Portal', '/privacy': 'Privacy',
+    '/present': 'Presenter (teacher view)', '/armor-present': 'Armor of God presenter', '/life-of-jesus/present': 'Miracles presenter', '/library/present-stage': 'Library presenter', '/lesson-builder': 'Lesson Builder' };
+  function pageName(p) {
+    var i = p.indexOf('#'), base = i < 0 ? p : p.slice(0, i), h = i < 0 ? '' : p.slice(i + 1);
+    var n = PAGES[base] || PAGES[base + '/'] || base;
+    return h ? n + ' › ' + h.replace(/-/g, ' ') : n;
+  }
+  var userBy = function (id) { return USERS && USERS.find(function (u) { return u.id === id; }); };
+  var userName = function (id) { var u = userBy(id); return u ? (u.name || u.email) : (id ? 'Account ' + id.slice(-6) : ''); };
+
+  // ---------- talking to worker.js ----------
+  function api(path, opt) {
+    opt = opt || {};
+    return LTAccount.token().then(function (t) {
+      if (!t) throw { status: 401 };
+      return fetch('/api/admin/' + path, { method: opt.method || 'GET', headers: Object.assign({ Authorization: 'Bearer ' + t }, opt.body ? { 'Content-Type': 'application/json' } : {}), body: opt.body ? JSON.stringify(opt.body) : undefined });
+    }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) { j.status = r.status; throw j; } return j; }); });
+  }
+  function get(path) { if (!cache[path]) cache[path] = api(path).catch(function (e) { delete cache[path]; throw e; }); return cache[path]; }
+
+  // ---------- sign-in and the gate ----------
+  function state(html) { $('state').innerHTML = html; $('state').hidden = false; $('app').hidden = true; }
+  function boot() {
+    LTAccount.ready.then(function (C) {
+      if (!C) return state('<h1>Admin portal</h1><p>Sign-in only works on lampertown.com.</p>');
+      var u = LTAccount.user();
+      $('out').hidden = !u;
+      if (!u) return state('<h1>Admin portal</h1><p>Please sign in with your Lampertown administrator account.</p><p><button class="btn pri" id="si">Sign in</button></p>'), $('si').onclick = LTAccount.signIn;
+      $('me').textContent = (u.primaryEmailAddress && u.primaryEmailAddress.emailAddress) || u.firstName || '';
+      state('<h1>Admin portal</h1><p>Checking your access…</p>');
+      api('me').then(function (m) { ME = m; $('state').hidden = true; $('app').hidden = false; show(tab); },
+        function (e) {
+          if (e.setup) return state('<h1>One-time setup</h1><p>The admin portal is built and waiting for two settings, so that only you can open it and it can read your account list from Clerk.</p>' +
+            '<ol><li>In the <b>Clerk dashboard</b> (Lampertown production instance), open <b>Configure → API keys</b> and copy the <b>Secret key</b> (it starts with <code>sk_live_</code>).</li>' +
+            '<li>In the <b>Cloudflare dashboard</b>, open <b>Workers &amp; Pages → lampertown-site → Settings → Variables and Secrets</b>. Reload that page first, then add:<ul>' +
+            '<li><b>Secret</b> named <code>CLERK_SECRET_KEY</code>, value: the key you copied ' + (e.clerk ? '<span class="badge b-good">already added</span>' : '') + '</li>' +
+            '<li><b>Text</b> variable named <code>ADMIN_EMAILS</code>, value: the email you sign in to Lampertown with (several can be separated by commas) ' + (e.emails ? '<span class="badge b-good">already added</span>' : '') + '</li></ul></li>' +
+            '<li>Deploy, then reload this page.</li></ol><p class="small muted">Your account id, if you ever need it: <code>' + esc(e.you) + '</code></p>');
+          if (e.status === 403) return state('<h1>Admin portal</h1><p>This page is only for Lampertown’s administrators. You are signed in as ' + esc($('me').textContent) + '.</p>');
+          state('<h1>Admin portal</h1><p class="b-bad">Could not load (' + esc(e.error || e.status || 'network') + '). Please reload.</p>');
+        });
+    });
+  }
+  $('out').onclick = function () { window.Clerk && window.Clerk.signOut().then(function () { location.reload(); }); };
+  LTAccount.onChange(function () { cache = {}; USERS = null; boot(); });
+
+  // ---------- tabs and range ----------
+  document.querySelectorAll('.tabs button').forEach(function (b) { b.onclick = function () { show(b.dataset.v); }; });
+  document.querySelectorAll('.range button').forEach(function (b) { b.onclick = function () {
+    days = +b.dataset.d; document.querySelectorAll('.range button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+    Object.keys(cache).forEach(function (k) { if (/days=/.test(k)) delete cache[k]; }); show(tab);
+  }; });
+  function show(v) {
+    tab = v;
+    document.querySelectorAll('.tabs button').forEach(function (b) { b.setAttribute('aria-selected', b.dataset.v === v); });
+    document.querySelectorAll('.view').forEach(function (s) { s.hidden = s.id !== 'v-' + v; });
+    document.querySelector('.range').style.visibility = v === 'overview' || v === 'visitors' ? 'visible' : 'hidden';
+    var el = $('v-' + v);
+    if (!el.innerHTML) el.innerHTML = '<p class="empty">Loading…</p>';
+    ({ overview: overview, visitors: visitors, accounts: accounts, members: members, notes: notes, messages: messages, ai: ai })[v](el);
+  }
+  function fail(el) { return function (e) { el.innerHTML = '<div class="card"><p class="b-bad">Could not load this: ' + esc(e.error || e.status || 'network error') + '</p></div>'; }; }
+  function ensureUsers() { return USERS ? Promise.resolve(USERS) : get('users').then(function (r) { USERS = r.users; return USERS; }, function () { USERS = []; return USERS; }); }
+
+  // ---------- charts ----------
+  function dayList(n) { var out = []; for (var i = n - 1; i >= 0; i--) out.push(etDay(Date.now() - i * DAY)); return out.filter(function (d, i, a) { return a.indexOf(d) === i; }); }
+  // daily columns: visitors (solid) with page views as a lighter column behind
+  function dailyChart(rows, n, extra) {
+    var by = {}; rows.forEach(function (r) { by[r.day] = r; });
+    var ds = dayList(n), W = 1000, H = 220, L = 40, B = 24, T = 10;
+    var max = Math.max(4, Math.max.apply(null, ds.map(function (d) { return by[d] ? by[d].views : 0; })));
+    var step = Math.pow(10, Math.floor(Math.log10(max))); var top = Math.ceil(max / step) * step; if (top / step < 3) { step /= 2; top = Math.ceil(max / step) * step; }
+    var y = function (v) { return T + (H - T - B) * (1 - v / top); };
+    var bw = (W - L) / ds.length, gap = Math.max(1, Math.min(4, bw * .2));
+    var g = '';
+    for (var v = 0; v <= top; v += step) g += '<line x1="' + L + '" x2="' + W + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="#e3d2ad" stroke-width="1"/><text x="' + (L - 6) + '" y="' + (y(v) + 4) + '" text-anchor="end" font-size="11" fill="#6f5a3a">' + fmtN(v) + '</text>';
+    var lblEvery = Math.ceil(ds.length / 10);
+    ds.forEach(function (d, i) {
+      var r = by[d] || { views: 0, visitors: 0 }, x = L + i * bw + gap / 2, w = Math.max(1, bw - gap), rad = Math.min(4, w / 2);
+      if (r.views) g += '<rect x="' + x + '" y="' + y(r.views) + '" width="' + w + '" height="' + (y(0) - y(r.views)) + '" rx="' + rad + '" fill="#e6c48c"/>';
+      if (r.visitors) g += '<rect x="' + x + '" y="' + y(r.visitors) + '" width="' + w + '" height="' + (y(0) - y(r.visitors)) + '" rx="' + rad + '" fill="#a9661a"/>';
+      if (extra && extra[d]) g += '<circle cx="' + (x + w / 2) + '" cy="' + (y(0) + 4) + '" r="3.5" fill="#1c2c4d"/>';
+      if (i % lblEvery === 0) g += '<text x="' + (x + w / 2) + '" y="' + (H - 4) + '" text-anchor="middle" font-size="11" fill="#6f5a3a">' + new Date(d + 'T12:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + '</text>';
+      g += '<rect class="hb" data-i="' + i + '" x="' + (L + i * bw) + '" y="0" width="' + bw + '" height="' + H + '" fill="transparent"/>';
+    });
+    var html = '<div class="chart"><svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" role="img" aria-label="Visitors and page views per day">' + g + '</svg><div class="tip"></div></div>' +
+      '<div class="legend"><span><i style="background:#a9661a"></i>Visitors</span><span><i style="background:#e6c48c"></i>Page views</span>' + (extra ? '<span><i style="background:#1c2c4d;border-radius:50%"></i>New account</span>' : '') + '</div>';
+    return { html: html, wire: function (root) {
+      var tip = root.querySelector('.tip'), svg = root.querySelector('svg');
+      root.querySelectorAll('.hb').forEach(function (h) {
+        h.addEventListener('mouseenter', function () { var d = ds[+h.dataset.i], r = by[d] || { views: 0, visitors: 0 };
+          tip.innerHTML = '<b>' + new Date(d + 'T12:00').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }) + '</b><br>' + fmtN(r.visitors) + ' visitors · ' + fmtN(r.views) + ' views' + (extra && extra[d] ? '<br>' + extra[d] + ' new account' + (extra[d] > 1 ? 's' : '') : '');
+          var bb = h.getBoundingClientRect(), rb = svg.getBoundingClientRect(); tip.style.left = (bb.left - rb.left + bb.width / 2) + 'px'; tip.style.top = '40px'; tip.style.display = 'block'; });
+        h.addEventListener('mouseleave', function () { tip.style.display = 'none'; });
+      });
+    } };
+  }
+  function bars(list, lab, val, fmt) {
+    if (!list.length) return '<p class="empty">Nothing yet.</p>';
+    var max = Math.max.apply(null, list.map(val)) || 1;
+    return list.map(function (r) { return '<div class="barrow" title="' + esc(lab(r)) + '"><span class="lab">' + esc(lab(r)) + '</span><span class="track"><span class="fill" style="width:' + (100 * val(r) / max) + '%;display:block"></span></span><span class="n">' + (fmt ? fmt(r) : fmtN(val(r))) + '</span></div>'; }).join('');
+  }
+
+  // ---------- Overview ----------
+  function overview(el) {
+    Promise.all([get('summary?days=' + days), ensureUsers()]).then(function (a) {
+      var s = a[0], ac = s.accounts, m = s.members, t = s.traffic;
+      if (s.messages) { $('msgN').textContent = s.messages; $('msgN').hidden = false; } else $('msgN').hidden = true;
+      var su = {}; (ac ? ac.signupsByDay : []).forEach(function (d) { su[d] = (su[d] || 0) + 1; });
+      var ch = dailyChart(t.daily, days, su);
+      var tile = function (v, k, val, sub) { return '<button class="tile" data-go="' + v + '"><div class="k">' + k + '</div><div class="v">' + val + '</div><div class="s">' + sub + '</div></button>'; };
+      el.innerHTML = '<div class="grid tiles">' +
+        tile('visitors', 'Visitors today', fmtN(t.today.visitors), fmtN(t.today.views) + ' page views') +
+        tile('visitors', 'Visitors, last ' + days + ' days', fmtN(t.range.visitors), fmtN(t.newVisitors) + ' new · ' + fmtN(t.range.views) + ' views') +
+        tile('accounts', 'Accounts', ac ? fmtN(ac.total) : '—', ac ? '+' + ac.new7 + ' this week · ' + ac.updates + ' want updates' : 'needs Clerk key') +
+        tile('members', 'Teacher Portal members', fmtN(m.active + m.trialing + m.pastDue), m.trialing + ' in trial · ' + m.free + ' free code') +
+        tile('members', 'Monthly income (est.)', money(m.mrr), m.monthly + ' monthly · ' + m.yearly + ' yearly' + (m.canceling ? ' · ' + m.canceling + ' canceling' : '')) +
+        tile('notes', 'Teachers with saved notes', fmtN(s.notes.teachers), s.notes.n + ' stories · ' + s.plans + ' lesson plans') +
+        tile('messages', 'Messages to answer', fmtN(s.messages), 'from Share an idea') +
+        tile('ai', 'AI analyses this month', fmtN(s.ai), 'about ' + money(s.ai * 4.5) + ' in AI cost') +
+        '</div><div class="card" style="margin-top:14px"><h2>Visitors per day<small>last ' + days + ' days, New York time</small></h2>' + ch.html + '</div>' +
+        '<div class="grid two" style="margin-top:14px"><div class="card"><h2>Newest accounts</h2><div id="ovU"></div></div><div class="card"><h2>Latest visits</h2><div id="ovS"></div></div></div>';
+      ch.wire(el);
+      el.querySelectorAll('[data-go]').forEach(function (b) { b.onclick = function () { show(b.dataset.go); }; });
+      $('ovU').innerHTML = USERS && USERS.length ? '<table>' + USERS.slice(0, 8).map(function (u) { return '<tr class="click" data-u="' + u.id + '"><td>' + face(u) + esc(u.name || u.email) + '</td><td class="muted small">' + ago(u.created) + '</td></tr>'; }).join('') + '</table>' : '<p class="empty">' + (ac ? 'No accounts yet.' : 'Add the Clerk secret key to see accounts.') + '</p>';
+      wireUsers($('ovU'));
+      get('sessions?days=' + days + '&limit=8').then(function (r) { $('ovS').innerHTML = sessions(r.sessions, true); wireUsers($('ovS')); }, fail($('ovS')));
+    }, fail(el));
+  }
+  function face(u) { return u && u.image ? '<img class="avatar" src="' + esc(u.image) + '?width=64" alt="" loading="lazy">' : '<span class="avatar" style="display:inline-block"></span>'; }
+
+  // ---------- Visitors ----------
+  function sessions(list, short) {
+    if (!list.length) return '<p class="empty">No visits recorded yet. Counting started when this portal went live.</p>';
+    return list.map(function (s) {
+      var total = s.pages.reduce(function (a, p) { return a + (p.d || 0); }, 0);
+      var isNew = s.firstSeen && s.firstSeen >= s.start - 1000;
+      return '<div class="sess"><div class="h"><b>' + when(s.start) + '</b>' +
+        (s.user ? '<a href="#" data-u="' + esc(s.user) + '">' + esc(userName(s.user)) + '</a>' : '<span>' + (isNew ? 'New visitor' : 'Returning visitor') + '</span>') +
+        '<span>' + esc([s.region, country(s.country)].filter(Boolean).join(', ')) + '</span><span>' + esc(s.device || '') + '</span>' +
+        (s.ref ? '<span>from ' + esc(s.ref) + '</span>' : '') + '<span>' + s.pages.length + ' page' + (s.pages.length > 1 ? 's' : '') + (total ? ' · ' + dur(total) : '') + '</span></div>' +
+        '<div class="path">' + s.pages.slice(0, short ? 6 : 60).map(function (p, i) { return (i ? '<span class="arrow">→</span>' : '') + '<span class="chip">' + esc(pageName(p.p)) + (p.d ? '<small>' + dur(p.d) + '</small>' : '') + '</span>'; }).join('') +
+        (short && s.pages.length > 6 ? '<span class="muted small">+' + (s.pages.length - 6) + ' more</span>' : '') + '</div></div>';
+    }).join('');
+  }
+  function visitors(el) {
+    Promise.all([get('traffic?days=' + days), ensureUsers()]).then(function (a) {
+      var t = a[0], ch = dailyChart(t.daily, days);
+      var avg = t.sessions.n ? Math.round(t.sessions.secs / t.sessions.n) : 0;
+      el.innerHTML = '<div class="grid tiles">' +
+        '<div class="card tile"><div class="k">Visits</div><div class="v">' + fmtN(t.sessions.n) + '</div><div class="s">average ' + dur(avg) + ' each</div></div>' +
+        '<div class="card tile"><div class="k">New visitors</div><div class="v">' + fmtN(t.fresh) + '</div><div class="s">first time on this browser</div></div>' +
+        '<div class="card tile"><div class="k">Returning visitors</div><div class="v">' + fmtN(t.returning) + '</div><div class="s">came back after an earlier visit</div></div>' +
+        '</div><div class="card" style="margin-top:14px"><h2>Visitors per day<small>last ' + days + ' days</small></h2>' + ch.html + '</div>' +
+        '<div class="grid two" style="margin-top:14px">' +
+        '<div class="card"><h2>Most visited<small>views · avg time</small></h2>' + bars(t.pages.slice(0, 25), function (r) { return pageName(r.path); }, function (r) { return r.views; }, function (r) { return fmtN(r.views) + '<br><span class="muted small">' + dur(r.dur || 0) + '</span>'; }) + '</div>' +
+        '<div class="card"><h2>Where visits start</h2>' + bars(t.entries, function (r) { return pageName(r.path); }, function (r) { return r.n; }) +
+        '<h2 style="margin-top:18px">Where visitors came from</h2>' + bars(t.refs, function (r) { return r.ref; }, function (r) { return r.n; }) + '</div>' +
+        '<div class="card"><h2>Countries<small>visitors</small></h2>' + bars(t.countries, function (r) { return country(r.country); }, function (r) { return r.n; }) + '</div>' +
+        '<div class="card"><h2>US states</h2>' + bars(t.regions, function (r) { return r.region; }, function (r) { return r.n; }) +
+        '<h2 style="margin-top:18px">Devices</h2>' + bars(t.devices, function (r) { return r.device; }, function (r) { return r.n; }) + '</div>' +
+        '</div><div class="card" style="margin-top:14px"><h2>Recent visits, page by page</h2><div id="vS"><p class="empty">Loading…</p></div></div>';
+      ch.wire(el);
+      get('sessions?days=' + days + '&limit=60').then(function (r) { $('vS').innerHTML = sessions(r.sessions); wireUsers($('vS')); }, fail($('vS')));
+    }, fail(el));
+  }
+
+  // ---------- Accounts ----------
+  function memberBadge(s) {
+    if (!s) return '';
+    if (s.status === 'trialing') return '<span class="badge b-warn">Trial to ' + date(s.trial_end) + '</span>';
+    if (s.status === 'past_due') return '<span class="badge b-bad">Payment due</span>';
+    if (s.status === 'active') return '<span class="badge b-good">' + (s.free ? 'Free code' : s.plan === 'yearly' ? 'Yearly' : 'Monthly') + (s.cancel_at_end ? ', ends ' + date(s.period_end) : '') + '</span>';
+    return '<span class="badge b-mute">' + esc(s.status) + '</span>';
+  }
+  function accounts(el) {
+    get('users').then(function (r) {
+      USERS = r.users;
+      el.innerHTML = '<div class="card"><div class="row"><input type="search" id="uq" placeholder="Search name or email"><label class="small"><input type="checkbox" id="uM"> Teacher Portal members only</label><label class="small"><input type="checkbox" id="uE"> Want update emails</label>' +
+        '<span style="margin-left:auto"></span><button class="btn" id="csvA">Download all (CSV)</button><button class="btn" id="csvE">Update-email list (CSV)</button></div><div class="scroll" id="uT"></div></div>';
+      function draw() {
+        var q = $('uq').value.toLowerCase(), m = $('uM').checked, e = $('uE').checked;
+        var list = USERS.filter(function (u) { return (!q || (u.name + ' ' + u.email).toLowerCase().indexOf(q) >= 0) && (!m || (u.sub && ['active', 'trialing', 'past_due'].indexOf(u.sub.status) >= 0)) && (!e || u.updates); });
+        $('uT').innerHTML = '<p class="small muted">' + list.length + ' of ' + USERS.length + ' accounts. Click one for everything about it.</p><table><thead><tr><th>Name</th><th>Email</th><th>Joined</th><th>Last seen</th><th>Sign-in</th><th>Updates</th><th>Teacher Portal</th><th class="num">Notes</th><th class="num">Plans</th><th class="num">AI</th><th class="num">Page views</th></tr></thead><tbody>' +
+          list.map(function (u) { return '<tr class="click" data-u="' + u.id + '"><td>' + face(u) + esc(u.name || '—') + '</td><td>' + esc(u.email) + '</td><td>' + date(u.created) + '</td><td>' + ago(Math.max(u.lastActive || 0, u.lastSignIn || 0, u.lastVisit || 0)) + '</td><td>' + esc(u.via) + '</td><td>' + (u.updates ? '<span class="badge b-good">Yes</span>' : u.updatesAsked ? '<span class="muted">No</span>' : '<span class="muted">—</span>') + '</td><td>' + memberBadge(u.sub) + '</td><td class="num">' + (u.notes || '') + '</td><td class="num">' + (u.plans || '') + '</td><td class="num">' + (u.ai || '') + '</td><td class="num">' + (u.views || '') + '</td></tr>'; }).join('') + '</tbody></table>';
+        wireUsers($('uT'));
+      }
+      ['uq', 'uM', 'uE'].forEach(function (id) { $(id).addEventListener('input', draw); });
+      $('csvA').onclick = function () { csv('lampertown-accounts.csv', [['Name', 'Email', 'Joined', 'Last sign-in', 'Sign-in with', 'Wants updates', 'Teacher Portal', 'Notes', 'Plans', 'AI analyses', 'Page views']].concat(USERS.map(function (u) {
+        return [u.name, u.email, date(u.created), date(u.lastSignIn), u.via, u.updates ? 'yes' : 'no', u.sub ? u.sub.status + (u.sub.free ? ' (free code)' : ' ' + u.sub.plan) : '', u.notes, u.plans, u.ai, u.views]; }))); };
+      $('csvE').onclick = function () { csv('lampertown-update-emails.csv', [['Name', 'Email']].concat(USERS.filter(function (u) { return u.updates; }).map(function (u) { return [u.name, u.email]; }))); };
+      draw();
+    }, function (e) { if (e.setup) el.innerHTML = '<div class="card"><p>To list accounts here, add the Clerk secret key in Cloudflare as <code>CLERK_SECRET_KEY</code>.</p></div>'; else fail(el)(e); });
+  }
+  function csv(name, rows) {
+    var s = rows.map(function (r) { return r.map(function (c) { c = String(c == null ? '' : c); return /[",\n]/.test(c) ? '"' + c.replace(/"/g, '""') + '"' : c; }).join(','); }).join('\r\n');
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + s], { type: 'text/csv' })); a.download = name; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+  }
+  function wireUsers(root) { root.querySelectorAll('[data-u]').forEach(function (n) { n.addEventListener('click', function (e) { e.preventDefault(); openUser(n.dataset.u); }); }); }
+
+  // one account, in full
+  var stripeUrl = function (cus) { return 'https://dashboard.stripe.com/' + (ME && ME.live ? '' : 'test/') + 'customers/' + cus; };
+  function openUser(id) {
+    var u = userBy(id) || { id: id };
+    $('dT').innerHTML = face(u) + esc(u.name || u.email || 'Account');
+    $('dB').innerHTML = '<p class="empty">Loading…</p>';
+    $('dlg').showModal();
+    Promise.all([api('user?id=' + encodeURIComponent(id)), api('sessions?user=' + encodeURIComponent(id) + '&limit=30')]).then(function (a) {
+      var d = a[0], s = a[1].sessions, x = d.user;
+      var sub = d.subs.find(function (z) { return ['active', 'trialing', 'past_due'].indexOf(z.status) >= 0; }) || d.subs[0];
+      var h = '<dl class="kv"><dt>Email</dt><dd>' + (x.email ? '<a href="mailto:' + esc(x.email) + '">' + esc(x.email) + '</a>' : '—') + '</dd>' +
+        '<dt>Joined</dt><dd>' + when(x.created) + '</dd><dt>Last sign-in</dt><dd>' + when(x.lastSignIn) + '</dd><dt>Signs in with</dt><dd>' + esc(x.via || '—') + '</dd>' +
+        '<dt>Update emails</dt><dd>' + (x.updates ? 'Yes' : 'No') + '</dd>' +
+        '<dt>Teacher Portal</dt><dd>' + (sub ? memberBadge(sub) + ' <span class="muted small">' + (sub.free ? 'pays nothing' : money(sub.pays) + '/' + (sub.plan === 'yearly' ? 'yr' : 'mo')) + ', since ' + date(sub.created) + '</span> <a href="' + stripeUrl(sub.customer) + '" target="_blank" rel="noopener">Open in Stripe ↗</a>' : 'Not a member') + '</dd>' +
+        '<dt>AI analyses</dt><dd>' + (d.ai.length ? d.ai.map(function (r) { return r.month + ': ' + r.n; }).join(' · ') : 'none') + '</dd><dt>Account id</dt><dd class="small muted">' + esc(id) + '</dd></dl>';
+      h += '<h3>Teaching notes (' + d.notes.length + ')</h3>' + (d.notes.length ? d.notes.map(function (n) { return noteBlock(id, n); }).join('') : '<p class="empty">No notes saved to this account.</p>');
+      h += '<h3>Lesson plans (' + d.plans.length + ')</h3>' + (d.plans.length ? d.plans.map(function (p) { return planBlock(id, p); }).join('') : '<p class="empty">No lesson plans.</p>');
+      h += '<h3>Visits while signed in</h3>' + sessions(s);
+      $('dB').innerHTML = h;
+      $('dB').querySelectorAll('[data-pic]').forEach(function (b) { b.onclick = function () {
+        b.disabled = true; api('pic?user=' + encodeURIComponent(id) + '&id=' + b.dataset.pic).then(function (r) { var im = new Image(); im.src = r.data; b.replaceWith(im); }, function () { b.textContent = 'Missing'; }); }; });
+      $('dB').querySelectorAll('[data-delnote],[data-delplan]').forEach(function (b) { b.onclick = function () {
+        var plan = b.dataset.delplan, what = plan ? 'this lesson plan' : 'all of this teacher’s notes for ' + (PIECES[b.dataset.delnote] || b.dataset.delnote);
+        if (!confirm('Delete ' + what + ' from their account? This cannot be undone.')) return;
+        api('notes?user=' + encodeURIComponent(id) + (plan ? '&plan=' + plan : '&piece=' + b.dataset.delnote), { method: 'DELETE' }).then(function () { delete cache['notes']; openUser(id); }, function () { alert('Could not delete. Please try again.'); });
+      }; });
+    }, function (e) { $('dB').innerHTML = '<p class="b-bad">Could not load: ' + esc(e.error || e.status) + '</p>'; });
+  }
+  function noteBlock(uid, n) {
+    var d = n.data || {}, h = '';
+    Object.keys(d.lessons || {}).forEach(function (k) { var l = d.lessons[k]; if (l && (l.text || '').trim()) h += '<div class="small muted">Lesson notes: ' + esc(k) + (l.file ? ' (from ' + esc(l.file) + ')' : '') + '</div><div class="pre">' + esc(l.text) + '</div>'; });
+    var keys = {}; ['steps', 'pics', 'vids'].forEach(function (t) { Object.keys(d[t] || {}).forEach(function (k) { keys[k] = 1; }); });
+    Object.keys(keys).forEach(function (k) {
+      var txt = (d.steps || {})[k], ps = (d.pics || {})[k] || [], vs = (d.vids || {})[k] || [];
+      if (!(txt && txt.trim()) && !ps.length && !vs.length) return;
+      h += '<div class="small muted">Step ' + esc(k) + '</div>' + (txt && txt.trim() ? '<div class="pre">' + esc(txt) + '</div>' : '') +
+        (ps.length ? '<div class="pics">' + ps.map(function (p) { return '<button class="btn" data-pic="' + esc(p.id) + '">Show picture' + (p.name ? ': ' + esc(p.name) : '') + '</button>'; }).join('') + '</div>' : '') +
+        vs.map(function (v) { return '<div class="small">▶ <a target="_blank" rel="noopener" href="' + (v.src === 'vimeo' ? 'https://vimeo.com/' + esc(v.vid) : 'https://youtu.be/' + esc(v.vid)) + '">' + esc(v.title || v.vid) + '</a></div>'; }).join('');
+    });
+    return '<details class="note"><summary>' + esc(PIECES[n.piece] || n.piece) + ' <span class="muted small">· updated ' + when(n.updated) + ' · ' + Math.max(1, Math.round(n.size / 1024)) + ' KB</span></summary>' + (h || '<p class="empty">Empty.</p>') +
+      '<p><button class="btn del" data-delnote="' + esc(n.piece) + '">Delete these notes</button></p></details>';
+  }
+  function planBlock(uid, p) {
+    var d = p.data || {};
+    return '<details class="note"><summary>' + esc(d.title || 'Lesson plan') + ' <span class="muted small">· ' + (d.ai ? 'with AI' : 'no AI') + ' · ' + esc(d.age || '') + ' · updated ' + when(p.updated) + '</span></summary>' +
+      (d.hook ? '<div class="small muted">Opening hook</div><div class="pre">' + esc(d.hook) + '</div>' : '') +
+      ((d.items || []).length ? '<div class="small muted">Lampertown links</div><ul>' + d.items.map(function (i) { return '<li><a href="/' + esc(i.u) + '" target="_blank">' + esc(i.t) + '</a> <span class="muted small">' + esc(i.p || '') + '</span>' + (i.why ? '<br><span class="small">' + esc(i.why) + '</span>' : '') + '</li>'; }).join('') + '</ul>' : '') +
+      ((d.questions || []).length ? '<div class="small muted">Questions</div><ol>' + d.questions.map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ol>' : '') +
+      (d.verse ? '<div class="small muted">Memory verse</div><div class="pre">' + esc(d.verse.text) + ' (' + esc(d.verse.ref) + ')</div>' : '') +
+      (d.text ? '<details><summary class="small">Their original notes</summary><div class="pre">' + esc(d.text) + '</div></details>' : '') +
+      '<p><button class="btn del" data-delplan="' + esc(p.id) + '">Delete this plan</button></p></details>';
+  }
+  $('dlg').querySelector('.x').onclick = function () { $('dlg').close(); };
+  $('dlg').addEventListener('click', function (e) { if (e.target === $('dlg')) $('dlg').close(); });
+
+  // ---------- Teacher Portal members ----------
+  function members(el) {
+    Promise.all([get('members'), ensureUsers()]).then(function (a) {
+      var subs = a[0].subs, act = subs.filter(function (s) { return ['active', 'trialing', 'past_due'].indexOf(s.status) >= 0; }), old = subs.filter(function (s) { return act.indexOf(s) < 0; });
+      var mrr = act.filter(function (s) { return s.status !== 'trialing'; }).reduce(function (x, s) { return x + s.monthly; }, 0);
+      var row = function (s) { return '<tr' + (s.user ? ' class="click" data-u="' + esc(s.user) + '"' : '') + '><td>' + esc(s.user ? userName(s.user) : '(no account link)') + '<br><span class="small muted">' + esc((userBy(s.user) || {}).email || '') + '</span></td><td>' + memberBadge(s) + '</td><td>' + esc(s.plan) + '</td><td class="num">' + (s.free ? 'free code' : money(s.pays)) + '</td><td>' + date(s.created) + '</td><td>' +
+        (s.status === 'trialing' ? 'trial ends ' + date(s.trial_end) : s.canceled_at ? 'ended ' + date(s.canceled_at) : (s.cancel_at_end ? 'ends ' : 'renews ') + date(s.period_end)) + '</td><td><a href="' + stripeUrl(s.customer) + '" target="_blank" rel="noopener" onclick="event.stopPropagation()">Stripe ↗</a></td></tr>'; };
+      var head = '<thead><tr><th>Member</th><th>Status</th><th>Plan</th><th class="num">Pays</th><th>Joined</th><th>Next</th><th></th></tr></thead>';
+      el.innerHTML = (a[0].live ? '' : '<div class="note-setup">These are <b>test-mode</b> memberships (the Worker has a Stripe test key).</div>') +
+        '<div class="grid tiles"><div class="card tile"><div class="k">Members now</div><div class="v">' + act.length + '</div><div class="s">' + act.filter(function (s) { return s.status === 'trialing'; }).length + ' in free trial</div></div>' +
+        '<div class="card tile"><div class="k">Monthly income (est.)</div><div class="v">' + money(mrr) + '</div><div class="s">yearly plans counted as 1/12, before Stripe fees and tax</div></div>' +
+        '<div class="card tile"><div class="k">Free-code members</div><div class="v">' + act.filter(function (s) { return s.free; }).length + '</div><div class="s">LAMPFRIEND26, LamperTom26</div></div>' +
+        '<div class="card tile"><div class="k">Canceling or ended</div><div class="v">' + (act.filter(function (s) { return s.cancel_at_end; }).length + old.length) + '</div><div class="s">' + act.filter(function (s) { return s.cancel_at_end; }).length + ' ending · ' + old.length + ' ended</div></div></div>' +
+        '<div class="card" style="margin-top:14px"><h2>Current members</h2><div class="scroll">' + (act.length ? '<table>' + head + '<tbody>' + act.map(row).join('') + '</tbody></table>' : '<p class="empty">No members yet.</p>') + '</div></div>' +
+        (old.length ? '<div class="card" style="margin-top:14px"><h2>Past members and unfinished sign-ups</h2><div class="scroll"><table>' + head + '<tbody>' + old.map(row).join('') + '</tbody></table></div></div>' : '') +
+        '<p class="small muted">Payouts, receipts, refunds and tax reports stay in the <a href="https://dashboard.stripe.com/" target="_blank" rel="noopener">Stripe dashboard</a>.</p>';
+      wireUsers(el);
+    }, fail(el));
+  }
+
+  // ---------- Teaching notes, across every teacher ----------
+  function notes(el) {
+    Promise.all([get('notes'), ensureUsers()]).then(function (a) {
+      var n = a[0].notes, p = a[0].plans, by = {};
+      n.forEach(function (r) { by[r.piece] = (by[r.piece] || 0) + 1; });
+      var list = Object.keys(by).map(function (k) { return { k: k, n: by[k] }; }).sort(function (x, y) { return y.n - x.n; });
+      el.innerHTML = '<div class="grid two"><div class="card"><h2>Stories teachers write notes for<small>teachers</small></h2>' + bars(list, function (r) { return PIECES[r.k] || r.k; }, function (r) { return r.n; }) + '</div>' +
+        '<div class="card"><h2>Lesson plans<small>' + p.length + ' saved · ' + p.filter(function (x) { return x.ai; }).length + ' with AI</small></h2><div class="scroll"><table><thead><tr><th>Plan</th><th>Teacher</th><th class="num">Links</th><th>Updated</th></tr></thead><tbody>' +
+        (p.length ? p.slice(0, 40).map(function (x) { return '<tr class="click" data-u="' + esc(x.user) + '"><td>' + esc(x.title) + '</td><td>' + esc(userName(x.user)) + '</td><td class="num">' + x.items + '</td><td>' + ago(x.updated) + '</td></tr>'; }).join('') : '<tr><td colspan="4" class="empty">None yet.</td></tr>') + '</tbody></table></div></div></div>' +
+        '<div class="card" style="margin-top:14px"><h2>Saved notes, newest first</h2><p class="small muted">Click a row to read the notes, see the pictures, or remove something.</p><div class="scroll"><table><thead><tr><th>Teacher</th><th>Story</th><th class="num">Lesson notes</th><th class="num">Step notes</th><th class="num">Pictures</th><th class="num">Videos</th><th class="num">Size</th><th>Updated</th></tr></thead><tbody>' +
+        (n.length ? n.map(function (r) { return '<tr class="click" data-u="' + esc(r.user) + '"><td>' + esc(userName(r.user)) + '</td><td>' + esc(PIECES[r.piece] || r.piece) + '</td><td class="num">' + r.lessons + '</td><td class="num">' + r.steps + '</td><td class="num">' + r.pics + '</td><td class="num">' + r.vids + '</td><td class="num">' + Math.max(1, Math.round(r.size / 1024)) + ' KB</td><td>' + ago(r.updated) + '</td></tr>'; }).join('') : '<tr><td colspan="8" class="empty">No teacher has saved notes to an account yet.</td></tr>') + '</tbody></table></div></div>';
+      wireUsers(el);
+    }, fail(el));
+  }
+
+  // ---------- Messages (Share an idea) ----------
+  function messages(el) {
+    get('messages').then(function (r) {
+      var open = r.messages.filter(function (m) { return !m.done; }).length;
+      $('msgN').textContent = open; $('msgN').hidden = !open;
+      el.innerHTML = '<div class="card"><h2>Share an idea<small>' + open + ' to answer · ' + r.messages.length + ' in all</small></h2><p class="small muted">Messages still go to your inbox through Web3Forms as well. Messages sent before this portal went live are only in your inbox.</p>' +
+        (r.messages.length ? r.messages.map(function (m) { return '<div class="mbox' + (m.done ? ' done' : '') + '"><div class="h"><b>' + esc(m.name) + '</b><a href="mailto:' + esc(m.email) + '?subject=' + encodeURIComponent('Re: your Lampertown idea') + '">' + esc(m.email) + '</a><span class="badge b-mute">' + esc(m.kind) + '</span><span class="muted small">' + when(m.ts) + '</span>' +
+          '<span style="margin-left:auto"></span><label class="small"><input type="checkbox" data-done="' + m.id + '"' + (m.done ? ' checked' : '') + '> Handled</label><button class="btn del" data-del="' + m.id + '">Delete</button></div><p>' + esc(m.message) + '</p></div>'; }).join('') : '<p class="empty">No messages yet.</p>') + '</div>';
+      el.querySelectorAll('[data-done]').forEach(function (c) { c.onchange = function () { api('messages', { method: 'POST', body: { id: +c.dataset.done, done: c.checked } }).then(function () { delete cache['messages']; delete cache['summary?days=' + days]; messages(el); }); }; });
+      el.querySelectorAll('[data-del]').forEach(function (b) { b.onclick = function () { if (confirm('Delete this message?')) api('messages?id=' + b.dataset.del, { method: 'DELETE' }).then(function () { delete cache['messages']; messages(el); }); }; });
+    }, fail(el));
+  }
+
+  // ---------- AI use ----------
+  function ai(el) {
+    Promise.all([get('ai'), ensureUsers()]).then(function (a) {
+      var r = a[0];
+      el.innerHTML = (r.ready ? '' : '<div class="note-setup">The AI key (ANTHROPIC_API_KEY) is not set, so Suggest with AI is off.</div>') +
+        '<div class="grid two"><div class="card"><h2>AI analyses by month<small>about 4–5¢ each</small></h2>' + bars(r.months, function (m) { return m.month + ' (' + m.teachers + ' teacher' + (m.teachers > 1 ? 's' : '') + ')'; }, function (m) { return m.n; }, function (m) { return fmtN(m.n) + '<br><span class="muted small">' + money(m.n * 4.5) + '</span>'; }) + '</div>' +
+        '<div class="card"><h2>This month, by teacher<small>limit ' + r.limit + ' each</small></h2>' + (r.thisMonth.length ? '<table>' + r.thisMonth.map(function (t) { return '<tr class="click" data-u="' + esc(t.user_id) + '"><td>' + esc(userName(t.user_id)) + '</td><td class="num">' + t.n + ' / ' + r.limit + '</td></tr>'; }).join('') + '</table>' : '<p class="empty">No AI use this month.</p>') + '</div></div>' +
+        '<p class="small muted">Exact spending and the monthly cap are in the <a href="https://platform.claude.com/" target="_blank" rel="noopener">Claude Console</a>.</p>';
+      wireUsers(el);
+    }, fail(el));
+  }
+
+  boot();
+})();
+</script>
+</body>
+</html>

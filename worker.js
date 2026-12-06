@@ -12,8 +12,12 @@
 //     Claude only when they press "Suggest with AI"; Claude may only choose from catalog.json, and anything else is
 //     dropped. Each teacher gets AI_MONTHLY analyses a month; asking again about the same notes is free (saved answer).
 //     Kept suggestions are saved as lesson plans ("plans" table) and play in presenter mode (site/lesson-plan.js).
+//  6. /api/hit: page-view counting from site/hit.js (no cookies); /api/idea: a copy of each "Share an idea" message.
+//  7. /api/admin/*: the admin portal (lampertown.com/admin), for administrators only (see ADMIN_EMAILS below).
 //
 // Secrets (Cloudflare > Workers & Pages > lampertown-site > Settings > Variables and Secrets):
+//   CLERK_SECRET_KEY       sk_live_... (Clerk > Configure > API keys): lets the admin portal list accounts
+//   ADMIN_EMAILS           who may open the admin portal: comma-separated, each a verified primary email of a Lampertown account
 //   STRIPE_SECRET_KEY      sk_test_... while testing, sk_live_... for real payments
 //   STRIPE_WEBHOOK_SECRET  whsec_... from the Stripe webhook pointing at https://lampertown.com/api/stripe/webhook
 //   CLERK_WEBHOOK_SECRET   whsec_... from the Clerk webhook (event user.deleted) pointing at https://lampertown.com/api/clerk/webhook
@@ -67,11 +71,15 @@ async function api(request, env, url) {
   if (path === '/api/stripe/webhook' && request.method === 'POST') return webhook(request, env);
   if (path === '/api/clerk/webhook' && request.method === 'POST') return clerkWebhook(request, env);
   if (path === '/api/billing/prices') return prices(env);
+  if (path === '/api/hit' || path === '/api/hit/end') return hit(request, env, url);
+  if (path === '/api/idea') return idea(request, env);
   if (!env.DB) return json({error: 'Storage is not set up'}, 503);
   const user = await signedInUser(request);
   if (!user) return json({error: 'Please sign in'}, 401);
   await setup(env);
 
+  if (path === '/api/hit/who') return hitWho(request, env, user);
+  if (path.startsWith('/api/admin/')) return admin(request, env, url, user);
   if (path.startsWith('/api/billing/')) return billing(request, env, url, user);
 
   if (path === '/api/suggest' || path === '/api/plans' || path === '/api/place') {
@@ -126,6 +134,16 @@ async function setup(env) {
   await env.DB.prepare('CREATE TABLE IF NOT EXISTS ai_cache (user_id TEXT NOT NULL, key TEXT NOT NULL, data TEXT NOT NULL, created INTEGER NOT NULL, PRIMARY KEY (user_id, key))').run();
   await env.DB.prepare('CREATE TABLE IF NOT EXISTS pics (user_id TEXT NOT NULL, id TEXT NOT NULL, data TEXT NOT NULL, created INTEGER NOT NULL, PRIMARY KEY (user_id, id))').run();
   await env.DB.prepare('CREATE TABLE IF NOT EXISTS ai_use (user_id TEXT NOT NULL, month TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (user_id, month))').run();
+  // visits (site/hit.js): one row per page or view; visitors: one row per browser (a random code kept in that browser)
+  await env.DB.batch([
+    env.DB.prepare('CREATE TABLE IF NOT EXISTS hits (id INTEGER PRIMARY KEY AUTOINCREMENT, ts INTEGER NOT NULL, day TEXT NOT NULL, vid TEXT NOT NULL, sid TEXT NOT NULL, path TEXT NOT NULL, ref TEXT, country TEXT, region TEXT, device TEXT, dur INTEGER, user_id TEXT)'),
+    env.DB.prepare('CREATE INDEX IF NOT EXISTS hits_ts ON hits(ts)'),
+    env.DB.prepare('CREATE INDEX IF NOT EXISTS hits_vid ON hits(vid)'),
+    env.DB.prepare('CREATE INDEX IF NOT EXISTS hits_user ON hits(user_id)'),
+    env.DB.prepare('CREATE TABLE IF NOT EXISTS visitors (vid TEXT PRIMARY KEY, first INTEGER NOT NULL, last INTEGER NOT NULL, n INTEGER NOT NULL DEFAULT 0, user_id TEXT)'),
+    // "Share an idea" messages: Web3Forms still emails them; a copy is kept here for the admin portal
+    env.DB.prepare('CREATE TABLE IF NOT EXISTS ideas (id INTEGER PRIMARY KEY AUTOINCREMENT, ts INTEGER NOT NULL, name TEXT, email TEXT, kind TEXT, message TEXT, page TEXT, done INTEGER DEFAULT 0)')
+  ]);
   tablesReady = true;
 }
 // "Delete my saved teaching notes": notes, step pictures, lesson plans and saved AI answers
@@ -579,6 +597,8 @@ async function clerkWebhook(request, env) {
     await env.DB.prepare('DELETE FROM subs WHERE user_id = ?').bind(user).run();
     await eraseTeaching(env, user);
     await env.DB.prepare('DELETE FROM ai_use WHERE user_id = ?').bind(user).run();
+    // their visits stay counted, but no longer linked to them
+    await env.DB.batch([env.DB.prepare('UPDATE hits SET user_id = NULL WHERE user_id = ?').bind(user), env.DB.prepare('UPDATE visitors SET user_id = NULL WHERE user_id = ?').bind(user)]);
   }
   return json({received: true});
 }
@@ -674,4 +694,312 @@ async function serveFile(request, env) {
   headers.set('Content-Length', String(end - start + 1));
   headers.delete('ETag');
   return new Response(buf.slice(start, end + 1), { status: 206, headers });
+}
+
+// ---------- visits: site/hit.js counts page views for the admin portal ----------
+// No cookies. hit.js keeps a random visitor code in the browser (localStorage) and a visit code for the tab
+// (sessionStorage). We keep the page, the time spent on it, the site that sent the visitor (host only), the country
+// and state/region from Cloudflare, and phone/tablet/computer. If the visitor is signed in, hit.js links the browser
+// to their account (/api/hit/who), so the admin portal can show an account's visits.
+const BOT = /bot|crawl|spider|slurp|headless|lighthouse|preview|facebookexternalhit|embedly|monitor|curl|wget|python|node-fetch/i;
+const ID_RE = /^[a-z0-9]{8,32}$/;
+const KEEP_DAYS = 400;
+const etDay = ts => new Intl.DateTimeFormat('en-CA', {timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit'}).format(new Date(ts));
+async function hit(request, env, url) {
+  const none = () => new Response(null, {status: 204, headers: {'cache-control': 'no-store'}});
+  if (request.method !== 'POST' || !env.DB) return none();
+  const origin = request.headers.get('Origin');
+  if (origin && !ORIGINS.includes(origin)) return none();
+  if (BOT.test(request.headers.get('User-Agent') || '')) return none();
+  const raw = await request.text();
+  if (raw.length > 2000) return none();
+  let b; try { b = JSON.parse(raw); } catch (e) { return none(); }
+  const vid = String(b.v || ''), sid = String(b.s || '');
+  if (!ID_RE.test(vid)) return none();
+  await setup(env);
+  if (url.pathname === '/api/hit/end') { // time on the page, in seconds (visible time only), sent when the visitor leaves it
+    const id = Number(b.id), dur = Math.round(Number(b.d));
+    if (Number.isInteger(id) && dur >= 0) await env.DB.prepare('UPDATE hits SET dur = ? WHERE id = ? AND vid = ?').bind(Math.min(dur, 3 * 3600), id, vid).run();
+    return none();
+  }
+  if (!ID_RE.test(sid)) return none();
+  const path = String(b.p || '').slice(0, 160);
+  if (!path.startsWith('/')) return none();
+  let ref = '';
+  try { const h = new URL(String(b.r || '')).hostname.replace(/^www\./, ''); if (h && !/(^|\.)lampertown\.com$/.test(h)) ref = h.slice(0, 80); } catch (e) {}
+  const ua = request.headers.get('User-Agent') || '';
+  const device = /iPad|Tablet/i.test(ua) || (/Macintosh/.test(ua) && b.t) ? 'tablet' : /Mobi|Android|iPhone|iPod/i.test(ua) ? 'phone' : 'computer';
+  const cf = request.cf || {}, ts = Date.now();
+  const [, ins] = await env.DB.batch([
+    env.DB.prepare('INSERT INTO visitors (vid, first, last, n) VALUES (?, ?, ?, 1) ON CONFLICT(vid) DO UPDATE SET last = excluded.last, n = visitors.n + 1').bind(vid, ts, ts),
+    env.DB.prepare('INSERT INTO hits (ts, day, vid, sid, path, ref, country, region, device, user_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, (SELECT user_id FROM visitors WHERE vid = ?)) RETURNING id')
+      .bind(ts, etDay(ts), vid, sid, path, ref, String(cf.country || ''), String(cf.region || '').slice(0, 60), device, vid)
+  ]);
+  if (Math.random() < 0.002) await env.DB.prepare('DELETE FROM hits WHERE ts < ?').bind(ts - KEEP_DAYS * 86400_000).run();
+  const id = ins.results && ins.results[0] && ins.results[0].id;
+  return json({id});
+}
+async function hitWho(request, env, user) {
+  if (request.method !== 'POST') return json({error: 'Not found'}, 404);
+  let b = {}; try { b = await request.json(); } catch (e) {}
+  const vid = String(b.v || '');
+  if (!ID_RE.test(vid)) return json({ok: false});
+  await env.DB.batch([
+    env.DB.prepare('UPDATE visitors SET user_id = ? WHERE vid = ?').bind(user, vid),
+    env.DB.prepare('UPDATE hits SET user_id = ? WHERE vid = ? AND user_id IS NULL').bind(user, vid)
+  ]);
+  return json({ok: true});
+}
+
+// ---------- "Share an idea": a copy of each message for the admin portal (Web3Forms still emails it) ----------
+async function idea(request, env) {
+  if (request.method !== 'POST' || !env.DB) return json({error: 'Not found'}, 404);
+  const origin = request.headers.get('Origin');
+  if (!origin || !ORIGINS.includes(origin)) return json({error: 'Not allowed'}, 403);
+  let b = {}; try { b = await request.json(); } catch (e) {}
+  const s = (v, n) => String(v == null ? '' : v).trim().slice(0, n);
+  const name = s(b.name, 80), email = s(b.email, 120), message = s(b.message, 3000);
+  if (!name || !message || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return json({error: 'Missing'}, 400);
+  await setup(env);
+  await env.DB.prepare('INSERT INTO ideas (ts, name, email, kind, message, page) VALUES (?, ?, ?, ?, ?, ?)')
+    .bind(Date.now(), name, email, s(b.kind, 60), message, s(b.page, 300)).run();
+  return json({ok: true});
+}
+
+// ---------- the admin portal (site/admin.html) ----------
+// Only Lampertown's administrators get answers here: their Clerk account's verified primary email must be listed in
+// the Worker variable ADMIN_EMAILS (comma-separated), or their Clerk user id in ADMIN_USERS.
+// Account names and emails come from Clerk's Backend API, which needs the Worker secret CLERK_SECRET_KEY
+// (Clerk dashboard > Configure > API keys > Secret key, sk_live_...).
+const adminCache = new Map();
+async function clerkApi(env, path, method = 'GET') {
+  const r = await fetch('https://api.clerk.com' + path, {method, headers: {Authorization: `Bearer ${env.CLERK_SECRET_KEY}`}});
+  const o = await r.json().catch(() => ({}));
+  if (!r.ok) { const e = new Error(`Clerk ${r.status}`); e.status = r.status; throw e; }
+  return o;
+}
+const primaryEmail = u => (u.email_addresses || []).find(x => x.id === u.primary_email_address_id) || (u.email_addresses || [])[0] || null;
+const adminList = env => String(env.ADMIN_EMAILS || '').split(',').map(x => x.trim().toLowerCase()).filter(Boolean);
+async function adminEmail(env, user) {
+  const ids = String(env.ADMIN_USERS || '').split(',').map(x => x.trim()).filter(Boolean);
+  if (ids.includes(user)) return 'admin';
+  const list = adminList(env);
+  if (!env.CLERK_SECRET_KEY || !list.length) return null;
+  const c = adminCache.get(user);
+  if (c && Date.now() - c.at < 600_000) return c.email;
+  let email = null;
+  try {
+    const e = primaryEmail(await clerkApi(env, `/v1/users/${encodeURIComponent(user)}`));
+    if (e && e.verification && e.verification.status === 'verified' && list.includes(String(e.email_address).toLowerCase())) email = e.email_address;
+  } catch (e) { console.error('admin check', e.message); return null; }
+  adminCache.set(user, {email, at: Date.now()});
+  return email;
+}
+
+let usersCache = null, usersAt = 0;
+async function clerkUsers(env, fresh) {
+  if (!env.CLERK_SECRET_KEY) return null;
+  if (usersCache && !fresh && Date.now() - usersAt < 60_000) return usersCache;
+  const out = [];
+  for (let off = 0; off < 20000; off += 500) {
+    const page = await clerkApi(env, `/v1/users?limit=500&offset=${off}&order_by=-created_at`);
+    const arr = Array.isArray(page) ? page : page.data || [];
+    out.push(...arr);
+    if (arr.length < 500) break;
+  }
+  usersCache = out.map(u => {
+    const e = primaryEmail(u), um = u.unsafe_metadata || {};
+    return {id: u.id, name: [u.first_name, u.last_name].filter(Boolean).join(' '), email: e ? e.email_address : '',
+      image: u.has_image ? u.image_url : '', created: u.created_at, lastSignIn: u.last_sign_in_at, lastActive: u.last_active_at || null,
+      via: (u.external_accounts || []).map(x => String(x.provider || '').replace(/^oauth_/, '')).filter(Boolean).join(', ') || 'email',
+      updates: um.updates === true, updatesAsked: 'updates' in um, banned: !!u.banned};
+  });
+  usersAt = Date.now();
+  return usersCache;
+}
+
+// Teacher Portal members straight from Stripe, with what each one pays (after promo codes). Cached 5 minutes.
+let stripeSubsCache = null, stripeSubsAt = 0;
+async function stripeSubs(env) {
+  if (!env.STRIPE_SECRET_KEY) return [];
+  if (stripeSubsCache && Date.now() - stripeSubsAt < 300_000) return stripeSubsCache;
+  const out = [];
+  let after = '';
+  for (let i = 0; i < 20; i++) {
+    const r = await stripe(env, 'GET', `/v1/subscriptions?status=all&limit=100&expand[]=data.discounts${after ? '&starting_after=' + after : ''}`);
+    for (const s of r.data || []) {
+      const item = s.items && s.items.data && s.items.data[0], price = item && item.price || {};
+      let amt = (price.unit_amount || 0) * ((item && item.quantity) || 1);
+      for (const d of s.discounts || []) {
+        const c = d && typeof d === 'object' ? (d.coupon || (d.source && d.source.coupon)) : null;
+        if (c && typeof c === 'object') { if (c.percent_off) amt = amt * (1 - c.percent_off / 100); else if (c.amount_off) amt = Math.max(0, amt - c.amount_off); }
+      }
+      const yearly = price.recurring && price.recurring.interval === 'year';
+      out.push({sub: s.id, customer: typeof s.customer === 'string' ? s.customer : s.customer && s.customer.id, user: s.metadata && s.metadata.clerk_user || null,
+        status: s.status, plan: yearly ? 'yearly' : 'monthly', pays: Math.round(amt), monthly: Math.round(yearly ? amt / 12 : amt),
+        free: amt === 0 && (price.unit_amount || 0) > 0, created: s.created * 1000, trial_end: s.trial_end ? s.trial_end * 1000 : null,
+        period_end: (s.current_period_end || (item && item.current_period_end) || 0) * 1000 || null,
+        cancel_at_end: !!(s.cancel_at_period_end || s.cancel_at), canceled_at: s.canceled_at ? s.canceled_at * 1000 : null, livemode: !!s.livemode});
+    }
+    if (!r.has_more || !(r.data || []).length) break;
+    after = r.data[r.data.length - 1].id;
+  }
+  stripeSubsCache = out; stripeSubsAt = Date.now();
+  return out;
+}
+
+// start of today in New York, as a timestamp
+function etMidnight() {
+  const now = Date.now(), d = new Date(new Date(now).toLocaleString('en-US', {timeZone: 'America/New_York'}));
+  const off = now - d.getTime(); d.setHours(0, 0, 0, 0);
+  return d.getTime() + off;
+}
+
+async function admin(request, env, url, user) {
+  const email = await adminEmail(env, user);
+  if (!email) {
+    if (!env.ADMIN_USERS && (!env.CLERK_SECRET_KEY || !adminList(env).length))
+      return json({error: 'The admin portal needs two settings in Cloudflare first.', setup: true, clerk: !!env.CLERK_SECRET_KEY, emails: adminList(env).length > 0, you: user}, 503);
+    return json({error: 'This page is only for Lampertown’s administrators.'}, 403);
+  }
+  const p = url.pathname.slice('/api/admin/'.length), q = url.searchParams, M = request.method;
+  const days = Math.min(Math.max(Number(q.get('days')) || 30, 1), KEEP_DAYS);
+  const since = Date.now() - days * 86400_000;
+  const all = async (sql, ...a) => (await env.DB.prepare(sql).bind(...a).all()).results;
+  const one = async (sql, ...a) => await env.DB.prepare(sql).bind(...a).first();
+  const D = 86400_000;
+
+  if (p === 'me') return json({ok: true, email, clerk: !!env.CLERK_SECRET_KEY, stripe: !!env.STRIPE_SECRET_KEY, live: live(env)});
+
+  if (p === 'summary') {
+    const users = await clerkUsers(env).catch(e => { console.error(e); return null; });
+    const subs = (await stripeSubs(env).catch(e => { console.error(e); return []; })).filter(s => s.livemode === live(env));
+    const act = subs.filter(s => ACTIVE.includes(s.status));
+    const span = async from => one('SELECT COUNT(*) AS views, COUNT(DISTINCT vid) AS visitors FROM hits WHERE ts >= ?', from);
+    return json({
+      accounts: users ? {total: users.length, new7: users.filter(u => u.created > Date.now() - 7 * D).length, newN: users.filter(u => u.created > since).length,
+        updates: users.filter(u => u.updates).length, signupsByDay: users.filter(u => u.created > since).map(u => etDay(u.created))} : null,
+      members: {active: act.filter(s => s.status === 'active').length, trialing: act.filter(s => s.status === 'trialing').length,
+        pastDue: act.filter(s => s.status === 'past_due').length, canceling: act.filter(s => s.cancel_at_end).length,
+        monthly: act.filter(s => s.plan === 'monthly').length, yearly: act.filter(s => s.plan === 'yearly').length,
+        free: act.filter(s => s.free).length, mrr: act.filter(s => s.status !== 'trialing').reduce((a, s) => a + s.monthly, 0)},
+      traffic: {today: await span(etMidnight()), d7: await span(Date.now() - 7 * D), range: await span(since),
+        newVisitors: (await one('SELECT COUNT(*) AS n FROM visitors WHERE first >= ?', since)).n,
+        daily: await all('SELECT day, COUNT(*) AS views, COUNT(DISTINCT vid) AS visitors FROM hits WHERE ts >= ? GROUP BY day ORDER BY day', since)},
+      messages: (await one('SELECT COUNT(*) AS n FROM ideas WHERE done = 0')).n,
+      ai: (await one('SELECT COALESCE(SUM(n), 0) AS n FROM ai_use WHERE month = ?', month())).n,
+      notes: await one('SELECT COUNT(DISTINCT user_id) AS teachers, COUNT(*) AS n FROM notes'),
+      plans: (await one('SELECT COUNT(*) AS n FROM plans')).n
+    });
+  }
+
+  if (p === 'traffic') {
+    // the first page of each visit (its entry page and where it came from)
+    const firsts = 'SELECT sid, MIN(id) AS id FROM hits WHERE ts >= ? GROUP BY sid';
+    return json({
+      daily: await all('SELECT day, COUNT(*) AS views, COUNT(DISTINCT vid) AS visitors FROM hits WHERE ts >= ? GROUP BY day ORDER BY day', since),
+      pages: await all('SELECT path, COUNT(*) AS views, COUNT(DISTINCT vid) AS visitors, CAST(AVG(dur) AS INTEGER) AS dur FROM hits WHERE ts >= ? GROUP BY path ORDER BY views DESC LIMIT 60', since),
+      entries: await all(`SELECT h.path, COUNT(*) AS n FROM hits h JOIN (${firsts}) f ON h.id = f.id GROUP BY h.path ORDER BY n DESC LIMIT 15`, since),
+      refs: await all(`SELECT CASE WHEN h.ref = '' OR h.ref IS NULL THEN '(typed in, bookmark or app)' ELSE h.ref END AS ref, COUNT(*) AS n FROM hits h JOIN (${firsts}) f ON h.id = f.id GROUP BY 1 ORDER BY n DESC LIMIT 20`, since),
+      countries: await all('SELECT country, COUNT(DISTINCT vid) AS n FROM hits WHERE ts >= ? GROUP BY country ORDER BY n DESC LIMIT 25', since),
+      regions: await all("SELECT region, COUNT(DISTINCT vid) AS n FROM hits WHERE ts >= ? AND country = 'US' AND region != '' GROUP BY region ORDER BY n DESC LIMIT 25", since),
+      devices: await all('SELECT device, COUNT(DISTINCT vid) AS n FROM hits WHERE ts >= ? GROUP BY device ORDER BY n DESC', since),
+      sessions: await one('SELECT COUNT(DISTINCT sid) AS n, CAST(COALESCE(SUM(dur), 0) AS INTEGER) AS secs FROM hits WHERE ts >= ?', since),
+      returning: (await one('SELECT COUNT(*) AS n FROM visitors WHERE last >= ? AND first < ?', since, since)).n,
+      fresh: (await one('SELECT COUNT(*) AS n FROM visitors WHERE first >= ?', since)).n
+    });
+  }
+
+  if (p === 'sessions') { // recent visits, each with the pages it went through
+    const who = q.get('user'), lim = Math.min(Number(q.get('limit')) || 40, 200);
+    const sids = who
+      ? await all('SELECT sid, MIN(ts) AS t FROM hits WHERE user_id = ? GROUP BY sid ORDER BY t DESC LIMIT ?', who, lim)
+      : await all('SELECT sid, MIN(ts) AS t FROM hits WHERE ts >= ? GROUP BY sid ORDER BY t DESC LIMIT ?', since, lim);
+    if (!sids.length) return json({sessions: []});
+    const rows = await all(`SELECT sid, vid, ts, path, ref, country, region, device, dur, user_id FROM hits WHERE sid IN (${sids.map(() => '?').join(',')}) ORDER BY ts`, ...sids.map(s => s.sid));
+    const by = new Map(sids.map(s => [s.sid, null]));
+    for (const r of rows) {
+      let s = by.get(r.sid);
+      if (!s) { s = {sid: r.sid, vid: r.vid, start: r.ts, ref: r.ref, country: r.country, region: r.region, device: r.device, user: r.user_id, pages: []}; by.set(r.sid, s); }
+      if (r.user_id) s.user = r.user_id;
+      s.end = r.ts + (r.dur || 0) * 1000;
+      s.pages.push({p: r.path, t: r.ts, d: r.dur});
+    }
+    const vids = [...new Set(rows.map(r => r.vid))];
+    const vm = new Map((await all(`SELECT vid, first, n FROM visitors WHERE vid IN (${vids.map(() => '?').join(',')})`, ...vids)).map(v => [v.vid, v]));
+    return json({sessions: [...by.values()].filter(Boolean).map(s => ({...s, firstSeen: vm.has(s.vid) ? vm.get(s.vid).first : null}))});
+  }
+
+  if (p === 'users') {
+    const users = await clerkUsers(env, q.has('fresh'));
+    if (!users) return json({error: 'Add CLERK_SECRET_KEY to see accounts', setup: true}, 503);
+    const subs = (await stripeSubs(env).catch(() => [])).filter(s => s.livemode === live(env));
+    const subBy = new Map(); for (const s of subs) if (s.user && (!subBy.has(s.user) || ACTIVE.includes(s.status))) subBy.set(s.user, s);
+    const cnt = async t => new Map((await all(`SELECT user_id, COUNT(*) AS n FROM ${t} GROUP BY user_id`)).map(r => [r.user_id, r.n]));
+    const [notes, plansN, picsN] = [await cnt('notes'), await cnt('plans'), await cnt('pics')];
+    const ai = new Map((await all('SELECT user_id, SUM(n) AS n FROM ai_use GROUP BY user_id')).map(r => [r.user_id, r.n]));
+    const visits = new Map((await all('SELECT user_id, COUNT(*) AS n, MAX(ts) AS last FROM hits WHERE user_id IS NOT NULL GROUP BY user_id')).map(r => [r.user_id, r]));
+    return json({users: users.map(u => ({...u, sub: subBy.get(u.id) || null, notes: notes.get(u.id) || 0, plans: plansN.get(u.id) || 0, pics: picsN.get(u.id) || 0,
+      ai: ai.get(u.id) || 0, views: visits.has(u.id) ? visits.get(u.id).n : 0, lastVisit: visits.has(u.id) ? visits.get(u.id).last : null}))});
+  }
+
+  if (p === 'user') {
+    const id = q.get('id') || '';
+    if (!/^user_[A-Za-z0-9]+$/.test(id)) return json({error: 'Unknown account'}, 400);
+    const users = await clerkUsers(env) || [];
+    const subs = (await stripeSubs(env).catch(() => [])).filter(s => s.user === id && s.livemode === live(env));
+    return json({
+      user: users.find(u => u.id === id) || {id},
+      subs,
+      notes: (await all('SELECT piece, data, updated FROM notes WHERE user_id = ? ORDER BY updated DESC', id)).map(r => ({piece: r.piece, updated: r.updated, size: r.data.length, data: JSON.parse(r.data)})),
+      plans: (await all('SELECT id, data, updated FROM plans WHERE user_id = ? ORDER BY updated DESC', id)).map(r => ({id: r.id, updated: r.updated, data: JSON.parse(r.data)})),
+      pics: await all('SELECT id, created, LENGTH(data) AS size FROM pics WHERE user_id = ? ORDER BY created DESC', id),
+      ai: await all('SELECT month, n FROM ai_use WHERE user_id = ? ORDER BY month DESC', id)
+    });
+  }
+
+  if (p === 'pic') {
+    const r = await one('SELECT data FROM pics WHERE user_id = ? AND id = ?', q.get('user') || '', q.get('id') || '');
+    return r ? json({data: r.data}) : json({error: 'Not found'}, 404);
+  }
+
+  if (p === 'notes') {
+    if (M === 'DELETE') { // remove one story's notes (or one lesson plan) from a teacher's account
+      const u = q.get('user') || '';
+      if (q.get('plan')) await env.DB.prepare('DELETE FROM plans WHERE user_id = ? AND id = ?').bind(u, q.get('plan')).run();
+      else await env.DB.prepare('DELETE FROM notes WHERE user_id = ? AND piece = ?').bind(u, q.get('piece') || '').run();
+      return json({ok: true});
+    }
+    const filled = o => Object.values(o || {}).filter(x => x && (typeof x === 'string' ? x.trim() : (x.text || '').trim())).length;
+    const media = o => Object.values(o || {}).reduce((a, x) => a + (Array.isArray(x) ? x.length : 0), 0);
+    return json({
+      notes: (await all('SELECT user_id, piece, updated, LENGTH(data) AS size, data FROM notes ORDER BY updated DESC LIMIT 300')).map(r => {
+        const d = JSON.parse(r.data);
+        return {user: r.user_id, piece: r.piece, updated: r.updated, size: r.size, lessons: filled(d.lessons), steps: filled(d.steps), pics: media(d.pics), vids: media(d.vids)};
+      }),
+      plans: (await all('SELECT user_id, id, updated, data FROM plans ORDER BY updated DESC LIMIT 300')).map(r => { const d = JSON.parse(r.data);
+        return {user: r.user_id, id: r.id, updated: r.updated, title: d.title || 'Lesson plan', items: (d.items || []).length, ai: d.ai !== false, age: d.age}; })
+    });
+  }
+
+  if (p === 'messages') {
+    if (M === 'POST') {
+      let b = {}; try { b = await request.json(); } catch (e) {}
+      await env.DB.prepare('UPDATE ideas SET done = ? WHERE id = ?').bind(b.done ? 1 : 0, Number(b.id) || 0).run();
+      return json({ok: true});
+    }
+    if (M === 'DELETE') { await env.DB.prepare('DELETE FROM ideas WHERE id = ?').bind(Number(q.get('id')) || 0).run(); return json({ok: true}); }
+    return json({messages: await all('SELECT * FROM ideas ORDER BY ts DESC LIMIT 500')});
+  }
+
+  if (p === 'ai') {
+    return json({
+      months: await all('SELECT month, SUM(n) AS n, COUNT(*) AS teachers FROM ai_use GROUP BY month ORDER BY month DESC LIMIT 24'),
+      thisMonth: await all('SELECT user_id, n FROM ai_use WHERE month = ? ORDER BY n DESC', month()),
+      limit: AI_MONTHLY, ready: !!env.ANTHROPIC_API_KEY
+    });
+  }
+
+  if (p === 'members') return json({subs: (await stripeSubs(env)).filter(s => s.livemode === live(env)), live: live(env)});
+  return json({error: 'Not found'}, 404);
 }

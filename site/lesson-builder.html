@@ -399,5 +399,6 @@ async function openPlan(id) {
 (function waitAcct(n) { if (window.LTAccount) LTAccount.ready.then(() => { peek(); LTAccount.onChange(peek); }); else if (n < 100) setTimeout(() => waitAcct(n + 1), 100); })(0);
 })();
 </script>
+<script src="/hit.js" defer></script>
 </body>
 </html>

@@ -3920,6 +3920,8 @@ requestAnimationFrame(() => { openDrawer(drawerOpen); tlD.build(); route(true); 
     if (!name || !msg || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { st.textContent = 'Please add your name, a valid email and a message.'; st.className = 'ideastat err'; return; }
     if (!IDEA_KEY) { st.textContent = 'Our message box is almost ready. Please try again in a day or two.'; st.className = 'ideastat err'; return; }
     st.textContent = 'Sending\u2026'; st.className = 'ideastat';
+    // a copy for the admin portal's Messages (worker.js /api/idea)
+    fetch('/api/idea', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: name, email: email, kind: d.get('kind'), message: msg, page: location.href }) }).catch(function () {});
     fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify({ access_key: IDEA_KEY, subject: 'Lampertown: ' + d.get('kind') + ' from ' + name, from_name: 'Lampertown.com', name: name, email: email, topic: d.get('kind'), message: msg, page: location.href }) })
       .then(function (r) { return r.json(); })
@@ -4211,5 +4213,6 @@ requestAnimationFrame(() => { openDrawer(drawerOpen); tlD.build(); route(true); 
 })();
 </script>
 <script src="account.js" defer></script>
+<script src="/hit.js" defer></script>
 </body>
 </html>
