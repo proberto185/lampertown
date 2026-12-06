@@ -144,6 +144,9 @@ async function setup(env) {
     // "Share an idea" messages: Web3Forms still emails them; a copy is kept here for the admin portal
     env.DB.prepare('CREATE TABLE IF NOT EXISTS ideas (id INTEGER PRIMARY KEY AUTOINCREMENT, ts INTEGER NOT NULL, name TEXT, email TEXT, kind TEXT, message TEXT, page TEXT, done INTEGER DEFAULT 0)')
   ]);
+  // added Dec 6, 2026 for the admin map: nearest town and its rough position (Cloudflare's guess from the IP address, rounded)
+  const cols = (await env.DB.prepare('PRAGMA table_info(hits)').all()).results.map(c => c.name);
+  for (const [c, t] of [['city', 'TEXT'], ['lat', 'REAL'], ['lon', 'REAL']]) if (!cols.includes(c)) await env.DB.prepare(`ALTER TABLE hits ADD COLUMN ${c} ${t}`).run();
   tablesReady = true;
 }
 // "Delete my saved teaching notes": notes, step pictures, lesson plans and saved AI answers
@@ -704,6 +707,7 @@ async function serveFile(request, env) {
 const BOT = /bot|crawl|spider|slurp|headless|lighthouse|preview|facebookexternalhit|embedly|monitor|curl|wget|python|node-fetch/i;
 const ID_RE = /^[a-z0-9]{8,32}$/;
 const KEEP_DAYS = 400;
+const rnd = v => { const n = Number(v); return v == null || v === '' || !isFinite(n) ? null : Math.round(n * 10) / 10; }; // ~10 km
 const etDay = ts => new Intl.DateTimeFormat('en-CA', {timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit'}).format(new Date(ts));
 async function hit(request, env, url) {
   const none = () => new Response(null, {status: 204, headers: {'cache-control': 'no-store'}});
@@ -732,8 +736,8 @@ async function hit(request, env, url) {
   const cf = request.cf || {}, ts = Date.now();
   const [, ins] = await env.DB.batch([
     env.DB.prepare('INSERT INTO visitors (vid, first, last, n) VALUES (?, ?, ?, 1) ON CONFLICT(vid) DO UPDATE SET last = excluded.last, n = visitors.n + 1').bind(vid, ts, ts),
-    env.DB.prepare('INSERT INTO hits (ts, day, vid, sid, path, ref, country, region, device, user_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, (SELECT user_id FROM visitors WHERE vid = ?)) RETURNING id')
-      .bind(ts, etDay(ts), vid, sid, path, ref, String(cf.country || ''), String(cf.region || '').slice(0, 60), device, vid)
+    env.DB.prepare('INSERT INTO hits (ts, day, vid, sid, path, ref, country, region, device, city, lat, lon, user_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, (SELECT user_id FROM visitors WHERE vid = ?)) RETURNING id')
+      .bind(ts, etDay(ts), vid, sid, path, ref, String(cf.country || ''), String(cf.region || '').slice(0, 60), device, String(cf.city || '').slice(0, 60), rnd(cf.latitude), rnd(cf.longitude), vid)
   ]);
   if (Math.random() < 0.002) await env.DB.prepare('DELETE FROM hits WHERE ts < ?').bind(ts - KEEP_DAYS * 86400_000).run();
   const id = ins.results && ins.results[0] && ins.results[0].id;
@@ -925,11 +929,11 @@ async function admin(request, env, url, user) {
       ? await all('SELECT sid, MIN(ts) AS t FROM hits WHERE user_id = ? GROUP BY sid ORDER BY t DESC LIMIT ?', who, lim)
       : await all('SELECT sid, MIN(ts) AS t FROM hits WHERE ts >= ? GROUP BY sid ORDER BY t DESC LIMIT ?', since, lim);
     if (!sids.length) return json({sessions: []});
-    const rows = await all(`SELECT sid, vid, ts, path, ref, country, region, device, dur, user_id FROM hits WHERE sid IN (${sids.map(() => '?').join(',')}) ORDER BY ts`, ...sids.map(s => s.sid));
+    const rows = await all(`SELECT sid, vid, ts, path, ref, country, region, city, device, dur, user_id FROM hits WHERE sid IN (${sids.map(() => '?').join(',')}) ORDER BY ts`, ...sids.map(s => s.sid));
     const by = new Map(sids.map(s => [s.sid, null]));
     for (const r of rows) {
       let s = by.get(r.sid);
-      if (!s) { s = {sid: r.sid, vid: r.vid, start: r.ts, ref: r.ref, country: r.country, region: r.region, device: r.device, user: r.user_id, pages: []}; by.set(r.sid, s); }
+      if (!s) { s = {sid: r.sid, vid: r.vid, start: r.ts, ref: r.ref, country: r.country, region: r.region, city: r.city, device: r.device, user: r.user_id, pages: []}; by.set(r.sid, s); }
       if (r.user_id) s.user = r.user_id;
       s.end = r.ts + (r.dur || 0) * 1000;
       s.pages.push({p: r.path, t: r.ts, d: r.dur});
@@ -1006,6 +1010,14 @@ async function admin(request, env, url, user) {
       months: await all('SELECT month, SUM(n) AS n, COUNT(*) AS teachers FROM ai_use GROUP BY month ORDER BY month DESC LIMIT 24'),
       thisMonth: await all('SELECT user_id, n FROM ai_use WHERE month = ? ORDER BY n DESC', month()),
       limit: AI_MONTHLY, ready: !!env.ANTHROPIC_API_KEY
+    });
+  }
+
+  if (p === 'places') { // for the admin map: visitors by country, US state and town
+    return json({
+      countries: await all('SELECT country, COUNT(DISTINCT vid) AS n FROM hits WHERE ts >= ? AND country != \'\' GROUP BY country', since),
+      regions: await all("SELECT region, COUNT(DISTINCT vid) AS n FROM hits WHERE ts >= ? AND country = 'US' AND region != '' GROUP BY region", since),
+      towns: await all("SELECT city, region, country, ROUND(AVG(lat), 1) AS lat, ROUND(AVG(lon), 1) AS lon, COUNT(DISTINCT vid) AS n, COUNT(*) AS views FROM hits WHERE ts >= ? AND lat IS NOT NULL GROUP BY country, region, city ORDER BY n DESC LIMIT 500", since)
     });
   }
 

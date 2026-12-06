@@ -92,6 +92,22 @@ details.note summary{cursor:pointer;font-weight:700}
 .empty{color:var(--muted);font-style:italic;padding:8px 0}
 .scroll{overflow-x:auto}
 .note-setup{background:#fff6dc;border:1px solid #e0bf73;border-radius:12px;padding:10px 14px;margin-bottom:14px}
+.map{position:relative}
+.map svg{display:block;width:100%;height:auto}
+.map .land{stroke:#fbf4e4;stroke-width:.6;vector-effect:non-scaling-stroke}
+.map .land:hover{stroke:#2e1f0e;stroke-width:1.2}
+.map .dot{fill:#1c2c4d;fill-opacity:.85;stroke:#fbf4e4;stroke-width:2;vector-effect:non-scaling-stroke;cursor:default}
+.map .dot:hover{fill-opacity:1;stroke:#e8c37c}
+.mapwrap{display:grid;grid-template-columns:minmax(0,3fr) minmax(220px,1fr);gap:18px;align-items:start}
+.seg{display:inline-flex;gap:2px;background:#fffaf0;border:1px solid var(--line);border-radius:10px;padding:3px;margin-left:auto}
+.seg button{font:700 13px var(--body);border:0;background:none;color:var(--muted);border-radius:7px;padding:4px 10px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--lamp);color:#fff}
+.mlegend{display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-size:13px;color:var(--muted);margin-top:8px}
+.mlegend .ramp{display:inline-flex;gap:2px;vertical-align:middle}.mlegend .ramp i{width:22px;height:10px;display:inline-block}
+.mlegend .ramp i:first-child{border-radius:3px 0 0 3px}.mlegend .ramp i:last-child{border-radius:0 3px 3px 0}
+
+.narrow .barrow{grid-template-columns:minmax(0,1fr) 56px 30px}
+@media(max-width:860px){.mapwrap{grid-template-columns:1fr}}
 @media(max-width:700px){.range{margin-left:0}.barrow{grid-template-columns:minmax(0,1fr) 70px 40px}}
 </style>
 </head>
@@ -126,6 +142,7 @@ details.note summary{cursor:pointer;font-weight:700}
 </main>
 <dialog id="dlg"><div class="dhead"><h2 id="dT"></h2><button class="x" type="button" aria-label="Close">&times;</button></div><div class="dbody" id="dB"></div></dialog>
 <script src="clerk-session.js"></script>
+<script src="vendor-d3-geo.js"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -247,6 +264,57 @@ details.note summary{cursor:pointer;font-weight:700}
     return list.map(function (r) { return '<div class="barrow" title="' + esc(lab(r)) + '"><span class="lab">' + esc(lab(r)) + '</span><span class="track"><span class="fill" style="width:' + (100 * val(r) / max) + '%;display:block"></span></span><span class="n">' + (fmt ? fmt(r) : fmtN(val(r))) + '</span></div>'; }).join('');
   }
 
+
+  // ---------- visitor map: countries / US states shaded by visitors, a dot per town ----------
+  var GEO = null, mapView = 'world';
+  var RAMP = ['#f2dfb8', '#e3b874', '#c98a35', '#9a5716', '#5f330b']; // one hue, light to dark
+  var EMPTY = '#e6d8b9';
+  function geo() { return GEO || (GEO = fetch('/admin-geo.json').then(function (r) { if (!r.ok) throw { error: 'map file' }; return r.json(); })); }
+  function bucketer(vals) {
+    var max = Math.max.apply(null, vals.concat([1]));
+    if (max <= 5) return { steps: [1, 2, 3, 4, 5].slice(0, Math.max(1, max)), of: function (n) { return Math.min(4, n - 1); } };
+    var edges = [1]; for (var i = 1; i < 5; i++) edges.push(Math.max(edges[i - 1] + 1, Math.round(Math.pow(max, i / 5))));
+    return { steps: edges, of: function (n) { var k = 0; for (var i = 0; i < edges.length; i++) if (n >= edges[i]) k = i; return k; } };
+  }
+  function visitorMap(card) {
+    if (!card) return;
+    card.innerHTML = '<p class="empty">Loading the map…</p>';
+    Promise.all([geo(), get('places?days=' + days)]).then(function (a) {
+      var G = a[0], P = a[1], us = mapView === 'us';
+      var byC = {}; P.countries.forEach(function (r) { byC[r.country] = r.n; });
+      var byS = {}; P.regions.forEach(function (r) { byS[r.region] = r.n; });
+      var shapes = us ? G.us.states.map(function (x) { return { key: x.n, name: x.n, d: x.d, n: byS[x.n] || 0 }; })
+                      : G.world.countries.map(function (x) { return { key: x.id, name: x.n, d: x.d, n: byC[x.id] || 0 }; });
+      var bk = bucketer(shapes.map(function (x) { return x.n; }));
+      var W = us ? G.us.w : G.world.w, H = us ? G.us.h : G.world.h;
+      var proj = us ? LTGeo.geoAlbersUsa().scale(1300).translate([487.5, 305]) : LTGeo.geoEqualEarth().scale(G.world.scale).translate(G.world.translate);
+      var towns = P.towns.filter(function (t) { return !us || t.country === 'US'; }).map(function (t) { var xy = proj([t.lon, t.lat]); return xy ? Object.assign({ x: xy[0], y: xy[1] }, t) : null; }).filter(Boolean);
+      var tmax = Math.max.apply(null, towns.map(function (t) { return t.n; }).concat([1]));
+      var rad = function (n) { return (us ? 4 : 3) + (us ? 12 : 9) * Math.sqrt(n / tmax); };
+      var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Map of where visitors are">' +
+        shapes.map(function (x, i) { return '<path class="land" data-i="' + i + '" d="' + x.d + '" fill="' + (x.n ? RAMP[bk.of(x.n)] : EMPTY) + '"/>'; }).join('') +
+        towns.sort(function (p, q) { return q.n - p.n; }).map(function (t, i) { return '<circle class="dot" data-t="' + i + '" cx="' + t.x.toFixed(1) + '" cy="' + t.y.toFixed(1) + '" r="' + rad(t.n).toFixed(1) + '"/>'; }).join('') + '</svg>';
+      var total = us ? P.regions.reduce(function (x, r) { return x + r.n; }, 0) : P.countries.reduce(function (x, r) { return x + r.n; }, 0);
+      var list = towns.slice(0, 12);
+      card.innerHTML = '<div class="row" style="margin-bottom:6px"><h2 style="margin:0">Where visitors are<small>last ' + days + ' days</small></h2>' +
+        '<span class="seg"><button data-m="world" aria-pressed="' + !us + '">World</button><button data-m="us" aria-pressed="' + us + '">United States</button></span></div>' +
+        '<div class="mapwrap"><div><div class="map">' + svg + '<div class="tip"></div></div>' +
+        '<div class="mlegend"><span>Visitors per ' + (us ? 'state' : 'country') + ' <span class="ramp">' + bk.steps.map(function (v, i) { return '<i style="background:' + RAMP[i] + '" title="' + v + '+"></i>'; }).join('') + '</span> ' + bk.steps[0] + ' to ' + Math.max.apply(null, shapes.map(function (x) { return x.n; }).concat([1])) + '</span>' +
+        '<span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#1c2c4d;vertical-align:-1px;margin-right:4px"></i>a town (bigger = more visitors)</span></div></div>' +
+        '<div class="narrow"><h2 style="font-size:19px">Top towns</h2>' + (list.length ? bars(list, function (t) { return [t.city || '(unknown town)', t.country === 'US' ? t.region : country(t.country)].filter(Boolean).join(', '); }, function (t) { return t.n; }) : '<p class="empty">' + (total ? 'Town-level places start with visits from Dec 6.' : 'No visitors in this range yet.') + '</p>') +
+        '<p class="small muted">Places are Cloudflare’s estimate from each visitor’s internet connection, usually the nearest town or their internet provider’s hub, never an address.</p></div></div>';
+      card.querySelectorAll('[data-m]').forEach(function (b) { b.onclick = function () { mapView = b.dataset.m; document.querySelectorAll('#ovMap,#vMap').forEach(function (c) { if (c.offsetParent) visitorMap(c); }); }; });
+      var tip = card.querySelector('.tip'), box = card.querySelector('.map');
+      function at(e, html) { var r = box.getBoundingClientRect(); tip.innerHTML = html; tip.style.left = (e.clientX - r.left) + 'px'; tip.style.top = (e.clientY - r.top - 8) + 'px'; tip.style.display = 'block'; }
+      card.querySelectorAll('.land').forEach(function (el) { var x = shapes[+el.dataset.i];
+        el.addEventListener('mousemove', function (e) { at(e, '<b>' + esc(x.name) + '</b><br>' + (x.n ? fmtN(x.n) + ' visitor' + (x.n > 1 ? 's' : '') : 'no visitors')); });
+        el.addEventListener('mouseleave', function () { tip.style.display = 'none'; }); });
+      card.querySelectorAll('.dot').forEach(function (el) { var t = towns[+el.dataset.t];
+        el.addEventListener('mousemove', function (e) { at(e, '<b>' + esc([t.city || 'Unknown town', t.country === 'US' ? t.region : country(t.country)].filter(Boolean).join(', ')) + '</b><br>' + fmtN(t.n) + ' visitor' + (t.n > 1 ? 's' : '') + ' · ' + fmtN(t.views) + ' page views'); });
+        el.addEventListener('mouseleave', function () { tip.style.display = 'none'; }); });
+    }, function (e) { card.innerHTML = '<p class="b-bad">Could not load the map (' + esc(e.error || e.status || 'network') + ').</p>'; });
+  }
+
   // ---------- Overview ----------
   function overview(el) {
     Promise.all([get('summary?days=' + days), ensureUsers()]).then(function (a) {
@@ -265,8 +333,9 @@ details.note summary{cursor:pointer;font-weight:700}
         tile('messages', 'Messages to answer', fmtN(s.messages), 'from Share an idea') +
         tile('ai', 'AI analyses this month', fmtN(s.ai), 'about ' + money(s.ai * 4.5) + ' in AI cost') +
         '</div><div class="card" style="margin-top:14px"><h2>Visitors per day<small>last ' + days + ' days, New York time</small></h2>' + ch.html + '</div>' +
+        '<div class="card" style="margin-top:14px" id="ovMap"></div>' +
         '<div class="grid two" style="margin-top:14px"><div class="card"><h2>Newest accounts</h2><div id="ovU"></div></div><div class="card"><h2>Latest visits</h2><div id="ovS"></div></div></div>';
-      ch.wire(el);
+      ch.wire(el); visitorMap($('ovMap'));
       el.querySelectorAll('[data-go]').forEach(function (b) { b.onclick = function () { show(b.dataset.go); }; });
       $('ovU').innerHTML = USERS && USERS.length ? '<table>' + USERS.slice(0, 8).map(function (u) { return '<tr class="click" data-u="' + u.id + '"><td>' + face(u) + esc(u.name || u.email) + '</td><td class="muted small">' + ago(u.created) + '</td></tr>'; }).join('') + '</table>' : '<p class="empty">' + (ac ? 'No accounts yet.' : 'Add the Clerk secret key to see accounts.') + '</p>';
       wireUsers($('ovU'));
@@ -283,7 +352,7 @@ details.note summary{cursor:pointer;font-weight:700}
       var isNew = s.firstSeen && s.firstSeen >= s.start - 1000;
       return '<div class="sess"><div class="h"><b>' + when(s.start) + '</b>' +
         (s.user ? '<a href="#" data-u="' + esc(s.user) + '">' + esc(userName(s.user)) + '</a>' : '<span>' + (isNew ? 'New visitor' : 'Returning visitor') + '</span>') +
-        '<span>' + esc([s.region, country(s.country)].filter(Boolean).join(', ')) + '</span><span>' + esc(s.device || '') + '</span>' +
+        '<span>' + esc([s.city, s.region, country(s.country)].filter(Boolean).join(', ')) + '</span><span>' + esc(s.device || '') + '</span>' +
         (s.ref ? '<span>from ' + esc(s.ref) + '</span>' : '') + '<span>' + s.pages.length + ' page' + (s.pages.length > 1 ? 's' : '') + (total ? ' · ' + dur(total) : '') + '</span></div>' +
         '<div class="path">' + s.pages.slice(0, short ? 6 : 60).map(function (p, i) { return (i ? '<span class="arrow">→</span>' : '') + '<span class="chip">' + esc(pageName(p.p)) + (p.d ? '<small>' + dur(p.d) + '</small>' : '') + '</span>'; }).join('') +
         (short && s.pages.length > 6 ? '<span class="muted small">+' + (s.pages.length - 6) + ' more</span>' : '') + '</div></div>';
@@ -298,6 +367,7 @@ details.note summary{cursor:pointer;font-weight:700}
         '<div class="card tile"><div class="k">New visitors</div><div class="v">' + fmtN(t.fresh) + '</div><div class="s">first time on this browser</div></div>' +
         '<div class="card tile"><div class="k">Returning visitors</div><div class="v">' + fmtN(t.returning) + '</div><div class="s">came back after an earlier visit</div></div>' +
         '</div><div class="card" style="margin-top:14px"><h2>Visitors per day<small>last ' + days + ' days</small></h2>' + ch.html + '</div>' +
+        '<div class="card" style="margin-top:14px" id="vMap"></div>' +
         '<div class="grid two" style="margin-top:14px">' +
         '<div class="card"><h2>Most visited<small>views · avg time</small></h2>' + bars(t.pages.slice(0, 25), function (r) { return pageName(r.path); }, function (r) { return r.views; }, function (r) { return fmtN(r.views) + '<br><span class="muted small">' + dur(r.dur || 0) + '</span>'; }) + '</div>' +
         '<div class="card"><h2>Where visits start</h2>' + bars(t.entries, function (r) { return pageName(r.path); }, function (r) { return r.n; }) +
@@ -306,7 +376,7 @@ details.note summary{cursor:pointer;font-weight:700}
         '<div class="card"><h2>US states</h2>' + bars(t.regions, function (r) { return r.region; }, function (r) { return r.n; }) +
         '<h2 style="margin-top:18px">Devices</h2>' + bars(t.devices, function (r) { return r.device; }, function (r) { return r.n; }) + '</div>' +
         '</div><div class="card" style="margin-top:14px"><h2>Recent visits, page by page</h2><div id="vS"><p class="empty">Loading…</p></div></div>';
-      ch.wire(el);
+      ch.wire(el); visitorMap($('vMap'));
       get('sessions?days=' + days + '&limit=60').then(function (r) { $('vS').innerHTML = sessions(r.sessions); wireUsers($('vS')); }, fail($('vS')));
     }, fail(el));
   }
