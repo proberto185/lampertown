@@ -773,7 +773,7 @@ async function idea(request, env) {
 // (Clerk dashboard > Configure > API keys > Secret key, sk_live_...).
 const adminCache = new Map();
 async function clerkApi(env, path, method = 'GET') {
-  const r = await fetch('https://api.clerk.com' + path, {method, headers: {Authorization: `Bearer ${env.CLERK_SECRET_KEY}`}});
+  const r = await fetch('https://api.clerk.com' + path, {method, headers: {Authorization: `Bearer ${String(env.CLERK_SECRET_KEY).trim().replace(/^["']|["']$/g, '')}`}});
   const o = await r.json().catch(() => ({}));
   if (!r.ok) { const e = new Error(`Clerk ${r.status}`); e.status = r.status; throw e; }
   return o;
