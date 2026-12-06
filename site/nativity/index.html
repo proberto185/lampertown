@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Christmas Story · Lampertown</title>
+<meta name="description" content="The birth of Jesus in photographs, from Gabriel's visit to the wise men, in two lessons for teens and classes, with the words of the King James Bible.">
+<link href="../fonts.css" rel="stylesheet">
+<style>
+/* The Christmas Story: Lampertown's night-and-gold palette, with a quiet evergreen and crimson thread. */
+:root{--bg:#07080c;--panel:#10131b;--panel2:#161a25;--ink:#ece4d2;--muted:#9a937f;--line:#2b2f3c;--gold:#e8c37c;--lamp:#f0a845;
+  --green:#2f4a3a;--green2:#6f9a7e;--red:#7e2a2a;--red2:#b8524f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 600px at 50% -200px,#1b1d2a 0%,var(--bg) 70%) var(--bg);color:var(--ink);font:17px/1.6 Alegreya,Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:600;line-height:1.12;text-wrap:balance;margin:0 0 .3em}
+a{color:var(--gold)}
+button{font:inherit;color:inherit;cursor:pointer}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.ltown-bar{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:16px;height:48px;padding:0 16px;background:linear-gradient(#1c2c4d,#14213b);border-bottom:1px solid rgba(232,195,124,.4);font-family:"Cormorant Garamond",Georgia,serif;color:#f4e7c9}
+.ltown-bar a{color:#f4e7c9;text-decoration:none}
+.ltb-brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:22px}.ltb-brand img{width:30px;height:30px}
+.ltb-here{font-style:italic;font-size:18px;opacity:.85;white-space:nowrap}
+.ltb-sp{flex:1}
+.ltb-back{font-size:17px;font-weight:700;white-space:nowrap;padding:5px 14px;border-radius:8px;background:linear-gradient(#8d5726,#5c3313);border:1px solid #b07c43;color:#fbefd5!important}
+@media(max-width:720px){.ltb-here{display:none}.ltb-back{font-size:15px;padding:4px 10px}.ltb-brand{font-size:19px}}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(3vw,14px)}
+.top{padding:14px 0 6px}
+.crumb{font:15px 'Alegreya Sans',sans-serif;color:var(--muted)}.crumb a{color:inherit}
+.top h1{font-size:clamp(30px,4vw,46px);margin:.15em 0 .05em;letter-spacing:.04em}
+.sub{color:var(--muted);margin:0;max-width:58em}
+/* the thin evergreen-and-crimson rule used throughout */
+.rule{height:5px;border-top:1px solid var(--green2);border-bottom:1px solid var(--red2);opacity:.55;margin:10px 0}
+
+/* tabs across the top: The Story, then the study sections */
+.tabs{position:sticky;top:48px;z-index:50;display:flex;gap:4px;overflow-x:auto;margin:6px 0 0;padding:8px 0 0;background:var(--bg);border-bottom:1px solid var(--line);scrollbar-width:thin}
+.tabs button{flex:0 0 auto;border:1px solid var(--line);border-bottom:0;border-radius:10px 10px 0 0;background:var(--panel);padding:9px 16px 8px;text-align:left;color:var(--muted);font:600 16px Cinzel,serif;position:relative;top:1px;transition:color .3s,background .3s}
+.tabs button small{display:block;font:600 12px 'Alegreya Sans',sans-serif;letter-spacing:.04em;color:#7c7766;margin-top:1px}
+.tabs button:hover{color:#efe4cb}
+.tabs button.on{background:var(--bg);color:#f3e7c8;border-color:var(--green2);box-shadow:inset 0 3px 0 var(--red2)}
+.tabs button.on small{color:var(--green2)}
+.tabp{display:none;padding-top:14px;scroll-margin-top:130px}.tabp.on{display:block}
+.phead{margin:6px 0 16px}.phead h2{font-size:clamp(22px,2.6vw,30px);color:#f3e7c8;margin:0}.phead .lead{color:var(--muted);margin:.25em 0 0;max-width:56em}
+/* choose an account: a split picture with a sliding switch */
+:root{--jo:#7fae8d;--ma:#d0736d}
+.pick{position:relative;display:flex;height:clamp(250px,30vw,380px);border-radius:12px;overflow:hidden;background:#000;margin:14px 0 8px}
+.pick::before{content:"";position:absolute;inset:0;border:1px solid var(--green2);border-radius:12px;opacity:.7;pointer-events:none;z-index:4}
+.pick::after{content:"";position:absolute;inset:4px;border:1px solid var(--red2);border-radius:9px;opacity:.55;pointer-events:none;z-index:4}
+.side{position:relative;flex:1;border:0;padding:0;background:#000;overflow:hidden;text-align:left;transition:flex .7s cubic-bezier(.6,0,.25,1)}
+.side img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;transition:opacity .7s,filter .7s}
+.side .lab{position:absolute;left:0;right:0;bottom:0;padding:50px 22px 64px;background:linear-gradient(transparent,#000d 45%);transition:opacity .5s}
+.side .lab small{font:700 12.5px 'Alegreya Sans',sans-serif;letter-spacing:.2em;text-transform:uppercase}
+.side.jo .lab small{color:var(--jo)}.side.ma .lab small{color:var(--ma)}
+.side .lab b{display:block;font:600 clamp(20px,2.4vw,32px) Cinzel,serif;color:#fbf3e2;line-height:1.15;margin:.15em 0 .2em}
+.side .lab span{display:block;color:#ddd3bc;font-size:16px;max-width:30em}
+.pick[data-acc=matthew] .jo,.pick[data-acc=luke] .ma{flex:3}
+.pick[data-acc=matthew] .ma img,.pick[data-acc=luke] .jo img{opacity:.35;filter:grayscale(.85)}
+.pick[data-acc=matthew] .ma .lab span,.pick[data-acc=luke] .jo .lab span{display:none}
+.pick[data-acc=matthew] .ma .lab b,.pick[data-acc=luke] .jo .lab b{font-size:clamp(14px,1.4vw,19px);opacity:.8}
+.side:not(.on):hover img{opacity:.55}
+.switch{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:5;display:flex;align-items:center;gap:12px;background:#000c;border:1px solid #fff3;border-radius:999px;padding:6px 14px;backdrop-filter:blur(6px);user-select:none;touch-action:none}
+.switch .sl{font:800 14.5px 'Alegreya Sans',sans-serif;letter-spacing:.06em;color:#8d8775;cursor:pointer;white-space:nowrap;background:none;border:0;padding:4px 2px}
+.pick[data-acc=matthew] .sl.jo{color:var(--jo)}.pick[data-acc=luke] .sl.ma{color:var(--ma)}
+.switch .track{position:relative;width:74px;height:30px;border-radius:999px;background:#1b1f29;border:1px solid #fff2;cursor:grab}
+.switch .knob{position:absolute;top:2px;left:2px;width:24px;height:24px;border-radius:50%;background:var(--jo);box-shadow:0 2px 8px #000a;transition:left .45s cubic-bezier(.6,0,.25,1),background .45s}
+.pick[data-acc=luke] .knob{left:46px;background:var(--ma)}
+.switch.drag .knob{transition:none}
+.hint{font:15px 'Alegreya Sans',sans-serif;color:var(--muted);margin:0 0 6px;text-align:center}
+/* the account and its two parts */
+.acctbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:18px 0 10px}
+.acctbar .acc{font:700 13px 'Alegreya Sans',sans-serif;letter-spacing:.18em;text-transform:uppercase;padding:5px 12px;border-radius:999px;border:1px solid currentColor}
+.acctbar .acc.matthew{color:var(--jo)}.acctbar .acc.luke{color:var(--ma)}
+.ptab{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:7px 14px;text-align:left;color:var(--muted);transition:all .3s}
+.ptab small{display:block;font:700 11.5px 'Alegreya Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.ptab b{font:600 16px Cinzel,serif}
+.ptab.on{color:#f3e7c8;border-color:var(--acc,#e8c37c);box-shadow:inset 0 -3px 0 var(--acc,#e8c37c)}
+#stage[data-acc=matthew] #cap .day{color:var(--jo)}#stage[data-acc=luke] #cap .day{color:var(--ma)}
+
+/* lesson heading over the stage */
+.lhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:22px 0 10px}
+.lhead .acc{font:700 12.5px 'Alegreya Sans',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--green2)}
+.lhead h2{font-size:clamp(22px,2.6vw,32px);margin:0;color:#f3e7c8}
+.lhead .ls2{color:var(--muted);font-size:16px}
+
+/* the stage: same as the other stories, with a fine evergreen line and a crimson line just inside it */
+#stage{position:relative;width:100%;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000;box-shadow:0 18px 50px #000a;user-select:none;touch-action:pan-y}
+#stage::before,#stage::after{content:"";position:absolute;pointer-events:none;z-index:30;border-radius:10px}
+#stage::before{inset:0;border:1px solid var(--green2);opacity:.75}
+#stage::after{inset:5px;border:1px solid var(--red2);border-radius:7px;opacity:.6}
+.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s ease}
+.ph.on{opacity:1}
+.ph.zoom{animation:kb 18s linear forwards}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.08)}}
+#cap{position:absolute;left:0;right:0;bottom:0;padding:9% 6% 3.2%;background:linear-gradient(transparent,#000c 45%,#000e);text-align:center;transition:opacity .8s}
+#cap.off{opacity:0}
+#cap .day{display:inline-block;font:700 clamp(10px,1.15vw,15px) 'Alegreya Sans',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);border-top:1px solid #b8524f99;padding-top:.3em}
+#cap p{margin:.25em auto 0;max-width:62em;font-size:clamp(13px,1.65vw,23px);line-height:1.38;color:#f6efe0;text-shadow:0 1px 6px #000}
+#cap cite{display:block;margin-top:.35em;font:italic clamp(10px,1.1vw,15px) Alegreya,serif;color:#cdbf9e}
+#chip{position:absolute;left:2.2%;top:3.5%;font:700 clamp(10px,1.1vw,14px) 'Alegreya Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#f3e7c8;background:#0008;border:1px solid #fff2;border-radius:999px;padding:.35em 1em;backdrop-filter:blur(4px);transition:opacity .6s;z-index:5}
+#card{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:4% 9%;background:#000b;opacity:0;pointer-events:none;transition:opacity .9s;text-align:center;z-index:4}
+#card.on{opacity:1;pointer-events:auto}
+#card .k{font:700 clamp(10px,1.2vw,15px) 'Alegreya Sans',sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--green2);margin-bottom:.6em}
+#card h2{font-size:clamp(18px,3vw,40px);color:#fbf3e2;margin-bottom:.5em}
+#card blockquote{margin:.5em auto;max-width:46em;font-size:clamp(12px,1.7vw,23px);line-height:1.45;color:#f2ead8}
+#card blockquote::first-letter{color:var(--red2);font-size:1.5em;font-family:Cinzel,serif}
+#card blockquote cite{display:block;font-size:.75em;font-style:italic;color:#cdbf9e;margin-top:.25em}
+#card .mem{font-size:clamp(16px,2.6vw,36px);line-height:1.35;font-family:Alegreya,serif;color:#fff6e4}
+#card .fourteen{display:flex;justify-content:center;gap:clamp(8px,2vw,28px);margin:.6em 0;flex-wrap:wrap}
+#card .fourteen div{border:1px solid #6f9a7e88;border-radius:10px;padding:.5em 1em;font-size:clamp(11px,1.4vw,19px)}
+#card .fourteen b{display:block;font:600 clamp(16px,2.4vw,32px) Cinzel,serif;color:var(--gold)}
+.nav{position:absolute;top:50%;transform:translateY(-50%);width:clamp(32px,4vw,52px);aspect-ratio:1;border-radius:50%;border:1px solid #fff3;background:#0007;color:#fff;font-size:clamp(16px,2vw,26px);display:flex;align-items:center;justify-content:center;opacity:.55;transition:opacity .3s;z-index:6}
+.nav:hover,.nav:focus-visible{opacity:1}
+#prev{left:1.4%}#next{right:1.4%}
+.nav[disabled]{visibility:hidden}
+/* the little map in the corner */
+#mini{position:absolute;right:2.2%;top:3.5%;width:clamp(86px,13%,190px);z-index:5;background:#0b0e14cc;border:1px solid #fff2;border-radius:8px;padding:4px;backdrop-filter:blur(4px);transition:opacity .6s}
+#mini.off{opacity:0}
+#mini svg{display:block;width:100%;height:auto}
+#mini text{font:600 13px 'Alegreya Sans',sans-serif;fill:#e9dcc0;paint-order:stroke;stroke:#0b0e14;stroke-width:3px}
+#mini .dim{fill:#6c6656}
+#mini .lit{fill:var(--gold)}
+#mini .reg{fill:#e8c37c;opacity:0;transition:opacity .6s}#mini .reg.on{opacity:.22}
+#mini .arr{stroke:#6c6656;opacity:.0;transition:opacity .6s}#mini .arr.on{opacity:1;stroke:var(--gold)}
+#mini .lab{opacity:0;transition:opacity .6s}#mini .lab.on{opacity:1}
+
+/* step strip under the stage */
+.strip{display:flex;gap:6px;overflow-x:auto;padding:12px 2px 12px;scrollbar-width:thin}
+.strip button{flex:0 0 auto;width:112px;border:2px solid transparent;border-radius:7px;padding:0;background:#000;overflow:hidden;position:relative;opacity:.6;transition:opacity .3s,border-color .3s}
+.strip button img,.strip button .blk{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#000}
+.strip button .blk{display:flex;align-items:center;justify-content:center;font:600 11px Cinzel,serif;color:#d9cfb6;background:#10131b}
+.strip button span{position:absolute;left:0;right:0;bottom:0;font:700 10.5px 'Alegreya Sans',sans-serif;color:#fff;background:linear-gradient(transparent,#000c);padding:8px 5px 3px;text-align:left}
+.strip button.past{border-color:#2f4a3acc;opacity:.8}
+.strip button.on{opacity:1;border-color:var(--red2)}
+.strip button:hover{opacity:1}
+
+/* the step's teaching notes */
+.notes{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;margin:6px 0 34px}
+@media(max-width:860px){.notes{grid-template-columns:1fr}}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 20px}
+.box h3{font-size:19px;color:var(--gold);margin-bottom:.4em}
+.box .k{font:700 12px 'Alegreya Sans',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.q{margin:.55em 0;display:flex;gap:10px;align-items:baseline}
+.q b{flex:none;font:800 11px 'Alegreya Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:#22314a;color:#cfe0fa}
+.q b.Wonder{background:#3a2c46;color:#e5d2f5}.q b.Connect{background:#213c35;color:#c8f0e0}.q b.Live{background:#45311a;color:#f7dcb4}.q b.Hook{background:#4a2020;color:#f5cfcb}
+.btlink{display:block;width:100%;text-align:left;background:var(--panel2);border:1px solid var(--line);border-left:3px solid var(--green2);border-radius:8px;padding:8px 12px;margin:.5em 0;font-size:15.5px}
+.btlink:hover{border-left-color:var(--red2)}
+.btlink em{font-style:normal;font-size:13px;color:var(--muted);margin-left:6px}
+
+section.part{margin:46px 0}
+section.part>h2{font-size:clamp(22px,2.6vw,30px);color:#f3e7c8}
+section.part>p.lead{color:var(--muted);max-width:56em;margin-top:0}
+
+/* side by side */
+.sbs{display:grid;grid-template-columns:minmax(150px,.8fr) 1fr 1fr;gap:8px}
+@media(max-width:760px){.sbs{grid-template-columns:1fr}.sbs .hh:first-child{display:none}}
+.sbs .hh{font:700 13px 'Alegreya Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--green2);padding:4px 6px}
+.sbs .rt{font:700 15px 'Alegreya Sans',sans-serif;color:#efe4cb;padding:12px 6px}
+.sbs .c{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:16px;line-height:1.45}
+.sbs .c cite{display:block;font-size:13.5px;color:var(--muted);font-style:normal}
+.only{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+@media(max-width:760px){.only{grid-template-columns:1fr}}
+.only ul{margin:.3em 0 0;padding-left:20px}.only li{margin:.2em 0}
+
+/* family trees */
+.tree{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+@media(max-width:760px){.tree{grid-template-columns:1fr}}
+.tcol{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.tcol h3{font-size:18px;color:var(--gold);margin-bottom:.1em}
+.tcol .src{font:14px 'Alegreya Sans',sans-serif;color:var(--muted);margin-bottom:.6em}
+.names{display:flex;flex-wrap:wrap;gap:5px}
+.nm{font:600 14.5px 'Alegreya Sans',sans-serif;background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:3px 9px;color:#e4dac3;position:relative}
+.nm.k{border-color:var(--green2);color:#d7efe0}
+.nm.both{border-color:var(--red2);color:#f3d2cf}
+.nm.end{border-color:var(--gold);color:var(--gold);font-family:Cinzel,serif}
+.nm sup{font-size:10px;color:var(--muted);margin-left:2px}
+.trunk{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:14px}
+.trunk.top{opacity:.92}
+.tnote{font-size:15px;color:var(--muted);margin:.6em 0 0}
+.tarrow{text-align:center;color:var(--muted);font:700 13px 'Alegreya Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;margin:-4px 0 10px}
+.jesus{margin-top:14px;text-align:center;background:linear-gradient(#1a1610,#10131b);border:1px solid var(--gold);border-radius:12px;padding:14px}
+.jesus b{font:600 26px Cinzel,serif;color:var(--gold);letter-spacing:.08em}
+.jesus p{margin:.3em 0 0;color:#ddd2bb;font-size:15.5px}
+.ffbar{display:flex;gap:10px;margin:0 0 14px;flex-wrap:wrap}
+.tog{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:7px 16px;font:700 14px 'Alegreya Sans',sans-serif;color:var(--muted)}
+.tog.on{background:linear-gradient(#f2d08e,#d49b45);color:#1a1206;border-color:#f2d08e}
+.hidekey .nm.both{border-color:var(--line);color:#e4dac3}
+
+/* beyond the text */
+.kinds{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.kinds button{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 14px;font:700 14px 'Alegreya Sans',sans-serif;color:var(--muted)}
+.kinds button.on{border-color:var(--green2);color:#d7efe0;background:#13201a}
+.rows{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)}
+.brow{border-top:1px solid var(--line);scroll-margin-top:70px;transition:background .4s}
+.brow:first-child{border-top:0}
+.brow.flash{background:#2a1313}
+.brow summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:12px;padding:11px 18px}
+.brow summary::-webkit-details-marker{display:none}
+.brow summary:hover{background:#151925}
+.brow .ic{flex:none;width:3.6em;font-size:15px;letter-spacing:.1em}
+.brow .tt{flex:1;font:600 17px Alegreya,serif;color:#efe4cb}
+.brow .rf{flex:none;font:14px 'Alegreya Sans',sans-serif;color:var(--muted)}
+.brow .chev{flex:none;color:var(--gold);transition:transform .3s}
+.brow[open] .chev{transform:rotate(90deg)}
+.brow[open] summary{background:#141824}
+.brow .bx{padding:4px 18px 14px 18px}
+@media(min-width:700px){.brow .bx{padding-left:calc(18px + 3.6em + 12px)}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}
+.chip{font:700 11.5px 'Alegreya Sans',sans-serif;letter-spacing:.06em;border-radius:999px;padding:2px 9px;background:#1d2230;color:#cfd3dd;border:1px solid #2f3444}
+.chip.law{background:#1e2a22;color:#cfe8d6;border-color:#35503e}.chip.hist{background:#2a2418;color:#ecd9b0;border-color:#4d4126}
+.chip.arch{background:#2a1f18;color:#e9c9ac;border-color:#4f3826}.chip.theory{background:#2a1f33;color:#e1cdf0;border-color:#46345a}
+.chip.trad{background:#2f1a1a;color:#f0c9c4;border-color:#5a2e2b}.chip.bible{background:#182433;color:#cfe0fa;border-color:#2c4260}
+.chip.word{background:#26261a;color:#e8e6b8;border-color:#47472c}
+.brow .sc{padding:8px 12px;border-left:3px solid var(--red2);background:#0c0e14;border-radius:0 8px 8px 0}
+.brow .sc b,.brow .bd b{display:block;font:700 11.5px 'Alegreya Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--green2)}
+.brow .bd b{color:var(--muted)}
+.brow .sc q{display:block;font-size:16px;line-height:1.45;quotes:"“" "”"}
+.brow .sc cite{font-size:13.5px;color:var(--muted);font-style:normal}
+.brow .bd{padding:10px 0 2px;font-size:15.8px;line-height:1.55;max-width:60em}
+.brow .go{display:block;margin:6px 0 0;font:700 13.5px 'Alegreya Sans',sans-serif;color:var(--gold);background:none;border:0;padding:0;text-align:left}
+section.part{margin:22px 0}
+.legend{font-size:15px;color:var(--muted);margin:-6px 0 14px}
+
+/* what the text doesn't say */
+.myths{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.myth{perspective:900px;height:170px;background:none;border:0;padding:0;text-align:left}
+.myth .in{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.myth.on .in{transform:rotateY(180deg)}
+.myth .f,.myth .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;justify-content:center}
+.myth .f{background:var(--panel);border:1px solid var(--line)}
+.myth .f small{font:700 11.5px 'Alegreya Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--red2)}
+.myth .f span{font:600 19px Cinzel,serif;color:#efe4cb;margin-top:.3em}
+.myth .b{background:#101a14;border:1px solid var(--green2);transform:rotateY(180deg);font-size:15.8px;line-height:1.45}
+.myth .b cite{display:block;margin-top:.4em;font-size:13.5px;color:var(--muted);font-style:normal}
+
+/* look and took */
+.lt{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:860px){.lt{grid-template-columns:1fr}}
+.lt .box p{margin:.4em 0}
+.lt blockquote{margin:.6em 0;padding-left:14px;border-left:3px solid var(--gold);font-size:17.5px}
+.lt blockquote cite{display:block;font-size:14px;color:var(--muted)}
+.btn{display:inline-block;margin:8px 8px 0 0;padding:8px 18px;border-radius:999px;background:linear-gradient(#f2d08e,#d49b45);color:#1a1206!important;font:800 15px 'Alegreya Sans',sans-serif;text-decoration:none}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:18px 0 40px;color:var(--muted);font-size:15px}
+/* the new story: Luke steps crimson, Matthew steps evergreen */
+.strip button.fl{border-bottom:3px solid #d0736d88}.strip button.fm{border-bottom:3px solid #7fae8d88}
+.strip button.on{border-color:var(--red2)}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font:14px 'Alegreya Sans',sans-serif;color:var(--muted);margin:-4px 0 12px}
+.key i{display:inline-block;width:18px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}.key i.ma{background:var(--ma)}.key i.jo{background:var(--jo)}
+.ptab.on{border-color:var(--gold);box-shadow:inset 0 -3px 0 var(--red2)}
+.deep{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;background:var(--panel);border:1px solid var(--green2);border-radius:12px;padding:16px 20px;margin:30px 0 0}
+.deep div{max-width:46em;color:#ddd3bc}
+</style>
+</head>
+<body>
+<nav class="ltown-bar" aria-label="Lampertown"><a class="ltb-brand" href="../index.html#home"><img src="data:image/webp;base64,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" alt="">Lampertown</a><span class="ltb-here">The Christmas Story</span><span class="ltb-sp"></span><a class="ltb-back" href="../index.html#stories">&lsaquo; Back to the Story Gallery</a></nav>
+<main class="wrap">
+ <div class="top">
+  <div class="crumb"><a href="../index.html#home">Home</a> › <a href="../index.html#stories">Step inside a story</a> › The Christmas Story</div>
+  <h1>The Christmas Story</h1>
+  <p class="sub">From Gabriel's visit to the wise men, in two parts. Each picture shows a moment from Luke or Matthew with the King James words, and every step has notes for walking a class through it.</p>
+ </div>
+ <div class="rule"></div>
+ <div class="acctbar" id="acctbar"><div style="display:contents" id="ptabs"></div></div>
+ <div id="stage" aria-roledescription="slideshow" aria-label="The Christmas Story, step by step">
+  <img class="ph" id="phA" alt="">
+  <img class="ph" id="phB" alt="">
+  <div id="card"></div>
+  <div id="chip"></div>
+  <div id="mini" aria-hidden="true"></div>
+  <div id="cap"><div class="day"></div><p></p><cite></cite></div>
+  <button class="nav" id="prev" aria-label="Previous step">&lsaquo;</button>
+  <button class="nav" id="next" aria-label="Next step">&rsaquo;</button>
+ </div>
+ <div class="strip" id="strip" aria-label="All steps in this part"></div>
+ <p class="key"><i class="ma"></i>From Luke (Mary's account) <i class="jo"></i>From Matthew (Joseph's account)</p>
+
+ <div class="notes">
+  <div class="box"><div class="k" id="askK"></div><h3 id="askT"></h3><div id="askQ"></div></div>
+  <div class="box" id="sideBox"></div>
+ </div>
+
+ <section class="part" id="look" style="margin-top:34px">
+  <h2 id="ltH">Look, and take it home</h2>
+  <div class="lt" id="ltBox"></div>
+ </section>
+ <div class="deep"><div><b>Want to go deeper?</b> The Christmas Study tells Matthew's and Luke's accounts separately, side by side, with both family trees and the history, Jewish law and traditions behind every scene.</div><a class="btn" href="../christmas/index.html">Open The Christmas Study ›</a></div>
+ <footer>Scripture: King James Version. Matthew and Luke each tell part of the story; this walk-through puts them in one timeline. Scripture does not say exactly when the wise men came, only that they found “the young child” in “the house” (Matthew 2:11). Like most teachers, we place them after the visit to the temple. Pictures show only what the text states. <a href="../index.html#stories">‹ The Story Gallery</a></footer>
+</main>
+
+<script src="nativity-data.js"></script>
+<script src="../present-kit.js"></script>
+<script>
+(() => {
+const X = window.NATIVITY, L = X.LESSONS, P = X.P;
+X.PLACES = {
+  galilee:   {name: 'Galilee', lon: 35.42, lat: 32.86, kind: 'region', r: 0.22},
+  nazareth:  {name: 'Nazareth', lon: 35.30, lat: 32.70},
+  judaea:    {name: 'Judaea', lon: 35.05, lat: 31.55, kind: 'region', r: 0.32},
+  hill:      {name: 'The hill country of Juda', lon: 35.12, lat: 31.62, kind: 'region', r: 0.2},
+  jerusalem: {name: 'Jerusalem', lon: 35.235, lat: 31.777},
+  bethlehem: {name: 'Bethlehem', lon: 35.20, lat: 31.705},
+  egypt:     {name: 'Egypt', kind: 'arrow', dir: 'sw'},
+  east:      {name: 'The east', kind: 'arrow', dir: 'e'}
+};
+const $ = x => document.querySelector(x), stage = $('#stage');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const src = n => P + n + '.webp', thumb = n => P + n + '_t.webp';
+const FROM = {Luke: "From Luke · Mary's account", Matthew: "From Matthew · Joseph's account"};
+const isBook = s => !s.kind;
+let li = 0, cur = -1, swapTok = 0, front = $('#phA'), back = $('#phB');
+
+// ——— the mini-map ———
+const LON0 = 33.95, LON1 = 36.25, LAT0 = 29.95, LAT1 = 33.35, W = 200, H = 296;
+const px = lon => (lon - LON0) / (LON1 - LON0) * W, py = lat => (LAT1 - lat) / (LAT1 - LAT0) * H;
+const pts = a => a.map(([lo, la]) => `${px(lo).toFixed(1)},${py(la).toFixed(1)}`).join(' ');
+const coast = [[34.22, 29.95], [34.25, 30.8], [34.27, 31.22], [34.42, 31.45], [34.55, 31.67], [34.66, 31.86], [34.75, 32.07], [34.83, 32.3], [34.9, 32.52], [34.95, 32.82], [35.07, 32.92], [35.1, 33.1], [35.2, 33.35]];
+const sea = [[LON0, LAT1], ...coast.slice().reverse(), [LON0, LAT0]];
+const jordan = [[35.6, 33.25], [35.62, 33.05], [35.6, 32.9], [35.57, 32.72], [35.55, 32.4], [35.53, 32.1], [35.55, 31.78]];
+const dead = [[35.47, 31.77], [35.58, 31.76], [35.55, 31.4], [35.46, 31.12], [35.4, 31.25], [35.42, 31.5]];
+let mini = `<svg viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" fill="#2a2820"/>
+  <polygon points="${pts(sea)}" fill="#14202c"/><polyline points="${pts(coast)}" fill="none" stroke="#3a4a5a" stroke-width="1"/>
+  <polyline points="${pts(jordan)}" fill="none" stroke="#3d5a74" stroke-width="1.6"/>
+  <ellipse cx="${px(35.585)}" cy="${py(32.82)}" rx="4" ry="7" fill="#2b4a66"/><polygon points="${pts(dead)}" fill="#2b4a66"/>`;
+Object.entries(X.PLACES).forEach(([k, p]) => {
+  if (p.kind === 'region') mini += `<circle class="reg" data-p="${k}" cx="${px(p.lon)}" cy="${py(p.lat)}" r="${p.r / (LON1 - LON0) * W}"/>`;
+});
+mini += `<g class="arr" data-p="egypt" stroke-width="2.5" fill="none"><path d="M ${px(34.7)} ${py(31.0)} L 18 ${H - 18}"/><path d="M 18 ${H - 18} l 3 -11 M 18 ${H - 18} l 11 -3"/></g>
+  <g class="arr" data-p="east" stroke-width="2.5" fill="none"><path d="M ${W - 6} ${py(31.95)} L ${px(35.6)} ${py(31.95)}"/><path d="M ${px(35.6)} ${py(31.95)} l 9 -6 M ${px(35.6)} ${py(31.95)} l 9 6"/></g>`;
+Object.entries(X.PLACES).forEach(([k, p]) => {
+  if (!p.kind) mini += `<circle class="dot dim" data-p="${k}" cx="${px(p.lon)}" cy="${py(p.lat)}" r="3.2"/>`;
+});
+const LAB = {galilee: [px(35.42), py(33.12), 'middle'], nazareth: [px(35.3) - 6, py(32.7) + 4, 'end'], judaea: [px(34.62), py(31.15), 'middle'], hill: [px(34.9), py(31.35), 'middle'],
+  jerusalem: [px(35.235) + 6, py(31.777) - 4, 'start'], bethlehem: [px(35.2) - 6, py(31.705) + 6, 'end'], egypt: [26, H - 26, 'start'], east: [W - 8, py(31.95) - 8, 'end']};
+Object.entries(LAB).forEach(([k, [x, y, a]]) => { mini += `<text class="lab" data-p="${k}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${a}">${esc(X.PLACES[k].name.replace('The hill country of Juda', 'Hill country'))}</text>`; });
+$('#mini').innerHTML = mini + '</svg>';
+const setMap = keys => {
+  $('#mini').classList.toggle('off', !keys || !keys.length);
+  $('#mini').querySelectorAll('[data-p]').forEach(e => { const on = (keys || []).includes(e.dataset.p);
+    if (e.classList.contains('dot')) { e.classList.toggle('lit', on); e.classList.toggle('dim', !on); e.setAttribute('r', on ? 4.6 : 3); } else e.classList.toggle('on', on); });
+};
+
+// ——— cards on the stage ———
+function card(l, s) {
+  const T = l.teach;
+  if (s.kind === 'look') return `<div><div class="k">Look · What this shows us</div><h2>${esc(l.title)}</h2><blockquote>${esc(s.cap)}<cite>${esc(s.ref)}</cite></blockquote></div>`;
+  return `<div><div class="k">Took · Memory verse</div><p class="mem">“${esc(T.memory[0])}”</p><blockquote><cite>${esc(T.memory[1])}</cite></blockquote></div>`;
+}
+const cardOn = s => !!s.kind;
+
+function openLesson(k, step, opt = {}) {
+  li = Math.max(0, Math.min(L.length - 1, k)); cur = -1;
+  const l = L[li];
+  $('#ptabs').innerHTML = L.map((x, j) => `<button class="ptab${j === li ? ' on' : ''}" data-l="${j}"><small>Part ${x.n} · ${esc(x.sub.split(' · ').slice(-1)[0])}</small><b>${esc(x.title)}</b></button>`).join('');
+  $('#ptabs').querySelectorAll('.ptab').forEach(b => b.onclick = () => openLesson(+b.dataset.l, 0));
+  $('#strip').innerHTML = l.steps.map((s, i) => `<button data-i="${i}" class="${s.from === 'Luke' ? 'fl' : s.from ? 'fm' : ''}" aria-label="Step ${i + 1}: ${esc(s.t)}">${isBook(s) ? `<img src="${thumb(s.img)}" alt="" loading="lazy">` : `<div class="blk">${esc(s.t)}</div>`}<span>${i + 1} · ${esc(s.t)}</span></button>`).join('');
+  $('#strip').querySelectorAll('button').forEach(b => b.onclick = () => show(+b.dataset.i));
+  drawLookTook();
+  show(step || 0, opt);
+}
+function show(i, opt = {}) {
+  const l = L[li], T = l.teach;
+  i = Math.max(0, Math.min(l.steps.length - 1, i)); if (i === cur && !opt.force) return;
+  cur = i; const s = l.steps[i];
+  const want = src(s.img);
+  if (!front.classList.contains('on') || !front.src.endsWith(want)) {
+    back.onload = null; back.classList.remove('on', 'zoom'); back.src = want; void back.offsetWidth;
+    back.style.transformOrigin = ['50% 50%', '30% 40%', '70% 45%', '50% 70%'][i % 4];
+    const el = back, tok = ++swapTok;
+    const go = () => { el.onload = null; if (tok !== swapTok || front === el) return; el.classList.add('on', 'zoom'); front.classList.remove('on'); back = front; front = el; };
+    el.onload = go; if (el.complete && el.naturalWidth) go();
+  }
+  $('#card').innerHTML = cardOn(s) ? card(l, s) : ''; $('#card').classList.toggle('on', cardOn(s));
+  $('#chip').textContent = s.t; $('#chip').style.opacity = cardOn(s) ? 0 : 1;
+  $('#cap').classList.toggle('off', cardOn(s));
+  stage.dataset.acc = s.from === 'Luke' ? 'luke' : 'matthew';
+  $('#cap .day').textContent = FROM[s.from] || '';
+  $('#cap p').textContent = s.cap; $('#cap cite').textContent = s.ref;
+  setMap(cardOn(s) ? [] : s.map);
+  $('#prev').disabled = i === 0; $('#next').disabled = i === l.steps.length - 1;
+  $('#strip').querySelectorAll('button').forEach((b, k) => { b.classList.toggle('on', k === i); b.classList.toggle('past', k < i); });
+  // scroll the strip sideways only, so the page itself never jumps
+  const sb = $('#strip').children[i], st = $('#strip'); if (sb && !opt.quiet) st.scrollTo({left: sb.offsetLeft - st.offsetLeft - (st.clientWidth - sb.offsetWidth) / 2, behavior: 'smooth'});
+  $('#askK').textContent = `Part ${l.n} · Step ${i + 1} of ${l.steps.length} · ${s.ref}`;
+  $('#askT').textContent = s.kind === 'look' ? 'Look: what this shows us' : s.kind === 'took' ? 'Took: take it home' : s.t;
+  $('#askQ').innerHTML = `<p>${esc(s.kind === 'look' ? T.look : s.kind === 'took' ? T.home : T.say[i])}</p>` + qsOf(li, i).map(([t, q]) => `<div class="q"><b class="${t}">${t}</b><span>${esc(q)}</span></div>`).join('');
+  $('#sideBox').innerHTML = `<div class="k">Point at the picture</div><p style="margin:.5em 0 .8em">${esc(isBook(s) ? T.point[i] : s.kind === 'look' ? 'Go back through the pictures in this part. Where did you see God keeping His promise?' : 'Read the memory verse together twice, then say it without looking.')}</p>`
+    + (isBook(s) ? `<div class="k">Read it together</div><p style="margin:.4em 0 .8em">${esc(T.read[i])}</p>` : '')
+    + (i === 0 ? `<div class="k">Big Idea</div><p style="margin:.4em 0 0">${esc(T.big)}</p>` : '');
+  const n = l.steps[i + 1]; if (n) (new Image).src = src(n.img);
+  if (!opt.quiet) try { history.replaceState(null, '', '#' + l.id + '/' + (i + 1)); } catch (e) {}
+}
+const qsOf = (k, i) => { const l = L[k], T = l.teach, s = l.steps[i];
+  return s.kind === 'look' ? T.connect : s.kind === 'took' ? [T.live] : (i === 0 ? [['Hook', T.hook], ...T.ask[0]] : T.ask[i]); };
+$('#prev').onclick = () => show(cur - 1); $('#next').onclick = () => show(cur + 1);
+stage.addEventListener('click', e => { if (e.target.closest('button,a')) return; const r = stage.getBoundingClientRect(); show(cur + ((e.clientX - r.left) < r.width / 3 ? -1 : 1)); });
+addEventListener('keydown', e => {
+  if (e.target.closest('input,textarea,select')) return;
+  if (e.key === 'ArrowRight' || e.key === 'PageDown') { show(cur + 1); e.preventDefault(); }
+  else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { show(cur - 1); e.preventDefault(); }
+});
+let tx = null; stage.addEventListener('touchstart', e => tx = e.touches[0].clientX, {passive: true});
+stage.addEventListener('touchend', e => { if (tx === null) return; const d = e.changedTouches[0].clientX - tx; tx = null; if (Math.abs(d) > 40) show(cur + (d < 0 ? 1 : -1)); });
+
+function drawLookTook() {
+  const l = L[li], T = l.teach, lk = l.steps.find(s => s.kind === 'look');
+  $('#ltH').textContent = `Look, and take it home · Part ${l.n}. ${l.title}`;
+  $('#ltBox').innerHTML = `<div class="box"><div class="k">Look · What this shows us</div>
+    <blockquote>${esc(lk.cap)}<cite>${esc(lk.ref)}</cite></blockquote><p>${esc(T.look)}</p>
+    ${T.deeper.map(([t, u]) => `<a class="btn" href="${u}">${esc(t)} ›</a>`).join('')}</div>
+    <div class="box"><div class="k">Took · Memory verse</div>
+    <p style="font-size:24px;line-height:1.4;margin-top:.6em">“${esc(T.memory[0])}”</p><p style="color:var(--muted)">${esc(T.memory[1])}</p>
+    <p><b>This week:</b> ${esc(T.home)}</p><p><b>Pray:</b> ${esc(T.pray)}</p></div>`;
+}
+
+const fromHash = () => { const m = location.hash.slice(1).match(/^(\w+)\/(\d+)$/); if (!m) return false;
+  const k = L.findIndex(l => l.id === m[1]); if (k < 0) return false; openLesson(k, +m[2] - 1, {quiet: true}); return true; };
+if (!fromHash()) openLesson(0, 0, {quiet: true});
+addEventListener('hashchange', fromHash);
+
+// ——— presenter mode: two lessons ———
+const moreOf = (k, i) => { const l = L[k], T = l.teach, s = l.steps[i];
+  let h = isBook(s) ? `<h4>Point</h4><p>${esc(T.point[i])}</p><h4>Read</h4><p>${esc(T.read[i])}</p><h4>From</h4><p>${esc(FROM[s.from])}</p>` : '';
+  if (i === 0) h = `<h4>Big Idea</h4><p>${esc(T.big)}</p><h4>Why it matters</h4><p>${esc(T.why)}</p><h4>Memory verse</h4><p>“${esc(T.memory[0])}” <cite>${esc(T.memory[1])}</cite></p>` + h;
+  if (s.kind === 'took') h += `<h4>Take-home</h4><p>${esc(T.home)}</p><h4>Pray</h4><p>${esc(T.pray)}</p><h4>Go deeper</h4><p>${T.deeper.map(([t]) => esc(t)).join(' · ')}</p>`;
+  if (s.kind === 'look') h += `<h4>Big Idea</h4><p>${esc(T.big)}</p>`;
+  return h; };
+if (window.LTP) LTP.register({
+  piece: 'nativity', stage: '#stage', aspect: '16/9',
+  hide: ['.ltown-bar', '.top', '.rule', '.acctbar', '.strip', '.key', '.notes', '#look', '.deep', 'footer', '.nav'],
+  current: () => L[li].id,
+  lessons: () => L.map(l => ({id: l.id, title: `Part ${l.n}. ${l.title}`, sub: l.sub})),
+  steps: id => { const k = L.findIndex(l => l.id === id), l = L[k], T = l.teach;
+    return l.steps.map((s, i) => ({id: 's' + (i + 1), title: s.t, cap: s.cap, ref: s.ref,
+      read: s.kind === 'look' ? T.look : s.kind === 'took' ? T.home : T.say[i], ask: qsOf(k, i), more: moreOf(k, i)})); },
+  go: (id, i) => { const k = L.findIndex(l => l.id === id); if (k < 0) return; if (k !== li) openLesson(k, i, {quiet: true}); else show(i, {quiet: true}); }
+});
+})();
+</script>
+<script src="/hit.js" defer></script>
+</body>
+</html>

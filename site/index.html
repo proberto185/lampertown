@@ -3244,6 +3244,7 @@ new MutationObserver(() => { $('#card').scrollTop = 0; }).observe($('#card'), {c
     <a class="vcard big" href="#armor"><img src="town/garden/card_armor.webp" alt=""><div><em>Study</em><b>The Armor of God Study</b><span>Ephesians 6. Put on each piece, then stand on the wall against the fiery darts.</span><span class="ltbtn">Put on the armor <span aria-hidden="true">&rsaquo;</span></span></div></a>
     <a class="vcard big" href="scarlet-thread/index.html"><img src="town/garden/card_scarlet.webp" alt=""><div><em>Study</em><b>The Scarlet Thread Study</b><span>Follow one scarlet thread through the whole Bible: 180 promises God made early and kept later, from Eden to the empty tomb.</span><span class="ltbtn">Follow the thread <span aria-hidden="true">&rsaquo;</span></span></div></a>
     <a class="vcard big" href="churches/index.html"><img src="town/garden/card_churches.webp" alt=""><div><em>Study</em><b>The Seven Churches Study</b><span>Revelation 2–3 for adults: seven real cities, each letter read part by part, then all seven side by side.</span><span class="ltbtn">Light the lampstands <span aria-hidden="true">&rsaquo;</span></span></div></a>
+    <a class="vcard big" href="christmas/index.html"><img src="town/garden/card_christmas.webp" alt=""><div><em>Study</em><b>The Christmas Study</b><span>Matthew's account and Luke's account side by side: Joseph's dreams and Mary's angel, both family trees, and the history, law and traditions behind every scene.</span><span class="ltbtn">Follow the star <span aria-hidden="true">&rsaquo;</span></span></div></a>
     <a class="vcard big" href="well/index.html"><img src="town/garden/card_well.webp" alt=""><div><em>Study</em><b>The Well Study</b><span>Lower the bucket into nine stories where God met His people at a well, from Hagar to Jesus, with then-and-now photos of the real sites.</span><span class="ltbtn">Draw from the well <span aria-hidden="true">&rsaquo;</span></span></div></a>
     <a class="vcard big" href="#tabernacle"><img src="town/garden/card_tabernacle.webp" alt=""><div><em>Study</em><b>The Tabernacle Study</b><span>Walk from the gate to the mercy seat, take apart a model built to scale, and follow the priests through the year.</span><span class="ltbtn">Walk in <span aria-hidden="true">&rsaquo;</span></span></div></a>`;
   $('#vCards').innerHTML = cards; $('#vCardsList').innerHTML = cards;
@@ -3258,8 +3259,8 @@ new MutationObserver(() => { $('#card').scrollTop = 0; }).observe($('#card'), {c
 
 // ---------- Step inside a story: the Story Gallery ----------
 const SOON = [];
-const GVIEW = {creation: 'creation', fall: 'fall', christmas: 'christmas', exodus: 'exodus', parableVillage: 'parables', miracles: 'miracles', passionWeek: 'passion', paulsJourneys: 'paul'};
-const GLINE = {creation: 'In the beginning God created the heaven and the earth.', fall: 'The serpent, the fruit and the first promise.', christmas: 'The birth of the King, told by Mary and by Joseph.', exodus: 'From Egypt into the wilderness.', parableVillage: 'Explore the parables of Jesus.', miracles: 'Discover the signs recorded in the Gospels.', passionWeek: 'Follow the journey to the empty tomb.', paulsJourneys: 'Follow the gospel across the ancient world.'};
+const GVIEW = {creation: 'creation', fall: 'fall', christmas: 'christmas', nativity: 'christmas', exodus: 'exodus', parableVillage: 'parables', miracles: 'miracles', passionWeek: 'passion', paulsJourneys: 'paul'};
+const GLINE = {creation: 'In the beginning God created the heaven and the earth.', fall: 'The serpent, the fruit and the first promise.', christmas: 'The birth of the King, told by Mary and by Joseph.', nativity: 'From the angel to the wise men: the birth of the King.', exodus: 'From Egypt into the wilderness.', parableVillage: 'Explore the parables of Jesus.', miracles: 'Discover the signs recorded in the Gospels.', passionWeek: 'Follow the journey to the empty tomb.', paulsJourneys: 'Follow the gospel across the ancient world.'};
 let galBuilt = false;
 function renderStories() {
   if (galBuilt) return; galBuilt = true;
@@ -4117,7 +4118,7 @@ requestAnimationFrame(() => { openDrawer(drawerOpen); tlD.build(); route(true); 
 (() => {
   const $ = x => document.querySelector(x), S = window.STORIES, L = window.LINKS, CH = window.CHAPTERS, PP = window.PEOPLE;
   const pById = Object.fromEntries(PP.map(p => [p.id, p]));
-  const GLINE = {creation: 'In the beginning God created the heaven and the earth.', fall: 'The serpent, the fruit and the first promise.', christmas: 'The birth of the King, told by Mary and by Joseph.', exodus: 'From Egypt into the wilderness.', parableVillage: 'Explore the parables of Jesus.', miracles: 'Discover the signs recorded in the Gospels.', passionWeek: 'Follow the journey to the empty tomb.', paulsJourneys: 'Follow the gospel across the ancient world.'};
+  const GLINE = {creation: 'In the beginning God created the heaven and the earth.', fall: 'The serpent, the fruit and the first promise.', christmas: 'The birth of the King, told by Mary and by Joseph.', nativity: 'From the angel to the wise men: the birth of the King.', exodus: 'From Egypt into the wilderness.', parableVillage: 'Explore the parables of Jesus.', miracles: 'Discover the signs recorded in the Gospels.', passionWeek: 'Follow the journey to the empty tomb.', paulsJourneys: 'Follow the gospel across the ancient world.'};
   const KEY = 'lt-home-mode', body = document.body, grid = $('#hsGrid'), q = $('#hsQ'), res = $('#hsRes');
   const esc2 = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[c]);
   const NEWTAB = ' target="_blank" rel="noopener"';
@@ -4137,7 +4138,8 @@ requestAnimationFrame(() => { openDrawer(drawerOpen); tlD.build(); route(true); 
       ['The Tabernacle Study', 'What every piece meant, from the gate to the mercy seat', '#tabernacle'],
       ['The Well Study', 'Where God met His people at wells, then and now', 'well/index.html'],
       ['The Scarlet Thread Study', '180 promises God made early and kept later', 'scarlet-thread/index.html'],
-      ['The Seven Churches Study', 'The seven letters of Revelation 2–3, city by city', 'churches/index.html']]},
+      ['The Seven Churches Study', 'The seven letters of Revelation 2–3, city by city', 'churches/index.html'],
+      ['The Christmas Study', 'Matthew and Luke side by side, with the history behind the birth', 'christmas/index.html']]},
     {t: 'Walk through time', sub: 'The Biblical Map Room', img: 'card_time', href: '#time',
       note: `The map of Bible places in ${CH.length} chapters, from Creation to the early church. Tap the card to open it.`}
   ];

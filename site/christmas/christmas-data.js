@@ -1,4 +1,4 @@
-// The Christmas Story · all of its words in one place (KJV only).
+// The Christmas Study · all of its words in one place (KJV only). (The simpler Story Gallery walk-through is ../nativity/.)
 // Story steps show only what Scripture states. Everything else lives in Beyond the Text, labelled by kind.
 // Lessons follow the Lampertown Teaching Pattern: the Hook rides on step 1, then Book steps, then Look and Took.
 window.XMAS = (() => {

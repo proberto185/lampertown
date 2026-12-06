@@ -12,6 +12,7 @@ window.LINKS = {
   creation: "creation/index.html",
   fall: "fall/index.html",
   christmas: "christmas/index.html",
+  nativity: "nativity/index.html",
   library: "library/index.html"
 };
 
@@ -145,8 +146,8 @@ window.STORIES = [
   // Life of Jesus
   {id:"bethlehem",art:"village",y:-5,era:"jesus",title:"The Christmas Story",place:"Bethlehem",lon:35.2,lat:31.705,
    people:["jesus"],themes:["joy"],ref:"Luke 2:11",verse:"For unto you is born this day in the city of David a Saviour, which is Christ the Lord.",
-   sum:"The birth of Jesus told twice: Mary's account from Luke and Joseph's account from Matthew, in photographs, from Gabriel's visit to the wise men, with two family trees and the history behind the text.",
-   built:true,link:"christmas",cta:"Step into the Christmas Story"},
+   sum:"The birth of Jesus in photographs, from Gabriel's visit to Mary to the wise men and the flight into Egypt, in two parts for teens and classes. Go deeper in The Christmas Study.",
+   built:true,link:"nativity",cta:"Step into the Christmas Story"},
   {id:"nazareth",art:"village",y:8,era:"jesus",title:"Growing Up in Nazareth",place:"Nazareth",lon:35.3,lat:32.7,
    people:["jesus"],themes:[],ref:"Luke 2:52",verse:"And Jesus increased in wisdom and stature, and in favour with God and man.",
    sum:"Jesus grows up in a small hill town in Galilee."},
