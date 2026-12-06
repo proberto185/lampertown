@@ -25,36 +25,9 @@
     <path d="M-34-34L-2-6 0 0-6-2ZM34 34L2 6 0 0 6 2ZM34-34L6-2 0 0 2-6ZM-34 34L-6 2 0 0-2 6Z" fill="#fff4d6" opacity=".6"/>
     <circle r="4" fill="#fffaf0"/></svg></div>`);
 
-  /* Evergreen bough with holly, drawn once and placed in each corner */
-  function bough(seed) {
-    let rs = seed; const r = () => (rs = (rs * 9301 + 49297) % 233280) / 233280;
-    let p = '';
-    const branch = (x0, y0, ang, len, w, depth) => {
-      const n = Math.round(len / 5);
-      let x = x0, y = y0, a = ang;
-      let d = `M${x.toFixed(1)} ${y.toFixed(1)}`;
-      for (let i = 0; i < n; i++) {
-        a += (r() - .5) * .06; x += Math.cos(a) * 5; y += Math.sin(a) * 5;
-        d += `L${x.toFixed(1)} ${y.toFixed(1)}`;
-        const t = i / n, nl = (14 - t * 8) * (depth ? .8 : 1);
-        for (const side of [-1, 1]) {
-          const na = a + side * (0.95 + r() * .25) - .35 * side * t;
-          p += `<path d="M${x.toFixed(1)} ${y.toFixed(1)}l${(Math.cos(na) * nl).toFixed(1)} ${(Math.sin(na) * nl).toFixed(1)}" stroke="${r() < .5 ? '#2f6b4a' : '#3d7f58'}" stroke-width="1.6" stroke-linecap="round"/>`;
-        }
-        if (!depth && i > 3 && i % 9 === 4) branch(x, y, a + (i % 18 === 4 ? .7 : -.7), len * .38, w * .7, 1);
-      }
-      p = `<path d="${d}" stroke="#4a3a24" stroke-width="${w}" fill="none" stroke-linecap="round"/>` + p;
-    };
-    branch(0, 0, .48, 260, 3, 0);
-    branch(0, 30, .95, 170, 2.4, 0);
-    branch(30, 0, .12, 150, 2.2, 0);
-    const leaf = (x, y, rot) => `<path transform="translate(${x} ${y}) rotate(${rot})" d="M0 0q6-5 10-2 2-6 8-4 1-6 8-3 4-4 10 0-4 4-2 9-6 1-7 7-6-2-9 4-5-1-10 3-3-6-8-14Z" fill="#2b5e3f" stroke="#4f8a63" stroke-width=".8"/>`;
-    const berry = (x, y) => `<circle cx="${x}" cy="${y}" r="4.6" fill="#a3262c"/><circle cx="${x - 1.4}" cy="${y - 1.5}" r="1.3" fill="#f2b3a8" opacity=".7"/>`;
-    p += leaf(58, 40, 10) + leaf(62, 44, 95) + berry(60, 41) + berry(67, 38) + berry(64, 47);
-    p += leaf(150, 70, -20) + leaf(154, 74, 70) + berry(153, 72) + berry(159, 69);
-    return `<svg viewBox="-10 -10 280 230" xmlns="${NS}">${p}</svg>`;
-  }
-  ['tl', 'tr', 'bl', 'br'].forEach((c, i) => root.insertAdjacentHTML('beforeend', `<div class="fx-bough ${c}">${bough(7 + i * 13)}</div>`));
+  /* Evergreen and holly in the corners (Chip's art; right side is mirrored) */
+  [['tl', 'bough_top'], ['tr', 'bough_top'], ['bl', 'bough_bottom'], ['br', 'bough_bottom']].forEach(([c, f]) =>
+    root.insertAdjacentHTML('beforeend', `<div class="fx-bough ${c}"><img src="${f}.webp" alt="" decoding="async"></div>`));
 
   /* Light snow on a canvas, with an on/off switch that is remembered */
   const cv = document.createElement('canvas'); cv.className = 'fx-snow'; root.appendChild(cv);
