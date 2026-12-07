@@ -774,7 +774,7 @@ body.study.st-in .hssoon{opacity:1}
 .prof img,.prof canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .prof canvas{opacity:0;transition:opacity .2s}
 .prof.playing canvas{opacity:1}.prof.playing img{opacity:0}
-.prof::after{content:"";position:absolute;left:22%;right:22%;bottom:1.5%;height:4%;border-radius:50%;background:radial-gradient(closest-side,rgba(40,20,5,.45),transparent);z-index:-1}
+.prof::after{content:"";position:absolute;left:33%;right:31%;bottom:.3%;height:3%;border-radius:50%;background:radial-gradient(closest-side,rgba(40,20,5,.45),transparent);z-index:-1}
 .prof.float::after{display:none}
 .profvid{position:absolute;width:2px;height:2px;opacity:0;pointer-events:none;left:0;top:0}
 .profbtn{position:absolute;z-index:4;transform:translate(-50%,0);display:inline-flex;align-items:center;gap:.4em;white-space:nowrap;font-family:var(--town);font-weight:700;font-size:clamp(15px,1.05vw,19px);color:#3d2710;background:linear-gradient(#f7ebcf,#e8d3a6);border:1px solid #b08b52;border-radius:999px;padding:.3em .9em;box-shadow:0 4px 14px rgba(50,25,5,.4);cursor:pointer}
@@ -1646,10 +1646,10 @@ body.study #home .xnew,.xnew[hidden]{display:none}
    <div class="tsign tag waytag" style="left:47.4%;top:31.5%;font-size:.95cqw">&#10013; The Way Home</div>
   </div>
   <div class="prof" id="prof" role="button" tabindex="-1" aria-hidden="true">
-   <img src="town/home/professor/professor.webp" alt="" draggable="false">
-   <canvas width="704" height="1248"></canvas>
+   <img src="town/home/professor/professor.webp?v=2" alt="" draggable="false">
+   <canvas width="718" height="1010"></canvas>
   </div>
-  <video class="profvid" id="profVid" src="town/home/professor/professor.mp4" preload="metadata" playsinline webkit-playsinline crossorigin="anonymous"></video>
+  <video class="profvid" id="profVid" src="town/home/professor/professor.mp4?v=2" preload="metadata" playsinline webkit-playsinline crossorigin="anonymous"></video>
   <div class="profsay" id="profSay" aria-live="polite"></div>
   <button type="button" class="profbtn nudge" id="profBtn"><span aria-hidden="true">&#9654;</span> Meet the Professor</button>
  </div>
@@ -4022,8 +4022,9 @@ requestAnimationFrame(() => { openDrawer(drawerOpen); tlD.build(); route(true); 
   var cv=prof.querySelector('canvas');
   // Spot in the village painting (fraction of the painting): on the plaza just right of the
   // lamp post's stone base, so the Psalm 119:105 plaque stays in view.
-  var SPOT={left:.5362,top:.5476,w:.0738,h:.2324};
-  var FIG_TOP=.046; // the Professor's head starts 4.6% down the frame
+  var SPOT={left:.5205,top:.5238,w:.1005,h:.2513};
+  var FIG_TOP=.138; // the Professor's head starts 13.8% down the frame (room above for pointing up)
+  var FIG_BOT=.989; // his shoes end 98.9% down the frame
   // The lamp post's arm and lantern (fraction of the painting), which his speech bubble must not cover
   var LAMP={l:.482,r:.548,t:.259,b:.467};
   var LINES=[
@@ -4045,19 +4046,19 @@ requestAnimationFrame(() => { openDrawer(drawerOpen); tlD.build(); route(true); 
         w=SPOT.w*T.width, h=SPOT.h*T.height;
     floatMode = (x<0 || x+w>S.width || y<0 || y+h>S.height) || h<150;
     if(floatMode){ // phones: the Map Room is cropped off, so he steps into view at the right
-      h=Math.min(S.height*.62, 300); w=h*704/1248; x=S.width-w-6; y=S.height-h-4;
+      h=Math.min(S.height*.62, 300)/(FIG_BOT-FIG_TOP)*.92; w=h*718/1010; x=S.width-91-w*.515; y=S.height-h*FIG_BOT-6; // his body sits where it always did; a pointing arm may run off the edge
     }
     prof.classList.toggle('float',floatMode);
     prof.style.cssText='left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px';
     var bw=btn.offsetWidth||170, bx=x+w/2;
     bx=Math.max(bw/2+8, Math.min(S.width-bw/2-8, bx));
-    var by=y+h*.97+6; if(by+40>S.height) by=y+h*.80;
+    var by=y+h*FIG_BOT+6; if(by+40>S.height) by=y+h*.82;
     var cards=document.querySelector('#home .hcards');
     if(!floatMode && cards && getComputedStyle(cards).position==='absolute'){
       var ct=cards.getBoundingClientRect().top-S.top;
-      if(by+44>ct){ bx=x+w*.78+bw/2; by=y+h*.52; } // no room under his feet: button at his side
+      if(by+44>ct){ bx=x+w*.74+bw/2; by=y+h*.56; } // no room under his feet: button at his side
     }
-    if(floatMode){ bx=Math.max(bw/2+8, x-bw/2+10); by=y+h-48; }
+    if(floatMode){ bx=Math.max(bw/2+8, x+w*.3-bw/2+10); by=y+h*FIG_BOT-48; }
     btn.style.left=bx+'px'; btn.style.top=by+'px';
     // speech bubble just above his head, kept inside the scene
     say.style.width='';
