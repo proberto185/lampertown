@@ -77,6 +77,9 @@ main{max-width:1040px}
 .adults p{margin:8px 0 0;color:var(--muted);font-size:15.5px}
 @media(max-width:780px){.adults{grid-template-columns:1fr}}
 @media(max-width:780px){.hero{grid-template-columns:1fr;gap:18px}.screens{grid-template-columns:1fr}.screens div+div{border-left:0;border-top:1px solid var(--line)}}
+/* the tour video under the intro */
+.tour{margin:0 0 22px}
+.photo video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#14213b}
 .test{background:#fde8d8;border:1px dashed #c0662a;color:#7a3a12;border-radius:10px;padding:6px 12px;font:700 13px var(--body);margin-bottom:14px}
 </style>
 </head>
@@ -99,6 +102,13 @@ main{max-width:1040px}
   <div class="note" id="needNote" hidden><b>Presenter mode is part of the Teacher Portal.</b> Join below, or sign in if you're already a member.</div>
   <div class="note" id="welcomeNote" hidden></div>
   <div class="note" id="cancelNote" hidden>No problem. Nothing was charged. You can join whenever you're ready.</div>
+
+  <section class="tour" aria-label="Teacher Portal tour">
+    <div class="use"><p class="kicker">Take the tour</p><p class="line">See a lesson planned and taught, from the study page to a real classroom.</p></div>
+    <figure class="photo">
+      <video id="tourVid" controls playsinline preload="none" poster="art/teach/tour/poster.webp?v=1" width="1920" height="1080"><source src="art/teach/tour/teacher-portal-tour.mp4?v=1" type="video/mp4"><track kind="captions" src="art/teach/tour/captions.vtt?v=1" srclang="en" label="English"></video>
+    </figure>
+  </section>
 
   <div class="card"><h2>What teachers get</h2>
     <p style="margin:0 0 6px">You give your time to teach God&rsquo;s Word. We want to make that easier, and to help your class lean in and see it for themselves.</p>
