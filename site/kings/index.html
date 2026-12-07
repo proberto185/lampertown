@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Divided Throne · Lampertown</title>
+<meta name="description" content="The kings of Israel and Judah as a road of empty thrones that splits in two: each lit by Scripture's verdict, a golden cord through David's line, and the prophets God sent as lamps.">
+<link href="../fonts.css" rel="stylesheet">
+<style>
+.ltown-bar{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:16px;height:48px;padding:0 16px;background:linear-gradient(#1c2c4d,#14213b);border-bottom:1px solid rgba(232,195,124,.4);font-family:"Cormorant Garamond",Georgia,serif;color:#f4e7c9}
+.ltown-bar a{color:#f4e7c9;text-decoration:none}
+.ltb-brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:22px}.ltb-brand img{width:30px;height:30px}
+.ltb-here{font-style:italic;font-size:18px;opacity:.85;white-space:nowrap}
+.ltb-sp{flex:1}
+.ltb-back{font-size:17px;font-weight:700;white-space:nowrap;padding:5px 14px;border-radius:8px;background:linear-gradient(#8d5726,#5c3313);border:1px solid #b07c43;color:#fbefd5!important}
+@media(max-width:720px){.ltb-here{display:none}.ltb-back{font-size:15px;padding:4px 10px}.ltb-brand{font-size:19px}}
+/* VOICE: grave, reverent, a museum hall at dusk.  IDEA: a road of empty thrones that splits in two.
+   PICTURE: Chip's painted road with every throne placed and lit by Scripture's verdict, the golden cord drawn live.
+   COLOUR and TYPE: walnut and parchment, one gold for "right", slate for "evil"; Cormorant Garamond + Alegreya Sans.
+   LAYOUT: title over the full-width scene, a year scrubber and two-track rail beneath, then keys, endings, each ruler, the prophets. */
+:root{color-scheme:light dark;--bg:light-dark(#f1e7d2,#16110b);--card:light-dark(#fbf5e7,#221a11);--ink:light-dark(#2a1d11,#efe3c9);--mute:light-dark(#6d5a43,#b9a684);--line:light-dark(#d8c7a4,#3b2e1e);--gold:#c99a2e;--goldt:light-dark(#8a6514,#e2b955);--slate:light-dark(#46566b,#8ea2bd);--wood:#2b1b0f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,3.4vw,40px)}h3{font-size:24px}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.ref{color:var(--mute);font-size:14px;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="ltown-bar" aria-label="Lampertown"><a class="ltb-brand" href="../index.html#home"><img src="data:image/webp;base64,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" alt="">Lampertown</a><span class="ltb-here">The Divided Throne</span><span class="ltb-sp"></span><a class="ltb-back" href="../index.html#people">&lsaquo; Back to the Courtyard</a></nav>
+
+<style>
+.top{background:var(--wood);color:#f3e6c8;padding:22px max(5vw,16px) 18px}
+.top .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:end;justify-content:space-between}
+.crumb{font-size:14px;color:#cdb68a;margin-bottom:6px}.crumb a{color:inherit}
+.top h1{font-size:clamp(36px,5vw,56px)}
+.top p{margin:6px 0 0;max-width:60ch;color:#e5d4b0}
+.stats{display:flex;gap:22px;flex-wrap:wrap}
+.stats div{font-size:14px;color:#cdb68a;line-height:1.2}.stats b{display:block;font:700 30px "Cormorant Garamond",serif;color:#f3e6c8}
+.prev{font-size:13px;color:#cdb68a;margin-top:10px}
+</style>
+<header class="top"><div class="wrap">
+ <div>
+  <div class="crumb"><a href="../index.html#home">Home</a> › <a href="../index.html#people">Meet the people</a> › The Divided Throne</div>
+  <h1>The Divided Throne</h1>
+  <p>Forty-two rulers, one road that splits in two. Each throne is lit by what Scripture says of the one who sat on it, and one golden cord runs through David's line to the end.</p>
+ </div>
+ <div class="stats"><div><b>42</b>rulers</div><div><b>9</b>dynasties in Israel</div><div><b>1</b>house in Judah</div><div><b>8</b>kings of Judah did right</div></div>
+</div></header>
+
+<style>
+.scene{position:relative;background:#120c06}
+.clip{max-width:1600px;margin:0 auto;aspect-ratio:16/6.6;overflow:hidden}
+.stage{position:relative;width:100%;aspect-ratio:16/9}
+.stage>img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cord{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:900}
+.cord .glow{stroke:#ffcf5a;stroke-width:9;opacity:.28;filter:blur(3px)}
+.cord .rope{stroke:#e9b43e;stroke-width:3.2;stroke-linecap:round}
+.cord .run{stroke:#fff3c4;stroke-width:3.2;stroke-dasharray:6 54;animation:run 3.2s linear infinite}
+@keyframes run{to{stroke-dashoffset:-60}}
+.tk{position:absolute;padding:0;border:0;background:none;transform:translate(-50%,-86%);transition:opacity .35s,filter .35s}
+.tk{pointer-events:none}.tk img{display:block;width:100%;height:auto;pointer-events:none}
+.tk .hit{position:absolute;left:24%;right:24%;top:14%;bottom:12%;pointer-events:auto;cursor:pointer}
+.tk.g img{filter:drop-shadow(0 0 6px rgba(255,200,90,.85)) brightness(1.08)}
+.tk.d img{filter:brightness(.72) saturate(.65) drop-shadow(0 2px 3px rgba(0,0,0,.6))}
+.tk.fall img{transform:rotate(-78deg) translate(12%,18%);transform-origin:50% 92%}
+.tk:has(.hit:hover) img,.tk:focus-visible img{filter:drop-shadow(0 0 8px #fff3c4) brightness(1.15)}
+.tk.dim{opacity:.22}
+.tk .tag{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);background:rgba(20,13,6,.86);color:#f3e6c8;font-size:13px;padding:3px 8px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s}
+.tk:has(.hit:hover) .tag,.tk:focus-visible .tag,.tk.on .tag{opacity:1}
+.fork{position:absolute;left:50%;top:62.5%;transform:translateX(-50%);background:rgba(20,13,6,.8);color:#f3e6c8;font-size:13px;padding:4px 10px;border-radius:20px;z-index:950;white-space:nowrap}
+.cap{position:absolute;z-index:950;color:#f3e6c8;font:700 clamp(14px,1.6vw,22px) "Cormorant Garamond",serif;text-shadow:0 2px 6px #000}
+@media(max-width:700px){.clip{aspect-ratio:auto;height:min(118vw,440px);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity}.stage{width:1100px}.cap{display:none}.hint{display:block}}
+.hint{display:none;color:#cdb68a;font-size:14px;text-align:center;padding:6px}
+</style>
+<section class="scene" aria-label="The road of thrones">
+ <div class="clip" id="clip"><div class="stage" id="stage">
+  <img class="bg" src="a/road.webp" alt="A hillside at sunset: a stone platform at the top, a fork below it, a road climbing left to Samaria under storm clouds and right to Jerusalem and the temple.">
+  <svg class="cord" id="cord" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true"></svg>
+  <div class="fork">The kingdom divides · about 975 BC</div>
+  <div class="cap" style="left:3%;top:5%">Israel · to Samaria</div>
+  <div class="cap" style="right:3%;top:5%;text-align:right">Judah · to Jerusalem</div>
+ </div></div>
+ <div class="hint">Swipe sideways to walk both roads. Tap any throne.</div>
+</section>
+
+<style>
+.ctl{background:var(--card);border-bottom:1px solid var(--line)}
+.ctl .wrap{display:grid;gap:14px}
+.row{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.btn{min-height:44px;padding:8px 16px;border-radius:24px;border:1px solid var(--line);background:var(--bg)}
+.btn[aria-pressed=true]{background:var(--wood);color:#f3e6c8;border-color:var(--wood)}
+#yr{flex:1 1 260px;accent-color:var(--gold);height:44px}
+.now{font:700 26px "Cormorant Garamond",serif;min-width:6.5ch}
+.who{color:var(--mute);font-size:15px}
+.rail{position:relative;display:grid;gap:6px;padding-top:4px}
+.trk{position:relative;height:30px;background:light-dark(#e9dcc0,#2a2016);border-radius:6px}
+.trk .lb{position:absolute;left:8px;top:50%;transform:translateY(-50%);font-size:13px;color:var(--mute);pointer-events:none;z-index:2}
+.bar{position:absolute;top:4px;bottom:4px;min-width:5px;border:0;border-radius:3px;padding:0}
+.bar.g{background:var(--gold)}.bar.d{background:var(--slate)}.bar.m{background:linear-gradient(90deg,var(--gold),var(--slate))}
+.bar:hover,.bar.on{outline:2px solid var(--ink);z-index:3}
+.head{position:absolute;top:0;bottom:0;width:2px;background:#b32b1f;z-index:4;pointer-events:none}
+.ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute)}.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+</style>
+<section class="band ctl" aria-label="Walk through the years"><div class="wrap">
+ <div class="row">
+  <button class="btn" id="play" aria-pressed="false">Play the years</button>
+  <button class="btn" id="all">Show every throne</button>
+  <label for="yr" class="who">Year</label>
+  <input type="range" id="yr" min="0" max="507" value="0" aria-label="Year, from 1095 BC to 588 BC">
+  <div class="now" id="now">All</div>
+ </div>
+ <div class="who" id="who">Drag the year, or press Play, to see who sat on each throne at the same time and which prophets God sent them.</div>
+ <div class="rail" id="rail">
+  <div class="trk" id="trU"><span class="lb">United</span></div>
+  <div class="trk" id="trN"><span class="lb">Israel</span></div>
+  <div class="trk" id="trS"><span class="lb">Judah</span></div>
+  <div class="head" id="head" hidden></div>
+ </div>
+ <div class="ticks"><span>1095 BC</span><span>975</span><span>721 Samaria falls</span><span>588 Jerusalem falls</span></div>
+ <div class="legend"><span><i style="background:var(--gold)"></i>did right</span><span><i style="background:var(--slate)"></i>did evil</span><span><i style="background:linear-gradient(90deg,var(--gold),var(--slate))"></i>a turn, for good or ill</span><span>Dates follow Ussher, as on the Lampertown timeline (approximate).</span></div>
+</div></section>
+
+<style>
+.keys .wrap{display:grid;gap:28px}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+@media(max-width:760px){.duo{grid-template-columns:1fr}}
+figure{margin:0}
+figure img{width:100%;height:auto;display:block;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+figcaption{margin-top:10px;max-width:62ch}
+figcaption b{font-family:"Cormorant Garamond",serif;font-size:22px;display:block}
+</style>
+<section class="band keys"><div class="wrap">
+ <h2>How to read the road</h2>
+ <div class="duo">
+  <figure><img src="a/key_right_evil.webp" alt="Two identical thrones: one glowing in warm light with a lit lamp, one cold and dark with idols and a lamp just gone out." loading="lazy">
+   <figcaption><b>Gold or dark</b>Kings and Chronicles judge almost every ruler: he "did that which was right in the sight of the LORD," or he "did evil." The throne takes that light. Not one king of Israel is said to have done right; eight kings of Judah are.</figcaption></figure>
+  <figure><img src="a/key_prophet.webp" alt="Ahab's dark throne beside a stone pillar with a burning lamp and a rough mantle of hair." loading="lazy">
+   <figcaption><b>The prophets are lamps</b>Again and again God sent his prophets to the kings. Each prophet stands as a lamp beside the throne he was sent to: here Elijah's mantle by Ahab's throne (1 Kings 18:17–18).</figcaption></figure>
+ </div>
+</div></section>
+
+<style>
+.thread{background:var(--wood);color:#f3e6c8}
+.thread .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.thread blockquote{margin:16px 0;font:600 22px/1.35 "Cormorant Garamond",serif;color:#f6e2a8}
+.thread .ref{color:#cdb68a}
+@media(max-width:820px){.thread .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band thread"><div class="wrap">
+ <figure><img src="a/key_hidden_thread.webp" alt="Left: Athaliah's foreign throne with a purple robe, cold. Right: a small lamplit room with a child's bed, a thin golden thread running across the floor." loading="lazy"></figure>
+ <div>
+  <h2>The thread that nearly broke</h2>
+  <p>When Ahab's daughter Athaliah seized Judah's throne, she killed every heir she could find. For six years no son of David sat in Jerusalem. But one baby, Joash, was hidden in the temple, and the promise to David hung on him alone.</p>
+  <blockquote>"And he was with her hid in the house of the LORD six years."</blockquote>
+  <span class="ref">2 Kings 11:3 · 2 Samuel 7:16</span>
+  <p>On the road, Athaliah's throne stands off to the side. The cord does not pass through it.</p>
+ </div>
+</div></section>
+
+<style>
+.ends .wrap{display:grid;gap:18px}
+.car{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.car figure{flex:0 0 min(86%,900px);scroll-snap-align:center}
+.carnav{display:flex;gap:10px}
+</style>
+<section class="band ends"><div class="wrap">
+ <div class="row" style="justify-content:space-between"><h2>Where the roads end</h2><div class="carnav"><button class="btn" id="cp" aria-label="Previous ending">‹</button><button class="btn" id="cn" aria-label="Next ending">›</button></div></div>
+ <div class="car" id="car">
+  <figure><img src="a/end_samaria.webp" alt="The last northern throne with an empty basket before Samaria's broken gate, fallen thrones and a golden calf behind." loading="lazy"><figcaption><b>Samaria falls · about 721 BC</b>Nineteen kings and nine dynasties, and the road ends at a broken gate. "The king of Assyria took Samaria, and carried Israel away." <span class="ref">2 Kings 17:6</span></figcaption></figure>
+  <figure><img src="a/end_jerusalem.webp" alt="Zedekiah's throne under a torn canopy, the temple burning behind, the golden cord passing through unbroken." loading="lazy"><figcaption><b>Jerusalem burns · about 588 BC</b>The temple and the king's house are burned. Yet the cord does not break: Jehoiachin, David's heir, is lifted up in Babylon and eats at the king's table. <span class="ref">2 Kings 25:9, 27–30</span></figcaption></figure>
+  <figure><img src="a/end_bethlehem.webp" alt="The golden cord running across the morning hills into a stable cave and ending at a stone manger filled with straw." loading="lazy"><figcaption><b>The cord goes on · Bethlehem</b>Through the exile and the silent centuries the line holds, until a child is laid in a manger. "The Lord God shall give unto him the throne of his father David." <span class="ref">Matthew 1:11–16 · Luke 1:32</span></figcaption></figure>
+ </div>
+</div></section>
+
+<style>
+.meet .wrap{display:grid;gap:18px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start}
+@media(max-width:900px){.cols{grid-template-columns:1fr}}
+.col h3{margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.pc{border:0;padding:0;background:none;text-align:center;font-size:14px;line-height:1.2}
+.pc img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;display:block;margin-bottom:4px;border:2px solid transparent}
+.pc.g img{border-color:var(--gold)}.pc.dim{opacity:.25}
+</style>
+<section class="band meet"><div class="wrap">
+ <div class="row" style="justify-content:space-between"><h2>Meet each one</h2>
+  <div class="row" role="group" aria-label="Filter rulers"><button class="btn" data-f="all" aria-pressed="true">All</button><button class="btn" data-f="g" aria-pressed="false">Did right</button><button class="btn" data-f="d" aria-pressed="false">Did evil</button></div></div>
+ <div class="cols">
+  <div class="col"><h3>The united kingdom</h3><div class="grid" id="gU"></div></div>
+  <div class="col"><h3>Israel, the north</h3><div class="grid" id="gN"></div></div>
+  <div class="col"><h3>Judah, the south</h3><div class="grid" id="gS"></div></div>
+ </div>
+</div></section>
+
+<style>
+.proph{background:var(--card);border-top:1px solid var(--line)}
+.lamps{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px;margin-top:18px}
+.lp{text-align:center;font-size:14px;line-height:1.3}
+.lp img{width:70%;height:auto;display:block;margin:0 auto 6px}
+.lp b{display:block;font:700 19px "Cormorant Garamond",serif}
+.lp span{color:var(--mute)}
+</style>
+<section class="band proph"><div class="wrap">
+ <h2>The prophets God sent</h2>
+ <p style="max-width:65ch">Twenty lamps, each with the sign God gave through that prophet. Tap a throne to see which lamps stood beside it.</p>
+ <div class="lamps" id="lamps"></div>
+</div></section>
+
+<style>
+.sheet{position:fixed;z-index:2000;top:0;right:0;bottom:0;width:min(460px,100%);background:var(--card);box-shadow:-10px 0 40px rgba(0,0,0,.35);overflow-y:auto;transform:translateX(105%);transition:transform .3s;padding:0 0 28px}
+.sheet.open{transform:none}
+.sheet .pic{position:relative}.sheet .pic img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.sheet .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(20,13,6,.75);color:#fff;font-size:22px}
+.sheet .in{padding:18px 22px;display:grid;gap:14px}
+.sheet h2{font-size:34px}
+.kind{color:var(--mute);font-size:15px}
+.vd{border-left:4px solid var(--slate);padding:6px 0 6px 12px}.vd.g{border-color:var(--gold)}.vd.m{border-image:linear-gradient(var(--gold),var(--slate)) 1}
+.vd b{display:block}.vd q{display:block;font:600 19px/1.35 "Cormorant Garamond",serif;margin-top:4px;quotes:"\201C" "\201D"}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}
+.pl{display:flex;flex-wrap:wrap;gap:10px}
+.pl button{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:4px 10px 4px 4px;min-height:44px}
+.pl img{width:30px;height:46px;object-fit:contain}
+.pnote{font-size:15px;color:var(--mute);min-height:1em}
+.nav2{display:flex;justify-content:space-between;gap:10px}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:1999;opacity:0;pointer-events:none;transition:opacity .3s}.scrim.open{opacity:1;pointer-events:auto}
+</style>
+<div class="scrim" id="scrim"></div>
+<aside class="sheet" id="sheet" aria-label="Ruler's file" aria-hidden="true"></aside>
+
+<script src="kings-data.js"></script>
+<script>
+{
+const K=window.KINGS,P=window.PROPHETS,by={};K.forEach(k=>by[k.id]=k);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const light=k=>k.v==='R'||k.id==='solomon'?'g':(k.v==='M'?'m':'d');
+const LINE={U:'United kingdom',N:'King of Israel',S:'Ruler of Judah'};
+const Y0=1095,Y1=588,SPAN=Y0-Y1;
+
+/* ---- token placement along the painted roads (fractions of the scene) ---- */
+const NP=[[.41,.575],[.32,.55],[.24,.515],[.175,.48],[.125,.44],[.095,.39],[.085,.34],[.095,.30],[.12,.27],[.115,.25],[.075,.24]];
+const SP=[[.575,.605],[.635,.565],[.70,.54],[.76,.51],[.81,.48],[.85,.44],[.875,.40],[.90,.36],[.93,.33],[.95,.305],[.92,.29],[.885,.285]];
+function along(pts,n){const px=pts.map(p=>[p[0]*16,p[1]*9]),L=[0];for(let i=1;i<px.length;i++)L.push(L[i-1]+Math.hypot(px[i][0]-px[i-1][0],px[i][1]-px[i-1][1]));
+ const T=L[L.length-1],out=[];for(let j=0;j<n;j++){const want=T*(0.02+0.96*Math.pow(j/(n-1),0.78));let i=1;while(i<L.length-1&&L[i]<want)i++;const f=(want-L[i-1])/(L[i]-L[i-1]||1);
+ out.push([pts[i-1][0]+(pts[i][0]-pts[i-1][0])*f,pts[i-1][1]+(pts[i][1]-pts[i-1][1])*f])}return out}
+const north=K.filter(k=>k.line==='N'),south=K.filter(k=>k.line==='S');
+const pos={saul:[.44,.385],david:[.50,.38],solomon:[.565,.385]};
+along(NP,north.length).forEach((p,i)=>pos[north[i].id]=p);
+along(SP,south.length).forEach((p,i)=>pos[south[i].id]=p);
+north.concat(south).forEach(k=>{const p=pos[k.id];p[0]=.5+(p[0]-.5)*.965});
+pos.athaliah=[pos.athaliah[0]+.01,pos.athaliah[1]+.09];
+const size=(k,y)=>k.line==='U'?(k.id==='solomon'?.085:.068):(.026+(.066-.026)*Math.max(0,Math.min(1,(y-.24)/(.61-.24))));
+const tokImg=k=>k.tok?k.tok:k.line==='N'?'n'+k.dy:(light(k)==='g'?'judah_gold':'judah_dark');
+
+const stage=document.getElementById('stage');
+K.forEach(k=>{const [x,y]=pos[k.id],w=size(k,y),b=document.createElement('button');
+ b.className='tk '+(light(k)==='d'?'d':'g')+(k.fall?' fall':'');b.dataset.id=k.id;
+ b.style.cssText=`left:${x*100}%;top:${y*100}%;width:${w*100}%;z-index:${Math.round(y*800)}`;
+ b.setAttribute('aria-label',`${k.n}, ${LINE[k.line]}, ${k.vt}`);
+ b.innerHTML=`<img src="a/k_${tokImg(k)}.webp" alt=""><span class="hit"></span><span class="tag">${esc(k.n)}</span>`;
+ b.onclick=()=>openK(k.id);stage.appendChild(b)});
+
+/* ---- the golden cord: David, Solomon, down the steps, through every throne of Judah except Athaliah, on to the gate ---- */
+function cord(){const seat=id=>{const [x,y]=pos[id],k=by[id];return [x*1600,(y-size(k,y)*16/9*.42)*900]};
+ const pts=[seat('david'),seat('solomon'),[800,430],[800,520],[820,560]].concat(south.filter(k=>!k.off).map(k=>seat(k.id))).concat([[1420,250]]);
+ let d=`M${pts[0][0]},${pts[0][1]}`;for(let i=0;i<pts.length-1;i++){const p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2;
+  d+=` C${p1[0]+(p2[0]-p0[0])/6},${p1[1]+(p2[1]-p0[1])/6} ${p2[0]-(p3[0]-p1[0])/6},${p2[1]-(p3[1]-p1[1])/6} ${p2[0]},${p2[1]}`}
+ document.getElementById('cord').innerHTML=`<path class="glow" d="${d}" fill="none"/><path class="rope" d="${d}" fill="none"/><path class="run" d="${d}" fill="none"/>`}
+cord();
+const clip=document.getElementById('clip');if(clip.scrollWidth>clip.clientWidth)clip.scrollLeft=(clip.scrollWidth-clip.clientWidth)/2;
+
+/* ---- rail ---- */
+const pct=y=>(Y0-y)/SPAN*100;
+K.forEach(k=>{const t=document.getElementById('tr'+k.line),b=document.createElement('button');
+ b.className='bar '+light(k);b.dataset.id=k.id;b.style.left=pct(k.s)+'%';b.style.width=Math.max(.4,(k.s-k.e)/SPAN*100)+'%';
+ b.title=`${k.n}, about ${k.s}${k.e!==k.s?'–'+k.e:''} BC`;b.setAttribute('aria-label',b.title);b.onclick=()=>openK(k.id);t.appendChild(b)});
+
+/* ---- year scrubber ---- */
+const yr=document.getElementById('yr'),now=document.getElementById('now'),who=document.getElementById('who'),head=document.getElementById('head');
+const reigning=y=>K.filter(k=>k.s>=y&&k.e<=y);
+function showYear(v){const y=Y0-v,r=reigning(y),ids=new Set(r.map(k=>k.id));
+ document.querySelectorAll('.tk').forEach(t=>{t.classList.toggle('dim',!ids.has(t.dataset.id));t.classList.toggle('on',ids.has(t.dataset.id))});
+ document.querySelectorAll('.bar').forEach(b=>b.classList.toggle('on',ids.has(b.dataset.id)));
+ head.hidden=false;head.style.left=`calc(${v/SPAN*100}%)`;now.textContent=y+' BC';
+ const pr=[...new Set(r.flatMap(k=>k.p))].map(p=>P[p].n);
+ const gap=y<975&&y>721&&!r.some(k=>k.line==='N')?' No king sat on Israel\'s throne in these years (an interregnum in Ussher\'s reckoning).':'';
+ who.textContent=r.length?`About ${y} BC: ${r.map(k=>k.n+' ('+(k.line==='N'?'Israel':k.line==='S'?'Judah':'all Israel')+')').join(', ')}.`+(pr.length?` Prophets of their days: ${pr.join(', ')}.`:'')+gap:''}
+function clearYear(){document.querySelectorAll('.tk').forEach(t=>t.classList.remove('dim','on'));document.querySelectorAll('.bar').forEach(b=>b.classList.remove('on'));head.hidden=true;now.textContent='All';who.textContent='Every throne is showing. Drag the year, or press Play, to walk through the reigns.'}
+yr.oninput=()=>{stop();showYear(+yr.value)};
+let timer=null;const play=document.getElementById('play');
+function stop(){clearInterval(timer);timer=null;play.setAttribute('aria-pressed','false');play.textContent='Play the years'}
+play.onclick=()=>{if(timer)return stop();play.setAttribute('aria-pressed','true');play.textContent='Pause';if(+yr.value>=SPAN)yr.value=0;
+ timer=setInterval(()=>{yr.value=Math.min(SPAN,+yr.value+3);showYear(+yr.value);if(+yr.value>=SPAN)stop()},120)};
+document.getElementById('all').onclick=()=>{stop();clearYear()};
+
+/* ---- meet each one ---- */
+['U','N','S'].forEach(l=>{document.getElementById('g'+l).innerHTML=K.filter(k=>k.line===l).map(k=>`<button class="pc ${light(k)==='d'?'d':'g'}" data-id="${k.id}" data-l="${light(k)}"><img src="a/s_${k.id}.webp" alt="" loading="lazy">${esc(k.n)}</button>`).join('')});
+document.querySelectorAll('.pc').forEach(b=>b.onclick=()=>openK(b.dataset.id));
+document.querySelectorAll('[data-f]').forEach(f=>f.onclick=()=>{document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===f));
+ document.querySelectorAll('.pc').forEach(p=>p.classList.toggle('dim',f.dataset.f!=='all'&&!(f.dataset.f==='g'?p.dataset.l!=='d':p.dataset.l==='d')))});
+
+/* ---- prophets ---- */
+const kingsOf=id=>K.filter(k=>k.p.includes(id)).map(k=>k.n);
+document.getElementById('lamps').innerHTML=Object.entries(P).map(([id,p])=>`<div class="lp"><img src="a/l_${id}.webp" alt="" loading="lazy"><b>${esc(p.n)}</b>${esc(p.obj)} <span class="ref">${esc(p.r)}</span><br><span>With ${esc(kingsOf(id).join(', ')||'—')}</span></div>`).join('');
+
+/* ---- the ruler's file ---- */
+const sheet=document.getElementById('sheet'),scrim=document.getElementById('scrim');let cur=null;
+function openK(id,noHash){const k=by[id];if(!k)return;cur=id;const same=K.filter(x=>x.line===k.line),i=same.indexOf(k);
+ const kind=k.line==='N'?`King of Israel · dynasty ${k.dy} of 9`:k.line==='S'?(k.id==='athaliah'?'Usurper in Judah · not of David’s house':'Ruler of Judah · house of David'):'King over all Israel';
+ const dates=`about ${k.s}${k.e!==k.s?'–'+k.e:''} BC`;
+ sheet.innerHTML=`<div class="pic"><img src="a/t_${k.id}.webp" alt="${esc(k.n)}'s throne with ${esc(k.sym.toLowerCase())}"><button class="x" id="sx" aria-label="Close">×</button></div>
+ <div class="in"><div><h2>${esc(k.n)}</h2><div class="kind">${esc(kind)}</div></div>
+ <div class="vd ${light(k)}"><b>${esc(k.vt)}</b> <span class="ref">${esc(k.vr)}</span>${k.q?`<q>${esc(k.q)}</q>${k.qr?`<span class="ref">${esc(k.qr)}</span>`:''}`:''}</div>
+ <dl><dt>Reigned</dt><dd>${esc(k.yrs)}, ${dates} <span class="ref">${esc(k.ry)}</span></dd>
+ <dt>On the seat</dt><dd>${esc(k.sym)} <span class="ref">${esc(k.symr)}</span></dd>
+ <dt>The end</dt><dd>${esc(k.end)} <span class="ref">${esc(k.endr)}</span></dd>
+ ${k.line==='S'&&!k.off?'<dt>The cord</dt><dd>David’s line runs through this throne (2 Samuel 7:16).</dd>':''}</dl>
+ <div><b>Lamps beside this throne</b><div class="pl">${k.p.length?k.p.map(p=>`<button data-p="${p}"><img src="a/l_${p}.webp" alt="">${esc(P[p].n)}</button>`).join(''):'<span class="kind">No prophet is named to this ruler in Kings or Chronicles.</span>'}</div><div class="pnote" id="pnote"></div></div>
+ <div class="nav2"><button class="btn" id="sp" ${i?'':'disabled'}>‹ ${i?esc(same[i-1].n):''}</button><button class="btn" id="sn" ${i<same.length-1?'':'disabled'}>${i<same.length-1?esc(same[i+1].n):''} ›</button></div></div>`;
+ sheet.classList.add('open');scrim.classList.add('open');sheet.setAttribute('aria-hidden','false');sheet.scrollTop=0;
+ document.getElementById('sx').onclick=closeK;document.getElementById('sp').onclick=()=>i&&openK(same[i-1].id);document.getElementById('sn').onclick=()=>i<same.length-1&&openK(same[i+1].id);
+ sheet.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const p=P[b.dataset.p];document.getElementById('pnote').textContent=`${p.n}: ${p.obj} (${p.r}).`});
+ document.getElementById('sx').focus({preventScroll:true});
+ document.querySelectorAll('.tk').forEach(t=>t.classList.toggle('on',t.dataset.id===id));
+ if(!noHash)history.replaceState(null,'','#k-'+id.replace(/_/g,'-'))}
+function closeK(){sheet.classList.remove('open');scrim.classList.remove('open');sheet.setAttribute('aria-hidden','true');history.replaceState(null,'',location.pathname+location.search);
+ const t=document.querySelector(`.tk[data-id="${cur}"]`);if(t){t.classList.remove('on');t.focus({preventScroll:true})}}
+scrim.onclick=closeK;
+document.addEventListener('keydown',e=>{if(!sheet.classList.contains('open'))return;if(e.key==='Escape')closeK();
+ const k=by[cur],same=K.filter(x=>x.line===k.line),i=same.indexOf(k);if(e.key==='ArrowRight'&&i<same.length-1)openK(same[i+1].id);if(e.key==='ArrowLeft'&&i>0)openK(same[i-1].id)});
+const fromHash=()=>{const m=location.hash.match(/^#k-([a-z0-9-]+)$/);if(m)openK(m[1].replace(/-/g,'_'),true)};
+window.addEventListener('hashchange',fromHash);fromHash();
+
+/* ---- endings carousel ---- */
+const car=document.getElementById('car');const step=d=>car.scrollBy({left:d*car.clientWidth*.86,behavior:'smooth'});
+document.getElementById('cp').onclick=()=>step(-1);document.getElementById('cn').onclick=()=>step(1);
+car.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});car.tabIndex=0;
+}
+</script>
+<script src="/hit.js" defer></script>
+</body>
+</html>

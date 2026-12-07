@@ -2503,7 +2503,7 @@ const COLL = [
   {id:'trees', live:1, name:'Family Trees', desc:'Everyone\'s family as Scripture records it, joined to the line from Adam to Jesus. Ask how any two people are related.', who:'Jesus\' line · Moses · Ruth · Paul · everyone'},
   {id:'lives', live:1, name:'Follow a Life', desc:'Walk one person\'s life step by step, place by place, then see it on the map.', who:'Abraham · Moses · David · Paul and more'},
   {id:'women', live:1, name:'Women of Faith', desc:'Mothers, prophetesses, queens and followers whose courage and faith shaped the story.', who:'Sarah · Rahab · Deborah · Ruth · Esther · Mary'},
-  {id:'kings', name:'Kings of Israel & Judah', desc:'The two lines of kings side by side: who did right, who did evil, and the prophet who spoke to each.', who:'Saul · David · Ahab · Hezekiah · Josiah'},
+  {id:'kings', live:1, name:'The Divided Throne', desc:'The kings of Israel and Judah as a road of thrones that splits in two: who did right, who did evil, and the prophets God sent to each.', who:'Saul · David · Ahab · Hezekiah · Josiah'},
   {id:'prophets', name:'The Prophets', desc:'Who spoke, to whom, when, and their message in one sentence.', who:'Elijah · Isaiah · Jeremiah · Daniel · Jonah'},
   {id:'apostles', live:1, name:'The Twelve', desc:'Where each disciple was called, which ones were there at every moment with Jesus, and where they went after.', who:'Peter · Andrew · James · John · Thomas · Judas'},
   {id:'hall', name:'The Hall of Faith', desc:'Hebrews 11, person by person: what faith did in each life.', who:'Abel · Enoch · Noah · Abraham · Moses · Rahab'},
@@ -2514,7 +2514,7 @@ const COLL = [
   {id:'children', name:'Children of the Bible', desc:'Young people God used, a collection for kids.', who:'Samuel · David · Josiah · the servant girl · the boy with loaves'}
 ];
 const COLL_IMG = {trees: 'family_trees', lives: 'follow_a_life', women: 'women_of_faith', kings: 'kings', prophets: 'prophets', apostles: 'twelve', hall: 'hall_of_faith', mentors: 'mentors', pairs: 'two_paths', unlikely: 'unlikely', pictures: 'pictures_of_christ', children: 'children'};
-const COLL_LINE = {trees: 'See how the people of Scripture are connected.', lives: 'Follow a life, place by place.', women: 'Explore lives of courage, faith and obedience.', apostles: 'Who was with Jesus, and when?'};
+const COLL_LINE = {trees: 'See how the people of Scripture are connected.', lives: 'Follow a life, place by place.', women: 'Explore lives of courage, faith and obedience.', apostles: 'Who was with Jesus, and when?', kings: 'Kings of Israel & Judah: forty-two thrones, one golden cord.'};
 function renderShelf() {
   const img = c => `town/courtyard/${COLL_IMG[c.id] || 'kings'}.webp`;
   $('#shelfGrid').innerHTML = `<div class="cyopen">${COLL.filter(c => c.live).map(c => `<button class="cycard" data-coll="${c.id}"><img src="${img(c)}" alt=""><div><em>Open</em><b>${esc(c.name)}</b><span>${esc(COLL_LINE[c.id] || c.desc)}</span><span class="who">${esc(c.who)}</span><span class="ltbtn">Explore <span aria-hidden="true">&rsaquo;</span></span></div></button>`).join('')}</div>
@@ -2534,6 +2534,7 @@ function setSeg(which) {
 }
 function openColl(id) {
   if (id === 'apostles') { location.href = 'twelve/index.html'; return; }
+  if (id === 'kings') { location.href = 'kings/index.html'; return; }
   renderPeople();
   if (id === 'line') { setSeg('line'); setHash('line'); }
   if (id === 'lives') { setSeg('lives'); $('#journey').hidden = true; $('#livesGrid').hidden = false; setHash('lives'); }
@@ -4186,6 +4187,7 @@ requestAnimationFrame(() => { openDrawer(drawerOpen); tlD.build(); route(true); 
       ['Follow a Life', 'One person\'s life, step by step and place by place', '#lives'],
       ['Women of Faith', 'Mothers, prophetesses, queens and followers', '#women'],
       ['The Twelve', 'Where each was called, who was there, and where they went after', 'twelve/index.html', 1],
+      ['The Divided Throne', 'The kings of Israel and Judah, the verdict on each, and the prophets God sent', 'kings/index.html', 1],
       ['Jesus\' line', 'From Adam to Jesus, generation by generation', '#line']]},
     {t: 'Step inside a story', sub: 'The Story Gallery \u00b7 Bible stories', img: 'card_story', plan: window.PLAN_STORIES, planHref: '#stories', planKind: 'Story coming soon', items: pieces.map(s => [s.title, GLINE[s.link] || s.place, L[s.link] + (s.hash || ''), 1])},
     {t: 'Follow a study', sub: 'The Study Garden', img: 'card_truth', plan: window.PLAN_STUDIES, planHref: '#garden', planKind: 'Study coming soon', items: [
