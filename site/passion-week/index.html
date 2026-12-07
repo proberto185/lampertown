@@ -275,6 +275,7 @@ header .brand,header .clock{color:#2e1f0e}
       <div class="badges" id="cBadges"></div>
       <p class="refs" id="cRefs"></p>
       <p class="story" id="cStory"></p>
+      <div id="cTw"></div>
       <blockquote class="verse"><p id="cVerse"></p><footer><span id="cVref"></span><button class="read" id="readV">Read aloud</button></footer></blockquote>
       <div id="cEcho"></div>
       <div id="cParables" class="parables"></div>
@@ -318,6 +319,8 @@ header .brand,header .clock{color:#2e1f0e}
 </div>
 
 <script src="../present-kit.js"></script>
+<script src="../twelve/twelve-data.js"></script>
+<script src="../twelve/whos-here.js"></script>
 <script>
 'use strict';
 /* =========================================================
@@ -738,6 +741,7 @@ function refreshStates(){
    ========================================================= */
 function showEvent(i){
  if(i===curIdx)return;curIdx=i;const e=EV[i];visited.add(i);
+ {const tw=document.getElementById('cTw');if(tw)tw.innerHTML=window.LT_TWELVE?LT_TWELVE.row('e-'+e.id):'';}
  $('#cWhen').textContent=`${DAYS[e.day]} · ${clockText(e.abs).hour.replace('About ','')}`;
  $('#cTitle').textContent=e.title;const pn=PLACENAME[e.pinPlace];$('#cWhere').innerHTML=`<svg viewBox="0 0 24 24"><path d="M12 22s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span>${pn}${PLACESUB[e.pinPlace]?` <small>· ${PLACESUB[e.pinPlace]}</small>`:''}</span>`;$('#placeTag').textContent=pn;
  $('#cBadges').innerHTML=Object.entries(GOS).map(([k,v])=>`<span class="gb ${e.g.includes(k)?'':'off'}" style="background:${v.c}" title="${v.n}${e.g.includes(k)?' records this':' does not record this'}">${k}</span>`).join('')+e.types.map(t=>`<span class="tb" style="color:${TYPES[t].c};border-color:${TYPES[t].c}">${TYPES[t].n}</span>`).join('');

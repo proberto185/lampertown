@@ -204,6 +204,7 @@ details.wonder summary{color:#7a4a1f!important}
         <div class="side">
           <p class="kjv" id="cVerse"></p>
           <div id="cPplWrap"><div class="label">Who was there</div><div class="ppl" id="cPpl"></div></div>
+          <div id="cTw"></div>
           <details class="wonder" id="cWonderBox"><summary>Wonder together</summary><p id="cWonder"></p></details>
           <div class="stamp" id="cStamp" hidden></div>
         </div>
@@ -216,6 +217,8 @@ details.wonder summary{color:#7a4a1f!important}
 
 <script src="miracles.js"></script>
 <script src="miracles_more.js"></script>
+<script src="../twelve/twelve-data.js"></script>
+<script src="../twelve/whos-here.js"></script>
 <script src="video-steps.js"></script>
 <script>
 (() => {
@@ -417,6 +420,7 @@ function open(i, keepStep, fromPin) {
   $('#cMeta').innerHTML = `${esc(m.place)}${m.approx ? `<br><span class="approx" style="color:#c9b6ea">${esc(m.note || 'Place approximate')}</span>` : ''}<br>${esc(m.refs)}`;
   $('#cVerse').innerHTML = `“${esc(m.verse)}”<cite>${esc(m.vref)} (KJV)</cite>`;
   $('#cPplWrap').hidden = !m.people.length;
+  $('#cTw').innerHTML = window.LT_TWELVE ? LT_TWELVE.row('m-' + m.id) : '';
   $('#cPpl').innerHTML = m.people.map(p => `<a href="${HUB}#tree-${p}" target="_blank" rel="noopener">${esc(NAMES[p] || p)}</a>`).join('');
   $('#cWonder').textContent = m.wonder.replace(/\*/g, ''); $('#cWonderBox').open = false;
   buildScene(); render();
