@@ -223,10 +223,12 @@ figcaption b{font-family:"Cormorant Garamond",serif;font-size:22px;display:block
 .vd{border-left:4px solid var(--slate);padding:6px 0 6px 12px}.vd.g{border-color:var(--gold)}.vd.m{border-image:linear-gradient(var(--gold),var(--slate)) 1}
 .vd b{display:block}.vd q{display:block;font:600 19px/1.35 "Cormorant Garamond",serif;margin-top:4px;quotes:"\201C" "\201D"}
 dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}
-.pl{display:flex;flex-wrap:wrap;gap:10px}
-.pl button{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:4px 10px 4px 4px;min-height:44px}
-.pl img{width:30px;height:46px;object-fit:contain}
-.pnote{font-size:15px;color:var(--mute);min-height:1em}
+.pl{display:grid;gap:8px;margin-top:8px}
+.lrow{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;text-align:left;width:100%;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:6px 12px 6px 6px;min-height:88px}
+.lrow img{width:52px;height:80px;object-fit:contain}.lrow b{display:block;font:700 21px 'Cormorant Garamond',serif}.lrow span{color:var(--mute);font-size:15px}.lrow i{font-style:normal;font-size:22px;color:var(--mute)}
+.lrow:hover{border-color:var(--gold)}
+.pd{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:start;margin-top:8px}.pd img{width:120px;height:auto}.pd h3{font-size:28px}.pd a{color:var(--goldt)}.pd p{margin:.3em 0}
+.lnote{color:var(--mute);font-size:15px;margin:2px 0 0}
 .nav2{display:flex;justify-content:space-between;gap:10px}
 .scrim{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:1999;opacity:0;pointer-events:none;transition:opacity .3s}.scrim.open{opacity:1;pointer-events:auto}
 </style>
@@ -310,7 +312,8 @@ document.getElementById('lamps').innerHTML=Object.entries(P).map(([id,p])=>`<div
 
 /* ---- the ruler's file ---- */
 const sheet=document.getElementById('sheet'),scrim=document.getElementById('scrim');let cur=null;
-function openK(id,noHash){const k=by[id];if(!k)return;cur=id;const same=K.filter(x=>x.line===k.line),i=same.indexOf(k);
+const seqOf=k=>{const u=K.filter(x=>x.line==='U');return k.line==='U'?u.concat(K.filter(x=>x.line==='S')):u.concat(K.filter(x=>x.line===k.line))};
+function openK(id,noHash){const k=by[id];if(!k)return;cur=id;const same=seqOf(k),i=same.indexOf(k);
  const kind=k.line==='N'?`King of Israel · dynasty ${k.dy} of 9`:k.line==='S'?(k.id==='athaliah'?'Usurper in Judah · not of David’s house':'Ruler of Judah · house of David'):'King over all Israel';
  const dates=`about ${k.s}${k.e!==k.s?'–'+k.e:''} BC`;
  sheet.innerHTML=`<div class="pic"><img src="a/t_${k.id}.webp" alt="${esc(k.n)}'s throne with ${esc(k.sym.toLowerCase())}"><button class="x" id="sx" aria-label="Close">×</button></div>
@@ -320,19 +323,27 @@ function openK(id,noHash){const k=by[id];if(!k)return;cur=id;const same=K.filter
  <dt>On the seat</dt><dd>${esc(k.sym)} <span class="ref">${esc(k.symr)}</span></dd>
  <dt>The end</dt><dd>${esc(k.end)} <span class="ref">${esc(k.endr)}</span></dd>
  ${k.line==='S'&&!k.off?'<dt>The cord</dt><dd>David’s line runs through this throne (2 Samuel 7:16).</dd>':''}</dl>
- <div><b>Lamps beside this throne</b><div class="pl">${k.p.length?k.p.map(p=>`<button data-p="${p}"><img src="a/l_${p}.webp" alt="">${esc(P[p].n)}</button>`).join(''):'<span class="kind">No prophet is named to this ruler in Kings or Chronicles.</span>'}</div><div class="pnote" id="pnote"></div></div>
+ <div id="lampbox"></div>
  <div class="nav2"><button class="btn" id="sp" ${i?'':'disabled'}>‹ ${i?esc(same[i-1].n):''}</button><button class="btn" id="sn" ${i<same.length-1?'':'disabled'}>${i<same.length-1?esc(same[i+1].n):''} ›</button></div></div>`;
  sheet.classList.add('open');scrim.classList.add('open');sheet.setAttribute('aria-hidden','false');sheet.scrollTop=0;
  document.getElementById('sx').onclick=closeK;document.getElementById('sp').onclick=()=>i&&openK(same[i-1].id);document.getElementById('sn').onclick=()=>i<same.length-1&&openK(same[i+1].id);
- sheet.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const p=P[b.dataset.p];document.getElementById('pnote').textContent=`${p.n}: ${p.obj} (${p.r}).`});
+ renderLamps(k);
  document.getElementById('sx').focus({preventScroll:true});
  document.querySelectorAll('.tk').forEach(t=>t.classList.toggle('on',t.dataset.id===id));
  if(!noHash)history.replaceState(null,'','#k-'+id.replace(/_/g,'-'))}
+function renderLamps(k){const box=document.getElementById('lampbox');
+ box.innerHTML=`<b>Lamps beside this throne</b><p class="lnote">The prophets God sent in ${esc(k.n.split(' (')[0])}'s days. Tap a lamp to meet the prophet.</p><div class="pl">${k.p.length?k.p.map(p=>`<button class="lrow" data-p="${p}"><img src="a/l_${p}.webp" alt=""><div><b>${esc(P[p].n)}</b><span>${esc(P[p].obj)}</span></div><i aria-hidden="true">›</i></button>`).join(''):'<span class="kind">No prophet is named to this ruler in Kings or Chronicles.</span>'}</div>`;
+ box.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>showProphet(k,b.dataset.p))}
+function showProphet(k,pid){const p=P[pid],box=document.getElementById('lampbox'),others=K.filter(x=>x.p.includes(pid));
+ box.innerHTML=`<button class="btn" id="lback">‹ Back to the lamps</button><div class="pd"><img src="a/l_${pid}.webp" alt="${esc(p.n)}'s lamp with ${esc(p.obj.toLowerCase())}"><div><h3>${esc(p.n)}</h3><p>${esc(p.who)}</p><p><b>On the pillar:</b> ${esc(p.obj)} <span class="ref">${esc(p.r)}</span></p><p><b>Sent in the days of:</b> ${others.map(o=>`<a href="#k-${o.id.replace(/_/g,'-')}" data-k="${o.id}">${esc(o.n)}</a>`).join(', ')}</p></div></div>`;
+ document.getElementById('lback').onclick=()=>{renderLamps(k);box.scrollIntoView({block:'start',behavior:'smooth'})};
+ box.querySelectorAll('[data-k]').forEach(a=>a.onclick=e=>{e.preventDefault();openK(a.dataset.k)});
+ box.scrollIntoView({block:'start',behavior:'smooth'});document.getElementById('lback').focus({preventScroll:true})}
 function closeK(){sheet.classList.remove('open');scrim.classList.remove('open');sheet.setAttribute('aria-hidden','true');history.replaceState(null,'',location.pathname+location.search);
  const t=document.querySelector(`.tk[data-id="${cur}"]`);if(t){t.classList.remove('on');t.focus({preventScroll:true})}}
 scrim.onclick=closeK;
 document.addEventListener('keydown',e=>{if(!sheet.classList.contains('open'))return;if(e.key==='Escape')closeK();
- const k=by[cur],same=K.filter(x=>x.line===k.line),i=same.indexOf(k);if(e.key==='ArrowRight'&&i<same.length-1)openK(same[i+1].id);if(e.key==='ArrowLeft'&&i>0)openK(same[i-1].id)});
+ const k=by[cur],same=seqOf(k),i=same.indexOf(k);if(e.key==='ArrowRight'&&i<same.length-1)openK(same[i+1].id);if(e.key==='ArrowLeft'&&i>0)openK(same[i-1].id)});
 const fromHash=()=>{const m=location.hash.match(/^#k-([a-z0-9-]+)$/);if(m)openK(m[1].replace(/-/g,'_'),true)};
 window.addEventListener('hashchange',fromHash);fromHash();
 
