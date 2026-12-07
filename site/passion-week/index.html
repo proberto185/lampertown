@@ -1015,6 +1015,7 @@ function frame(now){const dt=Math.min(.05,(now-lastFrame)/1000);lastFrame=now;
 resize();setVB();cam.x=cam.tx=EV[0].loc[0];cam.y=cam.ty=EV[0].loc[1];
 showEvent(0);refreshStates();
 requestAnimationFrame(frame);
+{const hm=(location.hash||'').match(/^#e-([a-z]+)$/),hi=hm?EV.findIndex(e=>e.id===hm[1]):-1;if(hi>0)setTimeout(()=>goTo(hi),400);}
 if('speechSynthesis'in window)speechSynthesis.getVoices();
 
 // ——— presenter mode (present.html?p=passion): lessons are the days, steps are the moments of each day ———

@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Twelve · Lampertown</title>
+<meta name="description" content="Meet the twelve apostles: where each was called, every moment they were with Jesus (and when they were not), and where they went after, with Scripture and church tradition kept apart.">
+<link href="../fonts.css" rel="stylesheet">
+<style>
+:root{--parch:#efe3c8;--panel:#fbf4e4;--ink:#2a1c0e;--muted:#6a553a;--line:#d3bd92;--lamp:#a9661a;--brown:#6e4019;--gold:#e8c37c;--navy:#1c2c4d;--navy2:#14213b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:linear-gradient(#e9dcbf,#efe3c8 320px);color:var(--ink);font:17px/1.55 Alegreya,Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:600;line-height:1.12;text-wrap:balance;margin:0 0 .3em}
+a{color:var(--brown)}
+button{font:inherit;color:inherit}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.ltown-bar{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:16px;height:48px;padding:0 16px;background:linear-gradient(#1c2c4d,#14213b);border-bottom:1px solid rgba(232,195,124,.4);font-family:"Cormorant Garamond",Georgia,serif;color:#f4e7c9}
+.ltown-bar a{color:#f4e7c9;text-decoration:none}
+.ltb-brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:22px}.ltb-brand img{width:30px;height:30px}
+.ltb-here{font-style:italic;font-size:18px;opacity:.85;white-space:nowrap}
+.ltb-sp{flex:1}
+.ltb-back{font-size:17px;font-weight:700;white-space:nowrap;padding:5px 14px;border-radius:8px;background:linear-gradient(#8d5726,#5c3313);border:1px solid #b07c43;color:#fbefd5!important}
+@media(max-width:720px){.ltb-here{display:none}.ltb-back{font-size:15px;padding:4px 10px}.ltb-brand{font-size:19px}}
+.wrap{max-width:1320px;margin:0 auto;padding:0 max(2.4vw,12px) 40px}
+.top{padding:14px 0 10px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px}
+.crumb{font:15px 'Alegreya Sans',sans-serif;color:var(--muted);width:100%}.crumb a{color:inherit}
+.top h1{font-size:clamp(28px,3.6vw,40px);margin:0}
+.sub{color:var(--muted);margin:0;flex:1 1 420px}
+
+/* mode tabs */
+.modes{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 12px}
+.mode{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:7px 16px 7px 8px;cursor:pointer;font:600 16px 'Alegreya Sans',sans-serif;color:var(--muted);transition:background .2s,color .2s,border-color .2s}
+.mode i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#e7d6b0;font:700 13px Cinzel,serif;color:var(--brown);font-style:normal}
+.mode:hover{border-color:var(--lamp);color:var(--ink)}
+.mode[aria-pressed=true]{background:linear-gradient(#1c2c4d,#14213b);border-color:#1c2c4d;color:#f4e7c9}
+.mode[aria-pressed=true] i{background:var(--gold);color:#2a1c0e}
+
+/* main grid */
+.main{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:14px;align-items:start}
+@media(max-width:980px){.main{grid-template-columns:1fr}}
+#stage{position:relative;width:100%;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:#9fc7c6;box-shadow:0 12px 30px #0004;touch-action:none;cursor:grab}
+#stage.drag{cursor:grabbing}
+#stage.wide{aspect-ratio:1600/760}
+@media(max-width:700px){#stage{aspect-ratio:1/1}#stage.wide{aspect-ratio:1/1}.legend{font-size:11px;gap:2px 8px;padding:3px 7px}.mapnote{font-size:11.5px;max-width:70%}.eras{display:none}.zoomb button{width:30px;height:30px}}
+#map{position:absolute;inset:0;width:100%;height:100%;display:block}
+.mapnote:empty{display:none}
+.mapnote{position:absolute;left:10px;top:10px;font:600 13px 'Alegreya Sans',sans-serif;background:rgba(251,244,228,.9);border:1px solid var(--line);border-radius:8px;padding:4px 10px;color:var(--muted);pointer-events:none;max-width:60%}
+.zoomb{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
+.zoomb button{width:34px;height:34px;border-radius:8px;border:1px solid var(--line);background:rgba(251,244,228,.95);cursor:pointer;font:700 18px 'Alegreya Sans',sans-serif;color:var(--brown)}
+.zoomb button:hover{border-color:var(--lamp)}
+.legend{position:absolute;left:10px;bottom:10px;display:flex;flex-wrap:wrap;gap:4px 12px;font:600 12.5px 'Alegreya Sans',sans-serif;background:rgba(251,244,228,.92);border:1px solid var(--line);border-radius:8px;padding:5px 10px;color:#3a2814;max-width:calc(100% - 20px)}
+.legend span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.legend svg{width:30px;height:10px}
+
+/* SVG map styles */
+.plabel{font:700 13px 'Alegreya Sans',sans-serif;fill:#2a1c0e;paint-order:stroke;stroke:#f6ecd4;stroke-width:4px;stroke-linejoin:round}
+.plabel.big{font:700 13.5px Cinzel,serif}
+.plabel.dim{fill:#6a553a;font-weight:600}
+.plabel.off{font:italic 700 13px Alegreya,serif;fill:#5a2a10}
+.tok circle.bg{stroke-width:1.5}
+.pulse{animation:pulse 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:.75;transform:scale(1.15)}}
+.route{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.route.trad{stroke-dasharray:2 7}
+.route.draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 1.6s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.hitpin{cursor:pointer}
+
+/* controls under the map */
+.ctrl{margin-top:10px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.btn{border:1px solid #b07c43;background:linear-gradient(#8d5726,#5c3313);color:#fbefd5;border-radius:8px;padding:6px 14px;font:700 15px 'Alegreya Sans',sans-serif;cursor:pointer;white-space:nowrap}
+.btn.ghost{background:#fff8ea;color:var(--brown);border-color:var(--line)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.sm{padding:4px 10px;font-size:14px}
+.slider{flex:1 1 260px;position:relative;height:44px}
+.slider input{position:absolute;left:0;right:0;top:12px;width:100%;margin:0;accent-color:#8d5726;height:20px;cursor:pointer;z-index:2;opacity:0}
+.track{position:absolute;left:10px;right:10px;top:20px;height:4px;background:#e2cfa6;border-radius:2px}
+.fill{position:absolute;left:0;top:0;height:100%;background:linear-gradient(90deg,#c78a3a,#8d5726);border-radius:2px}
+.tick{position:absolute;top:-5px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#efe3c8;border:2px solid #c9ad79;transition:background .2s,transform .2s;pointer-events:none}
+.tick.done{background:#c78a3a;border-color:#8d5726}
+.tick.cur{background:#ffd27a;border-color:#8d5726;transform:scale(1.35);box-shadow:0 0 0 4px rgba(255,210,122,.35)}
+.tick.small{width:9px;height:9px;margin-left:-4.5px;top:-2.5px;border-width:1.5px}
+.tick.era{border-color:#1c2c4d}
+.tlab{position:absolute;top:30px;transform:translateX(-50%);font:600 11.5px 'Alegreya Sans',sans-serif;color:var(--muted);white-space:nowrap;pointer-events:none}
+.tlab.cur{color:var(--brown);font-weight:800}
+.eras{position:relative;height:16px;margin:0 10px}
+.eras span{position:absolute;top:0;font:700 11px 'Alegreya Sans',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#8a6f45;border-left:1px solid #c9ad79;padding-left:4px;white-space:nowrap}
+.count{font:600 14px 'Alegreya Sans',sans-serif;color:var(--muted);white-space:nowrap}
+.toggle{display:inline-flex;align-items:center;gap:6px;font:600 14px 'Alegreya Sans',sans-serif;color:var(--muted);cursor:pointer}
+.toggle input{accent-color:#8d5726;width:16px;height:16px}
+
+/* info card */
+.info{margin-top:10px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px;min-height:120px}
+.info .tag{font:700 12px 'Alegreya Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--lamp)}
+.info h2{font-size:clamp(20px,2.2vw,26px);margin:2px 0 2px}
+.info .ref{font:italic 15px Alegreya,serif;color:var(--muted)}
+.info p{margin:.5em 0}
+.info .note{font-size:15px;color:#5a4426;background:#f4e8cc;border-left:3px solid #c9ad79;padding:6px 10px;border-radius:0 6px 6px 0}
+.info .links{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
+.chip{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:#fff8ea;border-radius:999px;padding:2px 10px 2px 3px;font:600 13.5px 'Alegreya Sans',sans-serif;cursor:pointer}
+.chip svg{width:22px;height:22px}
+.chip.T{border-style:dashed}
+.chip:hover{border-color:var(--lamp)}
+.stops{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.stops li{display:grid;grid-template-columns:30px 1fr;gap:8px;align-items:start}
+.stops .n{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;font:700 13px 'Alegreya Sans',sans-serif;color:#fff}
+.stops .n.trad{background:#fff8ea!important;border:2px dashed;color:#3a2814}
+.stops b{font-family:'Alegreya Sans',sans-serif}
+.stops small{display:block;color:var(--muted);font-size:14px;line-height:1.4}
+.badge{display:inline-block;font:700 11px 'Alegreya Sans',sans-serif;letter-spacing:.05em;text-transform:uppercase;border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+.badge.s{background:#2f5a3a;color:#fff}
+.badge.t{background:#fff;border:1px dashed #8a6f45;color:#6a553a}
+
+/* roster */
+.roster{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px}
+.roster h3{font-size:15px;letter-spacing:.06em;margin:2px 4px 8px;color:var(--brown)}
+.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+@media(max-width:980px){.rgrid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
+.tile{position:relative;display:flex;gap:7px;align-items:center;text-align:left;border:1px solid var(--line);background:#fffaf0;border-radius:10px;padding:5px 7px 5px 5px;cursor:pointer;transition:opacity .35s,filter .35s,border-color .2s,box-shadow .2s,transform .2s}
+.tile:hover,.tile:focus-visible{border-color:var(--lamp);outline:none;transform:translateY(-1px)}
+.tile .em{flex:0 0 auto;width:40px;height:40px}
+.tile b{display:block;font:700 14.5px 'Alegreya Sans',sans-serif;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile small{display:block;font:600 11.5px 'Alegreya Sans',sans-serif;color:var(--muted);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile.N{border-color:#c78a3a;box-shadow:0 0 0 2px rgba(255,200,110,.55),0 0 12px rgba(255,190,90,.45);background:#fff3d8}
+.tile.N small{color:#8d4a12}
+.tile.T{border:1.5px dashed #a9661a;background:#fff6e2}
+.tile.G{}
+.tile.A{opacity:.42;filter:grayscale(.85)}
+.tile.A small{text-decoration:none}
+.tile.X{opacity:.38;filter:grayscale(1)}
+.tile.new{animation:newTile 1.4s ease-out 2}
+@keyframes newTile{0%{box-shadow:0 0 0 0 rgba(255,200,90,.9)}100%{box-shadow:0 0 0 14px rgba(255,200,90,0)}}
+.tile.focus{outline:3px solid #1c2c4d;outline-offset:1px}
+.tile.extra{grid-column:1/-1}
+.rnote{font:13px/1.35 'Alegreya Sans',sans-serif;color:var(--muted);margin:8px 4px 2px}
+
+/* all twelve grid (Women of Faith style) */
+.allh{margin:28px 0 4px;font-size:clamp(22px,2.4vw,28px)}
+.allp{color:var(--muted);margin:0 0 12px}
+.livegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.lifecard{display:flex;gap:12px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:12px;cursor:pointer;transition:border-color .2s,transform .2s}
+.lifecard:hover,.lifecard:focus-visible{border-color:var(--lamp);transform:translateY(-2px);outline:none}
+.lifecard .em{width:58px;height:58px;flex:0 0 auto}
+.lifecard b{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:22px;display:block;line-height:1.1}
+.lifecard span{font-size:14px;color:var(--muted);display:block;line-height:1.35}
+.lifecard em{display:block;font-style:normal;font-size:12.5px;color:var(--lamp);margin-top:3px;font-weight:700;font-family:'Alegreya Sans',sans-serif}
+
+/* the disciple's file */
+#file{position:fixed;inset:0;z-index:80;display:flex;justify-content:flex-end;background:rgba(20,16,10,.45);opacity:0;pointer-events:none;transition:opacity .3s}
+#file.on{opacity:1;pointer-events:auto}
+.sheet{width:min(560px,100%);height:100%;overflow:auto;background:linear-gradient(#fbf4e4,#f3e7cc);box-shadow:-10px 0 30px #0005;transform:translateX(30px);transition:transform .35s;padding:0 0 40px}
+#file.on .sheet{transform:none}
+.shead{position:sticky;top:0;z-index:2;display:flex;gap:14px;align-items:center;padding:14px 18px;background:linear-gradient(#1c2c4d,#14213b);color:#f4e7c9}
+.shead .em{width:68px;height:68px;flex:0 0 auto}
+.shead h2{color:#fff3d6;font-size:26px;margin:0}
+.shead .aka{font:italic 15px Alegreya,serif;opacity:.85}
+.shead .x{margin-left:auto;align-self:flex-start;background:none;border:1px solid rgba(232,195,124,.5);color:#f4e7c9;border-radius:8px;width:36px;height:36px;font-size:20px;cursor:pointer;flex:0 0 auto}
+.snav{display:flex;justify-content:space-between;padding:8px 18px 0;font:600 14px 'Alegreya Sans',sans-serif}
+.snav button{background:none;border:0;color:var(--brown);cursor:pointer;padding:4px 0}
+.sbody{padding:4px 20px}
+.sbody .lead{font:italic 19px/1.4 "Cormorant Garamond",Georgia,serif;color:#3a2814;margin:10px 0 4px}
+.sec{margin-top:16px}
+.sec h3{font-size:14px;letter-spacing:.08em;color:var(--lamp);margin:0 0 4px;font-family:'Alegreya Sans',sans-serif;font-weight:800;text-transform:uppercase}
+.sec p{margin:.25em 0 .5em}
+.why{font-size:15px;color:#5a4426;background:#f4e8cc;border-left:3px solid #c9ad79;padding:6px 10px;border-radius:0 6px 6px 0}
+.quote{margin:6px 0;padding:6px 12px;border-left:3px solid var(--lamp);font:italic 18px/1.4 "Cormorant Garamond",Georgia,serif;background:#fff8ea;border-radius:0 6px 6px 0}
+.quote cite{display:block;font:600 13px 'Alegreya Sans',sans-serif;color:var(--muted);font-style:normal;margin-top:2px}
+.tally{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+.tally span{font:700 13px 'Alegreya Sans',sans-serif;border-radius:6px;padding:3px 8px;background:#fff8ea;border:1px solid var(--line)}
+.mlist{list-style:none;padding:0;margin:4px 0;display:grid;gap:4px}
+.mlist button{width:100%;text-align:left;display:flex;gap:8px;align-items:baseline;background:#fff8ea;border:1px solid var(--line);border-radius:8px;padding:5px 10px;cursor:pointer;font:15px Alegreya,serif}
+.mlist button:hover{border-color:var(--lamp)}
+.mlist .c{flex:0 0 auto;font:800 10.5px 'Alegreya Sans',sans-serif;letter-spacing:.05em;text-transform:uppercase;border-radius:4px;padding:1px 6px}
+.c.N{background:#c78a3a;color:#fff}.c.G{background:#e9dcbf;color:#5a4426}.c.T{border:1px dashed #8a6f45;color:#6a553a}.c.A{background:#bbb;color:#fff}
+.mlist small{margin-left:auto;color:var(--muted);font-size:13px;white-space:nowrap}
+.sacts{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+</style>
+</head>
+<body>
+<nav class="ltown-bar" aria-label="Lampertown"><a class="ltb-brand" href="../index.html#home"><img src="data:image/webp;base64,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" alt="">Lampertown</a><span class="ltb-here">The Twelve</span><span class="ltb-sp"></span><a class="ltb-back" href="../index.html#people">&lsaquo; Back to the Courtyard</a></nav>
+<main class="wrap">
+ <div class="top">
+  <div class="crumb"><a href="../index.html#home">Home</a> › <a href="../index.html#people">Meet the people</a> › The Twelve</div>
+  <h1>The Twelve</h1>
+  <p class="sub">Twelve ordinary men Jesus chose "that they should be with him." See where each was called, which ones were there at each moment of His ministry, and where they went after.</p>
+ </div>
+
+ <div class="modes" role="group" aria-label="Choose a view">
+  <button class="mode" data-mode="called" aria-pressed="true"><i>1</i>The calling</button>
+  <button class="mode" data-mode="with" aria-pressed="false"><i>2</i>Who was there?</button>
+  <button class="mode" data-mode="after" aria-pressed="false"><i>3</i>After Jesus</button>
+ </div>
+
+ <div class="main">
+  <div>
+   <div id="stage">
+    <svg id="map" xmlns="http://www.w3.org/2000/svg" aria-label="Map">
+     <defs>
+      <radialGradient id="glow"><stop offset="0" stop-color="#fff1b8" stop-opacity=".95"/><stop offset=".45" stop-color="#ffc85a" stop-opacity=".55"/><stop offset="1" stop-color="#ff9a20" stop-opacity="0"/></radialGradient>
+      <marker id="arr" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="context-stroke"/></marker>
+     </defs>
+     <image href="../map/world.webp" x="0" y="0" width="1600" height="760" preserveAspectRatio="none"/>
+     <image href="../map/land.webp" x="960" y="376" width="104" height="128" preserveAspectRatio="none"/>
+     <mask id="galMask" maskUnits="userSpaceOnUse" x="1014" y="400" width="16" height="16"><rect x="1015.2" y="401.2" width="13.6" height="13.6" fill="#fff" filter="url(#feather)"/></mask>
+     <filter id="feather" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation=".55"/></filter>
+     <image href="../life-of-jesus/map/galilee.webp" x="1014" y="400" width="16" height="16" preserveAspectRatio="none" mask="url(#galMask)"/>
+     <g id="routes"></g>
+     <g id="dyn"></g>
+    </svg>
+    <div class="mapnote" id="mapnote"></div>
+    <div class="zoomb"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zfit" aria-label="Back to the view" title="Back to the view">⟲</button></div>
+    <div class="legend" id="legend"></div>
+   </div>
+   <div class="ctrl" id="ctrl"></div>
+   <div class="info" id="info" aria-live="polite"></div>
+  </div>
+  <aside class="roster" aria-label="The Twelve">
+   <h3 id="rhead">THE TWELVE</h3>
+   <div class="rgrid" id="rgrid"></div>
+   <p class="rnote" id="rnote"></p>
+  </aside>
+ </div>
+
+ <h2 class="allh">Meet each one</h2>
+ <p class="allp">Each symbol comes from a verse about that man, not from later legend. Tap a name to open his file.</p>
+ <div class="livegrid" id="allgrid"></div>
+</main>
+
+<div id="file" aria-hidden="true"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="fName" id="sheet"></div></div>
+
+<script src="../family.js"></script>
+<script src="twelve-data.js"></script>
+<script>
+(function () {
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const P = window.TW_PLACES, T = window.TW, CALLS = window.TW_CALLS, EV = window.TW_EVENTS, ALL12 = window.TW_ALL12;
+const byId = Object.fromEntries(T.map(t => [t.id, t]));
+const FAM = window.FAM || {};
+const XY = p => [(p.lon - 10) * 40, (43 - p.lat) * 40];
+const pxy = id => XY(P[id]);
+const CODE = {N: 'Named in Scripture', G: 'With the Twelve', T: 'Tradition identifies him', A: 'Not there'};
+
+/* ---------- emblems (48 × 48, gold line art on a navy roundel) ---------- */
+const SYM = {
+ keys: '<g transform="rotate(40 24 24)"><circle cx="24" cy="11" r="5"/><path d="M24 16V40M24 33h5v3M24 38h4"/></g><g transform="rotate(-40 24 24)"><circle cx="24" cy="11" r="5"/><path d="M24 16V40M24 33h-5v3M24 38h-4"/></g>',
+ fish: '<path d="M9 19c7-7 15-7 21 0-6 7-14 7-21 0zM30 19l7-5v10z"/><circle cx="14" cy="18" r=".9" class="f"/><path d="M39 31c-7-7-15-7-21 0 6 7 14 7 21 0zM18 31l-7-5v10z"/><circle cx="34" cy="30" r=".9" class="f"/>',
+ bread: '<ellipse cx="18" cy="29" rx="11" ry="7.5"/><path d="M12 26l3 4M17 25l3 4M22 25l3 4"/><ellipse cx="31" cy="20" rx="10" ry="7"/><path d="M26 17l2.5 3.5M31 16.5l2.5 3.5M36 17.5l2 3"/>',
+ fig: '<path d="M24 41C18 37 8 35 8 27c0-6 5-6.5 7.5-4.5C12 15 18 9 24 7c6 2 12 8 8.5 15.5C35 20.5 40 21 40 27c0 8-10 10-16 14z"/><path d="M24 44V12M24 27l-8.5-5M24 27l8.5-5M24 34l-9-2M24 34l9-2"/>',
+ sword: '<path d="M24 5l3 25h-6z"/><path d="M15 30h18M24 30v9"/><circle cx="24" cy="41.5" r="2.5"/>',
+ scroll: '<path d="M15 11h18v26H15z"/><path d="M11 9.5h26M11 38.5h26" stroke-width="3.4"/><path d="M19 17h10M19 21h10M19 25h10M19 29h7"/>',
+ hand: '<path d="M17 41c-4-2-6-6-7.5-10l-1.6-4.3a2 2 0 013.7-1.4L14 30V13a2 2 0 014 0v11-14a2 2 0 014 0v14-12a2 2 0 014 0v13-9a2 2 0 014 0v15c0 8-4 11-9 11z"/><circle cx="23.5" cy="33" r="1.6" class="f"/>',
+ coins: '<ellipse cx="19" cy="35" rx="9" ry="3.2"/><path d="M10 35v-4M28 35v-4"/><ellipse cx="19" cy="31" rx="9" ry="3.2"/><path d="M10 31v-4M28 31v-4"/><ellipse cx="19" cy="27" rx="9" ry="3.2"/><circle cx="33" cy="20" r="7"/><circle cx="33" cy="20" r="3.5"/>',
+ staff: '<path d="M19 42L28 7"/><path d="M27 10c2-3 6-3 7 0"/><path d="M23 27l3 1"/><path d="M28 39c0-4 2-6 5-6s5 2 5 6-2 4-5 4-5 0-5-4zM30 35l6 4M36 35l-6 4"/>',
+ house: '<path d="M8 24L24 11l16 13"/><path d="M12 21v18h24V21"/><path d="M21 39v-9h6v9"/><path d="M30 26h3.5v3.5H30z"/><path d="M15.5 26h3.5v3.5h-3.5z"/>',
+ flame: '<path d="M24 6c6 7 12 13 10.5 23C33.5 36 29 41 24 41s-9.5-5-10.5-12C12.5 22 17 19 19 13c1.5 5 4 7 4 7 2-4 2-9 1-14z"/><path d="M24 39c-3 0-5-2.5-5-6 0-3 2.5-5 3.5-8 2 2.5 5 5 5 8.5 0 3.5-1.5 5.5-3.5 5.5z"/>',
+ bag: '<path d="M17 18c-6 5-8 21 7 21s13-16 7-21z"/><path d="M17 18h14M19 18l-3-6M24 18v-7M29 18l3-6"/><circle cx="12" cy="40" r="2"/><circle cx="37" cy="38" r="2"/><circle cx="33" cy="43" r="1.7"/>',
+ lots: '<path d="M10 30c0-5 4-8 9-8s8 3 8 7-4 7-9 7-8-2-8-6z"/><path d="M24 21c0-4 4-7 8-7s7 3 7 6.5-3 6.5-7.5 6.5"/><circle cx="16" cy="29" r="1.2" class="f"/><circle cx="20" cy="30" r="1.2" class="f"/><circle cx="31" cy="19" r="1.2" class="f"/>'
+};
+function emblem(t, cls) {
+ const dark = t.dark;
+ return `<svg class="${cls || 'em'}" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="url(#${dark ? 'rbgd' : 'rbg'})" stroke="${dark ? '#777' : '#e8c37c'}" stroke-width="1.3"/><circle cx="24" cy="24" r="20.5" fill="none" stroke="${dark ? '#666' : '#e8c37c'}" stroke-opacity=".35" stroke-width=".8"/><g fill="none" stroke="${dark ? '#b9b2a4' : '#f2d28c'}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="sy">${SYM[t.sym] || ''}</g></svg>`;
+}
+// a standalone defs block for emblems used outside the map svg
+document.body.insertAdjacentHTML('afterbegin', `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="rbg" cx="50%" cy="38%"><stop offset="0" stop-color="#2c4270"/><stop offset="1" stop-color="#121c33"/></radialGradient><radialGradient id="rbgd" cx="50%" cy="38%"><stop offset="0" stop-color="#4a4a4a"/><stop offset="1" stop-color="#1e1e1e"/></radialGradient></defs></svg><style>.sy .f{fill:#f2d28c}</style>`);
+
+/* ---------- camera ---------- */
+const svg = $('#map'), stage = $('#stage');
+let cam = {x: 900, y: 330, w: 260}, tgt = {x: 900, y: 330, w: 260}, homeView = null;
+const aspect = () => stage.clientWidth / Math.max(1, stage.clientHeight);
+function fit(pts, minW, pad) {
+ pad = pad == null ? 1.35 : pad;
+ let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+ pts.forEach(([x, y]) => { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); });
+ const a = aspect();
+ let w = Math.max((x1 - x0) * pad, (y1 - y0) * pad * a, minW || 10);
+ w = Math.min(w, 1600);
+ return {x: (x0 + x1) / 2, y: (y0 + y1) / 2, w};
+}
+function clampCam(c) {
+ const a = aspect();
+ c.w = Math.min(c.w, 1600, 760 * a);
+ const h = c.w / a, hw = c.w / 2, hh = Math.min(h, 760) / 2;
+ c.x = Math.max(hw, Math.min(1600 - hw, c.x));
+ c.y = Math.max(hh, Math.min(760 - hh, c.y));
+ return c;
+}
+function look(v, instant) { tgt = clampCam(Object.assign({}, v)); homeView = Object.assign({}, tgt); if (instant || reduce()) cam = Object.assign({}, tgt); }
+let lastK = 0;
+function frame() {
+ const e = reduce() ? 1 : 0.11;
+ cam.x += (tgt.x - cam.x) * e; cam.y += (tgt.y - cam.y) * e;
+ cam.w = Math.exp(Math.log(cam.w) + (Math.log(tgt.w) - Math.log(cam.w)) * e);
+ const h = cam.w / aspect();
+ svg.setAttribute('viewBox', `${(cam.x - cam.w / 2).toFixed(3)} ${(cam.y - h / 2).toFixed(3)} ${cam.w.toFixed(3)} ${h.toFixed(3)}`);
+ const k = cam.w / Math.max(1, stage.clientWidth);
+ if (Math.abs(k - lastK) > 1e-6) { lastK = k; svg.querySelectorAll('[data-x]').forEach(n => n.setAttribute('transform', `translate(${n.dataset.x},${n.dataset.y}) scale(${k})`)); }
+ requestAnimationFrame(frame);
+}
+function rescale() { lastK = 0; }
+// drag and zoom by hand
+let drag = null;
+stage.addEventListener('pointerdown', e => { if (e.target.closest('.zoomb,.hitpin')) return; drag = {x: e.clientX, y: e.clientY, cx: tgt.x, cy: tgt.y}; stage.classList.add('drag'); stage.setPointerCapture(e.pointerId); });
+stage.addEventListener('pointermove', e => { if (!drag) return; const k = cam.w / stage.clientWidth; tgt.x = drag.cx - (e.clientX - drag.x) * k; tgt.y = drag.cy - (e.clientY - drag.y) * k; clampCam(tgt); cam.x = tgt.x; cam.y = tgt.y; });
+const endDrag = () => { drag = null; stage.classList.remove('drag'); };
+stage.addEventListener('pointerup', endDrag); stage.addEventListener('pointercancel', endDrag);
+stage.addEventListener('wheel', e => { e.preventDefault(); zoomBy(e.deltaY > 0 ? 1.25 : 0.8); }, {passive: false});
+function zoomBy(f) { tgt.w = Math.max(2.2, Math.min(1600, tgt.w * f)); clampCam(tgt); }
+$('#zin').onclick = () => zoomBy(0.7); $('#zout').onclick = () => zoomBy(1.43);
+$('#zfit').onclick = () => { if (homeView) tgt = Object.assign({}, homeView); };
+addEventListener('resize', () => { clampCam(tgt); rescale(); });
+
+/* ---------- map drawing helpers (marker sizes are in screen pixels) ---------- */
+const at = ([x, y], inner, cls, attrs) => `<g data-x="${x.toFixed(2)}" data-y="${y.toFixed(2)}" class="${cls || ''}" ${attrs || ''}>${inner}</g>`;
+function token(t, x, y, opt) {
+ opt = opt || {};
+ const r = opt.r || 13, code = opt.code;
+ const ring = code === 'N' ? `<circle r="${r + 4}" fill="none" stroke="#ffcf6e" stroke-width="3"/>` : code === 'T' ? `<circle r="${r + 3.5}" fill="none" stroke="#a9661a" stroke-width="2" stroke-dasharray="3 3"/>` : '';
+ const op = code === 'A' ? ' opacity=".35"' : '';
+ return `<g transform="translate(${x},${y})"${op}>${ring}<g transform="translate(${-r},${-r}) scale(${r / 24})" class="tokem">${emblem(t, 'tokem').replace('<svg class="tokem" viewBox="0 0 48 48" aria-hidden="true">', '').replace('</svg>', '')}</g><title>${esc(t.name)}${code ? ' · ' + CODE[code] : ''}</title></g>`;
+}
+function ringTokens(list, rad) {
+ // list of {t, code}; arranged in a ring around (0,0)
+ const n = list.length; if (!n) return '';
+ const R = rad || (n === 1 ? 0 : Math.max(22, 9 + n * 5.2));
+ return list.map((o, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / n; return token(o.t, n === 1 ? 0 : R * Math.cos(a), n === 1 ? -24 : R * Math.sin(a) - R - 12, {code: o.code, r: o.r}); }).join('');
+}
+// tokens in a row beside a place (dir: n, e or w), with the label on the other side
+function sideMarker(pid, list, opt) {
+ opt = opt || {};
+ const dir = opt.dir || P[pid].dir || 'n', n = list.length, r = opt.r || 12, step = r * 2 + 4;
+ let toks = '', lab = '';
+ const name = opt.label || P[pid].n, lc = opt.lcls || 'big';
+ if (dir === 'e') { toks = list.map((o, i) => token(o.t, 22 + r + i * step, -14, {code: o.code, r: o.r || r})).join(''); lab = label(name, 12, 22, lc); }
+ else if (dir === 'w') { toks = list.map((o, i) => token(o.t, -22 - r - i * step, -14, {code: o.code, r: o.r || r})).join(''); lab = label(name, -12, 22, lc, 'end'); }
+ else { toks = list.map((o, i) => token(o.t, (i - (n - 1) / 2) * step, -30, {code: o.code, r: o.r || r})).join(''); lab = P[pid].la === 'w' ? label(name, -10, 20, lc, 'end') : label(name, 0, 26, lc, 'middle'); }
+ return pin(opt.cur, opt.col) + toks + lab;
+}
+const pin = (cur, col) => cur
+ ? `<circle r="26" fill="url(#glow)" class="pulse"/><circle r="7" fill="${col || '#b5482f'}" stroke="#fff6dc" stroke-width="2.5"/>`
+ : `<circle r="5" fill="${col || '#8d5726'}" stroke="#fff6dc" stroke-width="2"/>`;
+const label = (txt, dx, dy, cls, anchor) => `<text class="plabel ${cls || ''}" x="${dx || 10}" y="${dy || 4}" text-anchor="${anchor || 'start'}">${esc(txt)}</text>`;
+
+// clip a world-unit segment to the map rectangle, for places off the edge
+function edgePoint(a, b) {
+ const [x0, y0] = a, [x1, y1] = b; let t = 1;
+ const M = 14, lim = [[M, 1600 - M], [M, 760 - M]];
+ if (x1 < lim[0][0]) t = Math.min(t, (lim[0][0] - x0) / (x1 - x0));
+ if (x1 > lim[0][1]) t = Math.min(t, (lim[0][1] - x0) / (x1 - x0));
+ if (y1 < lim[1][0]) t = Math.min(t, (lim[1][0] - y0) / (y1 - y0));
+ if (y1 > lim[1][1]) t = Math.min(t, (lim[1][1] - y0) / (y1 - y0));
+ return [x0 + (x1 - x0) * t, y0 + (y1 - y0) * t];
+}
+function curve(a, b, bend) {
+ const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, dx = b[0] - a[0], dy = b[1] - a[1];
+ const k = bend == null ? 0.16 : bend;
+ return `M${a[0].toFixed(2)} ${a[1].toFixed(2)} Q${(mx - dy * k).toFixed(2)} ${(my + dx * k).toFixed(2)} ${b[0].toFixed(2)} ${b[1].toFixed(2)}`;
+}
+
+/* ---------- state ---------- */
+let mode = 'called', callStep = 0, evIdx = 0, focus = null, showTrad = true, playing = null;
+const callIdx = {}; CALLS.forEach((c, i) => Object.keys(c.who).forEach(k => { if (callIdx[k] == null) callIdx[k] = i; }));
+// in "Who was there", a man counts as not yet called before the event where he is first called
+const evCalled = {}; EV.forEach((e, i) => { if (e.call) Object.keys(e.who).forEach(k => { if (evCalled[k] == null) evCalled[k] = i; }); });
+
+/* ---------- roster ---------- */
+function tileStatus(t) {
+ if (mode === 'called') {
+  const ci = callIdx[t.id];
+  if (callStep === 0) return {cls: t.home ? '' : 'X', s: t.home ? (t.homeT ? 'Likely from ' : 'From ') + P[t.home].n : 'Home not recorded'};
+  if (ci == null || ci >= callStep) return {cls: 'X', s: 'Not yet called'};
+  const c = CALLS[ci], code = c.who[t.id];
+  const newly = ci === callStep - 1;
+  return {cls: (newly ? (code === 'T' ? 'T' : 'N') + ' new' : ''), s: (code === 'T' ? 'Probably called at ' : 'Called at ') + (P[c.place].s || P[c.place].n)};
+ }
+ if (mode === 'with') {
+  const e = EV[evIdx], code = e.who[t.id];
+  if (!code) return {cls: 'X', s: evCalled[t.id] != null && evCalled[t.id] > evIdx ? 'Not yet called' : (t.id === 'judas' && evIdx > EV.findIndex(x => x.id === 'field') ? 'Gone' : 'Not mentioned')};
+  return {cls: code, s: CODE[code]};
+ }
+ const last = t.after[t.after.length - 1], sc = t.after.filter(a => a.s).length;
+ return {cls: focus === t.id ? 'N' : '', s: (last.s ? '' : 'Tradition: ') + P[last.p].n};
+}
+function renderRoster() {
+ const rg = $('#rgrid');
+ if (!rg.children.length) {
+  rg.innerHTML = T.map(t => `<button class="tile${t.extra ? ' extra' : ''}" data-id="${t.id}">${emblem(t)}<span><b>${esc(t.name)}</b><small></small></span></button>`).join('');
+  rg.querySelectorAll('.tile').forEach(b => b.onclick = () => tileClick(b.dataset.id));
+ }
+ rg.querySelectorAll('.tile').forEach(b => {
+  const t = byId[b.dataset.id], st = tileStatus(t);
+  b.className = 'tile' + (t.extra ? ' extra' : '') + (st.cls ? ' ' + st.cls : '') + (focus === t.id ? ' focus' : '');
+  b.querySelector('small').textContent = st.s;
+  b.title = t.name + ' · ' + st.s;
+ });
+ $('#rhead').textContent = mode === 'after' ? 'TAP ONE TO FOLLOW HIM' : 'THE TWELVE';
+ $('#rnote').textContent = mode === 'after' ? 'Tap a name to see only his road. Tap again to see everyone.' : 'Tap a name to open his file.';
+}
+function tileClick(id) {
+ if (mode === 'after') { focus = focus === id ? null : id; draw(); return; }
+ openFile(id);
+}
+
+/* ---------- legend ---------- */
+const swatch = (dash, col) => `<svg viewBox="0 0 30 10"><path d="M2 5H28" stroke="${col || '#8d5726'}" stroke-width="3" stroke-linecap="round" ${dash ? 'stroke-dasharray="1 5"' : ''}/></svg>`;
+const ringSw = cls => `<svg viewBox="0 0 30 10" style="width:14px;height:14px" ><circle cx="15" cy="5" r="4" fill="#1c2c4d" ${cls === 'N' ? 'stroke="#ffcf6e" stroke-width="2.4"' : cls === 'T' ? 'stroke="#a9661a" stroke-width="1.6" stroke-dasharray="1.5 1.5"' : cls === 'A' ? 'opacity=".35"' : ''}/></svg>`;
+
+/* ---------- mode: the calling ---------- */
+function drawCalled() {
+ let html = '', pts = [];
+ if (callStep === 0) {
+  const homes = {};
+  T.forEach(t => { if (t.home && !t.extra) (homes[t.home] = homes[t.home] || []).push({t, code: t.homeT ? 'T' : ''}); });
+  Object.entries(homes).forEach(([pl, list]) => { const p = pxy(pl); if (pl !== 'kerioth') pts.push(p); html += at(p, sideMarker(pl, list)); });
+  look(fit(pts, 16, 1.6), false);
+  $('#mapnote').textContent = 'Where the Twelve came from, as far as Scripture tells us. Zoom out (−) to find Kerioth in Judah, likely home of Judas.';
+ } else {
+  for (let i = 0; i < callStep; i++) {
+   const c = CALLS[i], cur = i === callStep - 1, p = pxy(c.place);
+   const list = Object.entries(c.who).map(([k, code]) => ({t: byId[k], code: cur ? code : (code === 'T' ? 'T' : '')}));
+   if (cur) {
+    const homesDone = {};
+    list.forEach(o => { const h = o.t.home; if (h && h !== c.place) { const hp = pxy(h); if (Math.hypot(hp[0] - p[0], hp[1] - p[1]) > 1) { html = `<path class="route trad" d="${curve(hp, p, .2)}" stroke="${o.t.col}" stroke-width="2.5" vector-effect="non-scaling-stroke" opacity=".85"/>` + html; if (!homesDone[h] && !CALLS.slice(0, i).some(x => x.place === h)) { homesDone[h] = 1; html += at(hp, pin(false, '#6a553a') + (P[h].dir === 'w' ? label(P[h].n, -9, 4, 'dim', 'end') : label(P[h].n, 9, 4, 'dim'))); } pts.push(hp); } } });
+   }
+   const near = !cur && Math.hypot(p[0] - pxy(CALLS[callStep - 1].place)[0], p[1] - pxy(CALLS[callStep - 1].place)[1]) < 1.5;
+   html += at(p, cur ? sideMarker(c.place, list, {cur: 1, label: (i + 1) + '. ' + P[c.place].n, dir: list.length > 4 ? 'n' : null}) : pin(false) + (near ? '' : label((i + 1) + '. ' + P[c.place].n, 9, 4, 'dim')), cur ? '' : 'hitpin', cur ? '' : `data-step="${i + 1}"`);
+   if (cur) pts.push(p);
+  }
+  const c = CALLS[callStep - 1];
+  look(fit(pts, c.id === 'matthias' ? 40 : 22), false);
+  $('#mapnote').textContent = 'Step ' + callStep + ' of ' + CALLS.length + ' · ' + P[c.place].n;
+ }
+ $('#dyn').innerHTML = html; $('#routes').innerHTML = '';
+ $('#dyn').querySelectorAll('[data-step]').forEach(g => g.onclick = () => { callStep = +g.dataset.step; draw(); });
+ rescale();
+ $('#legend').innerHTML = `<span>${ringSw('N')} Called here</span><span>${ringSw('T')} Tradition identifies him</span><span>${swatch(1, '#8d5726')} From his home</span>`;
+ // controls
+ const labs = ['Before'].concat(CALLS.map(c => c.title.replace(/"/g, '')));
+ const n = labs.length;
+ $('#ctrl').innerHTML = `<div class="row"><button class="btn ghost sm" id="cPrev" ${callStep ? '' : 'disabled'}>‹ Back</button>
+  <div class="slider"><div class="track"><div class="fill" style="width:${callStep / (n - 1) * 100}%"></div>${labs.map((l, i) => `<span class="tick ${i < callStep ? 'done' : ''} ${i === callStep ? 'cur' : ''}" style="left:${i / (n - 1) * 100}%"></span>`).join('')}</div>
+  ${labs.map((l, i) => `<span class="tlab ${i === callStep ? 'cur' : ''}" style="left:calc(10px + (100% - 20px) * ${i / (n - 1)});${i === 0 ? 'transform:none' : i === n - 1 ? 'transform:translateX(-100%)' : ''}">${i === 0 || i === n - 1 || i === callStep ? esc(shortLab(l)) : ''}</span>`).join('')}
+  <input type="range" min="0" max="${n - 1}" step="1" value="${callStep}" aria-label="Step through the calling"></div>
+  <button class="btn sm" id="cNext" ${callStep < n - 1 ? '' : 'disabled'}>${callStep === 0 ? 'Begin ›' : 'Next ›'}</button></div>`;
+ $('#ctrl input').oninput = e => { callStep = +e.target.value; draw(); };
+ $('#cPrev').onclick = () => { callStep--; draw(); };
+ $('#cNext').onclick = () => { callStep++; draw(); };
+ // info
+ if (callStep === 0) {
+  $('#info').innerHTML = `<div class="tag">Before they followed</div><h2>Twelve men from ordinary places</h2>
+  <p>Four were fishermen on the Sea of Galilee. One collected taxes for Rome. One was called a Zealot. Most were from Galilee: at Pentecost the crowd asked, "Are not all these which speak Galilaeans?" (Acts 2:7). The map shows the homes Scripture gives. For five of the Twelve it gives none.</p>
+  <p>Press <b>Begin</b> to watch them join Jesus one call at a time.</p>`;
+ } else {
+  const c = CALLS[callStep - 1];
+  $('#info').innerHTML = `<div class="tag">Called · step ${callStep} of ${CALLS.length}</div><h2>${esc(c.title)}</h2><div class="ref">${esc(c.ref)} · ${esc(P[c.place].n)}</div><p>${esc(c.text)}</p>
+   <div class="chips">${Object.entries(c.who).map(([k, code]) => chip(k, code)).join('')}</div>
+   ${c.note ? `<p class="note">${esc(c.note)}</p>` : ''}${P[c.place].note ? `<p class="note">${esc(P[c.place].note)}</p>` : ''}`;
+  bindChips();
+ }
+}
+const shortLab = l => l.length > 22 ? l.slice(0, 20) + '…' : l;
+const chip = (k, code) => `<button class="chip ${code || ''}" data-file="${k}" title="${esc(byId[k].name)}${code ? ' · ' + CODE[code] : ''}">${emblem(byId[k], '')}${esc(byId[k].name)}${code === 'T' ? ' <i style="font-weight:400">(tradition)</i>' : ''}</button>`;
+function bindChips() { $$('#info [data-file]').forEach(b => b.onclick = () => openFile(b.dataset.file)); }
+
+/* ---------- mode: who was there ---------- */
+const JERU = p => p.lon > 35.2 && p.lon < 35.25 && p.lat > 31.76 && p.lat < 31.79;
+// places inside Jerusalem share one pin on this map; the label names the spot
+const mxy = id => JERU(P[id]) ? pxy('jerusalem') : pxy(id);
+const mname = id => JERU(P[id]) && id !== 'jerusalem' ? 'Jerusalem · ' + (P[id].s || P[id].n.replace(/, Jerusalem$/, '')) : P[id].n;
+function evList() { return focus ? EV.map((e, i) => i).filter(i => EV[i].who[focus] && EV[i].who[focus] !== 'A') : EV.map((e, i) => i); }
+function drawWith() {
+ const list = evList();
+ if (!list.includes(evIdx)) evIdx = list[0];
+ const pos = list.indexOf(evIdx), e = EV[evIdx], pl = P[e.place], p = mxy(e.place);
+ // trail of places so far
+ const seen = list.slice(0, pos + 1).map(i => JERU(P[EV[i].place]) ? 'jerusalem' : EV[i].place);
+ let trail = '';
+ for (let i = 1; i < seen.length; i++) { if (seen[i] === seen[i - 1]) continue; const a = pxy(seen[i - 1]), b = pxy(seen[i]); trail += `<path class="route" d="${curve(a, b, .12)}" stroke="${focus ? byId[focus].col : '#a9661a'}" stroke-width="${i > seen.length - 3 ? 3 : 1.6}" opacity="${i > seen.length - 3 ? .85 : .4}" vector-effect="non-scaling-stroke"/>`; }
+ $('#routes').innerHTML = trail;
+ let html = '';
+ const curKey = seen[seen.length - 1];
+ [...new Set(seen)].forEach(id => { if (id === curKey) return; html += at(pxy(id), pin(false, '#8d5726')); });
+ const present = ALL12.concat('matthias').filter(k => e.who[k] && e.who[k] !== 'A').map(k => ({t: byId[k], code: e.who[k] === 'G' ? '' : e.who[k], r: e.who[k] === 'N' ? 13 : 10}));
+ html += at(p, pin(true) + ringTokens(present) + label(mname(e.place), 0, 26, 'big', 'middle'));
+ $('#dyn').innerHTML = html;
+ rescale();
+ const prev = pos > 0 ? mxy(EV[list[pos - 1]].place) : p;
+ const v = fit([p, prev], 14, 1.6); v.y -= 0.17 * v.w / aspect(); look(v, false);
+ $('#mapnote').textContent = (focus ? 'With ' + byId[focus].short + ' · ' : '') + (pos + 1) + ' of ' + list.length + ' · ' + e.era;
+ $('#legend').innerHTML = `<span>${ringSw('N')} Named</span><span>${ringSw('')} With the Twelve</span><span>${ringSw('T')} Tradition says</span><span>${ringSw('A')} Not there</span>`;
+ // controls with eras
+ const n = list.length, eras = [];
+ list.forEach((i, j) => { if (!eras.length || eras[eras.length - 1].e !== EV[i].era) eras.push({e: EV[i].era, j}); });
+ $('#ctrl').innerHTML = `${focus ? `<div class="row" style="margin-bottom:6px"><span class="count">Showing only the moments ${esc(byId[focus].name)} was there.</span><button class="btn ghost sm" id="wAll">Show everyone</button></div>` : ''}
+  <div class="eras">${eras.map(r => `<span style="left:${n > 1 ? r.j / (n - 1) * 100 : 0}%">${esc(r.e)}</span>`).join('')}</div>
+  <div class="row"><button class="btn ghost sm" id="wPrev" ${pos ? '' : 'disabled'}>‹</button>
+  <div class="slider"><div class="track"><div class="fill" style="width:${n > 1 ? pos / (n - 1) * 100 : 0}%"></div>${list.map((i, j) => `<span class="tick small ${j < pos ? 'done' : ''} ${j === pos ? 'cur' : ''}" style="left:${n > 1 ? j / (n - 1) * 100 : 0}%"></span>`).join('')}</div>
+  <input type="range" min="0" max="${n - 1}" step="1" value="${pos}" aria-label="Step through the moments"></div>
+  <button class="btn ghost sm" id="wNext" ${pos < n - 1 ? '' : 'disabled'}>›</button><button class="btn sm" id="wPlay">${playing ? 'Pause' : 'Play'}</button></div>`;
+ $('#ctrl input').oninput = ev => { stopPlay(); evIdx = list[+ev.target.value]; draw(); };
+ $('#wPrev').onclick = () => { stopPlay(); evIdx = list[pos - 1]; draw(); };
+ $('#wNext').onclick = () => { stopPlay(); evIdx = list[pos + 1]; draw(); };
+ $('#wPlay').onclick = () => playing ? stopPlay(true) : startPlay();
+ if ($('#wAll')) $('#wAll').onclick = () => { focus = null; draw(); };
+ // info
+ const named = Object.entries(e.who).filter(([k, c]) => c === 'N' || c === 'T');
+ const cnt = c => ALL12.concat('matthias').filter(k => e.who[k] === c).length;
+ const absent = ALL12.filter(k => e.who[k] === 'A' && !(k === 'judas' && evIdx > EV.findIndex(x => x.id === 'field')));
+ const lk = e.link ? (e.link.startsWith('m-') ? `<a class="btn sm" href="../life-of-jesus/index.html#${e.link}">See this miracle step by step ›</a>` : `<a class="btn sm" href="../passion-week/index.html#${e.link}">See it in Passion Week ›</a>`) : '';
+ $('#info').innerHTML = `<div class="tag">${esc(e.era)}</div><h2>${esc(e.title)}</h2><div class="ref">${esc(e.ref)} · ${esc(mname(e.place))}</div><p>${esc(e.text)}</p>
+  ${named.length ? `<div class="chips">${named.map(([k, c]) => chip(k, c)).join('')}</div>` : ''}
+  <p class="count">${cnt('N') ? cnt('N') + ' named' : ''}${cnt('T') ? ' · ' + cnt('T') + ' by tradition' : ''}${cnt('G') ? ' · ' + cnt('G') + ' with the Twelve' : ''}${absent.length ? ' · <b>not there:</b> ' + absent.map(k => esc(byId[k].short)).join(', ') : ''}</p>
+  ${pl.note ? `<p class="note">${esc(pl.note)}</p>` : ''}<div class="links">${lk}</div>`;
+ bindChips();
+}
+function startPlay() { stopPlay(); playing = setInterval(() => { const l = evList(), i = l.indexOf(evIdx); if (i >= l.length - 1) { stopPlay(true); return; } evIdx = l[i + 1]; draw(); }, 4200); draw(); }
+function stopPlay(redraw) { if (playing) { clearInterval(playing); playing = null; if (redraw) draw(); } }
+
+/* ---------- mode: after Jesus ---------- */
+function drawAfter() {
+ const who = focus ? [byId[focus]] : T.filter(t => t.id !== 'judas');
+ let routes = '', html = '', pts = [], endDots = {};
+ // where a label goes for a place at the map's edge
+ const offLab = (dir, txt, cls) => dir === 'e' ? label(txt, -16, 24, cls, 'end') : dir === 'w' ? label(txt, 16, 24, cls) : dir === 'n' ? label(txt, 0, 30, cls, 'middle') : label(txt, 0, -18, cls, 'middle');
+ const numDot = (t, n, s) => `<circle r="11" fill="${s ? t.col : '#fff8ea'}" stroke="${t.col}" stroke-width="2.5" ${s ? '' : 'stroke-dasharray="3 2"'}/><text y="4.5" text-anchor="middle" style="font:800 12px 'Alegreya Sans',sans-serif;fill:${s ? '#fff' : '#3a2814'}">${n}</text>`;
+ who.forEach((t, wi) => {
+  let prev = pxy('jerusalem'), prevId = 'jerusalem', prevOff = null, n = 0, offMark = null;
+  t.after.forEach(a => {
+   if (!a.s && !showTrad) return;
+   n++;
+   const pl = P[a.p], b = XY(pl);
+   if (a.p === prevId) { if (focus && n === 1) html += at(prev, `<g transform="translate(-24,-6)">${numDot(t, n, a.s)}</g>`); return; }
+   if (pl.off && prevOff) {
+    // a second place beyond the edge: add it to the same edge marker
+    offMark.names.push(pl.n); offMark.nums.push(n); prevId = a.p; return;
+   }
+   const end = pl.off ? edgePoint(prev, b) : b;
+   routes += `<path class="route ${a.s ? '' : 'trad'}" d="${curve(prev, end, focus ? .14 : .1 + (wi % 3) * .04)}" stroke="${t.col}" stroke-width="${focus ? 3.4 : 2.2}" vector-effect="non-scaling-stroke" opacity="${focus ? 1 : .8}" ${pl.off ? 'marker-end="url(#arr)"' : ''}/>`;
+   pts.push(prev, end);
+   if (pl.off) { offMark = {p: end, dir: pl.off, names: [pl.n], nums: [n], s: a.s}; if (focus) (t._off = t._off || []).push(offMark); }
+   else if (focus) {
+    const d = pl.dir;
+    html += at(end, numDot(t, n, a.s) + (d === 'w' ? label(pl.n, -15, 5, '', 'end') : label(pl.n, 15, 5, '')));
+   }
+   prev = end; prevId = a.p; prevOff = pl.off || null;
+  });
+  if (focus && t._off) { t._off.forEach(m => html += at(m.p, numDot(t, m.nums.join('–'), m.s) + offLab(m.dir, 'To ' + m.names.join(', then ') + ' ›', 'off'))); delete t._off; }
+  if (!focus) { const last = t.after.filter(a => a.s || showTrad).pop(); if (last) { const lp = P[last.p]; const key = lp.off ? 'off-' + lp.off + '-' + last.p : last.p; (endDots[key] = endDots[key] || {p: lp.off ? prev : XY(lp), list: [], off: lp.off, dir: lp.dir, name: lp.n}).list.push({t}); } }
+ });
+ if (!focus) Object.values(endDots).forEach(d => {
+  const n = d.list.length, toks = d.list.map((o, i) => token(o.t, (i - (n - 1) / 2) * 24 + (d.off === 'e' ? -14 * n : d.off === 'w' ? 14 * n : 0), d.off === 's' ? -40 : -18, {r: 10})).join('');
+  const lab = d.off ? offLab(d.off, 'To ' + d.name + ' ›', 'off') : d.dir === 'w' ? label(d.name, -14, 14, 'dim', 'end') : d.dir === 'e' ? label(d.name, 14, 14, 'dim') : label(d.name, 0, 14, 'dim', 'middle');
+  html += at(d.p, toks + lab); pts.push(d.p);
+ });
+ html = at(pxy('jerusalem'), pin(true, '#b5482f') + label('Jerusalem', 12, 22, 'big')) + html;
+ // judas, only if focused
+ if (focus === 'judas') { /* drawn via after list above */ }
+ $('#routes').innerHTML = routes; $('#dyn').innerHTML = html;
+ if (!reduce()) $$('#routes .route:not(.trad)').forEach(pth => { const L = pth.getTotalLength ? pth.getTotalLength() : 0; if (L) { pth.style.setProperty('--len', (L * 4).toFixed(0)); } });
+ rescale();
+ pts.push(pxy('jerusalem'));
+ look(focus === 'judas' ? fit([pxy('jerusalem'), pxy('akeldama')], 3) : fit(pts, focus ? 40 : 300, 1.15), false);
+ const nearStops = focus ? byId[focus].after.filter(x => P[x.p].lon > 34 && P[x.p].lon < 36.6 && P[x.p].lat > 31 && P[x.p].lat < 33.6).length : 0;
+ $('#mapnote').textContent = focus ? byId[focus].name + ' after Jesus' + (nearStops > 2 ? ' · zoom in (+) to see the stops near Jerusalem' : '') : '';
+ $('#legend').innerHTML = `<span>${swatch(0)} Scripture says</span><span>${swatch(1)} Church tradition</span><span>› Beyond the map</span>`;
+ $('#ctrl').innerHTML = `<div class="row"><label class="toggle"><input type="checkbox" id="aTrad" ${showTrad ? 'checked' : ''}> Show church tradition (dotted)</label><span style="flex:1"></span>
+  ${focus ? `<button class="btn ghost sm" id="aAll">Show all of them</button><button class="btn sm" id="aFile">Open ${esc(byId[focus].short)}'s file</button>` : `<span class="count">Tap a name on the right to follow one man.</span>`}</div>`;
+ $('#aTrad').onchange = e => { showTrad = e.target.checked; draw(); };
+ if ($('#aAll')) $('#aAll').onclick = () => { focus = null; draw(); };
+ if ($('#aFile')) $('#aFile').onclick = () => openFile(focus);
+ if (focus) {
+  const t = byId[focus]; let n = 0, prevId = 'jerusalem';
+  $('#info').innerHTML = `<div class="tag">After Jesus</div><h2>${esc(t.name)}</h2><ol class="stops">${t.after.filter(a => a.s || showTrad).map(a => { n++; return `<li><span class="n ${a.s ? '' : 'trad'}" style="background:${t.col};border-color:${t.col}">${n}</span><div><b>${esc(P[a.p].n)}</b>${a.s ? '<span class="badge s">Scripture</span>' : '<span class="badge t">Tradition</span>'}<br>${esc(a.t)}${a.src ? `<small>Source: ${esc(a.src)}</small>` : ''}${P[a.p].note && P[a.p].off ? `<small>${esc(P[a.p].note)}</small>` : ''}</div></li>`; }).join('')}</ol>
+   <p class="note"><b>How he died:</b> ${esc(t.death)}</p>`;
+ } else {
+  $('#info').innerHTML = `<div class="tag">After Jesus</div><h2>Into all the world</h2>
+   <p>"Ye shall be witnesses unto me both in Jerusalem, and in all Judaea, and in Samaria, and unto the uttermost part of the earth" (Acts 1:8). Every road starts in Jerusalem.</p>
+   <p><b>Solid lines</b> are what Scripture records. It follows Peter and John closely, records the death of James, and then says almost nothing more about the rest. <b>Dotted lines</b> are what the early church remembered and later writers handed down. Some of it is early and widely accepted, like Peter in Rome and John in Ephesus. Some is late and uncertain. Each stop names its source, so you can weigh it.</p>`;
+ }
+}
+
+/* ---------- draw ---------- */
+function draw() {
+ stage.classList.toggle('wide', mode === 'after');
+ $$('.mode').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === mode));
+ if (mode === 'called') drawCalled(); else if (mode === 'with') drawWith(); else drawAfter();
+ renderRoster();
+ setHash();
+}
+function setMode(m) { stopPlay(); mode = m; if (m !== 'after' && m !== 'with') focus = null; draw(); }
+$$('.mode').forEach(b => b.onclick = () => { if (mode === 'with' && b.dataset.mode !== 'with') focus = null; if (b.dataset.mode === 'after' && mode !== 'after') focus = null; setMode(b.dataset.mode); });
+
+/* ---------- the file ---------- */
+let fileId = null;
+function openFile(id) {
+ stopPlay();
+ const t = byId[id]; fileId = id;
+ const gone = EV.findIndex(x => x.id === 'field');
+ const moments = EV.map((e, i) => ({e, i, c: e.who[id]})).filter(o => o.c && !(id === 'judas' && o.c === 'A' && o.i > gone));
+ const cN = moments.filter(o => o.c === 'N').length, cT = moments.filter(o => o.c === 'T').length, cG = moments.filter(o => o.c === 'G').length, cA = moments.filter(o => o.c === 'A').length;
+ const order = T.map(x => x.id), oi = order.indexOf(id);
+ const fam = t.hub && FAM[t.hub];
+ $('#sheet').innerHTML = `<div class="shead">${emblem(t)}<div><h2 id="fName">${esc(t.name)}</h2><div class="aka">${esc(t.aka)}</div></div><button class="x" aria-label="Close">×</button></div>
+  <div class="snav"><button data-go="${order[(oi + order.length - 1) % order.length]}">‹ ${esc(byId[order[(oi + order.length - 1) % order.length]].name)}</button><button data-go="${order[(oi + 1) % order.length]}">${esc(byId[order[(oi + 1) % order.length]].name)} ›</button></div>
+  <div class="sbody">
+   <p class="lead">${esc(t.line)}</p>
+   <p class="why"><b>His symbol.</b> ${esc(t.symWhy)}</p>
+   <div class="sec"><h3>Family</h3><p>${esc(t.family)}</p></div>
+   <div class="sec"><h3>Home</h3><p>${esc(t.homeNote)}</p></div>
+   <div class="sec"><h3>Before Jesus</h3><p>${esc(t.before)}</p></div>
+   <div class="sec"><h3>How he was called</h3>${t.called.map(c => `<p>${c.t ? '<span class="badge t" style="margin:0 6px 0 0">Tradition</span>' : ''}${esc(c.how)}</p>`).join('')}</div>
+   <div class="sec"><h3>With Jesus</h3>
+    <div class="tally">${cN ? `<span>Named in ${cN} moment${cN > 1 ? 's' : ''}</span>` : ''}${cT ? `<span>Tradition: ${cT}</span>` : ''}${cG ? `<span>With the Twelve: ${cG}</span>` : ''}${cA ? `<span>Not there: ${cA}</span>` : ''}</div>
+    <ul class="mlist">${moments.filter(o => o.c !== 'G').map(o => `<li><button data-ev="${o.i}"><span class="c ${o.c}">${o.c === 'N' ? 'Named' : o.c === 'T' ? 'Tradition' : 'Not there'}</span>${esc(o.e.title)}<small>${esc(o.e.ref.split(' · ')[0])}</small></button></li>`).join('') || '<li style="color:var(--muted)">Scripture never names him apart from the lists of the Twelve. He was there whenever "the twelve" were.</li>'}</ul>
+   </div>
+   <div class="sec"><h3>His words</h3>${t.words.length ? t.words.map(w => `<blockquote class="quote">“${esc(w[0])}”<cite>${esc(w[1])}</cite></blockquote>`).join('') : `<p>${esc(t.wordsNote || '')}</p>`}</div>
+   <div class="sec"><h3>After Jesus</h3><ol class="stops">${t.after.map((a, i) => `<li><span class="n ${a.s ? '' : 'trad'}" style="background:${t.col};border-color:${t.col}">${i + 1}</span><div><b>${esc(P[a.p].n)}</b>${a.s ? '<span class="badge s">Scripture</span>' : '<span class="badge t">Tradition</span>'}<br>${esc(a.t)}${a.src ? `<small>Source: ${esc(a.src)}</small>` : ''}</div></li>`).join('')}</ol></div>
+   <div class="sec"><h3>How he died</h3><p>${esc(t.death)}</p></div>
+   <div class="sacts">
+    <button class="btn" data-act="walk">Walk with ${esc(t.short)} ›</button>
+    <button class="btn" data-act="after">His road after Jesus ›</button>
+    ${fam ? `<a class="btn ghost" href="../index.html#tree-${t.hub}">Family tree</a>` : ''}
+   </div>
+  </div>`;
+ const f = $('#file'); f.classList.add('on'); f.setAttribute('aria-hidden', 'false');
+ $('#sheet').scrollTop = 0;
+ $('#sheet .x').focus();
+ $('#sheet .x').onclick = closeFile;
+ $$('#sheet [data-go]').forEach(b => b.onclick = () => openFile(b.dataset.go));
+ $$('#sheet [data-ev]').forEach(b => b.onclick = () => { closeFile(); focus = null; mode = 'with'; evIdx = +b.dataset.ev; draw(); scrollStage(); });
+ $('#sheet [data-act=walk]').onclick = () => { closeFile(); mode = 'with'; focus = id; evIdx = EV.findIndex(e => e.who[id] && e.who[id] !== 'A'); draw(); scrollStage(); };
+ $('#sheet [data-act=after]').onclick = () => { closeFile(); mode = 'after'; focus = id; draw(); scrollStage(); };
+ history.replaceState(null, '', '#d-' + id);
+}
+function closeFile() { const f = $('#file'); f.classList.remove('on'); f.setAttribute('aria-hidden', 'true'); const back = fileId && document.querySelector(`.tile[data-id="${fileId}"]`); fileId = null; setHash(); if (back) back.focus({preventScroll: true}); }
+$('#file').addEventListener('click', e => { if (e.target.id === 'file') closeFile(); });
+addEventListener('keydown', e => {
+ if (e.key === 'Escape' && fileId) closeFile();
+ if (fileId || /input|textarea/i.test((e.target.tagName || ''))) return;
+ if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+  const d = e.key === 'ArrowRight' ? 1 : -1;
+  if (mode === 'called') { callStep = Math.max(0, Math.min(CALLS.length, callStep + d)); draw(); }
+  else if (mode === 'with') { const l = evList(), i = l.indexOf(evIdx); evIdx = l[Math.max(0, Math.min(l.length - 1, i + d))]; stopPlay(); draw(); }
+ }
+});
+function scrollStage() { const r = stage.getBoundingClientRect(); if (r.top < 50 || r.top > innerHeight * .4) $('.modes').scrollIntoView({behavior: reduce() ? 'auto' : 'smooth', block: 'start'}); }
+
+/* ---------- the "meet each one" grid ---------- */
+$('#allgrid').innerHTML = T.map(t => `<button class="lifecard" data-id="${t.id}">${emblem(t)}<span><b>${esc(t.name)}</b><span>${esc(t.line)}</span><em>${t.extra ? 'Chosen after the ascension · Acts 1:26' : (t.home ? (t.homeT ? 'Likely ' : '') + esc(P[t.home].n) : 'Home not recorded')}</em></span></button>`).join('');
+$$('#allgrid .lifecard').forEach(b => b.onclick = () => openFile(b.dataset.id));
+
+/* ---------- hash ---------- */
+function setHash() {
+ if (fileId) return;
+ const h = mode === 'called' ? 'called-' + callStep : mode === 'with' ? (focus ? 'walk-' + focus + '-' : 'with-') + EV[evIdx].id : 'after' + (focus ? '-' + focus : '');
+ history.replaceState(null, '', '#' + h);
+}
+function fromHash() {
+ const h = decodeURIComponent((location.hash || '').slice(1));
+ let m;
+ if ((m = h.match(/^called-(\d+)$/))) { mode = 'called'; callStep = Math.min(CALLS.length, +m[1]); }
+ else if ((m = h.match(/^with-(.+)$/))) { mode = 'with'; focus = null; const i = EV.findIndex(e => e.id === m[1]); evIdx = i < 0 ? 0 : i; }
+ else if ((m = h.match(/^walk-([a-z-]+?)-([a-z0-9-]+)$/)) && byId[m[1]]) { mode = 'with'; focus = m[1]; const i = EV.findIndex(e => e.id === m[2]); evIdx = i < 0 ? 0 : i; }
+ else if ((m = h.match(/^after(?:-(.+))?$/))) { mode = 'after'; focus = m[1] && byId[m[1]] ? m[1] : null; }
+ else if ((m = h.match(/^d-(.+)$/)) && byId[m[1]]) { draw(); openFile(m[1]); return; }
+ draw();
+}
+requestAnimationFrame(() => { fromHash(); cam = Object.assign({}, tgt); requestAnimationFrame(frame); });
+})();
+</script>
+<script src="/hit.js" defer></script>
+</body>
+</html>
