@@ -882,6 +882,11 @@ async function admin(request, env, url, user) {
   const one = async (sql, ...a) => await env.DB.prepare(sql).bind(...a).first();
   const D = 86400_000;
 
+  // the chart's columns: one per day (New York time), or one per hour for the last 24 hours
+  const perDay = days === 1
+    ? 'SELECT CAST(ts / 3600000 AS INTEGER) AS day, COUNT(*) AS views, COUNT(DISTINCT vid) AS visitors FROM hits WHERE ts >= ? GROUP BY 1 ORDER BY 1'
+    : 'SELECT day, COUNT(*) AS views, COUNT(DISTINCT vid) AS visitors FROM hits WHERE ts >= ? GROUP BY day ORDER BY day';
+
   if (p === 'me') return json({ok: true, email, clerk: !!env.CLERK_SECRET_KEY, stripe: !!env.STRIPE_SECRET_KEY, live: live(env)});
 
   if (p === 'summary') {
@@ -898,7 +903,7 @@ async function admin(request, env, url, user) {
         free: act.filter(s => s.free).length, mrr: act.filter(s => s.status !== 'trialing').reduce((a, s) => a + s.monthly, 0)},
       traffic: {today: await span(etMidnight()), d7: await span(Date.now() - 7 * D), range: await span(since),
         newVisitors: (await one('SELECT COUNT(*) AS n FROM visitors WHERE first >= ?', since)).n,
-        daily: await all('SELECT day, COUNT(*) AS views, COUNT(DISTINCT vid) AS visitors FROM hits WHERE ts >= ? GROUP BY day ORDER BY day', since)},
+        daily: await all(perDay, since)},
       messages: (await one('SELECT COUNT(*) AS n FROM ideas WHERE done = 0')).n,
       ai: (await one('SELECT COALESCE(SUM(n), 0) AS n FROM ai_use WHERE month = ?', month())).n,
       notes: await one('SELECT COUNT(DISTINCT user_id) AS teachers, COUNT(*) AS n FROM notes'),
@@ -910,7 +915,7 @@ async function admin(request, env, url, user) {
     // the first page of each visit (its entry page and where it came from)
     const firsts = 'SELECT sid, MIN(id) AS id FROM hits WHERE ts >= ? GROUP BY sid';
     return json({
-      daily: await all('SELECT day, COUNT(*) AS views, COUNT(DISTINCT vid) AS visitors FROM hits WHERE ts >= ? GROUP BY day ORDER BY day', since),
+      daily: await all(perDay, since),
       pages: await all('SELECT path, COUNT(*) AS views, COUNT(DISTINCT vid) AS visitors, CAST(AVG(dur) AS INTEGER) AS dur FROM hits WHERE ts >= ? GROUP BY path ORDER BY views DESC LIMIT 60', since),
       entries: await all(`SELECT h.path, COUNT(*) AS n FROM hits h JOIN (${firsts}) f ON h.id = f.id GROUP BY h.path ORDER BY n DESC LIMIT 15`, since),
       refs: await all(`SELECT CASE WHEN h.ref = '' OR h.ref IS NULL THEN '(typed in, bookmark or app)' ELSE h.ref END AS ref, COUNT(*) AS n FROM hits h JOIN (${firsts}) f ON h.id = f.id GROUP BY 1 ORDER BY n DESC LIMIT 20`, since),

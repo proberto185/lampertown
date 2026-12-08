@@ -127,7 +127,7 @@ details.note summary{cursor:pointer;font-weight:700}
         <button role="tab" data-v="ai">AI use</button>
       </div>
       <div class="range" role="group" aria-label="Time range">
-        <button data-d="7">7 days</button><button data-d="30" aria-pressed="true">30 days</button><button data-d="90">90 days</button><button data-d="365">1 year</button>
+        <button data-d="1">24 hours</button><button data-d="7">7 days</button><button data-d="30" aria-pressed="true">30 days</button><button data-d="90">90 days</button><button data-d="365">1 year</button>
       </div>
     </div>
     <div id="warn"></div>
@@ -225,12 +225,16 @@ details.note summary{cursor:pointer;font-weight:700}
   function fail(el) { return function (e) { el.innerHTML = '<div class="card"><p class="b-bad">Could not load this: ' + esc(e.error || e.status || 'network error') + '</p></div>'; }; }
   function ensureUsers() { return USERS ? Promise.resolve(USERS) : get('users').then(function (r) { USERS = r.users; return USERS; }, function () { USERS = []; return USERS; }); }
 
+  var rangeText = function () { return days === 1 ? 'last 24 hours' : 'last ' + days + ' days'; };
   // ---------- charts ----------
   function dayList(n) { var out = []; for (var i = n - 1; i >= 0; i--) out.push(etDay(Date.now() - i * DAY)); return out.filter(function (d, i, a) { return a.indexOf(d) === i; }); }
   // daily columns: visitors (solid) with page views as a lighter column behind
   function dailyChart(rows, n, extra) {
     var by = {}; rows.forEach(function (r) { by[r.day] = r; });
-    var ds = dayList(n), W = 1000, H = 220, L = 40, B = 24, T = 10;
+    var hourly = n === 1, H0 = Math.floor(Date.now() / 3600000);
+    var ds = hourly ? Array.from({ length: 24 }, function (_, i) { return H0 - 23 + i; }) : dayList(n);
+    var hr = function (h) { return new Date(h * 3600000).toLocaleTimeString('en-US', { hour: 'numeric' }); };
+    var W = 1000, H = 220, L = 40, B = 24, T = 10;
     var max = Math.max(4, Math.max.apply(null, ds.map(function (d) { return by[d] ? by[d].views : 0; })));
     var step = Math.pow(10, Math.floor(Math.log10(max))); var top = Math.ceil(max / step) * step; if (top / step < 3) { step /= 2; top = Math.ceil(max / step) * step; }
     var y = function (v) { return T + (H - T - B) * (1 - v / top); };
@@ -243,16 +247,16 @@ details.note summary{cursor:pointer;font-weight:700}
       if (r.views) g += '<rect x="' + x + '" y="' + y(r.views) + '" width="' + w + '" height="' + (y(0) - y(r.views)) + '" rx="' + rad + '" fill="#e6c48c"/>';
       if (r.visitors) g += '<rect x="' + x + '" y="' + y(r.visitors) + '" width="' + w + '" height="' + (y(0) - y(r.visitors)) + '" rx="' + rad + '" fill="#a9661a"/>';
       if (extra && extra[d]) g += '<circle cx="' + (x + w / 2) + '" cy="' + (y(0) + 4) + '" r="3.5" fill="#1c2c4d"/>';
-      if (i % lblEvery === 0) g += '<text x="' + (x + w / 2) + '" y="' + (H - 4) + '" text-anchor="middle" font-size="11" fill="#6f5a3a">' + new Date(d + 'T12:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + '</text>';
+      if (i % (hourly ? 3 : lblEvery) === 0) g += '<text x="' + (x + w / 2) + '" y="' + (H - 4) + '" text-anchor="middle" font-size="11" fill="#6f5a3a">' + (hourly ? hr(d) : new Date(d + 'T12:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' })) + '</text>';
       g += '<rect class="hb" data-i="' + i + '" x="' + (L + i * bw) + '" y="0" width="' + bw + '" height="' + H + '" fill="transparent"/>';
     });
-    var html = '<div class="chart"><svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" role="img" aria-label="Visitors and page views per day">' + g + '</svg><div class="tip"></div></div>' +
+    var html = '<div class="chart"><svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" role="img" aria-label="Visitors and page views per ' + (hourly ? 'hour' : 'day') + '">' + g + '</svg><div class="tip"></div></div>' +
       '<div class="legend"><span><i style="background:#a9661a"></i>Visitors</span><span><i style="background:#e6c48c"></i>Page views</span>' + (extra ? '<span><i style="background:#1c2c4d;border-radius:50%"></i>New account</span>' : '') + '</div>';
     return { html: html, wire: function (root) {
       var tip = root.querySelector('.tip'), svg = root.querySelector('svg');
       root.querySelectorAll('.hb').forEach(function (h) {
         h.addEventListener('mouseenter', function () { var d = ds[+h.dataset.i], r = by[d] || { views: 0, visitors: 0 };
-          tip.innerHTML = '<b>' + new Date(d + 'T12:00').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }) + '</b><br>' + fmtN(r.visitors) + ' visitors · ' + fmtN(r.views) + ' views' + (extra && extra[d] ? '<br>' + extra[d] + ' new account' + (extra[d] > 1 ? 's' : '') : '');
+          tip.innerHTML = '<b>' + (hourly ? new Date(d * 3600000).toLocaleDateString('en-US', { weekday: 'short' }) + ' ' + hr(d) + '–' + hr(d + 1) : new Date(d + 'T12:00').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })) + '</b><br>' + fmtN(r.visitors) + ' visitors · ' + fmtN(r.views) + ' views' + (extra && extra[d] ? '<br>' + extra[d] + ' new account' + (extra[d] > 1 ? 's' : '') : '');
           var bb = h.getBoundingClientRect(), rb = svg.getBoundingClientRect(); tip.style.left = (bb.left - rb.left + bb.width / 2) + 'px'; tip.style.top = '40px'; tip.style.display = 'block'; });
         h.addEventListener('mouseleave', function () { tip.style.display = 'none'; });
       });
@@ -296,7 +300,7 @@ details.note summary{cursor:pointer;font-weight:700}
         towns.sort(function (p, q) { return q.n - p.n; }).map(function (t, i) { return '<circle class="dot" data-t="' + i + '" cx="' + t.x.toFixed(1) + '" cy="' + t.y.toFixed(1) + '" r="' + rad(t.n).toFixed(1) + '"/>'; }).join('') + '</svg>';
       var total = us ? P.regions.reduce(function (x, r) { return x + r.n; }, 0) : P.countries.reduce(function (x, r) { return x + r.n; }, 0);
       var list = towns.slice(0, 12);
-      card.innerHTML = '<div class="row" style="margin-bottom:6px"><h2 style="margin:0">Where visitors are<small>last ' + days + ' days</small></h2>' +
+      card.innerHTML = '<div class="row" style="margin-bottom:6px"><h2 style="margin:0">Where visitors are<small>' + rangeText() + '</small></h2>' +
         '<span class="seg"><button data-m="world" aria-pressed="' + !us + '">World</button><button data-m="us" aria-pressed="' + us + '">United States</button></span></div>' +
         '<div class="mapwrap"><div><div class="map">' + svg + '<div class="tip"></div></div>' +
         '<div class="mlegend"><span>Visitors per ' + (us ? 'state' : 'country') + ' <span class="ramp">' + bk.steps.map(function (v, i) { return '<i style="background:' + RAMP[i] + '" title="' + v + '+"></i>'; }).join('') + '</span> ' + bk.steps[0] + ' to ' + Math.max.apply(null, shapes.map(function (x) { return x.n; }).concat([1])) + '</span>' +
@@ -321,18 +325,18 @@ details.note summary{cursor:pointer;font-weight:700}
       var s = a[0], ac = s.accounts, m = s.members, t = s.traffic;
       if (s.messages) { $('msgN').textContent = s.messages; $('msgN').hidden = false; } else $('msgN').hidden = true;
       var su = {}; (ac ? ac.signupsByDay : []).forEach(function (d) { su[d] = (su[d] || 0) + 1; });
-      var ch = dailyChart(t.daily, days, su);
+      var ch = dailyChart(t.daily, days, days === 1 ? null : su);
       var tile = function (v, k, val, sub) { return '<button class="tile" data-go="' + v + '"><div class="k">' + k + '</div><div class="v">' + val + '</div><div class="s">' + sub + '</div></button>'; };
       el.innerHTML = '<div class="grid tiles">' +
         tile('visitors', 'Visitors today', fmtN(t.today.visitors), fmtN(t.today.views) + ' page views') +
-        tile('visitors', 'Visitors, last ' + days + ' days', fmtN(t.range.visitors), fmtN(t.newVisitors) + ' new · ' + fmtN(t.range.views) + ' views') +
+        tile('visitors', 'Visitors, ' + rangeText(), fmtN(t.range.visitors), fmtN(t.newVisitors) + ' new · ' + fmtN(t.range.views) + ' views') +
         tile('accounts', 'Accounts', ac ? fmtN(ac.total) : '—', ac ? '+' + ac.new7 + ' this week · ' + ac.updates + ' want updates' : 'needs Clerk key') +
         tile('members', 'Teacher Portal members', fmtN(m.active + m.trialing + m.pastDue), m.trialing + ' in trial · ' + m.free + ' free code') +
         tile('members', 'Monthly income (est.)', money(m.mrr), m.monthly + ' monthly · ' + m.yearly + ' yearly' + (m.canceling ? ' · ' + m.canceling + ' canceling' : '')) +
         tile('notes', 'Teachers with saved notes', fmtN(s.notes.teachers), s.notes.n + ' stories · ' + s.plans + ' lesson plans') +
         tile('messages', 'Messages to answer', fmtN(s.messages), 'from Share an idea') +
         tile('ai', 'AI analyses this month', fmtN(s.ai), 'about ' + money(s.ai * 4.5) + ' in AI cost') +
-        '</div><div class="card" style="margin-top:14px"><h2>Visitors per day<small>last ' + days + ' days, New York time</small></h2>' + ch.html + '</div>' +
+        '</div><div class="card" style="margin-top:14px"><h2>Visitors per ' + (days === 1 ? 'hour' : 'day') + '<small>' + rangeText() + ', New York time</small></h2>' + ch.html + '</div>' +
         '<div class="card" style="margin-top:14px" id="ovMap"></div>' +
         '<div class="grid two" style="margin-top:14px"><div class="card"><h2>Newest accounts</h2><div id="ovU"></div></div><div class="card"><h2>Latest visits</h2><div id="ovS"></div></div></div>';
       ch.wire(el); visitorMap($('ovMap'));
@@ -366,7 +370,7 @@ details.note summary{cursor:pointer;font-weight:700}
         '<div class="card tile"><div class="k">Visits</div><div class="v">' + fmtN(t.sessions.n) + '</div><div class="s">average ' + dur(avg) + ' each</div></div>' +
         '<div class="card tile"><div class="k">New visitors</div><div class="v">' + fmtN(t.fresh) + '</div><div class="s">first time on this browser</div></div>' +
         '<div class="card tile"><div class="k">Returning visitors</div><div class="v">' + fmtN(t.returning) + '</div><div class="s">came back after an earlier visit</div></div>' +
-        '</div><div class="card" style="margin-top:14px"><h2>Visitors per day<small>last ' + days + ' days</small></h2>' + ch.html + '</div>' +
+        '</div><div class="card" style="margin-top:14px"><h2>Visitors per ' + (days === 1 ? 'hour' : 'day') + '<small>' + rangeText() + '</small></h2>' + ch.html + '</div>' +
         '<div class="card" style="margin-top:14px" id="vMap"></div>' +
         '<div class="grid two" style="margin-top:14px">' +
         '<div class="card"><h2>Most visited<small>views · avg time</small></h2>' + bars(t.pages.slice(0, 25), function (r) { return pageName(r.path); }, function (r) { return r.views; }, function (r) { return fmtN(r.views) + '<br><span class="muted small">' + dur(r.dur || 0) + '</span>'; }) + '</div>' +
