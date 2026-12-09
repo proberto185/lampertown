@@ -1442,6 +1442,22 @@ dialog.ltdlg.letter{max-width:min(800px,94vw);padding:34px 40px 26px;background:
 .letter .waysh{clear:both;font-family:var(--town);font-size:22px;margin:16px 0 4px;color:#5a3a16;border-top:1px solid #d8c299;padding-top:14px}
 @media(max-width:600px){dialog.ltdlg.letter{padding:24px 20px 18px}.letter .keepsake{float:none;width:62%;margin:6px auto 14px;display:block}}
 
+/* FAQ: questions that open like folded notes */
+dialog.ltdlg.faqdlg{max-width:min(760px,94vw)}
+.faqdlg .faqh{font-family:var(--town);font-size:23px;color:#5a3a16;margin:18px 0 6px;border-top:1px solid #d8c299;padding-top:12px}
+.faqdlg details{background:rgba(255,251,240,.82);border:1px solid #dcc597;border-radius:10px;margin:7px 0;transition:border-color .2s}
+.faqdlg details[open]{border-color:#b98a45;background:#fffaf0}
+.faqdlg summary{cursor:pointer;list-style:none;position:relative;padding:11px 40px 11px 14px;font-family:var(--town);font-weight:700;font-size:clamp(18px,1.5vw,20px);color:#2e1f0e}
+.faqdlg summary::-webkit-details-marker{display:none}
+.faqdlg summary::after{content:"+";position:absolute;right:14px;top:50%;transform:translateY(-50%);font-family:Nunito,system-ui,sans-serif;font-size:22px;color:#a9661a;transition:transform .2s}
+.faqdlg details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+.faqdlg summary:hover,.faqdlg summary:focus-visible{color:#7a4a1f}
+.faqdlg details>div{padding:0 16px 10px;font-size:16px;line-height:1.6;color:#3a2814}
+.faqdlg details p{margin:0 0 .6em}.faqdlg details ul{margin:0 0 .6em;padding-left:20px}.faqdlg details li{margin-bottom:4px}
+.faqdlg a,.ltdlg .faqlink{color:#7a4a1f;font-weight:700}
+.ltnav .ltmenu .faqlink,.ltdlg .faqlink{all:unset;cursor:pointer;color:#7a4a1f;font-weight:700;text-decoration:underline;text-underline-offset:2px}
+@media(max-width:600px){.faqdlg summary{font-size:17px}}
+
 /* About: one menu, two pages (About Us / About Lampertown) */
 .ltabout{position:relative;display:inline-flex}
 .ltabout .ltaboutbtn i{font-style:normal;font-size:.7em;margin-left:4px;opacity:.8}
@@ -1602,7 +1618,7 @@ body.study #home .xnew,.xnew[hidden]{display:none}
 <body>
 <header class="ltbar" id="ltbar">
   <a class="ltbrand" href="#home" title="Lampertown: back to the village square"><img src="town/shared/emblem_small.webp" alt=""><span>Lampertown</span></a>
-  <nav class="ltnav" aria-label="Site"><a href="#home" data-door="home">Home</a><button type="button" class="ltstart" data-dlg="start" title="A short tour of Lampertown with Professor R.U. Wisenoff"><span aria-hidden="true">&#9654;</span> Start here</button><span class="ltabout"><button type="button" class="ltaboutbtn" aria-haspopup="true" aria-expanded="false">About <i aria-hidden="true">&#9662;</i></button><span class="ltmenu" role="menu"><button type="button" role="menuitem" data-dlg="about" data-tab="us"><b>About Us</b><small>The Roberto family</small></button><button type="button" role="menuitem" data-dlg="about" data-tab="town"><b>About Lampertown</b><small>How to explore the village</small></button><button type="button" role="menuitem" data-dlg="idea"><b>Share an idea</b><small>Suggest a story or an improvement</small></button></span></span><a href="teach.html" class="ltteachm" title="Teacher Portal: presenter mode and tools for leading a class">Teacher Portal</a><button type="button" class="ltgive" data-dlg="give"><span aria-hidden="true">&#9829;</span> Support<i class="lglong"> Lampertown</i></button></nav>
+  <nav class="ltnav" aria-label="Site"><a href="#home" data-door="home">Home</a><button type="button" class="ltstart" data-dlg="start" title="A short tour of Lampertown with Professor R.U. Wisenoff"><span aria-hidden="true">&#9654;</span> Start here</button><span class="ltabout"><button type="button" class="ltaboutbtn" aria-haspopup="true" aria-expanded="false">About <i aria-hidden="true">&#9662;</i></button><span class="ltmenu" role="menu"><button type="button" role="menuitem" data-dlg="about" data-tab="us"><b>About Us</b><small>The Roberto family</small></button><button type="button" role="menuitem" data-dlg="about" data-tab="town"><b>About Lampertown</b><small>How to explore the village</small></button><button type="button" role="menuitem" data-dlg="faq"><b>FAQ</b><small>Common questions, answered</small></button><button type="button" role="menuitem" data-dlg="idea"><b>Share an idea</b><small>Suggest a story or an improvement</small></button></span></span><a href="teach.html" class="ltteachm" title="Teacher Portal: presenter mode and tools for leading a class">Teacher Portal</a><button type="button" class="ltgive" data-dlg="give"><span aria-hidden="true">&#9829;</span> Support<i class="lglong"> Lampertown</i></button></nav>
   <a href="teach.html" class="ltteach" title="Teacher Portal: presenter mode and tools for leading a class">Teacher Portal</a>
   <div class="ltmode" role="group" aria-label="How the home page looks"><button type="button" data-mode="explore" aria-pressed="true" title="The painted village">Explore</button><button type="button" data-mode="study" aria-pressed="false" title="A plain map of everything in Lampertown, with search">Study</button></div>
 </header>
@@ -3797,7 +3813,7 @@ let hashLock = false;
 function setHash(h) { try { hashLock = true; history.replaceState(null, '', '#' + h); } catch (e) {} setTimeout(() => hashLock = false, 0); }
 function route(instant) {
   const h = (location.hash || '').slice(1);
-  if (h === '' || h === 'home' || h === 'about' || h === 'about-us' || h === 'about-lampertown' || h === 'support' || h === 'give' || h === 'contact' || h === 'ideas' || h === 'start' || h === 'start-here' || h === 'get-started') { setChapter(chIdx, {instant: true}); showDoor('land', true); setTimeout(() => { try { hashLock = true; history.replaceState(null, '', h ? '#home' : location.pathname + location.search); } catch (e) {} setTimeout(() => hashLock = false, 0); }, 0); FRONT.show(); return; }
+  if (h === '' || h === 'home' || h === 'about' || h === 'about-us' || h === 'about-lampertown' || h === 'support' || h === 'give' || h === 'contact' || h === 'ideas' || h === 'faq' || h === 'start' || h === 'start-here' || h === 'get-started') { setChapter(chIdx, {instant: true}); showDoor('land', true); setTimeout(() => { try { hashLock = true; history.replaceState(null, '', h ? '#home' : location.pathname + location.search); } catch (e) {} setTimeout(() => hashLock = false, 0); }, 0); FRONT.show(); return; }
   FRONT.hide();
   showDoor('land', true);
   if (h === 'stories') { setChapter(chIdx, {instant: true}); showDoor('stories'); return; }
@@ -3900,11 +3916,72 @@ requestAnimationFrame(() => { openDrawer(drawerOpen); tlD.build(); route(true); 
   <h3 class="waysh">Good to know</h3>
   <ul class="goodtoknow">
     <li>Lampertown works on computers, tablets and phones, and looks great on a TV for a family or a class.</li>
-    <li>Everything is free, and new stories are added as they are finished. Scripture is quoted from the King James Version.</li>
+    <li>Exploring Lampertown is free, and new stories are added as they are finished. Scripture is quoted from the King James Version, and every reference links to Bible Gateway so you can read it in any version you like.</li>
+    <li>Have a question? See the <button type="button" class="faqlink" data-dlg="faq">FAQ</button>.</li>
   </ul>
   <p class="dlgbtns"><button type="button" class="ltbtn" data-tab-go="us">Meet the family behind it &rsaquo;</button></p>
 
   </div>
+</dialog>
+<dialog class="ltdlg letter faqdlg" id="dlg-faq" aria-labelledby="dlgFaqT">
+  <button class="dlgx" type="button" aria-label="Close">&times;</button>
+  <p class="lteyebrow">Questions &amp; Answers</p>
+  <h2 id="dlgFaqT">Frequently asked questions</h2>
+  <p class="dlgv">&ldquo;Ask, and it shall be given you; seek, and ye shall find.&rdquo; <cite>Matthew 7:7</cite></p>
+
+  <h3 class="faqh">Getting started</h3>
+  <details><summary>What is Lampertown?</summary><div>
+    <p>Lampertown is a little lamplit village where you explore the Bible by seeing it. You can meet the people of Scripture, step inside its stories, follow a Bible study, and walk through time on the map from Creation to the early church. The name comes from Psalm 119:105: &ldquo;Thy word is a lamp unto my feet, and a light unto my path.&rdquo;</p></div></details>
+  <details><summary>Is it really free?</summary><div>
+    <p>Yes. Exploring Lampertown is free for everyone, and that is made possible by the generous gifts of friends and visitors. The only paid part is the optional <a href="teach.html">Teacher Portal</a>, which adds tools for leading a class or group.</p></div></details>
+  <details><summary>Where should I start?</summary><div>
+    <p>Press <button type="button" class="faqlink" data-dlg="start">Start here</button> in the top bar for a short tour with Professor R.U. Wisenoff. Or simply pick a door on the home page and begin. There is no wrong place to start, because everything in Lampertown connects.</p></div></details>
+  <details><summary>Who is Lampertown for?</summary><div>
+    <p>Families, kids, teens, homeschoolers, Sunday school classes, youth groups, small groups and adults studying on their own. It sits somewhere between VeggieTales and a theology class: the stories are easy for young ones to follow, and the studies are written with adults in mind.</p></div></details>
+  <details><summary>What is the difference between People, Stories, Studies and the Map?</summary><div>
+    <ul>
+      <li><b>Meet the people</b> (the Courtyard of Lives): family trees, whole lives, the Twelve, the Kings and more.</li>
+      <li><b>Step inside a story</b> (the Story Gallery): Bible stories told just as they happened, one scene at a time.</li>
+      <li><b>Follow a study</b> (the Study Garden): deeper Bible studies you work through lesson by lesson, like the Scarlet Thread, the Well and the Seven Churches.</li>
+      <li><b>Walk through time</b> (the Biblical Map Room): every place and person on the map and timeline.</li>
+    </ul></div></details>
+  <details><summary>There is a lot to look at. Is there a simpler view?</summary><div>
+    <p>Yes. Switch the top of the home page from <b>Explore</b> to <b>Study</b>. The village dims and every section and page is listed plainly, with a search bar. It is made for anyone who wants Lampertown as a quick study and research tool.</p></div></details>
+
+  <h3 class="faqh">What we believe and teach</h3>
+  <details><summary>Which Bible translation do you use?</summary><div>
+    <p>Lampertown currently quotes the King James Version. Every Scripture reference links to Bible Gateway, where you can read the passage in whichever version you are most comfortable with.</p></div></details>
+  <details><summary>What do you believe? Is Lampertown tied to a denomination?</summary><div>
+    <p>We believe the Bible is the inspired Word of God. We believe the gospel as Paul gives it in 1 Corinthians 15:3&ndash;4: &ldquo;that Christ died for our sins according to the scriptures; and that he was buried, and that he rose again the third day according to the scriptures.&rdquo; And we believe that salvation comes only by faith in Jesus.</p>
+    <p>Lampertown is not tied to any denomination. It is here for anyone seeking the truth in the Bible.</p></div></details>
+  <details><summary>How accurate is the content?</summary><div>
+    <p>Our stories stay with what Scripture actually says, and we try not to add details the Bible does not give. Where scholars disagree, or where tradition fills a gap, we keep that in its own clearly labeled section. On the map, places known from tradition rather than Scripture are drawn with dotted lines.</p></div></details>
+  <details><summary>What is &ldquo;The Way Home&rdquo;?</summary><div>
+    <p><a href="way-home/index.html">The Way Home</a> is a walk through the gospel that begins at the lamp post on the home page. It explains how anyone can be made right with God through faith in Jesus, and every story in Lampertown points back to it.</p></div></details>
+  <details><summary>Is anything too intense for young children?</summary><div>
+    <p>Most of Lampertown is fine for every age. A few moments, like the plagues of Egypt, the flood or Herod&rsquo;s soldiers, are shown seriously enough for the point to land, about the level of a PG-13 film, showing the aftermath rather than graphic violence. Parents and teachers may want to look ahead at those.</p></div></details>
+  <details><summary>How often is new material added?</summary><div>
+    <p>Often. Many more stories and studies are on the way, a little from every book of the Bible. Create a free account and we will let you know when new ones are ready.</p></div></details>
+
+  <h3 class="faqh">Accounts and the Teacher Portal</h3>
+  <details><summary>Do I need an account?</summary><div>
+    <p>No. You can explore everything without one. A free account (you can sign in with Google) lets us tell you when new stories and studies arrive, and it is the same account you would use if you ever add the Teacher Portal.</p></div></details>
+  <details><summary>What is the Teacher Portal?</summary><div>
+    <p>The <a href="teach.html">Teacher Portal</a> is an optional add-on for anyone who leads a group: a Sunday school class, a homeschool co-op, a youth group or an adult Bible study. It includes a two-screen presenter mode (your notes on your laptop, the story on the big screen), a teacher&rsquo;s outline for each lesson, and a Lesson Builder where you can save your own notes and get suggestions for related Lampertown material.</p></div></details>
+  <details><summary>How much does the Teacher Portal cost? Is there a free trial?</summary><div>
+    <p>There is a monthly plan and a yearly plan, and the yearly plan begins with a free 7-day trial. Current pricing is always on the <a href="teach.html">Teacher Portal page</a>.</p></div></details>
+  <details><summary>How do I cancel?</summary><div>
+    <p>You can cancel any time from the Teacher Portal page. Your subscription simply won&rsquo;t renew, and your teacher tools stay open until the end of the time you&rsquo;ve already paid for. If you cancel during the free trial, you won&rsquo;t be charged.</p></div></details>
+  <details><summary>Are my teacher notes private?</summary><div>
+    <p>Yes. Your teacher notes are kept with the login you created them under, and they are only available when you are signed in to that account.</p></div></details>
+
+  <h3 class="faqh">Support and contact</h3>
+  <details><summary>How can I support Lampertown?</summary><div>
+    <p>Lampertown relies on gifts from its community, and every gift helps it keep growing. You can give through <button type="button" class="faqlink" data-dlg="give">Support Lampertown</button>. Prayer, and sharing Lampertown with your church, co-op or friends, help just as much.</p></div></details>
+  <details><summary>I found a mistake or have an idea. How do I reach you?</summary><div>
+    <p>Please tell us! Use <button type="button" class="faqlink" data-dlg="idea">Share an idea</button> (just your name, email and a note) or write to <a href="mailto:hello@lampertown.com">hello@lampertown.com</a>. We read every message, and many ideas become the next thing we build.</p></div></details>
+
+  <p class="dlgbtns"><button type="button" class="ltbtn" data-dlg="idea">Still have a question? Ask us &rsaquo;</button></p>
 </dialog>
 <dialog class="ltdlg" id="dlg-idea" aria-labelledby="dlgIdeaT">
   <button class="dlgx" type="button" aria-label="Close">&times;</button>
@@ -3996,7 +4073,7 @@ requestAnimationFrame(() => { openDrawer(drawerOpen); tlD.build(); route(true); 
   var sd = document.getElementById('dlg-start'), sv = document.getElementById('startVid');
   if (sd && sv) sd.addEventListener('close', function () { sv.pause(); });
   // deep links: lampertown.com/#about and #support open the panels
-  function fromHash() { var h = location.hash; if (h === '#about' || h === '#about-us') open('about', 'us'); else if (h === '#about-lampertown') open('about', 'town'); else if (h === '#support' || h === '#give') open('give'); else if (h === '#start' || h === '#start-here' || h === '#get-started') open('start'); else if (h === '#contact' || h === '#ideas') open('idea'); }
+  function fromHash() { var h = location.hash; if (h === '#about' || h === '#about-us') open('about', 'us'); else if (h === '#about-lampertown') open('about', 'town'); else if (h === '#support' || h === '#give') open('give'); else if (h === '#start' || h === '#start-here' || h === '#get-started') open('start'); else if (h === '#contact' || h === '#ideas') open('idea'); else if (h === '#faq') open('faq'); }
   fromHash(); window.addEventListener('hashchange', fromHash);
 })();
 </script>
@@ -4175,7 +4252,7 @@ requestAnimationFrame(() => { openDrawer(drawerOpen); tlD.build(); route(true); 
   // stop talking when the visitor leaves the village square
   window.addEventListener('hashchange',function(){
     var h=location.hash.replace('#','');
-    if(['','home','about','about-us','about-lampertown','support','give','contact','ideas','start','start-here','get-started'].indexOf(h)<0 && !vid.paused) vid.pause();
+    if(['','home','about','about-us','about-lampertown','support','give','contact','ideas','faq','start','start-here','get-started'].indexOf(h)<0 && !vid.paused) vid.pause();
   });
   document.addEventListener('visibilitychange',function(){ if(document.hidden && !vid.paused) vid.pause(); });
   if(window.ResizeObserver) new ResizeObserver(place).observe(scene);
