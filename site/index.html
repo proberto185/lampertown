@@ -2564,15 +2564,26 @@ function treeStatus(id) {
   return ch.length > 1 ? 'partial' : 'none';
 }
 const STATUS = {root: 'The first people', full: 'Traced to Adam', tribe: 'Traced through the tribe', partial: 'Line ends in Scripture', none: 'Family not recorded'};
-// all ancestors with distance, through father, mother and tribe
+// all ancestors with distance, through father, mother and tribe.
+// A tribe link ("of that tribe", generations not recorded) spans many generations, so it costs
+// about one step per 30 years of the gap; otherwise a dotted shortcut (Ruth -> Moab -> Lot -> Haran)
+// would look "nearer" than a fully named line (Abraham -> ... -> David).
+function linkCost(child, parent, how) {
+  if (how !== 't') return 1;
+  const yc = estYear(child), yp = estYear(parent);
+  return (yc !== null && yp !== null) ? Math.max(2, Math.round(Math.abs(yc - yp) / 30)) : 10;
+}
+function upLinks(x) { const [f, m, , t] = FR(x); return [[f, 'f'], [m, 'm'], [t, 't']].filter(l => l[0]); }
 function ancestors(id) {
   const d = new Map([[id, 0]]), q = [id];
-  while (q.length) { const x = q.shift(), [f, m, , t] = FR(x); [f, m, t].forEach(p => { if (p && !d.has(p)) { d.set(p, d.get(x) + 1); q.push(p); } }); }
+  while (q.length) { q.sort((a, b) => d.get(a) - d.get(b)); const x = q.shift();
+    upLinks(x).forEach(([p, how]) => { const c = d.get(x) + linkCost(x, p, how); if (!d.has(p) || c < d.get(p)) { d.set(p, c); q.push(p); } }); }
   return d;
 }
-function pathDown(from, to) { // from ancestor down to descendant, following any parent link
-  const prev = new Map([[to, null]]), q = [to];
-  while (q.length) { const x = q.shift(); if (x === from) break; const [f, m, , t] = FR(x); [f, m, t].forEach(p => { if (p && !prev.has(p)) { prev.set(p, x); q.push(p); } }); }
+function pathDown(from, to) { // from ancestor down to descendant, by the cheapest chain of parent links
+  const d = new Map([[to, 0]]), prev = new Map([[to, null]]), q = [to];
+  while (q.length) { q.sort((a, b) => d.get(a) - d.get(b)); const x = q.shift(); if (x === from) break;
+    upLinks(x).forEach(([p, how]) => { const c = d.get(x) + linkCost(x, p, how); if (!d.has(p) || c < d.get(p)) { d.set(p, c); prev.set(p, x); q.push(p); } }); }
   if (!prev.has(from)) return null; const out = []; let c = from; while (c) { out.push(c); c = prev.get(c); } return out;
 }
 const poss = n => n + (/s$/.test(n) ? "'" : "'s");
@@ -2904,7 +2915,9 @@ const FT = (() => {
     const kids = {}, roots = [];
     ids.forEach(id => { const u = up(id); if (u && ids.has(u.id)) (kids[u.id] = kids[u.id] || []).push(id); else roots.push(id); });
     const byB = id => (lvById[id] ? lvById[id].b : 9e9);
-    Object.values(kids).forEach(k => { k.sort((a, b) => byB(a) - byB(b)); const li = k.findIndex(c => LINE_IDS.has(c)); if (li >= 0 && k.length > 2) { const [c] = k.splice(li, 1); k.splice(Math.floor(k.length / 2), 0, c); } });
+    // the trunk: Jesus' line by fathers, including the kings Matthew passes over, so it runs straight down
+    const TRUNK = new Set(); for (let x = 'jesus', n = 0; x && n < 200; x = FR(x)[0], n++) TRUNK.add(x);
+    Object.values(kids).forEach(k => { k.sort((a, b) => byB(a) - byB(b)); const li = k.findIndex(c => TRUNK.has(c)); if (li >= 0 && k.length > 2) { const [c] = k.splice(li, 1); k.splice(Math.floor(k.length / 2), 0, c); } });
     const inTree = new Set(); (function walk(id) { inTree.add(id); (kids[id] || []).forEach(walk); })('adam');
     // rows follow time: a tribe link (generations not recorded) drops the person to the row of their own era on the line to Jesus
     const trunk = [...LINE_IDS].filter(i => lvById[i]).map(i => ({b: lvById[i].b, r: chainUp(i).length - 1})).sort((a, b) => a.b - b.b);
@@ -2942,7 +2955,7 @@ const FT = (() => {
         t.R.forEach((v, d) => { accR[d] = accR[d] === undefined ? v + o : Math.max(accR[d], v + o); });
       });
       let px = 0;
-      if (k.length) { const heir = LINE_IDS.has(id) ? k.findIndex(c => LINE_IDS.has(c)) : -1; px = heir >= 0 ? offs[heir] : (offs[0] + offs[offs.length - 1]) / 2; }
+      if (k.length) { const heir = TRUNK.has(id) ? k.findIndex(c => TRUNK.has(c)) : -1; px = heir >= 0 ? offs[heir] : (offs[0] + offs[offs.length - 1]) / 2; }
       for (const n in at) at[n] -= px; at[id] = 0;
       return {at, L: [-w / 2, ...accL.map(v => v - px)], R: [ownR(id), ...accR.map(v => v - px)]};
     }
@@ -3141,6 +3154,8 @@ function showRelation(a, b) {
   $('#relA').value = a; $('#relB').value = b;
   const A = ancestors(a), B = ancestors(b); let best = null;
   A.forEach((da, k) => { if (B.has(k)) { const s = da + B.get(k); if (!best || s < best.s) best = {k, s, da, db: B.get(k)}; } });
+  if (B.has(a)) best = {k: a, s: B.get(a)}; else if (A.has(b)) best = {k: b, s: A.get(b)}; // one is the other's ancestor
+  if (best && a !== b) { const pp = pathDown(best.k, best.k === a ? b : a); if (best.k === a || best.k === b) best.s = pp ? pp.length - 1 : best.s; }
   let html;
   const kn = kinNote(a, b);
   if (a === b) html = `<p>Choose two different people.</p>`;
