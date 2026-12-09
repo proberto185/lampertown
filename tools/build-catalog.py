@@ -44,6 +44,7 @@ PIECES = [  # presenter key, page, name, where it opens normally
     ('library', 'library/present-stage.html', 'The Library', 'library/index.html'),
     ('well', 'well/index.html', 'The Well', 'well/index.html'),
     ('churches', 'churches/index.html', 'The Seven Churches', 'churches/index.html'),
+    ('tabernacle', 'tabernacle/present-stage.html', 'The Tabernacle', 'index.html#tabernacle'),
 ]
 
 MAP_JS = r"""

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Tabernacle Study · Lampertown</title>
+<link href="../fonts.css" rel="stylesheet">
+<style>
+/* The Tabernacle Study for presenter mode (present.html?p=tabernacle): the Walk's paintings, the Priest's Year
+   plan with its golden path, and the study's other pictures, one view per lesson step (present-data.js).
+   Opened on its own, this page sends visitors to the Tabernacle in the Study Garden. */
+html,body{margin:0;height:100%;background:#000}
+.tst{position:relative;aspect-ratio:16/9;width:100%;overflow:hidden;container-type:inline-size;background:#1a1008;font-family:"Cormorant Garamond",Georgia,serif}
+.L{position:absolute;display:block;pointer-events:none;user-select:none}
+.view{position:absolute;inset:0;opacity:0;transition:opacity .7s ease;pointer-events:none}
+.view.on{opacity:1}
+
+/* the Walk's paintings */
+.cam{position:absolute;inset:0;overflow:hidden}
+.zoom{position:absolute;inset:0;transform-origin:0 0;transition:transform 1.8s cubic-bezier(.25,.1,.2,1);will-change:transform}
+.scene{position:absolute;inset:0;opacity:0;transition:opacity .9s ease}
+.scene.on{opacity:1}
+.fire,.flm{opacity:0;transition:opacity .17s linear}
+#vWalk[data-f="1"] .f1,#vWalk[data-f="2"] .f2,#vWalk[data-f="3"] .f3,#vWalk[data-f="4"] .f4{opacity:1}
+.go{opacity:0;transition:opacity 1.2s}.gc{transition:opacity 1.2s}
+#vWalk.gateopen .go{opacity:1}#vWalk.gateopen .gc{opacity:0}
+.vl,.vr{opacity:0}.vw{transition:opacity .25s}
+#vWalk.torn .vw{opacity:0}#vWalk.torn .vl,#vWalk.torn .vr{opacity:1}
+#vWalk.tearing .vl{transform-origin:left center;animation:tear 2.2s cubic-bezier(.3,.1,.2,1) .8s both}
+#vWalk.tearing .vr{transform-origin:right center;animation:tear 2.2s cubic-bezier(.3,.1,.2,1) .8s both}
+#vWalk.tearing .vw{opacity:1;animation:hide 0s linear .8s forwards}
+@keyframes tear{0%{transform:scaleX(1.68)}100%{transform:none}}
+@keyframes hide{to{opacity:0}}
+.cin{opacity:0;transition:opacity 2s}#vWalk.atone .cin{opacity:1}
+.glory{animation:glory 5s ease-in-out infinite}@keyframes glory{50%{opacity:.72}}
+.smoke{animation:smoke 6s ease-in-out infinite}.cloud{animation:smoke 9s ease-in-out infinite}
+@keyframes smoke{50%{transform:translateY(-1.2%) scaleX(1.04);opacity:.85}}
+.flame{position:absolute;pointer-events:none}
+.flame::before{content:"";position:absolute;left:50%;top:55%;width:300%;height:200%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(255,196,110,.55),rgba(255,170,70,.18) 55%,transparent);mix-blend-mode:screen}
+.flame.gl::before{opacity:var(--fl,.85)}
+/* the piece being taught: a soft spotlight and a glowing outline */
+.ring{position:absolute;border-radius:1.2cqw;box-shadow:0 0 0 .18cqw rgba(255,226,150,.9),0 0 2.2cqw rgba(255,214,120,.55),0 0 0 300cqw rgba(8,4,0,.32);
+  opacity:0;transition:opacity .8s,left 1.2s,top 1.2s,width 1.2s,height 1.2s;animation:pulse 2.8s ease-in-out infinite}
+.ring.on{opacity:1}
+@keyframes pulse{50%{box-shadow:0 0 0 .18cqw rgba(255,226,150,.45),0 0 1cqw rgba(255,214,120,.25),0 0 0 300cqw rgba(8,4,0,.32)}}
+
+/* the name plate, top left, like the Walk's title */
+.plate{position:absolute;left:2.4%;top:3%;z-index:20;max-width:44%;color:#fff4dc;text-shadow:0 2px 3px rgba(30,16,4,.9),0 1px 10px rgba(30,16,4,.6);transition:opacity .6s}
+.plate[hidden]{display:block;opacity:0}
+.plate small{display:block;font:600 1.35cqw Cinzel,serif;letter-spacing:.18em;text-transform:uppercase;color:#f2c063}
+.plate b{display:block;font-weight:700;font-size:3.6cqw;line-height:1.05;margin:.15em 0}
+.plate span{display:block;font-style:italic;font-weight:600;font-size:1.95cqw}
+
+/* the court from above (A Priest's Year) */
+.plsvg{position:absolute;inset:0;width:100%;height:100%}
+.plring{fill:rgba(255,214,110,0);transition:fill .8s}
+#vPlan[data-ring="court"] .r-court,#vPlan[data-ring="all"] .r-court,#vPlan[data-ring="plan"] .r-court{fill:rgba(255,214,110,.28)}
+#vPlan[data-ring="holy"] .r-holy,#vPlan[data-ring="all"] .r-holy,#vPlan[data-ring="plan"] .r-holy{fill:rgba(255,200,80,.5)}
+#vPlan[data-ring="most"] .r-most,#vPlan[data-ring="all"] .r-most,#vPlan[data-ring="plan"] .r-most{fill:rgba(255,236,170,.75)}
+#vPlan[data-ring="all"] .plfence{stroke-dasharray:40 30}
+.plfence{fill:none;stroke:#f8f4ea;stroke-width:12}
+.plgate{stroke:#6e2a5e;stroke-width:18}
+.plpost{fill:#a86f3b;stroke:#c9cdd2;stroke-width:5}
+.plpath{fill:none;stroke:url(#plLine);stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.plglow{fill:none;stroke:#f3c24f;stroke-width:46;stroke-linecap:round;stroke-linejoin:round;opacity:.75}
+.plhalo{fill:none;stroke:#ffe39a;stroke-width:8;opacity:0}
+.plhalo.on{animation:plHalo 2.4s ease-out infinite}
+@keyframes plHalo{0%{opacity:.9;r:30px}100%{opacity:0;r:150px}}
+.pltext{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:64px;fill:#3a2610;paint-order:stroke;stroke:#fff4dc;stroke-width:10}
+.pldim{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:700;font-size:54px;fill:#fff4dc;paint-order:stroke;stroke:#3a2610;stroke-width:8;opacity:0;transition:opacity .8s}
+#vPlan[data-ring="plan"] .pldim{opacity:1}
+#vPlan .plate{color:#2e1f0e;text-shadow:0 1px 0 #fff4dc,0 0 10px rgba(255,244,220,.9)}
+#vPlan .plate small{color:#8a5a1c}
+.sprite{left:2%;bottom:3%;height:46%;width:auto;filter:drop-shadow(0 4px 6px rgba(40,20,5,.35));transition:opacity .6s}
+.sprite.off{opacity:0}
+
+/* parchment pictures and cards */
+.parch{background:#efe2c2 url(../town/shared/parchment_tile.webp) center/30cqw repeat;color:#2e1f0e}
+.figs{position:absolute;inset:16% 5% 6%;display:grid;grid-template-columns:repeat(3,1fr);gap:3%}
+.figs figure{margin:0;display:flex;flex-direction:column;align-items:center;text-align:center}
+.figs img{width:100%;height:60%;object-fit:contain;filter:drop-shadow(0 .6cqw 1cqw rgba(60,35,10,.35))}
+.figs figcaption{margin-top:1.4cqw;font-size:1.8cqw;line-height:1.25}
+.figs b{display:block;font:700 2.1cqw Cinzel,serif;color:#5a3d17;margin-bottom:.3em}
+#vInside .plate,#vGarb .plate,#vBreast .plate{color:#2e1f0e;text-shadow:none}
+#vInside .plate small,#vGarb .plate small,#vBreast .plate small{color:#8a5a1c}
+.garb{position:absolute;inset:4% 4% 4% 40%;display:flex;align-items:center;justify-content:center;gap:5%}
+.garb img{max-height:100%;max-width:55%;filter:drop-shadow(0 .6cqw 1cqw rgba(60,35,10,.35))}
+.big1{position:absolute;inset:6% 6% 6% 42%;display:flex;align-items:center;justify-content:center}
+.big1 img{max-height:100%;max-width:100%;filter:drop-shadow(0 .6cqw 1cqw rgba(60,35,10,.35))}
+.side{position:absolute;left:4%;bottom:7%;width:34%;font-size:1.9cqw;line-height:1.3}
+.side li{margin:.35em 0}.side ul{padding-left:1.2em;margin:0}
+.side .motto{font:700 1.6cqw Cinzel,serif;letter-spacing:.12em;color:#8a5a1c;margin-top:1em}
+.card{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 10%;
+  background:radial-gradient(ellipse at 50% 45%,rgba(255,236,190,.0),rgba(0,0,0,.55)),#efe2c2 url(../town/shared/parchment_tile.webp) center/30cqw repeat;color:#2e1f0e}
+.card .k{font:600 1.4cqw Cinzel,serif;letter-spacing:.24em;text-transform:uppercase;color:#8a5a1c}
+.card h2{font-weight:700;font-size:4.4cqw;line-height:1.08;margin:.35em 0 .3em;color:#2b1d10}
+.card p{font-size:2.6cqw;line-height:1.3;font-style:italic;margin:.2em 0;color:#3a2614}
+.card cite{display:block;font:600 1.4cqw Cinzel,serif;letter-spacing:.12em;color:#8a5a1c;margin-top:1.2cqw;font-style:normal}
+.card .rule{width:20%;height:1px;background:#8a5a1c;margin:2cqw auto;opacity:.6}
+.card img{width:7cqw;height:auto;margin-bottom:1cqw}
+.card ol{text-align:left;display:inline-block;font-size:2.2cqw;line-height:1.35;margin:.4em 0 0;padding-left:1.4em}
+@media (prefers-reduced-motion:reduce){.zoom,.view,.scene{transition:none}.ring,.glory,.smoke,.cloud,.plhalo.on{animation:none}}
+</style>
+</head>
+<body>
+<script src="../flame.js"></script>
+<script src="../gospel-thread.js"></script>
+<script src="../present-kit.js"></script>
+<script src="../tabernacle.js"></script>
+<script src="present-data.js"></script>
+<div class="tst" id="stage">
+  <div class="view" id="vWalk"><div class="cam"><div class="zoom" id="zoom"></div></div><div class="plate" id="wPlate"></div></div>
+  <div class="view" id="vPlan"></div>
+  <div class="view parch" id="vInside"></div>
+  <div class="view parch" id="vGarb"></div>
+  <div class="view parch" id="vBreast"></div>
+  <div class="view" id="vMarch"></div>
+  <div class="view" id="vCard"><div class="card" id="cardIn"></div></div>
+</div>
+<script>
+(() => {
+  if (!window.LTP.on) { location.replace('../index.html#tabernacle'); return; }
+  const $ = s => document.querySelector(s);
+  const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+  const D = window.TAB_DATA, LS = window.TAB_LESSONS, A = '../town/tabernacle/', W = D.W, H = D.H;
+  const P = (v, t) => (v / t * 100).toFixed(3) + '%';
+  const at = n => { const b = D.BX[n]; return `left:${P(b[0], W)};top:${P(b[1], H)};width:${P(b[2], W)};height:${P(b[3], H)}`; };
+  const box = b => `left:${P(b[0], W)};top:${P(b[1], H)};width:${P(b[2] - b[0], W)};height:${P(b[3] - b[1], H)}`;
+  const byId = Object.fromEntries(D.ST.map(s => [s.id, s]));
+  const CLS = {cloud_pillar: 'cloud', gate_lifted: 'go', gate_hanging: 'gc', altar_smoke: 'smoke', incense_smoke: 'smoke', glory: 'glory', incense_cloud: 'cin',
+    vail_whole: 'vw', vail_torn_left: 'vl', vail_torn_right: 'vr', lamp_glow: ''};
+  const cls = n => { const m = n.match(/^(altar_fire|lamp_flames)_(\d)$/); if (m) return (m[1] === 'altar_fire' ? 'fire' : 'flm') + ' f' + m[2]; return CLS[n] || ''; };
+  const LIVE = !!(window.LampFlame && window.LampFlame.ok);
+  // the seven lamps of the lampstand, placed as on the Walk (tabernacle.js)
+  const LAMPS = [14.5, 85.5, 157.5, 229.5, 300.5, 370.5, 439.5].map((c, i) => {
+    const cx = 578 + c * 569 / 455, base = 854 + [37, 36, 36, 35, 33, 33, 34][i] * 58 / 46, h = 46, w = 30;
+    return `<div class="L flame" style="left:${P(cx - w / 2, W)};top:${P(base + h * .1 - h, H)};width:${P(w, W)};height:${P(h, H)}"></div>`;
+  }).join('');
+
+  // ——— build every view once ———
+  $('#zoom').innerHTML = Object.entries(D.SCENES).map(([k, s]) => `<div class="scene" data-scene="${k}">
+      <img class="L" src="${A}${s.bg}.webp" alt="${esc(s.alt)}" style="left:0;top:0;width:100%;height:100%">
+      ${s.layers.filter(([n]) => !(LIVE && n.startsWith('lamp_flames'))).map(([n]) => `<img class="L ${cls(n)}" src="${A}${n}.webp" alt="" style="${at(n)}">`).join('')}
+      ${LIVE && s.bg === 'holy_place' ? LAMPS : ''}</div>`).join('') + '<div class="ring" id="ring"></div>';
+  const pillars = []; for (let x = 200; x < 3000; x += 140) pillars.push([x, 200]); for (let y = 200; y < 1600; y += 140) pillars.push([3000, y]); for (let x = 3000; x > 200; x -= 140) pillars.push([x, 1600]); for (let y = 1600; y > 200; y -= 140) pillars.push([200, y]);
+  $('#vPlan').innerHTML = `<img class="L" src="${A}plan_ground.webp" alt="The court of the tabernacle seen from straight above, drawn to scale" style="left:0;top:0;width:100%;height:100%">
+    <svg class="plsvg" viewBox="0 0 3200 1800" aria-hidden="true">
+      <rect class="plring r-court" x="200" y="200" width="2800" height="1400"/><rect class="plring r-holy" x="1040" y="760" width="560" height="280"/><rect class="plring r-most" x="760" y="760" width="280" height="280"/>
+      <rect x="200" y="200" width="2800" height="1400" class="plfence"/><line x1="3000" y1="620" x2="3000" y2="1180" class="plgate"/>
+      ${pillars.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="13" class="plpost"/>`).join('')}
+      <defs><filter id="plBlur" filterUnits="userSpaceOnUse" x="0" y="0" width="3200" height="1800"><feGaussianBlur stdDeviation="14"/></filter>
+        <radialGradient id="plOrbG"><stop offset="0" stop-color="#fffbe8"/><stop offset=".25" stop-color="#ffe9a8" stop-opacity=".95"/><stop offset=".6" stop-color="#f5c050" stop-opacity=".45"/><stop offset="1" stop-color="#f5c050" stop-opacity="0"/></radialGradient>
+        <linearGradient id="plLine" gradientUnits="userSpaceOnUse" x1="200" y1="0" x2="3000" y2="0"><stop offset="0" stop-color="#e9b949"/><stop offset=".5" stop-color="#fff0b8"/><stop offset="1" stop-color="#e9b949"/></linearGradient></defs>
+      <path id="plGlow" class="plglow" d="" filter="url(#plBlur)"/><path id="plPath" class="plpath" d=""/>
+      <circle id="plHalo" class="plhalo" r="70" cx="-300" cy="-300"/>
+      <g id="plOrb" transform="translate(-300 -300)"><circle r="95" fill="url(#plOrbG)"/><circle r="15" fill="#fffdf2"/></g>
+      <text x="3040" y="610" class="pltext">Gate</text><text x="2300" y="1040" class="pltext" text-anchor="middle">Altar</text><text x="1950" y="1010" class="pltext" text-anchor="middle">Laver</text><text x="1320" y="740" class="pltext" text-anchor="middle">Holy Place</text><text x="900" y="740" class="pltext" text-anchor="middle">Most Holy</text>
+      <text x="1600" y="1700" class="pldim" text-anchor="middle">The court: 100 × 50 cubits (about 150 × 75 feet)</text>
+      <text x="1180" y="1130" class="pldim" text-anchor="middle">The tent: 30 × 10 cubits</text>
+    </svg><img class="L sprite off" id="sprite" alt=""><div class="plate" id="pPlate"></div>`;
+  $('#vInside').innerHTML = `<div class="plate"><small>Behind the vail</small><b>Inside the ark</b><span>Hebrews 9:4</span></div><div class="figs">
+      <figure><img src="${A}tables_of_stone.webp" alt="Two flat tablets of stone"><figcaption><b>The tables of stone</b>The Ten Commandments, written by the finger of God</figcaption></figure>
+      <figure><img src="${A}pot_of_manna.webp" alt="A golden jar of manna"><figcaption><b>The golden pot of manna</b>The bread God gave in the wilderness</figcaption></figure>
+      <figure><img src="${A}aarons_rod.webp" alt="A rod with almond blossoms"><figcaption><b>Aaron’s rod that budded</b>Buds, blossoms and almonds overnight</figcaption></figure></div>`;
+  $('#vGarb').innerHTML = `<div class="plate"><small>For glory and for beauty</small><b>The high priest’s garments</b><span>Exodus 28</span></div>
+    <div class="side"><ul><li><b>The ephod</b>, with an onyx stone on each shoulder</li><li><b>The breastplate</b>, twelve stones</li><li><b>The robe</b> of blue, with bells and pomegranates</li><li><b>The mitre</b>, with a plate of pure gold</li></ul><div class="motto">Holiness to the Lord</div></div>
+    <div class="garb"><img src="${A}high_priest_glory.webp" alt="The high priest in his garments of glory and beauty"></div>`;
+  $('#vBreast').innerHTML = `<div class="plate"><small>Upon his heart</small><b>The breastplate</b><span>Exodus 28:15–30</span></div>
+    <div class="side"><ul><li>A span square, doubled</li><li>Twelve stones in four rows</li><li>One stone for each tribe, its name engraved</li><li>Worn “for a memorial before the LORD continually”</li></ul></div>
+    <div class="big1"><img src="${A}breastplate.webp" alt="The breastplate with twelve stones in four rows"></div>`;
+  $('#vMarch').innerHTML = `<img class="L" src="${A}march.webp" alt="A desert road leading toward the pillar of cloud" style="left:0;top:0;width:100%;height:100%">
+    <img class="L" src="${A}wagon_oxen.webp" alt="A Levite wagon pulled by two oxen" style="${box([100, 1200, 1200, 1750])};object-fit:contain">
+    <img class="L" src="${A}carried_bundle.webp" alt="Two Levites carrying a wrapped holy piece" style="${box([980, 1130, 1940, 1706])};object-fit:contain">
+    <img class="L" src="${A}carried_ark.webp" alt="Four Levites carrying the ark under a cloth of blue" style="${box([1820, 1030, 2910, 1685])};object-fit:contain">
+    <div class="plate"><small>Numbers 4, 7 and 10</small><b>Packing up and the march</b><span>The holy things carried on shoulders</span></div>`;
+
+  // the fire and the painted lamp flames flicker through four frames
+  let frame = 0; setInterval(() => { frame = (frame + 1) % 4; $('#vWalk').dataset.f = frame + 1; }, 170);
+
+  function show(id) { document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === id)); }
+  function card(html) { $('#cardIn').innerHTML = html; show('vCard'); }
+
+  // ——— a painting from the Walk ———
+  const ZOOM = {gate: 1.05, altar: 1.12, laver: 1.16, door: 1.12, table: 1.1, lampstand: 1.1, incense: 1.16, vail: 1.06, ark: 1.06};
+  const SUB = {camp: 'Before you go in', outside: 'Outside the court', court: 'The court', holy: 'The Holy Place', most: 'The Most Holy Place'};
+  function walk(v) {
+    const holyroom = v.scene === 'holyroom', s = byId[holyroom ? 'incense' : v.scene], focus = !holyroom && !v.wide && s.id !== 'camp';
+    const w = $('#vWalk');
+    w.querySelectorAll('.scene').forEach(d => d.classList.toggle('on', d.dataset.scene === s.scene));
+    const k = focus ? (ZOOM[s.id] || 1) : 1, cx = (s.hot[0] + s.hot[2]) / 2 / W * 100, cy = (s.hot[1] + s.hot[3]) / 2 / H * 100;
+    $('#zoom').style.transform = k === 1 ? 'none' : `translate(${((1 - k) * cx).toFixed(2)}%, ${((1 - k) * cy).toFixed(2)}%) scale(${k})`;
+    const r = $('#ring'); r.classList.toggle('on', focus); if (focus) r.style.cssText = box(s.hot);
+    w.classList.toggle('gateopen', v.gate === 'open');
+    w.classList.toggle('atone', !!v.atone);
+    w.classList.remove('tearing'); w.classList.toggle('torn', !!v.torn);
+    if (v.tearing) { void w.offsetWidth; w.classList.add('tearing'); }
+    $('#wPlate').innerHTML = holyroom ? '<small>Inside the tent</small><b>The Holy Place</b><span>20 × 10 cubits, lit only by the lampstand</span>'
+      : s.id === 'camp' ? '<small>The Tabernacle Study</small><b>The camp of Israel</b><span>God’s tent in the middle of His people</span>'
+      : v.torn ? '<small>What changed</small><b>The veil torn</b><span>Matthew 27:51</span>'
+      : v.gate === 'open' ? '<small>Outside the court</small><b>Coming with an offering</b><span>Leviticus 1:3–4</span>'
+      : v.atone ? '<small>Once a year</small><b>The Day of Atonement</b><span>Leviticus 16</span>'
+      : `<small>${esc(SUB[s.scene])}</small><b>${esc(s.name)}</b>${s.size && !/^Not given/.test(s.size) ? `<span>${esc(s.size)}</span>` : ''}`;
+    show('vWalk');
+  }
+
+  // ——— the court from above, with the golden path (A Priest's Year) ———
+  let raf = 0;
+  function trail(keys) {
+    const core = $('#plPath'), glow = $('#plGlow'), orb = $('#plOrb'), halo = $('#plHalo');
+    cancelAnimationFrame(raf); halo.classList.remove('on');
+    if (!keys || !keys.length) { core.setAttribute('d', ''); glow.setAttribute('d', ''); orb.setAttribute('transform', 'translate(-300 -300)'); return; }
+    const d = keys.map((k, i) => `${i ? 'L' : 'M'}${D.PL[k][0]} ${D.PL[k][1]}`).join(' ');
+    core.setAttribute('d', d); glow.setAttribute('d', d);
+    const len = core.getTotalLength ? core.getTotalLength() : 0, end = D.PL[keys[keys.length - 1]];
+    [core, glow].forEach(p => { p.style.strokeDasharray = `${len + 1} ${len + 1}`; p.style.strokeDashoffset = len; });
+    const place = t => { const off = len * (1 - t); core.style.strokeDashoffset = off; glow.style.strokeDashoffset = off; const q = len ? core.getPointAtLength(len * t) : {x: end[0], y: end[1]}; orb.setAttribute('transform', `translate(${q.x.toFixed(1)} ${q.y.toFixed(1)})`); };
+    const done = () => { halo.setAttribute('cx', end[0]); halo.setAttribute('cy', end[1]); halo.classList.add('on'); };
+    if (!len) { place(1); done(); return; }
+    const dur = Math.min(4200, 1400 + len * 1.1), t0 = performance.now(), ease = x => x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+    const tick = now => { const x = Math.min(1, (now - t0) / dur); place(ease(x)); if (x < 1) raf = requestAnimationFrame(tick); else done(); };
+    place(0); setTimeout(() => { raf = requestAnimationFrame(tick); }, 600);
+  }
+  function plan(v) {
+    const p = $('#vPlan'), sp = $('#sprite');
+    if (v.plan === 'pattern') {
+      p.dataset.ring = 'plan'; trail(null); sp.classList.add('off');
+      $('#pPlate').innerHTML = '<small>Exodus 25–27</small><b>Made after the pattern</b><span>The court from above, drawn to scale</span>';
+    } else {
+      const ch = D.YEAR.find(y => y.id === v.plan), st = ch.steps[v.i || 0];
+      p.dataset.ring = st.ring; trail(st.path);
+      if (ch.sprite) { sp.src = A + ch.sprite + '.webp'; sp.classList.remove('off'); } else sp.classList.add('off');
+      $('#pPlate').innerHTML = `<small>${esc(ch.n)}</small><b>${esc(st.who ? st.who : st.h.replace(/^\d+\.\s*/, ''))}</b>${st.who ? `<span>${esc(st.h)}</span>` : ''}`;
+    }
+    show('vPlan');
+  }
+
+  // ——— the lessons, on the teaching cycle Engage → Instruct → Apply → Assess ———
+  const lesson = id => LS.find(l => l.id === id) || LS[0];
+  const objHtml = l => `<h4>Lesson objectives</h4><p>By the end of this lesson, participants will be able to:</p><ol>${l.obj.map(o => `<li>${esc(o)}</li>`).join('')}</ol><h4>Big idea</h4><p>${esc(l.big)}</p><h4>Key verse</h4><p>“${esc(l.verse.t)}” ${esc(l.verse.r)}</p><h4>Why this matters</h4><p>${esc(l.why)}</p>`;
+  function steps(id) {
+    const l = lesson(id), o = objHtml(l), name = l.title.replace(/^\d+\.\s*/, '');
+    return [
+      {id: 'hook', title: `Engage · ${name}`, cap: l.hook, ref: '', read: `${l.hook} Let the class answer, then: today we go into the tabernacle. ${l.why}`, ask: [['Hook', l.hook]], more: o},
+      ...l.steps.map((x, i) => ({id: 's' + (i + 1), title: `Instruct · ${x.t}`, cap: x.say, ref: x.r, read: `“${x.v}” (${x.vr || x.r}, KJV) ${x.say}`,
+        ask: [['Point', x.point], ...x.ask], more: (x.more || '') + o})),
+      {id: 'apply', title: 'Apply · Live it', cap: l.big, ref: l.verse.r, read: `${l.big} ${l.live}`, ask: [['Live', l.live]],
+        more: `<h4>Take-home</h4><p>${esc(l.home)}</p><h4>Prayer</h4><p>${esc(l.pray)}</p><h4>Go deeper</h4><p><a href="../index.html#tabernacle" target="_blank" rel="noopener">The Tabernacle Study</a> · <a href="../index.html#tabernacle-blueprint" target="_blank" rel="noopener">The 3D Blueprint</a> · <a href="../index.html#tabernacle-year" target="_blank" rel="noopener">A Priest’s Year</a> · <a href="../way-home/index.html" target="_blank" rel="noopener">The Way Home</a></p>`},
+      {id: 'assess', title: 'Assess · Quick check', cap: `“${l.verse.t}”`, ref: l.verse.r, read: 'Ask the quick-check questions. The answers are under More to share.',
+        ask: l.check.map(c => ['Check', c[0]]), more: `<h4>Answers</h4>${l.check.map(c => `<p><b>${esc(c[0])}</b><br>${esc(c[1])}</p>`).join('')}<h4>Memory verse</h4><p>“${esc(l.verse.t)}” ${esc(l.verse.r)}</p>`}
+    ];
+  }
+  function go(id, i) {
+    const l = lesson(id), n = l.steps.length;
+    if (i === 0) return card(`<div><img src="${A}icon_ark.webp" alt=""><div class="k">The Tabernacle Study · ${esc(l.title.replace(/^(\d+)\..*/, 'Lesson $1'))}</div><h2>${esc(l.title.replace(/^\d+\.\s*/, ''))}</h2><div class="rule"></div><p>${esc(l.hook)}</p></div>`);
+    if (i === n + 1) return card(`<div><div class="k">Apply</div><h2>${esc(l.big)}</h2><div class="rule"></div><p>${esc(l.live)}</p></div>`);
+    if (i >= n + 2) return card(`<div><div class="k">Memory verse</div><p style="font-size:3.2cqw">“${esc(l.verse.t)}”</p><cite>${esc(l.verse.r)}</cite></div>`);
+    const v = l.steps[i - 1].view;
+    if (v.scene) return walk(v);
+    if (v.plan) return plan(v);
+    if (v.inside) return show('vInside');
+    if (v.garb) return show('vGarb');
+    if (v.breast) return show('vBreast');
+    if (v.march) return show('vMarch');
+  }
+
+  LTP.register({
+    piece: 'tabernacle', stage: '#stage', aspect: '16/9',
+    lessons: () => LS.map(l => ({id: l.id, title: l.title, sub: l.sub})),
+    steps, go
+  });
+})();
+</script>
+</body>
+</html>

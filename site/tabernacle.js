@@ -113,6 +113,7 @@
         <button type="button" role="tab" data-mode="walk">The Walk</button>
         <button type="button" role="tab" data-mode="blueprint">The Blueprint</button>
         <button type="button" role="tab" data-mode="year">A Priest’s Year</button>
+        <a class="tbpres" id="tbPres" hidden href="present.html?p=tabernacle" target="_blank" rel="noopener" title="Teach the Tabernacle to a class on a TV or projector, with your own notes">Present to a class ›</a>
       </div>
       <div class="tbwrap" id="tbWalk">
         <div class="tst" id="tbst"><div class="tbcam"><div class="tbzoom" id="tbZoom">${scenes}${hots}</div></div>
@@ -150,6 +151,9 @@
     $('#tbTitle').textContent = s.id === 'camp' ? 'The Tabernacle Study' : s.name;
     $('#tbSub').textContent = {camp: 'Walk from the gate to the mercy seat.', outside: 'The court of the tabernacle', court: 'The court of the tabernacle', holy: 'The Holy Place', most: 'The Most Holy Place'}[s.scene];
     card(); save();
+    // teachers (lampertown.com/teach) get a Present button that opens the lesson for this part of the tent
+    const pb = $('#tbPres'); if (pb) { let on = false; try { on = localStorage.getItem('lt-teacher') === '1'; } catch (e) {}
+      pb.hidden = !on; pb.href = 'present.html?p=tabernacle#' + ({camp: 'dwell', outside: 'dwell', court: 'court', holy: 'holy', most: 'vail'}[s.scene] || 'dwell') + '/0'; }
     if (!(opts && opts.keepHash)) try { history.replaceState(null, '', '#tabernacle-walk-' + s.id); } catch (e) {}
     animate(true);
   }
@@ -624,4 +628,6 @@
   }
   function hide() { document.body.classList.remove('tab-on'); const t = $('#tb'); if (t) t.hidden = true; animate(false); clearInterval(counting); if (B3) B3.pause(); }
   window.TAB = {show, hide};
+  // the Walk's and the Year's data, for the presenter stage (tabernacle/present-stage.html)
+  window.TAB_DATA = {ST, SCENES, BX, YEAR, PL, W, H};
 })();
