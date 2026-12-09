@@ -148,6 +148,17 @@ header p{color:#b9cbca;max-width:70ch}
 .bar .th img.wide{width:100%;height:100%;max-width:none;object-fit:cover;object-position:85% 50%;border-radius:4px}
 .bar .tr{position:relative;display:flex;align-items:flex-end;gap:10px;border-bottom:2px solid rgba(232,182,76,.35);padding-bottom:2px;min-height:20px}
 .bar .tr img.pic{flex:none;display:block;height:auto;transition:width .5s,margin .5s;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
+.bar:not(.ark) .tr img.pic,.bar:not(.ark) .th{cursor:grab;touch-action:none;user-select:none;-webkit-user-drag:none}
+.bar.drag .tr img.pic{cursor:grabbing}
+.bar.lift{position:relative;z-index:4}
+.bar.lift .tr img.pic{filter:drop-shadow(0 6px 10px rgba(0,0,0,.55)) drop-shadow(0 0 2px #fff)}
+.onark{display:inline-block;margin-top:5px;font:600 12.5px/1 inherit;font-family:inherit;color:#3a2a10;background:#e8b64c;border:0;border-radius:999px;padding:6px 11px;cursor:pointer}
+.bar.lift .tr img.pic.tiny{outline:2px solid #e8b64c;outline-offset:5px;border-radius:3px;animation:tinyp 1.6s ease-in-out infinite}
+@keyframes tinyp{50%{outline-offset:9px;outline-color:rgba(232,182,76,.35)}}
+.onark.on{background:#5b7f86;color:#fff}
+.onark:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.scl-tools{position:relative;z-index:6;display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 14px;font-size:14px;color:var(--soft)}
+.scl-tools button{font:600 13px/1 inherit;font-family:inherit;background:transparent;border:1px solid var(--line);color:inherit;border-radius:999px;padding:7px 12px;cursor:pointer}
 .bar .ct{font-size:14px;color:var(--soft);white-space:nowrap;padding-bottom:2px}
 @media(max-width:600px){.bar{grid-template-columns:minmax(0,1fr)}.bar .tr{flex-wrap:wrap}.bar .ct{white-space:normal}.stats{grid-template-columns:1fr 1fr}}
 </style>
@@ -155,6 +166,7 @@ header p{color:#b9cbca;max-width:70ch}
   <h2>2 · How big was it? Line it up against things kids know</h2>
   <p class="lede">The same numbers, made to feel real. Every picture is drawn to the same scale as the ark. The little picture on the left is just a close-up. The units and cubit you chose above carry down here, so a teacher can switch to the royal cubit and watch the ark grow.</p>
   <div class="stats" id="stats"></div>
+  <div class="scl-tools"><span>&#9757; Drag any picture (or its close-up) up onto the ark, or press <b>Slide onto the ark</b>.</span><button type="button" id="sclClear">Clear the ark</button></div>
   <div class="bars" id="bars"></div>
   <p class="note" style="margin-top:14px">Comparison sizes are typical, rounded figures: a football field is 360 ft end line to end line, a jumbo jet about 231 ft, a school bus about 40 ft.</p>
 </div></section>
@@ -327,6 +339,37 @@ $('#bZoom').onclick=()=>{const z=$('#zoomer').classList.toggle('big');$('#bZoom'
 /* end view */
 function endView(){$('#endNote').textContent='Seen end-on (Genesis 6:15): '+fmt(50)+' wide and '+fmt(30)+' tall, its pointed bow seen head-on.'}
 
+/* ---------- 2. Scale: drag things onto the ark ---------- */
+function wireDrag(){
+  const bars=$('#bars'), ark=bars.querySelector('.bar.ark img.pic'); if(!ark)return;
+  const rows=[];
+  bars.querySelectorAll('.bar:not(.ark)').forEach(row=>{
+    const pic=row.querySelector('img.pic'), th=row.querySelector('.th'), btn=row.querySelector('.onark');
+    const st={x:0,y:0,on:false};
+    pic.draggable=false; th.querySelector('img').draggable=false;
+    const set=(x,y,anim)=>{st.x=x;st.y=y;pic.style.transition=anim?'transform .65s cubic-bezier(.3,1.25,.5,1),width .5s,margin .5s':'none';pic.style.transform=`translate(${x}px,${y}px)`;row.classList.toggle('lift',!!(x||y));pic.classList.toggle('tiny',pic.getBoundingClientRect().width<14)};
+    const home=()=>{const r=pic.getBoundingClientRect();return{l:r.left-st.x,b:r.bottom-st.y,w:r.width}};
+    const target=x=>{const h=home(),a=ark.getBoundingClientRect();const y=a.bottom-2-h.b;
+      if(x==null)x=a.left+(a.width-h.w)*(+row.dataset.at||.5)-h.l;
+      x=Math.max(a.left-h.l,Math.min(a.right-h.w-h.l,x));return[x,y]};
+    const mark=on=>{st.on=on;btn.innerHTML=on?'Slide it back &#9660;':'Slide onto the ark &#9650;';btn.classList.toggle('on',on)};
+    const go=on=>{mark(on);if(on){const[x,y]=target();set(x,y,1)}else set(0,0,1)};
+    btn.onclick=()=>go(!st.on);
+    let d=null;
+    const mv=e=>{if(d)set(d.x0+e.clientX-d.sx,d.y0+e.clientY-d.sy,0)};
+    const up=()=>{removeEventListener('pointermove',mv);row.classList.remove('drag');if(!d)return;
+      const moved=Math.abs(st.x-d.x0)+Math.abs(st.y-d.y0); d=null;
+      if(moved<4){go(!st.on);return}            // a tap toggles
+      const a=ark.getBoundingClientRect(),p=pic.getBoundingClientRect(),cy=(p.top+p.bottom)/2;
+      if(cy<a.bottom+60&&cy>a.top-120){const[x,y]=target(st.x);mark(true);set(x,y,1)}else go(false)};
+    const down=e=>{if(e.button>0)return;e.preventDefault();d={sx:e.clientX,sy:e.clientY,x0:st.x,y0:st.y};row.classList.add('drag');addEventListener('pointermove',mv);addEventListener('pointerup',up,{once:true});addEventListener('pointercancel',up,{once:true})};
+    pic.addEventListener('pointerdown',down); th.addEventListener('pointerdown',down);
+    rows.push({st,go,refit:()=>{if(st.on){const[x,y]=target();set(x,y,0)}}});
+  });
+  $('#sclClear').onclick=()=>rows.forEach(r=>r.go(false));
+  window._sclRefit=()=>rows.forEach(r=>r.refit());
+}
+addEventListener('resize',()=>{clearTimeout(window._sclT);window._sclT=setTimeout(()=>window._sclRefit&&window._sclRefit(),150)});
 /* ---------- 2. Scale ---------- */
 function scaleView(){
   const ft=c=>c*CI/12, arkFt=ft(300);
@@ -335,8 +378,8 @@ function scaleView(){
     {n:'Noah\'s ark',d:'Genesis 6:15',f:arkFt,c:'ark',im:'ark'},
     {n:'Football field',d:'goal posts at both ends',f:360,im:'football',a0:12.458/3620,a1:3607.542/3620},
     {n:'Jumbo jet',d:'nose to tail, about',f:231,im:'jet'},
-    {n:'School bus',d:'full size, about',f:40,im:'bus',a0:5/2161,a1:2154/2161},
-    {n:'A grown man',d:'5 ft 8 in',f:68/12,im:'man',tall:565/1762}
+    {n:'School bus',d:'full size, about',f:40,im:'bus',at:.2,a0:5/2161,a1:2154/2161},
+    {n:'A grown man',d:'5 ft 8 in',f:68/12,im:'man',at:.655,tall:565/1762}
   ];
   const mx=Math.max(...L.map(x=>x.f));
   const lenOf=f=>U==='cubit'?Math.round(f*12/CI).toLocaleString()+' cubits':U==='ft'?Math.round(f).toLocaleString()+' ft':(Math.round(f*0.3048*10)/10).toLocaleString()+' m';
@@ -346,7 +389,8 @@ function scaleView(){
     else{const a0=x.a0||0,a1=x.a1||1,k=x.f/(a1-a0);wFt=k;lFt=-a0*k}
     const w=wFt/mx*100,ml=lFt/mx*100, src='img/size/'+x.im+'.webp';
     const fit=x.c==='ark'?'':(arkFt/x.f>=1.05?`${(Math.round(arkFt/x.f*10)/10).toLocaleString()} fit along the ark`:'longer than the ark');
-    return `<div class="bar ${x.c||''}"><div class="nm"><span class="th"><img src="${src}" alt=""${x.f>300?' class="wide"':''}></span><span>${x.n}<small>${x.d} · ${lenOf(x.f)}${x.tall?' tall':''}</small></span></div><div class="tr"><img class="pic" src="${src}" alt="${x.n} drawn to scale" style="width:${w}%;margin-left:${ml}%;min-width:${x.tall?2:4}px"><span class="ct">${fit}</span></div></div>`}).join('');
+    return `<div class="bar ${x.c||''}" data-at="${x.at||.5}"><div class="nm"><span class="th"><img src="${src}" alt=""${x.f>300?' class="wide"':''}></span><span>${x.n}<small>${x.d} · ${lenOf(x.f)}${x.tall?' tall':''}</small>${x.c==='ark'?'':'<button type="button" class="onark">Slide onto the ark &#9650;</button>'}</span></div><div class="tr"><img class="pic" src="${src}" alt="${x.n} drawn to scale" style="width:${w}%;margin-left:${ml}%;min-width:${x.tall?2:4}px"><span class="ct">${fit}</span></div></div>`}).join('');
+  wireDrag();
   const lf=arkFt,wf=ft(50),hf=ft(30),area=3*lf*wf,vol=lf*wf*hf,m3=vol*0.0283168;
   const S=[[fmt(300),'long'],[fmt(50),'wide'],[fmt(30),'tall'],[fmtA(3*300*50),'of floor on three decks'],[(Math.round(area/57600*10)/10)+' football fields','of deck space (with end zones)'],[Math.round(m3/2500)+' Olympic pools','of water would fill it']];
   $('#stats').innerHTML=S.map(s=>`<div class="stat"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('');
