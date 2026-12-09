@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noah's Ark · Lampertown</title>
+<meta name="description" content="Genesis 6–9: slide the hull away to see inside the ark at its true scriptural dimensions, line it up against things you know, drag through the 370 days of the flood year, and walk the story step by step in photographs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: reverent, awe-struck, exact — a shipwright's plan of something God designed
+   IDEA: the ark as a working blueprint you can cut open, measure, and live through
+   PICTURE: the ark itself, true 10:1 proportions, sliced open by a gold blade
+   COLOUR and TYPE: deep flood-sea teal ground, pitch-black wood, lamp gold accent; Marcellus titles, Source Sans body
+   LAYOUT: three full-width bands, each one big working figure with its controls and a reading card */
+:root{color-scheme:light dark;--bg:light-dark(#e9efed,#0b1a1d);--panel:light-dark(#ffffff,#132a2e);--ink:light-dark(#122326,#e6eeec);--soft:light-dark(#4b6266,#9fb4b3);--gold:light-dark(#9a6a10,#e8b64c);--line:light-dark(#c7d4d2,#24434a);--band2:light-dark(#dde7e5,#0f2226)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:21px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--soft);max-width:68ch;margin:0 0 1.2em}
+button{font:600 15px "Source Sans 3",sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#1a1206}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.note{font-size:14px;color:var(--soft)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.code{display:none!important}
+.ltown-bar{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:16px;height:48px;padding:0 16px;background:linear-gradient(#1c2c4d,#14213b);border-bottom:1px solid rgba(232,195,124,.4);font-family:"Cormorant Garamond",Georgia,serif;color:#f4e7c9}
+.ltown-bar a{color:#f4e7c9;text-decoration:none}
+.ltb-brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:22px}.ltb-brand img{width:30px;height:30px}
+.ltb-here{font-style:italic;font-size:18px;opacity:.85;white-space:nowrap}
+.ltb-sp{flex:1}
+.ltb-back{font-size:17px;font-weight:700;white-space:nowrap;padding:5px 14px;border-radius:8px;background:linear-gradient(#8d5726,#5c3313);border:1px solid #b07c43;color:#fbefd5!important}
+@media(max-width:720px){.ltb-here{display:none}.ltb-back{font-size:15px;padding:4px 10px}.ltb-brand{font-size:19px}}
+</style>
+</head>
+<body>
+<nav class="ltown-bar" aria-label="Lampertown"><a class="ltb-brand" href="../index.html#home"><img src="data:image/webp;base64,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" alt="">Lampertown</a><span class="ltb-here">Noah's Ark</span><span class="ltb-sp"></span><a class="ltb-back" href="../index.html#stories">&lsaquo; Back to the Story Gallery</a></nav>
+
+<style>
+header.band{background:linear-gradient(180deg,#081316,#0e2428);color:#e6eeec;padding-bottom:20px}
+header .kick{color:#e8b64c;font-weight:700;font-size:15px;margin:0 0 6px}
+header p{color:#b9cbca;max-width:70ch}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.jump a{color:#e6eeec;text-decoration:none;border:1px solid #2c5158;border-radius:22px;padding:10px 16px;font-weight:600;font-size:15px}
+.jump a:hover{border-color:#e8b64c}
+</style>
+<header class="band"><div class="wrap">
+  <p class="kick"><a href="../index.html#home" style="color:inherit">Home</a> › <a href="../index.html#stories" style="color:inherit">Step inside a story</a> › Genesis 6–9</p>
+  <h1>Noah's Ark and the Flood</h1>
+  <p>God gave Noah the exact plan: gopher wood, rooms, pitch within and without, 300 cubits by 50 by 30, a window, a door and three stories. Step aboard four ways: cut the ark open, measure it against things you know, live through the flood year day by day, and walk the story in photographs.</p>
+  <nav class="jump"><a href="#cutaway">1 · The Cutaway</a><a href="#scale">2 · How big was it?</a><a href="#year">3 · The Flood Year</a><a href="#steps">4 · The story steps</a><a href="#fit">What Scripture says</a></nav>
+</div></header>
+
+<style>
+#cutaway{background:var(--bg)}
+.unitbar{display:flex;flex-wrap:wrap;gap:16px;margin:0 0 14px}
+.unitbar .grp{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.unitbar .lbl{font-size:14px;color:var(--soft);margin-right:2px}
+.cut{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:start}.cutbelow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}@media(max-width:900px){.cutbelow{grid-template-columns:minmax(0,1fr)}}
+#cutaway .wrap{max-width:none}
+.frame{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#0c1f24}
+.zoomer{overflow-x:auto}
+.zoomer svg{display:block;width:190%;height:auto;touch-action:pan-y}
+.zoomer.big svg{width:340%}
+.zoomer{scrollbar-width:thin}
+.hs{cursor:pointer}.hs circle{fill:rgba(0,0,0,.35);stroke:none}.hs.on circle{fill:#fff}.hs text{font:700 58px "Source Sans 3";fill:#1a1206;pointer-events:none}
+.hs:focus{outline:none}.hs:focus-visible circle{stroke:#fff;stroke-width:8}
+.slide{display:flex;gap:12px;align-items:center;padding:12px 14px;background:var(--panel);border-top:1px solid var(--line)}
+.slide input{flex:1;accent-color:#e8b64c;height:44px}
+.slide span{font-size:14px;color:var(--soft);white-space:nowrap}
+#info .det{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;margin-bottom:10px;display:block}
+#info .tag{display:inline-block;font-size:13px;font-weight:700;border-radius:10px;padding:2px 10px;margin-bottom:8px}
+.tag.s{background:#e8b64c;color:#1a1206}.tag.n{border:1px dashed var(--soft);color:var(--soft)}
+#info .val{font-family:Marcellus,serif;font-size:30px;margin:2px 0 8px;color:var(--gold)}
+#info blockquote{margin:10px 0;padding-left:12px;border-left:3px solid var(--gold);font-style:italic}
+.endv{margin-top:14px}
+.code{position:absolute;left:8px;top:8px;background:rgba(0,0,0,.65);color:#e8b64c;font:700 13px "Source Sans 3";padding:2px 8px;border-radius:8px}
+@media(max-width:900px){.cut{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="cutaway"><div class="wrap">
+  <h2>1 · The Cutaway: slide the blade, see inside</h2>
+  <p class="lede">The ark from the side at its true 300 × 30 cubit proportions. Scroll sideways along its 300 cubits, then drag the gold blade (or the slider underneath) and the hull peels away to show the three stories inside, the way the Well's then-and-now slider works. Tap any gold number for the measurement and the verse behind it.</p>
+  <div class="unitbar">
+    <div class="grp" role="group" aria-label="Units"><span class="lbl">Show in</span>
+      <button data-u="cubit" aria-pressed="true">Cubits</button><button data-u="ft" aria-pressed="false">Feet</button><button data-u="m" aria-pressed="false">Meters</button></div>
+    <div class="grp" role="group" aria-label="Cubit length"><span class="lbl">Cubit</span>
+      <button data-c="18" aria-pressed="true">18 in (common)</button><button data-c="20.6" aria-pressed="false">20.6 in (royal)</button></div>
+  </div>
+  <div class="row" style="margin-bottom:12px">
+    <button id="mScr" aria-pressed="true">Scripture only</button>
+    <button id="mPos" aria-pressed="false">One possible layout</button>
+    <button id="bDim" aria-pressed="true">Dimension lines</button>
+    <button id="bZoom" aria-pressed="false">Look closer</button>
+  </div>
+  <div class="cut">
+    <div>
+      <div class="frame">
+        <div class="zoomer" id="zoomer">
+          <svg id="ark" viewBox="0 50 5504 850" role="img" aria-label="Photograph of the ark from the side with a sliding cutaway">
+            <defs><clipPath id="clipOut"><rect id="clipR" x="2752" y="0" width="2752" height="900"/></clipPath></defs>
+            <image id="inImg" href="img/A2big.jpg" x="0" y="0" width="5504" height="900"/>
+            <image href="img/A1big.jpg" x="0" y="0" width="5504" height="900" clip-path="url(#clipOut)"/>
+            <g id="dims" font-family="Source Sans 3" font-weight="700" fill="#f4e3b4">
+              <image href="img/e/ark_cubit_rule.png" x="352" y="705" width="4800" height="110" preserveAspectRatio="none"/>
+              <rect x="2300" y="822" width="904" height="72" rx="14" fill="#0b1a1d"/>
+              <text id="lenT" x="2752" y="872" text-anchor="middle" font-size="54">300 cubits long</text>
+              <image href="img/e/ark_height_rule.png" x="5250" y="200" width="70" height="480" preserveAspectRatio="none"/>
+              <rect x="4880" y="100" width="300" height="70" rx="14" fill="#0b1a1d"/>
+              <text id="hgtT" x="5030" y="148" text-anchor="middle" font-size="50">30 cubits</text>
+            </g>
+            <g id="blade">
+              <line id="bl" x1="2752" y1="50" x2="2752" y2="900" stroke="#e8b64c" stroke-width="10"/>
+              <g id="knob" tabindex="0" role="slider" aria-label="Cutaway blade" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" style="cursor:ew-resize">
+                <g id="kg"><circle cx="2752" cy="130" r="78" fill="rgba(0,0,0,.25)"/><image href="img/e/ark_blade_handle.png" x="2666" y="44" width="172" height="172"/></g>
+              </g>
+            </g>
+            <g id="hots"></g>
+          </svg>
+        </div>
+        <div class="slide"><span>Inside</span><input id="rng" type="range" min="2" max="98" value="50" aria-label="Cutaway position"><span>Outside</span></div>
+      </div>
+      
+    </div>
+    <div class="cutbelow"><aside class="card" id="info" aria-live="polite"></aside><div class="endv card">
+        <h3>The end view: 50 cubits wide</h3>
+        <div style="position:relative"><img src="img/A13.jpg?v=5" alt="The ark seen end-on, a flat square wall of pitch-covered planks" style="width:100%;max-width:560px;border-radius:10px;display:block"><span class="code">A13</span></div>
+        <p class="note" id="endNote" style="margin:8px 0 0"></p>
+      </div></div>
+  </div>
+</div></section>
+
+<style>
+#scale{background:var(--band2)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:0 0 22px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.stat b{display:block;font-family:Marcellus,serif;font-weight:400;font-size:clamp(22px,2.4vw,28px);color:var(--gold);line-height:1.15}
+.stat span{font-size:14px;color:var(--soft)}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:210px minmax(0,1fr);gap:12px;align-items:center}
+.bar .nm{font-weight:600;font-size:15px}.bar .nm small{display:block;font-weight:400;color:var(--soft);font-size:13px}
+.bar .tr{height:30px;position:relative}
+.bar .fl{height:100%;border-radius:4px;background:#5b7f86;transition:width .5s}
+.bar.ark .fl{background:linear-gradient(90deg,#2a1f16,#4a3522);box-shadow:inset 0 -4px 0 #e8b64c}
+.bar.tab .fl{background:#b8974a}
+.bar .ct{position:absolute;left:calc(var(--w) + 8px);top:4px;font-size:14px;color:var(--soft);white-space:nowrap}
+@media(max-width:600px){.bar{grid-template-columns:minmax(0,1fr)}.bar .tr{height:auto}.bar .fl{height:22px}.bar .ct{position:static;display:block;margin-top:2px}.stats{grid-template-columns:1fr 1fr}}
+</style>
+<section class="band" id="scale"><div class="wrap">
+  <h2>2 · How big was it? Line it up against things kids know</h2>
+  <p class="lede">The same numbers, made to feel real. Every bar is to scale with the ark. The units and cubit you chose above carry down here, so a teacher can switch to the royal cubit and watch the ark grow.</p>
+  <div class="stats" id="stats"></div>
+  <div class="bars" id="bars"></div>
+  <p class="note" style="margin-top:14px">Comparison sizes are typical, rounded figures. The Tabernacle rows link to Lampertown's Tabernacle, which uses the same 18-inch cubit.</p>
+</div></section>
+
+<style>
+#year{background:linear-gradient(180deg,#0b1a1d,#10282d);color:#e6eeec}
+#year .lede{color:#b9cbca}
+.yr{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;align-items:start}
+.yr .frame{background:#0c1f24}
+#flood{position:relative;aspect-ratio:16/9;overflow:hidden}#rainL{position:absolute;inset:-10% 0 0 0;background:url(img/e/flood_rain_overlay.png) center/cover;opacity:0;transition:opacity .4s;animation:rn .6s linear infinite;pointer-events:none}@keyframes rn{from{transform:translateY(-4%)}to{transform:translateY(4%)}}
+#flood img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}
+.date{font-family:Marcellus,serif;font-size:clamp(22px,3vw,30px);color:#e8b64c;margin:0}
+.yr .card{background:#132a2e;border-color:#24434a;color:#e6eeec}
+.yr .card blockquote{margin:8px 0;padding-left:12px;border-left:3px solid #e8b64c;font-style:italic;color:#dbe6e4}
+.track{position:relative;height:14px;margin:8px 8px 0}.evs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.evs button{min-height:36px;font-size:13px;padding:0 12px;background:#132a2e;border-color:#3a6570;color:#e6eeec}.evs button.on{background:#e8b64c;color:#1a1206;border-color:#e8b64c}
+.track i{position:absolute;top:0;width:3px;height:14px;background:#3a6570;transform:translateX(-50%)}.track i.on{background:#e8b64c}
+#dayR{width:100%;accent-color:#e8b64c;height:44px}
+.drop{animation:fall .7s linear infinite}
+@keyframes fall{from{transform:translateY(-40px)}to{transform:translateY(60px)}}
+@media(max-width:900px){.yr{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="year"><div class="wrap">
+  <h2 style="color:#fff">3 · The Flood Year: drag through 370 days</h2>
+  <p class="lede">Genesis dates the flood by Noah's age, month and day, so the whole year can be walked day by day. Drag the slider and the photographs move through the year: the rain, the water over the mountains, the ark coming to rest, the raven and the dove, the dry ground and the bow in the cloud. The buttons under it jump to each moment the text names.</p>
+  <div class="yr">
+    <div>
+      <div class="frame">
+        <div id="flood" role="img" aria-label="The ark on the waters through the flood year"><img src="img/C1.jpg" alt="" data-i="1"><img src="img/C2.jpg" alt="" data-i="2"><img src="img/C3.jpg" alt="" data-i="3" loading="lazy"><img src="img/C4.jpg" alt="" data-i="4" loading="lazy"><img src="img/C5.jpg" alt="" data-i="5" loading="lazy"><img src="img/C6.jpg?v=5" alt="" data-i="6" loading="lazy"><img src="img/C7.jpg?v=5" alt="" data-i="7" loading="lazy"><img src="img/C8.jpg?v=5" alt="" data-i="8" loading="lazy"><img src="img/C9.jpg?v=5" alt="" data-i="9" loading="lazy"><img src="img/C10.jpg?v=5" alt="" data-i="10" loading="lazy"><img src="img/C11.jpg?v=5" alt="" data-i="11" loading="lazy"><div id="rainL" aria-hidden="true"></div><span class="code" id="fcode">C1</span></div>
+      </div>
+      <div class="track" id="track"></div>
+      <input id="dayR" type="range" min="-7" max="370" value="-7" aria-label="Day of the flood year">
+      <div class="evs" id="evs"></div>
+    </div>
+    <aside class="card" id="ev" aria-live="polite"></aside>
+  </div>
+  <p class="note" style="color:#9fb4b3;margin-top:12px">Day numbers use 30-day months, which is how the text itself counts: the 17th day of the 2nd month to the 17th day of the 7th month is the "hundred and fifty days" (Genesis 7:11, 7:24, 8:4). The ark's drift and the shape of the mountains are illustration only; Genesis names only "the mountains of Ararat".</p>
+</div></section>
+
+<style>
+#steps{background:var(--band2)}
+.stage{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#0c1f24;border:1px solid var(--line)}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 50%}
+.stage img.zoom{animation:kz 16s ease-out forwards}
+@keyframes kz{from{transform:scale(1)}to{transform:scale(1.08)}}
+.stepbar{display:flex;gap:10px;align-items:center;margin:12px 0}
+.stepbar .t{flex:1;min-width:0}
+.stepbar h3{margin:0}
+.stepbar .ref{color:var(--soft);font-size:15px}
+.thumbs{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.thumbs button{flex:none;width:118px;padding:0;border-radius:8px;overflow:hidden;min-height:0;border:2px solid transparent;background:none;scroll-snap-align:start}
+.thumbs button img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.thumbs button[aria-current=true]{border-color:var(--gold)}
+.steptext{max-width:75ch;margin:4px 0 14px}
+</style>
+<section class="band" id="steps"><div class="wrap">
+  <h2>4 · The story, step by step</h2>
+  <p class="lede">The sixteen stills for the Story Gallery, each with the slow zoom the Miracles and Exodus use. The same eight people keep the same places and clothes from picture to picture.</p>
+  <div class="stage" id="stage"><img id="simg" alt=""><span class="code" id="scode">B1</span></div>
+  <div class="stepbar">
+    <button id="sPrev" aria-label="Previous step">‹ Back</button>
+    <div class="t"><h3 id="stitle"></h3><div class="ref" id="sref"></div></div>
+    <button id="sNext" aria-label="Next step">Next ›</button>
+  </div>
+  <p class="steptext" id="stext"></p>
+  <div class="thumbs" id="thumbs"></div>
+</div></section>
+
+<style>
+#fit .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+#fit table{width:100%;border-collapse:collapse;font-size:15px}
+#fit td,#fit th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+#fit th{font-size:14px;color:var(--soft);font-weight:600}
+#fit ol{padding-left:22px;margin:0}#fit li{margin:4px 0}
+.dash{border:1px dashed var(--soft)}
+</style>
+<section class="band" id="fit"><div class="wrap">
+  <h2>What Scripture says</h2>
+  <p class="lede">Every picture here keeps to what Genesis states. Where something had to be shown that Scripture doesn't describe, it is marked as one possible reconstruction.</p>
+  <div class="grid2">
+    <div class="card">
+      <h3>What Genesis says, and what it doesn't</h3>
+      <table class="stack"><thead><tr><th>Scripture states</th><th>Not stated (dotted, kept in the history notes)</th></tr></thead><tbody>
+        <tr><td>Gopher wood (6:14)</td><td>What tree gopher wood is</td></tr>
+        <tr><td>300 × 50 × 30 cubits (6:15)</td><td>Which cubit was used</td></tr>
+        <tr><td>Rooms, "nests" (6:14)</td><td>How many rooms, or their size</td></tr>
+        <tr><td>Pitch within and without (6:14)</td><td>What the pitch was made from</td></tr>
+        <tr><td>A window, finished in a cubit above (6:16)</td><td>The window's exact form</td></tr>
+        <tr><td>A door in the side (6:16)</td><td>Where along the side</td></tr>
+        <tr><td>Lower, second and third stories (6:16)</td><td>Ramps, stalls, water storage</td></tr>
+        <tr><td>Food of all that is eaten (6:21)</td><td>How much, or where it was kept</td></tr>
+        <tr><td>Eight souls (7:13; 1 Peter 3:20)</td><td>How the family's quarters were set out</td></tr>
+        <tr><td>Pairs of every kind; clean beasts and fowls by sevens (6:19–20; 7:2–3)</td><td>How many animals in total</td></tr>
+        <tr><td>A covering on top (8:13)</td><td>The hull's shape (Lampertown shows a pointed bow; the Hebrew <i>tebah</i> means a chest or box, the same word as Moses' basket, Exodus 2:3)</td></tr>
+      </tbody></table>
+    </div>
+    
+    <div class="card">
+      <h3>The gospel thread</h3>
+      <p style="margin-top:0"><b>One door</b> (6:16) — "I am the door: by me if any man enter in, he shall be saved" (John 10:9).</p>
+      <p><b>God shut him in</b> (7:16) — safety was God's doing, not Noah's grip on the door.</p>
+      <p><b>Pitch</b> — the Hebrew for pitch, <i>kopher</i>, comes from the same root as the word for atonement, a covering (word note for the study section).</p>
+      <p style="margin-bottom:0"><b>Saved through water</b> — 1 Peter 3:20–21; "by faith Noah" (Hebrews 11:7); "a preacher of righteousness" (2 Peter 2:5).</p>
+    </div>
+  </div>
+</div></section>
+
+<script>
+{
+const $=s=>document.querySelector(s), NS='http://www.w3.org/2000/svg';
+let U='cubit', CI=18, pct=50, mode='scr', dims=true, cur='len';
+const conv=c=>U==='cubit'?c:U==='ft'?c*CI/12:c*CI*0.0254;
+const unitName=()=>U==='cubit'?'cubits':U==='ft'?'ft':'m';
+const fmt=c=>{const v=conv(c);const r=U==='cubit'?v:(v>=100?Math.round(v):Math.round(v*10)/10);return r.toLocaleString()+' '+unitName()};
+
+/* ---------- 1. Cutaway ---------- */
+const HS=[
+ {id:'len',n:1,x:1500,y:858,l:'both',t:'Length',v:()=>fmt(300),s:true,q:'The length of the ark shall be three hundred cubits',r:'Genesis 6:15',x2:'Six times longer than it is wide, and ten times longer than it is tall: a long, low, steady hull, not a tall sailing ship.'},
+ {id:'hgt',pic:'A13',n:2,x:5400,y:440,l:'both',t:'Height',v:()=>fmt(30),s:true,q:'and the height of it thirty cubits',r:'Genesis 6:15',x2:'About as tall as a four-story building.'},
+ {id:'brd',pic:'A13',n:3,x:4000,y:858,l:'both',t:'Breadth',v:()=>fmt(50),s:true,q:'the breadth of it fifty cubits',r:'Genesis 6:15',x2:'Seen best in the end view below.'},
+ {id:'door',pic:'A4',n:4,x:3540,y:530,l:'out',t:'The door',v:()=>'One door, in the side',s:true,q:'the door of the ark shalt thou set in the side thereof',r:'Genesis 6:16',x2:'Scripture names one door and puts it in the side. Where along the side is not stated, so its place here is a placeholder.'},
+ {id:'win',pic:'A5',n:5,x:1800,y:212,l:'out',t:'The window',v:()=>'Finished '+fmt(1)+' above',s:true,q:'A window shalt thou make to the ark, and in a cubit shalt thou finish it above',r:'Genesis 6:16',x2:'Drawn as a light gap one cubit below the roof. The window\'s exact form is not stated; this is one reading.'},
+ {id:'wood',pic:'A6',n:6,x:897,y:428,l:'out',t:'Gopher wood',v:()=>'Gopher wood',s:true,q:'Make thee an ark of gopher wood',r:'Genesis 6:14',x2:'"Gopher" appears only here in the Bible. Which tree it was is not known; cypress is a common guess, kept in the history notes.'},
+ {id:'pitchO',pic:'A7',n:7,x:4693,y:428,l:'out',t:'Pitch',v:()=>'Within and without',s:true,q:'and shalt pitch it within and without with pitch',r:'Genesis 6:14',x2:'Sealed inside and out. The Hebrew for pitch, kopher, shares its root with the word for atonement: a covering.'},
+ {id:'s3',pic:'A8',n:8,x:658,y:281,l:'in',t:'Third story',v:()=>'Top deck, about '+fmt(10)+' high',s:true,q:'with lower, second, and third stories shalt thou make it',r:'Genesis 6:16',x2:'Three stories are stated. Splitting the 30 cubits evenly into three is our drawing, not the text.'},
+ {id:'s2',pic:'A8',n:9,x:658,y:440,l:'in',t:'Second story',v:()=>'Middle deck',s:true,q:'with lower, second, and third stories shalt thou make it',r:'Genesis 6:16',x2:'Floor space on each deck: '+''},
+ {id:'s1',pic:'A8',n:10,x:658,y:570,l:'in',t:'Lower story',v:()=>'Lowest deck',s:true,q:'with lower, second, and third stories shalt thou make it',r:'Genesis 6:16',x2:'Partly below the waterline when the ark floats.'},
+ {id:'rooms',pic:'A9',n:11,x:1696,y:440,l:'in',t:'Rooms',v:()=>'"Rooms" (nests)',s:true,q:'rooms shalt thou make in the ark',r:'Genesis 6:14',x2:'The Hebrew word, qinnim, means nests. How many rooms and how big are not stated. Turn on "One possible layout" to see one way they could have been set out.'},
+ {id:'food',pic:'A10',n:12,x:2995,y:570,l:'in',t:'Food',v:()=>'Of all food that is eaten',s:true,q:'take thou unto thee of all food that is eaten, and thou shalt gather it to thee; and it shall be for food for thee, and for them',r:'Genesis 6:21',x2:'Food for a whole year for people and animals. Where it was stored is not stated.'},
+ {id:'ppl',pic:'A11',n:13,x:2296,y:281,l:'in',t:'Eight souls',v:()=>'8 people',s:true,q:'Noah, and Shem, and Ham, and Japheth, the sons of Noah, and Noah\'s wife, and the three wives of his sons with them',r:'Genesis 7:13; 1 Peter 3:20',x2:'Where the family lived inside is not stated.'},
+ {id:'anim',pic:'A12',n:14,x:4093,y:570,l:'in',t:'The animals',v:()=>'Two of every sort; some by sevens',s:true,q:'of every living thing of all flesh, two of every sort shalt thou bring into the ark… Of every clean beast thou shalt take to thee by sevens',r:'Genesis 6:19; 7:2',x2:'Pairs of every kind, with clean beasts and fowls of the air by sevens. A total count is not given.'}
+];
+const hots=$('#hots');
+hots.innerHTML=HS.map(h=>`<g class="hs" data-id="${h.id}" tabindex="0" role="button" aria-label="${h.t}"><circle cx="${h.x}" cy="${h.y}" r="56"/><image href="img/e/ark_hotspot.png" x="${h.x-58}" y="${h.y-58}" width="116" height="116"/><text x="${h.x}" y="${h.y+20}" text-anchor="middle">${h.n}</text></g>`).join('');
+hots.addEventListener('click',e=>{const g=e.target.closest('.hs');if(g){cur=g.dataset.id;info()}});
+hots.addEventListener('keydown',e=>{const g=e.target.closest('.hs');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();cur=g.dataset.id;info()}});
+
+function info(){
+  const h=HS.find(x=>x.id===cur);let extra=h.x2;
+  if(h.id==='s2')extra='Each deck\'s floor: '+fmtA(300*50)+'. All three together: '+fmtA(3*300*50)+'.';
+  $('#info').innerHTML=`${h.pic?`<img class="det" src="img/${h.pic}.jpg?v=5" alt="">`:''}<span class="tag s">Scripture states</span><h3>${h.t}</h3><div class="val">${h.v()}</div><blockquote>"${h.q}"<br><small>${h.r}, KJV</small></blockquote><p style="margin:0">${extra}</p>`;
+  hots.querySelectorAll('.hs').forEach(g=>g.classList.toggle('on',g.dataset.id===cur));
+}
+function fmtA(sqc){const f=CI/12, m=CI*0.0254;return U==='cubit'?sqc.toLocaleString()+' sq cubits':U==='ft'?Math.round(sqc*f*f).toLocaleString()+' sq ft':Math.round(sqc*m*m).toLocaleString()+' m²'}
+
+function setBlade(p){
+  pct=Math.max(2,Math.min(98,p));const x=pct*55.04;
+  $('#clipR').setAttribute('x',x);$('#clipR').setAttribute('width',5504-x);
+  $('#bl').setAttribute('x1',x);$('#bl').setAttribute('x2',x);
+  $('#kg').setAttribute('transform',`translate(${x-2752} 0)`);
+  $('#knob').setAttribute('aria-valuenow',Math.round(pct));$('#rng').value=Math.round(pct);
+  hots.querySelectorAll('.hs').forEach(g=>{const h=HS.find(z=>z.id===g.dataset.id);const vis=h.l==='both'||(h.l==='in'?h.x<x:h.x>x);g.style.display=vis?'':'none'});
+}
+const svg=$('#ark');let drag=false;
+const toPct=e=>{const r=svg.getBoundingClientRect();return (e.clientX-r.left)/r.width*100};
+$('#knob').addEventListener('pointerdown',e=>{drag=true;$('#knob').setPointerCapture(e.pointerId)});
+$('#knob').addEventListener('pointermove',e=>{if(drag)setBlade(toPct(e))});
+$('#knob').addEventListener('pointerup',()=>drag=false);
+$('#knob').addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){setBlade(pct-3);e.preventDefault()}if(e.key==='ArrowRight'){setBlade(pct+3);e.preventDefault()}});
+$('#rng').addEventListener('input',e=>{setBlade(+e.target.value);const z=$('#zoomer'),px=pct/100*z.scrollWidth;if(px<z.scrollLeft+60||px>z.scrollLeft+z.clientWidth-60)z.scrollLeft=px-z.clientWidth/2});
+
+
+
+function setMode(m){mode=m;$('#mScr').setAttribute('aria-pressed',m==='scr');$('#mPos').setAttribute('aria-pressed',m==='pos');$('#inImg').setAttribute('href',m==='pos'?'img/A3big.jpg':'img/A2big.jpg');
+  if(m==='pos'){$('#info').innerHTML='<span class="tag n">Not in Scripture</span><h3>One possible layout</h3><p>The cutaway now shows one way the rooms could have been filled: large animals below, smaller animals and stores in the middle, birds and the family\'s quarters on top. Genesis names the rooms and the three stories, but not who went where.</p>';hots.querySelectorAll('.hs').forEach(g=>g.classList.remove('on'))} else info()}
+$('#mScr').onclick=()=>setMode('scr');$('#mPos').onclick=()=>setMode('pos');
+$('#bDim').onclick=()=>{dims=!dims;$('#bDim').setAttribute('aria-pressed',dims);$('#dims').style.display=dims?'':'none'};
+const cz=()=>{const z=$('#zoomer');z.scrollLeft=(z.scrollWidth-z.clientWidth)/2};cz();window.addEventListener('load',cz);setTimeout(cz,400);
+$('#bZoom').onclick=()=>{const z=$('#zoomer').classList.toggle('big');$('#bZoom').setAttribute('aria-pressed',z)};
+
+/* end view */
+function endView(){$('#endNote').textContent='Seen end-on (Genesis 6:15): '+fmt(50)+' wide and '+fmt(30)+' tall, its pointed bow seen head-on.'}
+
+/* ---------- 2. Scale ---------- */
+function scaleView(){
+  const ft=c=>c*CI/12, arkFt=ft(300);
+  const L=[
+    {n:'Noah\'s ark',d:'Genesis 6:15',f:arkFt,c:'ark'},
+    {n:'Football field',d:'with end zones',f:360},
+    {n:'Jumbo jet',d:'nose to tail, about',f:230},
+    {n:'Tabernacle court',d:'100 cubits (Exodus 27:18)',f:ft(100),c:'tab'},
+    {n:'Blue whale',d:'largest animal, about',f:100},
+    {n:'Tabernacle tent',d:'30 cubits (Exodus 26)',f:ft(30),c:'tab'},
+    {n:'School bus',d:'full size, about',f:40},
+    {n:'A grown man',d:'5 ft 8 in',f:68/12}
+  ];
+  const mx=Math.max(...L.map(x=>x.f));
+  const lenOf=f=>U==='cubit'?Math.round(f*12/CI).toLocaleString()+' cubits':U==='ft'?Math.round(f).toLocaleString()+' ft':(Math.round(f*0.3048*10)/10).toLocaleString()+' m';
+  $('#bars').innerHTML=L.map(x=>{const w=x.f/mx*100, fit=x.c==='ark'?'':(arkFt/x.f>=1.05?`${(Math.round(arkFt/x.f*10)/10).toLocaleString()} fit along the ark`:'longer than the ark');
+    return `<div class="bar ${x.c||''}"><div class="nm">${x.n}<small>${x.d} · ${lenOf(x.f)}</small></div><div class="tr" style="--w:${w}%"><div class="fl" style="width:${Math.max(w,0.6)}%"></div><span class="ct">${fit}</span></div></div>`}).join('');
+  const lf=arkFt,wf=ft(50),hf=ft(30),area=3*lf*wf,vol=lf*wf*hf,m3=vol*0.0283168;
+  const S=[[fmt(300),'long'],[fmt(50),'wide'],[fmt(30),'tall'],[fmtA(3*300*50),'of floor on three decks'],[(Math.round(area/57600*10)/10)+' football fields','of deck space (with end zones)'],[Math.round(m3/2500)+' Olympic pools','of water would fill it']];
+  $('#stats').innerHTML=S.map(s=>`<div class="stat"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('');
+}
+
+function refresh(){document.querySelectorAll('[data-u]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.u===U));document.querySelectorAll('[data-c]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.c===CI));
+  $('#lenT').textContent=fmt(300)+' long';$('#hgtT').textContent=fmt(30);
+  if(mode==='scr')info();endView();scaleView()}
+document.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{U=b.dataset.u;refresh()});
+document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{CI=+b.dataset.c;refresh()});
+
+/* ---------- 3. Flood year ---------- */
+const EV=[
+ {d:-7,t:'Seven days',q:'Come thou and all thy house into the ark… For yet seven days, and I will cause it to rain upon the earth',r:'Genesis 7:1, 4'},
+ {d:0,t:'The LORD shut him in',q:'the same day were all the fountains of the great deep broken up, and the windows of heaven were opened… and the LORD shut him in',r:'Genesis 7:11, 16'},
+ {d:40,t:'Forty days of rain end',q:'And the rain was upon the earth forty days and forty nights',r:'Genesis 7:12'},
+ {d:100,t:'The mountains covered',q:'Fifteen cubits upward did the waters prevail; and the mountains were covered',r:'Genesis 7:20',nd:true},
+ {d:150,t:'The ark rests',q:'And the ark rested in the seventh month, on the seventeenth day of the month, upon the mountains of Ararat',r:'Genesis 8:4'},
+ {d:224,t:'Mountain tops seen',q:'in the tenth month, on the first day of the month, were the tops of the mountains seen',r:'Genesis 8:5'},
+ {d:264,t:'The raven',q:'at the end of forty days, that Noah opened the window of the ark… And he sent forth a raven',r:'Genesis 8:6–7'},
+ {d:271,t:'The dove returns',q:'the dove found no rest for the sole of her foot, and she returned unto him',r:'Genesis 8:8–9',nd:true},
+ {d:278,t:'The olive leaf',q:'and, lo, in her mouth was an olive leaf pluckt off',r:'Genesis 8:10–11',nd:true},
+ {d:285,t:'The dove stays away',q:'he stayed yet other seven days; and sent forth the dove; which returned not again unto him any more',r:'Genesis 8:12',nd:true},
+ {d:314,t:'The covering removed',q:'Noah removed the covering of the ark, and looked, and, behold, the face of the ground was dry',r:'Genesis 8:13'},
+ {d:370,t:'Go forth; the bow in the cloud',q:'in the second month, on the seven and twentieth day of the month, was the earth dried… I do set my bow in the cloud',r:'Genesis 8:14; 9:13'}
+];
+const dateOf=d=>{const t=46+d,y=600+Math.floor(t/360),r=((t%360)+360)%360;return `Year ${y} of Noah's life · month ${Math.floor(r/30)+1}, day ${r%30+1}`};
+const KD=[-7,0,20,40,100,150,224,264,285,314,370];const FI=[...document.querySelectorAll('#flood img')];
+const track=$('#track');
+track.innerHTML=EV.map(e=>`<i style="left:${(e.d+7)/377*100}%"></i>`).join('');
+const evs=$('#evs');evs.innerHTML=EV.map((e,i)=>`<button data-i="${i}">${e.t}</button>`).join('');
+evs.onclick=e=>{const b=e.target.closest('button');if(b)setDay(EV[+b.dataset.i].d)};
+function setDay(d){
+  $('#dayR').value=d;$('#rainL').style.opacity=(d>=0&&d<40)?.55:0;
+  let j=0;while(j<KD.length-1&&KD[j+1]<=d)j++;const nx=Math.min(j+1,KD.length-1);const t=nx===j?0:(d-KD[j])/(KD[nx]-KD[j]);
+  FI.forEach((im,i)=>{im.style.opacity=i===j?1:(i===nx?Math.max(0,(t-0.55)/0.45):0)});$('#fcode').textContent='C'+(t>0.78?nx+1:j+1);
+  let k=0;EV.forEach((e,i)=>{if(e.d<=d)k=i});
+  track.querySelectorAll('i').forEach((b,i)=>b.classList.toggle('on',i===k));evs.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('on',i===k));
+  const e=EV[k];
+  $('#ev').innerHTML=`<p class="date">Day ${d<0?d:d}</p><p class="note" style="color:#9fb4b3;margin:2px 0 10px">${dateOf(d)}</p><h3 style="color:#fff">${e.t}</h3><blockquote>"${e.q}"<br><small>${e.r}, KJV</small></blockquote>${e.nd?'<p class="note" style="color:#9fb4b3;margin:0">Genesis doesn\'t give this exact day; its place on the track follows the text\'s order and "seven days" waits.</p>':''}`;
+}
+$('#dayR').addEventListener('input',e=>setDay(+e.target.value));
+
+
+/* ---------- 4. Story steps ---------- */
+const ST=[
+ ['B1','Hook: the finished ark','Genesis 6:22','A vessel 450 feet long and as tall as a five-story building, standing on dry ground with no water anywhere. Noah is the tiny figure by the door. If God told you to build something like this, how would you start?'],
+ ['B2','The earth filled with violence','Genesis 6:11–12','"The earth also was corrupt before God, and the earth was filled with violence."'],
+ ['B3','Noah found grace','Genesis 6:8–9','"But Noah found grace in the eyes of the LORD… Noah walked with God."'],
+ ['B4','"Make thee an ark"','Genesis 6:13–16','God gives the plan: gopher wood, rooms, pitch within and without, 300 × 50 × 30 cubits, a window, a door, three stories.'],
+ ['B5','"Thus did Noah"','Genesis 6:22; Hebrews 11:7','"According to all that God commanded him, so did he." By faith Noah prepared an ark.'],
+ ['B6','The animals come in','Genesis 7:8–9, 14–15','"There went in two and two unto Noah into the ark, the male and the female, as God had commanded Noah."'],
+ ['B7','"The LORD shut him in"','Genesis 7:16','The door is closed, not by Noah but by God. Safety is God\'s doing.'],
+ ['B8','Fountains of the deep, windows of heaven','Genesis 7:11–12','"The same day were all the fountains of the great deep broken up, and the windows of heaven were opened."'],
+ ['B9','The waters bore up the ark','Genesis 7:17–18','"The waters increased, and bare up the ark, and it was lift up above the earth."'],
+ ['B10','The mountains covered','Genesis 7:19–20','"Fifteen cubits upward did the waters prevail; and the mountains were covered."'],
+ ['B11','"God remembered Noah"','Genesis 8:1','"God made a wind to pass over the earth, and the waters asswaged."'],
+ ['B12','The ark rests','Genesis 8:4–5','"The ark rested in the seventh month, on the seventeenth day of the month, upon the mountains of Ararat."'],
+ ['B13','The raven','Genesis 8:6–7','"Noah opened the window of the ark which he had made: and he sent forth a raven."'],
+ ['B14','The olive leaf','Genesis 8:10–11','"And the dove came in to him in the evening; and, lo, in her mouth was an olive leaf pluckt off."'],
+ ['B15','"Go forth of the ark"; the altar','Genesis 8:15–20','"And Noah builded an altar unto the LORD… and offered burnt offerings on the altar."'],
+ ['B16','The bow in the cloud','Genesis 9:12–17','"I do set my bow in the cloud, and it shall be for a token of a covenant between me and the earth."']
+];
+let si=0;
+$('#thumbs').innerHTML=ST.map((x,i)=>`<button data-i="${i}" aria-label="Step ${i+1}: ${x[1].replace(/"/g,'')}"><img src="img/${x[0]}.jpg?v=5" alt="" loading="lazy"></button>`).join('');
+function showStep(i){si=Math.max(0,Math.min(ST.length-1,i));const x=ST[si],im=$('#simg');
+  im.classList.remove('zoom');im.src='img/'+x[0]+'.jpg?v=5';void im.offsetWidth;im.classList.add('zoom');
+  $('#scode').textContent=x[0];$('#stitle').textContent=(si+1)+'. '+x[1];$('#sref').textContent=x[2]+', KJV';$('#stext').textContent=x[3];
+  $('#thumbs').querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-current',k===si));}
+$('#thumbs').onclick=e=>{const b=e.target.closest('button');if(b)showStep(+b.dataset.i)};
+$('#sPrev').onclick=()=>showStep(si-1);$('#sNext').onclick=()=>showStep(si+1);
+$('#stage').tabIndex=0;$('#stage').addEventListener('keydown',e=>{if(e.key==='ArrowRight')showStep(si+1);if(e.key==='ArrowLeft')showStep(si-1)});
+showStep(0);
+refresh();setBlade(50);setDay(-7);
+}
+</script>
+<script src="/hit.js" defer></script>
+</body>
+</html>
