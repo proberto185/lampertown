@@ -140,22 +140,23 @@ header p{color:#b9cbca;max-width:70ch}
 .stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
 .stat b{display:block;font-family:Marcellus,serif;font-weight:400;font-size:clamp(22px,2.4vw,28px);color:var(--gold);line-height:1.15}
 .stat span{font-size:14px;color:var(--soft)}
-.bars{display:grid;gap:10px}
-.bar{display:grid;grid-template-columns:210px minmax(0,1fr);gap:12px;align-items:center}
-.bar .nm{font-weight:600;font-size:15px}.bar .nm small{display:block;font-weight:400;color:var(--soft);font-size:13px}
-.bar .tr{height:30px;position:relative}
-.bar .fl{height:100%;border-radius:4px;background:#5b7f86;transition:width .5s}
-.bar.ark .fl{background:linear-gradient(90deg,#2a1f16,#4a3522);box-shadow:inset 0 -4px 0 #e8b64c}
-.bar.tab .fl{background:#b8974a}
-.bar .ct{position:absolute;left:calc(var(--w) + 8px);top:4px;font-size:14px;color:var(--soft);white-space:nowrap}
-@media(max-width:600px){.bar{grid-template-columns:minmax(0,1fr)}.bar .tr{height:auto}.bar .fl{height:22px}.bar .ct{position:static;display:block;margin-top:2px}.stats{grid-template-columns:1fr 1fr}}
+.bars{display:grid;gap:18px}
+.bar{display:grid;grid-template-columns:230px minmax(0,1fr);gap:14px;align-items:end}
+.bar .nm{font-weight:600;font-size:15px;display:flex;gap:10px;align-items:center}.bar .nm small{display:block;font-weight:400;color:var(--soft);font-size:13px}
+.bar .th{flex:none;width:70px;height:46px;display:flex;align-items:flex-end;justify-content:center;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:8px;padding:3px}
+.bar .th img{max-width:100%;max-height:100%;object-fit:contain}
+.bar .th img.wide{width:100%;height:100%;max-width:none;object-fit:cover;object-position:85% 50%;border-radius:4px}
+.bar .tr{position:relative;display:flex;align-items:flex-end;gap:10px;border-bottom:2px solid rgba(232,182,76,.35);padding-bottom:2px;min-height:20px}
+.bar .tr img.pic{flex:none;display:block;height:auto;transition:width .5s,margin .5s;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
+.bar .ct{font-size:14px;color:var(--soft);white-space:nowrap;padding-bottom:2px}
+@media(max-width:600px){.bar{grid-template-columns:minmax(0,1fr)}.bar .tr{flex-wrap:wrap}.bar .ct{white-space:normal}.stats{grid-template-columns:1fr 1fr}}
 </style>
 <section class="band" id="scale"><div class="wrap">
   <h2>2 · How big was it? Line it up against things kids know</h2>
-  <p class="lede">The same numbers, made to feel real. Every bar is to scale with the ark. The units and cubit you chose above carry down here, so a teacher can switch to the royal cubit and watch the ark grow.</p>
+  <p class="lede">The same numbers, made to feel real. Every picture is drawn to the same scale as the ark. The little picture on the left is just a close-up. The units and cubit you chose above carry down here, so a teacher can switch to the royal cubit and watch the ark grow.</p>
   <div class="stats" id="stats"></div>
   <div class="bars" id="bars"></div>
-  <p class="note" style="margin-top:14px">Comparison sizes are typical, rounded figures. The Tabernacle rows link to Lampertown's Tabernacle, which uses the same 18-inch cubit.</p>
+  <p class="note" style="margin-top:14px">Comparison sizes are typical, rounded figures: a football field is 360 ft end line to end line, a jumbo jet about 231 ft, a school bus about 40 ft.</p>
 </div></section>
 
 <style>
@@ -329,20 +330,23 @@ function endView(){$('#endNote').textContent='Seen end-on (Genesis 6:15): '+fmt(
 /* ---------- 2. Scale ---------- */
 function scaleView(){
   const ft=c=>c*CI/12, arkFt=ft(300);
+  /* real pictures, all to one scale; a0/a1 = length anchors as a fraction of image width */
   const L=[
-    {n:'Noah\'s ark',d:'Genesis 6:15',f:arkFt,c:'ark'},
-    {n:'Football field',d:'with end zones',f:360},
-    {n:'Jumbo jet',d:'nose to tail, about',f:230},
-    {n:'Tabernacle court',d:'100 cubits (Exodus 27:18)',f:ft(100),c:'tab'},
-    {n:'Blue whale',d:'largest animal, about',f:100},
-    {n:'Tabernacle tent',d:'30 cubits (Exodus 26)',f:ft(30),c:'tab'},
-    {n:'School bus',d:'full size, about',f:40},
-    {n:'A grown man',d:'5 ft 8 in',f:68/12}
+    {n:'Noah\'s ark',d:'Genesis 6:15',f:arkFt,c:'ark',im:'ark'},
+    {n:'Football field',d:'goal posts at both ends',f:360,im:'football',a0:12.458/3620,a1:3607.542/3620},
+    {n:'Jumbo jet',d:'nose to tail, about',f:231,im:'jet'},
+    {n:'School bus',d:'full size, about',f:40,im:'bus',a0:5/2161,a1:2154/2161},
+    {n:'A grown man',d:'5 ft 8 in',f:68/12,im:'man',tall:565/1762}
   ];
   const mx=Math.max(...L.map(x=>x.f));
   const lenOf=f=>U==='cubit'?Math.round(f*12/CI).toLocaleString()+' cubits':U==='ft'?Math.round(f).toLocaleString()+' ft':(Math.round(f*0.3048*10)/10).toLocaleString()+' m';
-  $('#bars').innerHTML=L.map(x=>{const w=x.f/mx*100, fit=x.c==='ark'?'':(arkFt/x.f>=1.05?`${(Math.round(arkFt/x.f*10)/10).toLocaleString()} fit along the ark`:'longer than the ark');
-    return `<div class="bar ${x.c||''}"><div class="nm">${x.n}<small>${x.d} · ${lenOf(x.f)}</small></div><div class="tr" style="--w:${w}%"><div class="fl" style="width:${Math.max(w,0.6)}%"></div><span class="ct">${fit}</span></div></div>`}).join('');
+  $('#bars').innerHTML=L.map(x=>{
+    let wFt,lFt=0;
+    if(x.tall){wFt=x.f*x.tall}            // the man: his height is the measure
+    else{const a0=x.a0||0,a1=x.a1||1,k=x.f/(a1-a0);wFt=k;lFt=-a0*k}
+    const w=wFt/mx*100,ml=lFt/mx*100, src='img/size/'+x.im+'.webp';
+    const fit=x.c==='ark'?'':(arkFt/x.f>=1.05?`${(Math.round(arkFt/x.f*10)/10).toLocaleString()} fit along the ark`:'longer than the ark');
+    return `<div class="bar ${x.c||''}"><div class="nm"><span class="th"><img src="${src}" alt=""${x.f>300?' class="wide"':''}></span><span>${x.n}<small>${x.d} · ${lenOf(x.f)}${x.tall?' tall':''}</small></span></div><div class="tr"><img class="pic" src="${src}" alt="${x.n} drawn to scale" style="width:${w}%;margin-left:${ml}%;min-width:${x.tall?2:4}px"><span class="ct">${fit}</span></div></div>`}).join('');
   const lf=arkFt,wf=ft(50),hf=ft(30),area=3*lf*wf,vol=lf*wf*hf,m3=vol*0.0283168;
   const S=[[fmt(300),'long'],[fmt(50),'wide'],[fmt(30),'tall'],[fmtA(3*300*50),'of floor on three decks'],[(Math.round(area/57600*10)/10)+' football fields','of deck space (with end zones)'],[Math.round(m3/2500)+' Olympic pools','of water would fill it']];
   $('#stats').innerHTML=S.map(s=>`<div class="stat"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('');
