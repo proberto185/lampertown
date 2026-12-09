@@ -1853,6 +1853,7 @@ body.study #home .xnew,.xnew[hidden]{display:none}
 <script src="family.js"></script>
 <script src="sites.js"></script>
 <script src="library_stories.js"></script>
+<script src="gospel-thread.js"></script>
 <script src="tabernacle.js"></script>
 <script src="armor_data.js"></script>
 <script>
@@ -3318,7 +3319,7 @@ new MutationObserver(() => { $('#card').scrollTop = 0; }).observe($('#card'), {c
           <p class="fpflesh">It pushes out <em>${esc(x.flesh)}</em>${x.gloss ? ` (${esc(x.gloss)})` : ''}, one of the works of the flesh in Galatians 5:19&ndash;21.</p></div>
           ${top.length ? `<div class="fplives"><b>Lives that bore this fruit</b><div>${top.map(pid => `<a href="${pById[pid] ? '#life-' + pid : '#person-' + pid}" class="fplife"><span>${esc(lvById[pid].name[0])}</span>${esc(lvById[pid].name)}<small>${cnt[pid]}</small></a>`).join('')}</div></div>` : ''}
           <div class="fpq"><b>For the family table</b><p>${esc(x.q)}</p></div>`; })()}
-      ${list.length ? `<a class="ltbtn" href="#fruit-${id}">See them all on the map ›</a>` : ''}</div><ol class="fplist">${items}</ol>`;
+      ${list.length ? `<a class="ltbtn" href="#fruit-${id}">See them all on the map ›</a>` : ''}</div><ol class="fplist">${items}</ol>${window.GOSPEL ? `<div class="fpgos">${GOSPEL.card('vine', id)}</div>` : ''}`;
   }
   window.fruitHTML = fruitHTML; window.fxOf = fxOf;
   window.openFruit = function (id) {
@@ -3713,7 +3714,7 @@ const ARMOR = (() => {
       <h4>What it guards in us</h4><p>${esc(p.guards)}</p>
       <h4>Who wore it: ${esc(p.who.name)}</h4><p class="ardq">“${esc(p.who.quote)}” <cite>${esc(p.who.ref)}</cite></p><p>${esc(p.who.note)}</p>
       <p class="ardgo">${go(p.who.life, p.who.story)}</p>
-      <h4>Around the table</h4><p class="ardask">${esc(p.ask)}</p>`;
+      <h4>Around the table</h4><p class="ardask">${esc(p.ask)}</p>${window.GOSPEL ? GOSPEL.card('armor', id) : ''}`;
     d.querySelectorAll('.ardgo a').forEach(a => a.addEventListener('click', () => d.close()));
     if (!d.dataset.wired) { d.dataset.wired = 1; d.addEventListener('click', e => { if (e.target === d) d.close(); }); }
     if (!d.open) d.showModal(); d.scrollTop = 0;
@@ -3778,7 +3779,7 @@ const ARMOR = (() => {
     try { localStorage.setItem(KEY + '-wall', '1'); } catch (e) {}
     wcard(`<div class="ark">Morning on the wall</div><h3>“…and having done all, to stand.”</h3><p class="arv"><cite>Ephesians 6:13</cite></p>
       <p>The night is over and the soldier is still standing. You answered ${gathered.length} lies with the Word of God.</p>
-      <p class="arbtns"><button type="button" class="ltbtn sm" id="arScroll">Read your scroll ›</button><button type="button" class="ltbtn sm ghost" id="arAgainW">Stand watch again</button><a class="arlink" href="#garden">Back to the garden</a></p>`);
+      <p class="arbtns"><button type="button" class="ltbtn sm" id="arScroll">Read your scroll ›</button><button type="button" class="ltbtn sm ghost" id="arAgainW">Stand watch again</button><a class="arlink" href="#garden">Back to the garden</a></p>${window.GOSPEL ? GOSPEL.card('armor', null, {small: true}) : ''}`);
     $('#arScroll').onclick = scroll; $('#arAgainW').onclick = wallIntro;
   }
   function scroll() {

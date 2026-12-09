@@ -196,6 +196,7 @@ body.teacher{background:var(--night);color:#f4e7c9;min-height:100%}
 <script src="miracles_more.js"></script>
 <script src="video-steps.js"></script>
 <script src="miracle-teaching.js"></script>
+<script src="../gospel-thread.js"></script>
 <script src="../present-notes.js"></script>
 <script>
 (() => {
@@ -445,7 +446,8 @@ function cardFor(m, st) {
     c.point = 'The kids see the memory verse. Say it together two or three times.';
     c.qs = t.live ? [t.live] : [];
     c.pray = esc(t.pray || '');
-    c.deeper = t.deeper || [];
+    c.deeper = (t.deeper || []).slice();
+    if (window.GOSPEL) { c.gospel = esc(GOSPEL.line('miracles', m.id)); if (!c.deeper.some(d => /way-home/.test(d[1]))) c.deeper.push(['The Way Home', '../way-home/index.html']); }
   }
   const ph = PHASE[p.k], sub = p.k === 'book' ? `Step ${p.i + 1} of ${n}` : ph[1];
   const row = (ic, h, body, cls = '') => body ? `<div class="row ${cls}"><div class="ic">${ic}</div><div><h3>${h}</h3>${body}</div></div>` : '';
@@ -455,6 +457,7 @@ function cardFor(m, st) {
     + row('👉', 'Point', c.point && `<p>${c.point}</p>`)
     + row('❓', 'Ask', c.qs.length && c.qs.map((q, i) => `<button class="q${S.qt === qText(q) ? ' on' : ''}" data-q="${i}"><span class="lvl ${q[0]}">${esc(q[0])}</span>${esc(qText(q))}<small>${S.qt === qText(q) ? 'On the kids\' screen · click or Q to hide' : 'Click (or Q) to show this on the kids\' screen'}</small></button>`).join(''), 'ask')
     + row('🙏', 'Pray', c.pray && `<p>${c.pray}</p>`)
+    + row('✝', 'Where’s the Gospel?', c.gospel && `<p>${c.gospel}</p><p><a href="../way-home/index.html" target="_blank" rel="noopener">Walk The Way Home ›</a></p>`)
     + row('🔗', 'Go deeper', c.deeper && c.deeper.length && `<ul>${c.deeper.map(([d, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(d)}</a></li>`).join('')}</ul>`);
 }
 function stepQs(m, st) { const p = kindOf(m, st), t = TEACH[m.id] || {};

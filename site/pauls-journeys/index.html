@@ -217,6 +217,7 @@ h1{font-family:"Cormorant Garamond",Georgia,serif!important;font-weight:700;lett
  <aside class="side" id="side"></aside>
 </div>
 <div class="sheet hide" id="sheet"><div class="in" id="sheetIn"></div></div>
+<script src="../gospel-thread.js"></script>
 <script src="../present-kit.js"></script>
 <script>
 const CITIES={
@@ -734,6 +735,7 @@ function renderSide(i,prev){const s=J.stops[i];const CI=CITYINFO[s.c]||{};const 
  ${m.length?`<div class="sub">People met at ${CITIES[s.c][0].replace(/ \(.*/,'')}</div><div class="people">${m.map(id=>personChip(id,true)).join('')}</div>`:''}
  ${prevW.filter(x=>!w.includes(x)).length?`<div class="sub">No longer with Paul: ${prevW.filter(x=>!w.includes(x)).map(x=>PEOPLE[x][0]).join(', ')}</div>`:''}</div>`;
  if(s.L)h+=`<div class="card"><h4>📜 Letter${s.L.length>1?'s':''} written here</h4>${s.L.map(l=>`<div class="letter"><span class="sc">📜</span><div><b>${l}</b><p>${s.ln||''}</p></div></div>`).join('')}</div>`;
+ if(i===J.stops.length-1&&window.GOSPEL)h+=GOSPEL.card('paul',J.id);
  const writtenSoFar=J.stops.slice(0,i+1).flatMap(t=>t.L||[]);
  h+=`<div class="card"><h4>Trip so far</h4><div class="meta"><span class="pill">Stop <b>${i+1}</b> of ${J.stops.length}</span><span class="pill"><b>${s.cum.toLocaleString()}</b> of ≈${J.total.toLocaleString()} mi</span><span class="pill">Cities lit <b>${new Set(J.stops.slice(0,i+1).map(t=>t.c)).size}</b></span>${writtenSoFar.length?`<span class="pill">Letters <b>${writtenSoFar.length}</b></span>`:''}</div>
  ${!bubbleOpen?`<button class="chip" style="margin-top:10px" onclick="bubbleOpen=true;showBubble(cur)">💬 Show story bubble</button>`:''}</div>

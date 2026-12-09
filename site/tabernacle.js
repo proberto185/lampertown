@@ -183,7 +183,8 @@
       ${s.nt ? `<p class="tbnt"><b>The New Testament says:</b> ${esc(s.nt)}</p>` : ''}
       <p class="arbtns">${si > 0 ? `<button type="button" class="ltbtn sm ghost" id="tbPrev">‹ Back</button>` : ''}
         ${s.id !== 'camp' ? `<button type="button" class="ltbtn sm ghost" id="tbStudy">Study this ›</button>` : ''}
-        ${s.id === 'ark' ? `<button type="button" class="ltbtn sm ghost" id="tbInside">Inside the ark ›</button><button type="button" class="ltbtn sm" id="tbAtone">The Day of Atonement ›</button>` : `<button type="button" class="ltbtn sm" id="tbNext">${esc(s.next || (nxt ? 'Next: ' + nxt.name.replace(/^The /, 'the ') : 'Next'))} ›</button>`}</p>`;
+        ${s.id === 'ark' ? `<button type="button" class="ltbtn sm ghost" id="tbInside">Inside the ark ›</button><button type="button" class="ltbtn sm" id="tbAtone">The Day of Atonement ›</button>` : `<button type="button" class="ltbtn sm" id="tbNext">${esc(s.next || (nxt ? 'Next: ' + nxt.name.replace(/^The /, 'the ') : 'Next'))} ›</button>`}</p>
+      ${s.id === 'ark' && window.GOSPEL ? GOSPEL.card('tabernacle', 'ark', {small: true}) : ''}`;
     const b = id => c.querySelector('#' + id);
     if (b('tbPrev')) b('tbPrev').onclick = () => go(si - 1);
     if (b('tbStudy')) b('tbStudy').onclick = () => study(s);
@@ -215,7 +216,7 @@
       <p class="arv">“And he shall put the incense upon the fire before the LORD, that the cloud of the incense may cover the mercy seat that is upon the testimony, that he die not.” <cite>Leviticus 16:13</cite></p>
       <p>On the tenth day of the seventh month the high priest, in plain linen, came in alone. He sprinkled the blood on the mercy seat and before it seven times, first for himself, then for the people (Leviticus 16:4, 14–15, 29).</p>
       <p class="tbnt"><b>The New Testament says:</b> “But into the second went the high priest alone once every year, not without blood” (Hebrews 9:7). Christ entered “once into the holy place, having obtained eternal redemption for us” (Hebrews 9:12).</p>
-      <p class="arbtns"><button type="button" class="ltbtn sm ghost" id="tbAOff">‹ Back to the ark</button><a class="ltbtn sm" href="#tabernacle-year-atonement">Follow the high priest ›</a></p>`;
+      <p class="arbtns"><button type="button" class="ltbtn sm ghost" id="tbAOff">‹ Back to the ark</button><a class="ltbtn sm" href="#tabernacle-year-atonement">Follow the high priest ›</a></p>${window.GOSPEL ? GOSPEL.card('tabernacle', 'ark', {small: true}) : ''}`;
     c.querySelector('#tbAOff').onclick = () => { atone = false; $('#tbst').classList.remove('atone'); card(); };
   }
   function dlg(html) {
@@ -598,7 +599,7 @@
     trail(st.path);
     const sp = $('#ySprite'); if (ch.sprite) { sp.src = A + ch.sprite + '.webp'; sp.hidden = false; } else sp.hidden = true;
     card.innerHTML = `<div class="ark">${esc(ch.n)}${ch.steps.length > 1 ? ` · ${ys + 1} of ${ch.steps.length}` : ''}</div><h3>${esc(st.who ? st.who + ': ' + st.h : st.h)}</h3><p>${esc(st.t)}</p>
-      <p class="arbtns">${ys > 0 ? '<button type="button" class="ltbtn sm ghost" id="yPrev">‹ Back</button>' : ''}${ys < ch.steps.length - 1 ? '<button type="button" class="ltbtn sm" id="yNext">Next ›</button>' : (c < YEAR.length - 1 ? `<button type="button" class="ltbtn sm" id="yNextC">${esc(YEAR[c + 1].n)} ›</button>` : '')}</p>`;
+      <p class="arbtns">${ys > 0 ? '<button type="button" class="ltbtn sm ghost" id="yPrev">‹ Back</button>' : ''}${ys < ch.steps.length - 1 ? '<button type="button" class="ltbtn sm" id="yNext">Next ›</button>' : (c < YEAR.length - 1 ? `<button type="button" class="ltbtn sm" id="yNextC">${esc(YEAR[c + 1].n)} ›</button>` : '')}</p>${st.ring === 'all' && window.GOSPEL ? GOSPEL.card('tabernacle', 'year', {small: true}) : ''}`;
     if ($('#yPrev')) $('#yPrev').onclick = () => yGo(c, ys - 1);
     if ($('#yNext')) $('#yNext').onclick = () => yGo(c, ys + 1);
     if ($('#yNextC')) $('#yNextC').onclick = () => yGo(c + 1, 0);

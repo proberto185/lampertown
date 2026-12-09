@@ -367,6 +367,7 @@ body.previewing .live .tag::after{content:"PREVIEW";font-size:11.5px}
 <body>
 <script src="flame.js"></script>
 <script src="armor_data.js"></script>
+<script src="gospel-thread.js"></script>
 <script src="present-notes.js"></script>
 <script src="my-plan.js"></script>
 <script>
@@ -687,6 +688,7 @@ function stepBody(s) {
     const rest = s.ask.slice(1), extra = [rest.length ? `${rest.length} more question${rest.length > 1 ? 's' : ''}` : '', s.more ? 'background' : ''].filter(Boolean);
     if (extra.length) h += `<details class="cz-more"><summary>More: ${extra.join(' and ')}</summary>${rest.length ? `<ul>${rest.map(([l, q]) => `<li>${esc(q)}</li>`).join('')}</ul>` : ''}${s.more ? moreHTML(s.more) : ''}</details>`;
   } else if (!mine.length) h += `<p class="none">No notes of yours on this step. <button type="button" class="lnk" data-a="showlt">Show Lampertown’s notes</button></p>`;
+  if (s.id === 'dawn' && window.GOSPEL) h += `<p class="cz-say"><b>Where’s the Gospel?</b> ${esc(GOSPEL.line('armor'))} <a href="${GOSPEL.url}" target="_blank" rel="noopener">Walk The Way Home ›</a></p>`;
   h += `<button type="button" class="cz-note" data-a="note" aria-expanded="${mineOpen}">${mineOpen ? '✎ My note ▴' : '✎ Add my own note, picture or video'}</button><div class="mh"${mineOpen ? '' : ' hidden'}></div>`;
   return h;
 }

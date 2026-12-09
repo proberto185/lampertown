@@ -209,6 +209,7 @@ details.wonder summary{color:#7a4a1f!important}
           <div class="stamp" id="cStamp" hidden></div>
         </div>
       </section>
+      <div id="cGospel"></div>
       <div class="controls"><button class="ghost" id="prevM">‹ Previous miracle</button><span class="spacer"></span><a class="ghost" id="presentBtn" hidden href="present.html" target="_blank" rel="noopener" style="text-decoration:none;color:inherit" title="Teach this miracle to a class on a TV or projector">Present to a class</a><button class="ghost" id="nextM">Next miracle ›</button></div>
     </main>
   </div>
@@ -220,6 +221,7 @@ details.wonder summary{color:#7a4a1f!important}
 <script src="../twelve/twelve-data.js"></script>
 <script src="../twelve/whos-here.js"></script>
 <script src="video-steps.js"></script>
+<script src="../gospel-thread.js"></script>
 <script>
 (() => {
 const M = window.MIRACLES, K = window.KINDS, $ = s => document.querySelector(s);
@@ -407,6 +409,7 @@ function render() {
   $('#act').textContent = last ? (cur < M.length - 1 ? 'Next miracle ›' : 'Start again') : s.btn;
   $('#cStory').textContent = s.text;
   if (last && !stamps.has(m.id)) { stamps.add(m.id); saveStamps(); }
+  $('#cGospel').innerHTML = last && window.GOSPEL ? GOSPEL.card('miracles', m.id) : '';
   const got = stamps.has(m.id);
   const st = $('#cStamp'); st.hidden = !got;
   st.innerHTML = `<img src="miracles/${m.dir}/stamp.png" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'sfb',textContent:'${m.n}'}))"><span>Stamp collected: ${esc(m.title)}</span>`;

@@ -9,6 +9,21 @@
   const q = new URLSearchParams(location.search);
   const LTP = window.LTP = {on: q.has('present'), screen: q.has('screen'), adapter: null};
   LTP.register = a => {
+    // every presented lesson ends on the gospel: if its last step doesn't already link The Way Home,
+    // add the lesson's "Where's the Gospel?" line (gospel-thread.js) to what the teacher says and to More to share
+    if (a.piece && typeof a.steps === 'function') {
+      const own = a.steps;
+      a.steps = id => {
+        const s = own(id);
+        try {
+          const G = window.GOSPEL, n = s && s.length - 1, last = n >= 0 && s[n];
+          if (G && last && !/way-home/.test(String(last.more || '') + String(last.read || ''))) {
+            s[n] = Object.assign({}, last, {read: `${last.read || ''} ${G.line(a.piece, id)}`.trim(), more: (last.more || '') + G.more(a.piece, id)});
+          }
+        } catch (e) {}
+        return s;
+      };
+    }
     LTP.adapter = a;
     if (!LTP.on) {
       // with teacher tools on (lampertown.com/teach), a Present to a class button opens the presenter on the current lesson

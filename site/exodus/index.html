@@ -235,12 +235,14 @@ details.wonder summary{color:#7a4a1f!important}
           <div class="stamp" id="cStamp" hidden></div>
         </div>
       </section>
+      <div id="cGospel"></div>
       <div class="controls"><button class="ghost" id="prevM">‹ Previous</button><span class="spacer"></span><button class="ghost" id="nextM">Next ›</button></div>
     </main>
   </div>
   <footer><span>15 moments from Exodus 2–40 · Scripture: King James Version · Places marked “traditional” or “debated” follow one common view.</span><span>Map base: Natural Earth (public domain), with terrain shading.</span></footer>
 </div>
 
+<script src="../gospel-thread.js"></script>
 <script src="../present-kit.js"></script>
 <script src="exodus.js"></script>
 <script>
@@ -490,6 +492,7 @@ function render() {
   specials();
   if (s.tabletStep && tabN < s.tabletStep[1]) $('#act').disabled = true;
   if (last && !stamps.has(m.id)) { stamps.add(m.id); saveStamps(); list(); }
+  $('#cGospel').innerHTML = last && window.GOSPEL ? GOSPEL.card('exodus', m.id) : '';
   const got = stamps.has(m.id); const st = $('#cStamp'); st.hidden = !got;
   st.innerHTML = `<img src="exodus/${m.dir}/stamp.webp" alt=""><span>Stamp collected: ${esc(m.title)}</span>`;
   journal();

@@ -142,6 +142,7 @@ details.wonder p{margin:8px 0 2px;font-size:15.5px}
   <div class="sec means"><h3>What it means</h3><p id="cMeans"></p></div>
   <div class="sec look"><h3>Look closer</h3><p id="cLook"></p></div>
   <details class="wonder" id="cWonderBox"><summary>Wonder together</summary><p id="cWonder"></p></details>
+  <div id="cGospel"></div>
   <div class="actions">
     <button class="btn primary" id="listen">▶ Listen</button>
     <button class="btn" id="prev">‹ Prev</button>
@@ -166,6 +167,7 @@ details.wonder p{margin:8px 0 2px;font-size:15.5px}
 </style>
 <a id="pwBack" href="../passion-week/index.html" style="display:none;position:fixed;left:12px;bottom:54px;z-index:8;align-items:center;background:#b8572f;color:#fff;border-radius:999px;padding:7px 14px;font:800 13px Nunito,system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.3)">‹ Back to Passion Week</a>
 <a id="l2pCompass" href="../index.html#story-parable-village" aria-label="Back to the Lampertown map" style="position:fixed;left:12px;bottom:12px;z-index:8;display:flex;align-items:center;gap:6px;background:#1f1b2b;color:#f2e8d2;border:1px solid #f2c063;border-radius:999px;padding:6px 13px 6px 9px;font:700 13px Nunito,system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.35)"><svg width="18" height="18" viewBox="0 0 64 64" aria-hidden="true"><path d="M33 6c5 7 6 11 0 18-6-7-5-11 0-18z" fill="#f2c063"/><path d="M8 34c6-6 40-6 48 0 0 9-10 15-24 15S8 43 8 34z" fill="#b9773f"/></svg>Lampertown</a>
+<script src="../gospel-thread.js"></script>
 <script src="../present-kit.js"></script>
 <script src="data.js"></script>
 <script>
@@ -265,6 +267,7 @@ function openCard(id) {
   $('#cStory').textContent = p.story; $('#cMeans').textContent = p.means; $('#cLook').textContent = p.look;
   const wb = $('#cWonderBox');
   if (p.wonder) { wb.style.display = ''; wb.open = false; $('#cWonder').textContent = p.wonder } else wb.style.display = 'none';
+  $('#cGospel').innerHTML = window.GOSPEL ? GOSPEL.card('parables', id) : '';
   const ids = areaIds(A[ai]), k = ids.indexOf(id);
   $('#prev').disabled = k <= 0; $('#next').disabled = k >= ids.length - 1;
   $('#sheet').classList.add('open'); $('#scrim').classList.add('open'); $('#sheet').scrollTop = 0;
@@ -319,8 +322,9 @@ if (window.LTP) {
         out.push({id: 'p' + id, title: p.title, cap: p.story, ref: p.refs, read: `${p.title}. ${p.story}`, pick: id,
           ask: [['Simple', `Can you find the ${p.object.toLowerCase()} in the picture?`], ['Deeper', p.wonder || 'What do you think Jesus wanted people to learn from this story?']],
           more: `<h4>Look closer</h4><p>${esc(p.look)}</p><h4>When Jesus told it</h4><p>${esc(p.told)}</p>`});
-        out.push({id: 'p' + id + 'm', title: 'What it means', cap: p.means, ref: p.title, read: p.means, pick: id,
-          ask: [['Simple', 'What does this story teach us about God?'], ['Deeper', p.wonder || 'How could we live this out this week?']], more: `<h4>Theme</h4><p>${esc(p.theme)}</p>`}); });
+        const G = window.GOSPEL;
+        out.push({id: 'p' + id + 'm', title: 'What it means', cap: p.means, ref: p.title, read: p.means + (G ? ' ' + G.line('parables', id) : ''), pick: id,
+          ask: [['Simple', 'What does this story teach us about God?'], ['Deeper', p.wonder || 'How could we live this out this week?']], more: `<h4>Theme</h4><p>${esc(p.theme)}</p>` + (G ? G.more('parables', id) : '')}); });
       return out; },
     go: (key, i) => { const k = A.findIndex(x => x.key === key); if (k < 0) return; if (k !== ai) go(k);
       const st = LTP.adapter.steps(key)[i] || {};

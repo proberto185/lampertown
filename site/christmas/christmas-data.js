@@ -307,7 +307,7 @@ const LESSONS = [
     live: ['Live', 'The wise men opened their treasures to Jesus. What is something valuable to you that you could give to Him this week: your time, your plans, your money, your talents?'],
     home: 'Learn Matthew 2:2 by heart. This week, choose one “treasure” of yours (time, a skill, money) and give it to Jesus by using it for someone else.',
     pray: 'Worship Jesus as the King. Thank God that He protected His Son so that He could save His people. Ask Him to make your heart like the wise men\'s, not Herod\'s: glad to bow before Jesus.',
-    deeper: [['The Scarlet Thread: Bethlehem Ephratah', '../scarlet-thread/index.html#knot=S78'], ['The Scarlet Thread: A Star out of Jacob', '../scarlet-thread/index.html#knot=S20'], ['The Scarlet Thread: Out of Egypt', '../scarlet-thread/index.html#knot=S74'], ['The Scarlet Thread: Rachel weeping', '../scarlet-thread/index.html#knot=S69']]
+    deeper: [['The Scarlet Thread: Bethlehem Ephratah', '../scarlet-thread/index.html#knot=S78'], ['The Scarlet Thread: A Star out of Jacob', '../scarlet-thread/index.html#knot=S20'], ['The Scarlet Thread: Out of Egypt', '../scarlet-thread/index.html#knot=S74'], ['The Scarlet Thread: Rachel weeping', '../scarlet-thread/index.html#knot=S69'], ['The Way Home', '../way-home/index.html']]
   }
 }];
 

@@ -281,6 +281,7 @@ header .brand,header .clock{color:#2e1f0e}
       <div id="cParables" class="parables"></div>
       <div id="cPeople" class="people"></div>
       <div id="cSite"></div>
+      <div id="cGospel"></div>
       <div class="cnav"><button id="cPrev">Previous</button><button id="cNext" class="primary">Next moment</button></div>
     </div>
   </aside>
@@ -318,6 +319,7 @@ header .brand,header .clock{color:#2e1f0e}
   </div>
 </div>
 
+<script src="../gospel-thread.js"></script>
 <script src="../present-kit.js"></script>
 <script src="../twelve/twelve-data.js"></script>
 <script src="../twelve/whos-here.js"></script>
@@ -756,6 +758,7 @@ function showEvent(i){
  const ppl=[...e.people,...(e.others||[])];
  $('#cPeople').innerHTML=ppl.length?`<h4>People in this moment</h4><div class="pchips">${ppl.map(p=>`<span class="pchip">${p}</span>`).join('')}</div>`:'';
  const sn=SITE[e.pinPlace];$('#cSite').innerHTML=sn?`<div class="site"><div><h4>About this place</h4>${sn}</div></div>`:'';
+ {const dl=EV.filter(x=>x.day===e.day);$('#cGospel').innerHTML=window.GOSPEL&&dl[dl.length-1]===e?GOSPEL.card('passion','d'+e.day):'';}
  $('#cPrev').disabled=i===0;$('#cNext').textContent=i===N-1?'Start again':'Next moment';
  stopSpeak();setScene(i);
  refreshStates();

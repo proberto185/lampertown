@@ -215,6 +215,7 @@ footer{padding:22px 0 36px;font:14px 'Alegreya Sans',sans-serif;color:var(--mute
   <div class="dots" id="dots"></div>
   <p id="say"></p>
   <blockquote id="verse"></blockquote>
+  <div id="gospel"></div>
   <div class="prow">
    <button class="btn ghost" id="prev" type="button">‹ Back</button>
    <button class="btn" id="next" type="button">Next ›</button>
@@ -225,6 +226,7 @@ footer{padding:22px 0 36px;font:14px 'Alegreya Sans',sans-serif;color:var(--mute
 </main>
 <script src="../flame.js"></script>
 <script src="well-data.js"></script>
+<script src="../gospel-thread.js"></script>
 <script src="../present-kit.js"></script>
 <script>
 {
@@ -334,6 +336,7 @@ function showStep() {
   $('#dots').innerHTML = s.steps.map((x, k) => `<button type="button" data-i="${k}" aria-label="Scene ${k + 1}: ${esc(x.t)}" aria-current="${k === step}">${k + 1}</button>`).join('');
   $('#say').textContent = st.say;
   $('#verse').innerHTML = `“${esc(st.v)}”<cite>${esc(st.r)} (KJV)</cite>`;
+  $('#gospel').innerHTML = step === s.steps.length - 1 && window.GOSPEL ? GOSPEL.card('well', s.id) : '';
   $('#prev').disabled = step === 0;
   $('#next').textContent = step < s.steps.length - 1 ? 'Next ›' : s.n < 9 ? `Next story: ${ST[s.n].title} ›` : s.n === 9 ? 'The River of Life ›' : 'Back to the well ›';
   $('#toFile').hidden = s.n > 9;
