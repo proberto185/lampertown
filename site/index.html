@@ -1824,7 +1824,7 @@ body.study #home .xnew,.xnew[hidden]{display:none}
         <div id="vtGrapes"></div>
         <div class="room-title vttitle"><div class="crumb chip-crumb"><a href="#home">Home</a><i>&rsaquo;</i><a href="#garden">Follow a study</a><i>&rsaquo;</i>The Vine Study</div>
           <h2 class="ttl ttl-glow">The Vine Study</h2>
-          <div class="vtsub">The vine through time: every grape is a story, hung where it happened. Tap one to open it.</div></div>
+          <div class="vtsub">The vine through time: every grape is a story, hung where it happened. Tap one to open it.</div><a class="ltbtn sm arpres" id="vtPres" hidden href="present.html?p=vine" target="_blank" rel="noopener" title="Teach the Vine Study to a class on a TV or projector, with your own notes">Present to a class ›</a></div>
         <div class="vtbanner" id="vtBanner" hidden></div>
         <button type="button" class="vtbasket" id="vtBasket" style="left:66.250%;top:56.389%;width:11.875%;height:18.472%"><img src="town/vine/basket.webp" alt=""><span>Your basket<b id="vtBasketN"></b></span></button>
         <div class="vtfruits" id="vtFruits" aria-label="Choose a fruit of the Spirit"></div>
@@ -3510,14 +3510,18 @@ const VINE = (() => {
     s.querySelectorAll('.vg-g').forEach(g => g.classList.toggle('on', !!id && g.dataset.f.split(' ').includes(id)));
     s.querySelectorAll('.vtf').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === id));
     const bn = $('#vtBanner');
-    if (!id) { bn.hidden = true; history.replaceState(null, '', '#vine'); return; }
+    if (!id) { bn.hidden = true; history.replaceState(null, '', '#vine'); presLink(); return; }
     const f = fById[id], n = s.querySelectorAll('.vg-g.on').length, x = window.fxOf ? window.fxOf(id) : {};
     const firstY = S.filter(t => t.themes.includes(id)).reduce((m, t) => Math.min(m, t.y), 1e9), lastY = S.filter(t => t.themes.includes(id)).reduce((m, t) => Math.max(m, t.y), -1e9);
     bn.innerHTML = `<img src="town/vine/fruit_${id}.webp" alt=""><div><h3>${esc(f.name)}</h3><p class="vbn">${n} grapes, from ${yr(firstY)} to ${yr(lastY)}</p>${x.mean ? `<p class="vbm">${esc(x.mean)}</p>` : ''}
       <p class="vbb"><button type="button" class="ltbtn sm" id="vtRead">Read about ${esc(f.name)} ›</button><a class="vtmap" href="#fruit-${id}">See them on the map</a></p></div>`;
     bn.hidden = false; $('#vtRead').onclick = () => openFruitDialog(id);
+    presLink();
     history.replaceState(null, '', '#vine-' + id);
   }
+  // teachers (lampertown.com/teach) get a Present button that opens the lesson for the fruit being looked at
+  function presLink() { const b = $('#vtPres'); if (!b) return; let on = false; try { on = localStorage.getItem('lt-teacher') === '1'; } catch (e) {}
+    b.hidden = !on; b.href = 'present.html?p=vine#' + (fruit || 'vine') + '/0'; }
   function place(el, gx, gy) {
     const s = st().getBoundingClientRect(), k = s.width / W;
     let left = gx * k + 18, top = gy * k - 40, w = el.offsetWidth, h = el.offsetHeight;
@@ -3567,7 +3571,7 @@ const VINE = (() => {
   }
   function show(f) {
     build(); document.body.classList.add('vine-on'); $('#vt').hidden = false;
-    document.title = 'The Vine Study · Lampertown'; basket(); closeCard();
+    document.title = 'The Vine Study · Lampertown'; basket(); closeCard(); presLink();
     pick(f && fById[f] ? f : null); glowAll();
     requestAnimationFrame(() => { const sc = $('#vtScroll'); if (sc) sc.scrollLeft = 0; });
   }

@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Vine Study · Lampertown</title>
+<link href="../fonts.css" rel="stylesheet">
+<style>
+/* The Vine Study for presenter mode (present.html?p=vine): the vine through time with its grapes, the fruit,
+   the works of the flesh, and the Library's story paintings, one view per lesson step (present-data.js).
+   Opened on its own, this page sends visitors to the Vine Study in the Study Garden. */
+html,body{margin:0;height:100%;background:#000}
+.tst{position:relative;aspect-ratio:16/9;width:100%;overflow:hidden;container-type:inline-size;background:#1a1008;font-family:"Cormorant Garamond",Georgia,serif}
+.L{position:absolute;display:block;pointer-events:none;user-select:none}
+.view{position:absolute;inset:0;opacity:0;transition:opacity .7s ease;pointer-events:none}
+.view.on{opacity:1}
+
+/* the vine through time */
+.vtglow{opacity:0;mix-blend-mode:screen;transition:opacity 1.4s}
+#vVine[data-m="trunk"] .tg,#vVine[data-m="branches"] .bl,#vVine[data-m="branches"] .br,#vVine[data-m="all"] .vtglow{opacity:.9}
+#vVine[data-m="trunk"] .tg{animation:breathe 3.4s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.55}}
+.vtline{position:absolute;background:linear-gradient(90deg,#4d2f15,#7a5228 50%,#4d2f15);border-radius:.2cqw;z-index:3}
+.vtstem{position:absolute;z-index:4}
+.g{position:absolute;z-index:4;transition:opacity .6s,filter .6s}
+.g img{position:relative;display:block;width:100%;height:100%;filter:drop-shadow(0 .08cqw .12cqw rgba(30,10,30,.45))}
+.g .glow{position:absolute;left:-55%;top:-45%;width:210%;height:190%;background:var(--fc,#ffd76a);-webkit-mask:url(../town/vine/grape_glow.png) center/contain no-repeat;mask:url(../town/vine/grape_glow.png) center/contain no-repeat;opacity:0;transition:opacity .6s}
+#vVine.pick .g{opacity:.25;filter:saturate(.4)}
+#vVine.pick .g.on{opacity:1;filter:none}
+#vVine.pick .g.on .glow{opacity:.95;animation:gl 2.6s ease-in-out infinite}
+#vVine[data-m="all"] .g .glow{opacity:.75;animation:gl 2.6s ease-in-out infinite}
+@keyframes gl{50%{opacity:.5}}
+.vtera{position:absolute;transform:translateX(-50%);white-space:nowrap;background:rgba(253,246,230,.88);border:1px solid rgba(176,132,70,.55);border-radius:999px;padding:.12cqw .7cqw .16cqw;font-weight:700;font-size:.85cqw;color:#3a2610;z-index:5}
+.vtera.jesus{background:rgba(255,236,190,.95);border-color:#d9a24a}
+.banner{position:absolute;right:3%;top:3%;width:36%;z-index:8;display:grid;grid-template-columns:auto 1fr;gap:1.2cqw;align-items:center;padding:1.1cqw 1.4cqw;border-radius:1cqw;
+  background:linear-gradient(rgba(253,247,233,.96),rgba(243,229,198,.96));border:1px solid #c7a467;border-top:.4cqw solid var(--fc,#c27a22);box-shadow:0 .4cqw 1.2cqw rgba(50,25,5,.3);color:#3a2814;transition:opacity .6s}
+.banner.off{opacity:0}
+.banner img{width:7cqw;height:7cqw;object-fit:contain}
+.banner h3{margin:0;font-weight:700;font-size:3cqw;line-height:1}
+.banner p{margin:.3em 0 0;font-size:1.7cqw;line-height:1.25}
+.banner small{display:block;font:600 1.1cqw Cinzel,serif;letter-spacing:.14em;text-transform:uppercase;color:#8a5a1c;margin-bottom:.2em}
+
+/* name plates */
+.plate{position:absolute;left:2.6%;top:3.2%;z-index:20;max-width:50%;color:#2a1a0b;text-shadow:0 0 18px rgba(255,248,230,.9),0 0 4px rgba(255,248,230,.9)}
+.plate small{display:block;font:600 1.35cqw Cinzel,serif;letter-spacing:.18em;text-transform:uppercase;color:#7a4a12}
+.plate b{display:block;font-weight:700;font-size:3.6cqw;line-height:1.05;margin:.15em 0}
+.plate span{display:block;font-style:italic;font-weight:600;font-size:1.95cqw}
+.plate.vp{top:auto;bottom:6%}
+.plate.dark{color:#fff4dc;text-shadow:0 2px 3px rgba(30,16,4,.9),0 1px 10px rgba(30,16,4,.7)}
+.plate.dark small{color:#f2c063}
+
+/* a story painting from the Library, with a slow push-in */
+/* the Library's paintings are portrait: framed on the left, blurred behind, the story beside them */
+#vStory .bg{position:absolute;inset:-6%;background:#000 center/cover no-repeat;filter:blur(2.4cqw) brightness(.45) saturate(1.1)}
+#vStory .frame{position:absolute;left:6%;top:6%;height:88%;aspect-ratio:600/880;overflow:hidden;border:.35cqw solid #b8874a;box-shadow:inset 0 0 0 .5cqw rgba(243,232,204,.9),0 1cqw 3cqw rgba(0,0,0,.6);border-radius:.3cqw}
+#vStory .pic{position:absolute;inset:0;background:#000 center/cover no-repeat;transform:scale(1.02)}
+#vStory.on .pic.go{animation:push 16s ease-out forwards}
+@keyframes push{to{transform:scale(1.12)}}
+#vStory .txt{position:absolute;left:46%;right:6%;top:50%;transform:translateY(-50%);color:#fff4dc;text-shadow:0 2px 6px rgba(0,0,0,.6)}
+#vStory.wide .frame{aspect-ratio:auto;width:52%;height:auto;top:50%;transform:translateY(-50%)}#vStory.wide .frame::before{content:"";display:block;padding-top:56.25%}
+#vStory.wide .txt{left:62%}
+#vStory .chip{display:inline-flex;align-items:center;gap:.6cqw;padding:.35cqw 1.1cqw .35cqw .5cqw;border-radius:999px;background:rgba(253,247,233,.94);border:1px solid #c7a467;font-weight:700;font-size:1.5cqw;color:#3a2610;text-shadow:none}
+#vStory .chip img{width:2.8cqw;height:2.8cqw}
+#vStory h2{font-weight:700;font-size:4.4cqw;line-height:1.05;margin:.35em 0 .1em}
+#vStory .ref{font:600 1.4cqw Cinzel,serif;letter-spacing:.14em;color:#f2c063}
+#vStory q{display:block;margin-top:1.4cqw;font-style:italic;font-size:2.3cqw;line-height:1.32;quotes:"“" "”"}
+
+/* parchment views */
+.parch{background:#efe2c2 url(../town/shared/parchment_tile.webp) center/30cqw repeat;color:#2e1f0e}
+.fruitbig{position:absolute;left:6%;top:12%;width:34%;height:76%;object-fit:contain;filter:drop-shadow(0 1cqw 1.6cqw rgba(60,35,10,.35))}
+.fmean{position:absolute;left:44%;right:6%;top:50%;transform:translateY(-50%)}
+.fmean .k{font:600 1.4cqw Cinzel,serif;letter-spacing:.24em;text-transform:uppercase;color:#8a5a1c}
+.fmean h2{font-weight:700;font-size:6cqw;line-height:1;margin:.1em 0 .25em;color:#2b1d10}
+.fmean p{font-size:2.5cqw;line-height:1.3;margin:0 0 .8em}
+.fmean q{display:block;font-style:italic;font-size:2.2cqw;line-height:1.3;color:#3a2614;quotes:"“" "”"}
+.fmean cite{display:block;font:600 1.3cqw Cinzel,serif;letter-spacing:.12em;color:#8a5a1c;margin-top:.8cqw;font-style:normal}
+.row9{position:absolute;left:4%;right:4%;top:28%;display:grid;grid-template-columns:repeat(9,1fr);gap:1.2cqw;text-align:center}
+.row9 img{width:100%;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 .5cqw .8cqw rgba(60,35,10,.35))}
+.row9 b{display:block;font-weight:700;font-size:1.9cqw;margin-top:.4cqw}
+.verse9{position:absolute;left:10%;right:10%;bottom:12%;text-align:center;font-style:italic;font-size:2.4cqw;line-height:1.3;color:#3a2614}
+.verse9 cite{display:block;font:600 1.3cqw Cinzel,serif;letter-spacing:.12em;color:#8a5a1c;margin-top:.8cqw;font-style:normal}
+.vs{position:absolute;left:8%;right:8%;top:17%;display:grid;grid-template-columns:1fr auto 1fr;gap:.5cqw 2cqw;align-items:center;font-size:2.1cqw}
+.vs .h{font:600 1.35cqw Cinzel,serif;letter-spacing:.2em;text-transform:uppercase;color:#8a5a1c;padding-bottom:.4cqw}
+.vs .f{display:flex;align-items:center;gap:.8cqw;font-weight:700;justify-content:flex-end}
+.vs .f img{width:3.2cqw;height:3.2cqw;object-fit:contain}
+.vs .a{color:#8a5a1c;font-size:1.6cqw}
+.vs .w{color:#6b2a1a;text-decoration:line-through;text-decoration-color:rgba(107,42,26,.55);font-style:italic}
+.vs .w small{text-decoration:none;display:inline-block;margin-left:.5em;font-size:.75em;color:#7a5a30}
+.one{position:absolute;inset:0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:3cqw;padding:0 7%}
+.one .side{text-align:center}
+.one img{width:18cqw;height:18cqw;object-fit:contain;filter:drop-shadow(0 1cqw 1.4cqw rgba(60,35,10,.35))}
+.one .nm{font-weight:700;font-size:4.4cqw;line-height:1.05;margin-top:.4em}
+.one .ww{font-style:italic;font-weight:700;font-size:4.4cqw;color:#6b2a1a;text-decoration:line-through;text-decoration-color:rgba(107,42,26,.5)}
+.one .gl{font-size:2cqw;color:#7a5a30;margin-top:.5em}
+.one .lbl{font:600 1.3cqw Cinzel,serif;letter-spacing:.2em;text-transform:uppercase;color:#8a5a1c;margin-bottom:1cqw}
+.one .mid{font:600 1.6cqw Cinzel,serif;letter-spacing:.14em;color:#8a5a1c;text-align:center}
+.one .mid b{display:block;font-size:5cqw;line-height:1;color:#c27a22}
+.foot{position:absolute;left:10%;right:10%;bottom:7%;text-align:center;font-style:italic;font-size:2cqw;color:#3a2614}
+.foot cite{font:600 1.2cqw Cinzel,serif;letter-spacing:.12em;color:#8a5a1c;font-style:normal;margin-left:.6em}
+.card{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 10%;
+  background:radial-gradient(ellipse at 50% 45%,rgba(255,236,190,.0),rgba(0,0,0,.55)),#efe2c2 url(../town/shared/parchment_tile.webp) center/30cqw repeat;color:#2e1f0e}
+.card .k{font:600 1.4cqw Cinzel,serif;letter-spacing:.24em;text-transform:uppercase;color:#8a5a1c}
+.card h2{font-weight:700;font-size:4.4cqw;line-height:1.08;margin:.35em 0 .3em;color:#2b1d10}
+.card p{font-size:2.6cqw;line-height:1.3;font-style:italic;margin:.2em 0;color:#3a2614}
+.card cite{display:block;font:600 1.4cqw Cinzel,serif;letter-spacing:.12em;color:#8a5a1c;margin-top:1.2cqw;font-style:normal}
+.card .rule{width:20%;height:1px;background:#8a5a1c;margin:2cqw auto;opacity:.6}
+.card img{width:8cqw;height:8cqw;object-fit:contain;margin-bottom:.6cqw}
+@media (prefers-reduced-motion:reduce){.view,.vtglow{transition:none}#vStory.on .pic.go,.g .glow,.tg{animation:none!important}}
+</style>
+</head>
+<body>
+<script src="../flame.js"></script>
+<script src="../gospel-thread.js"></script>
+<script src="../present-kit.js"></script>
+<script src="../roots.js"></script>
+<script src="../miracle_pins.js"></script>
+<script src="../timeline.js"></script>
+<script src="../library_stories.js"></script>
+<script src="../library/present-data.js"></script>
+<script src="present-data.js"></script>
+<div class="tst" id="stage">
+  <div class="view" id="vVine"></div>
+  <div class="view" id="vStory"><div class="bg" id="sBg"></div><div class="frame"><div class="pic" id="pic"></div></div><div class="txt"><span class="chip" id="sChip"></span><h2 id="sT"></h2><div class="ref" id="sR"></div><q id="sV"></q></div></div>
+  <div class="view parch" id="vMean"></div>
+  <div class="view parch" id="vNine"></div>
+  <div class="view parch" id="vFlesh"></div>
+  <div class="view" id="vCard"><div class="card" id="cardIn"></div></div>
+</div>
+<script>
+(() => {
+  if (!window.LTP.on) { location.replace('../index.html#vine'); return; }
+  const $ = s => document.querySelector(s);
+  const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+  const V = window.VINE_LESSONS, FR = V.fruits, S = window.STORIES, E = window.ERAS, CH = window.CHAPTERS, LIB = window.LIBRARY_PRESENT;
+  const A = '../town/vine/', W = 3200, H = 1800, P = (v, t) => (v / t * 100).toFixed(3) + '%';
+  const FCOL = {love: '#e8465c', joy: '#f5b52e', peace: '#6fc0ee', longsuffering: '#9a7be0', gentleness: '#f49cc8', goodness: '#62c46a', faith: '#ffd45a', meekness: '#5fd6c4', temperance: '#f2863a'};
+  const yr = y => y < 0 ? `c. ${Math.round(-y)} BC` : `AD ${Math.max(1, Math.round(y))}`;
+  const eraOf = s => s.era || (CH.find(c => s.y <= c.y1) || CH[CH.length - 1]).era;
+  const fruit = id => FR.find(f => f.id === id);
+
+  // ——— the vine, built as on the Vine Study page (index.html): every story is a grape, hung where it happened ———
+  const LEFT = [[0, 480], [200, 548], [400, 590], [600, 545], [800, 610], [1000, 595], [1200, 548], [1400, 605], [1600, 780]];
+  const RIGHT = [[1600, 780], [1800, 620], [2000, 553], [2200, 590], [2400, 615], [2600, 535], [2800, 590], [3000, 560], [3200, 480]];
+  const ALL = LEFT.concat(RIGHT.slice(1));
+  const branchY = x => { for (let i = 1; i < ALL.length; i++) if (x <= ALL[i][0]) { const [x0, y0] = ALL[i - 1], [x1, y1] = ALL[i]; return y0 + (y1 - y0) * (x - x0) / (x1 - x0); } return 480; };
+  function layout() {
+    const groups = [
+      {list: S.filter(s => !['jesus', 'church'].includes(eraOf(s))), a: 250, b: 1395},
+      {list: S.filter(s => eraOf(s) === 'jesus'), a: 1420, b: 1785},
+      {list: S.filter(s => eraOf(s) === 'church'), a: 1810, b: 2960}];
+    const clusters = [];
+    groups.forEach(g => {
+      const list = g.list.slice().sort((p, q) => p.y - q.y), n = list.length; if (!n) return;
+      let k = Math.max(1, Math.floor((g.b - g.a) / 46)); const m = Math.max(5, Math.ceil(n / k)); k = Math.ceil(n / m);
+      for (let i = 0; i < k; i++) { const items = list.slice(i * m, (i + 1) * m); if (items.length) clusters.push({x: g.a + (i + 0.5) * (g.b - g.a) / k, items, deep: i % 2 === 1}); }
+    });
+    return clusters;
+  }
+  function rowsFor(m) {
+    const t = m >= 12 ? [4, 4, 3, 2, 1, 1, 1, 1] : m >= 8 ? [3, 3, 2, 1, 1, 1] : [2, 2, 1, 1, 1, 1];
+    const r = []; let left = m; for (const w of t) { if (left <= 0) break; r.push(Math.min(w, left)); left -= w; } while (left > 0) { r.push(1); left--; } return r;
+  }
+  {
+    const clusters = layout(), GW = 27, GH = 34, DX = 21, DY = 24; let html = '';
+    const eraSpan = {};
+    clusters.forEach((c, ci) => {
+      const by = branchY(c.x), stemLen = c.deep ? (by > 700 ? 175 : 235) : (by > 700 ? 55 : 95), top = by + stemLen;
+      html += `<i class="vtline" style="left:${P(c.x - 3, W)};top:${P(by - 6, H)};width:${P(6, W)};height:${P(stemLen - 18, H)}"></i>`;
+      html += `<img class="vtstem" src="${A}stem.webp" alt="" style="left:${P(c.x - 18, W)};top:${P(top - 40, H)};width:${P(36, W)};height:${P(47, H)}">`;
+      let k = 0;
+      rowsFor(c.items.length).forEach((w, r) => {
+        for (let j = 0; j < w; j++) {
+          const s = c.items[k++], gx = c.x + (j - (w - 1) / 2) * DX + (r % 2 ? 2 : -2), gy = top + r * DY;
+          const fr = (s.themes || []).filter(f => FCOL[f]);
+          html += `<span class="g" data-f="${fr.join(' ')}" style="left:${P(gx - GW / 2, W)};top:${P(gy, H)};width:${P(GW, W)};height:${P(GH, H)}"><span class="glow"></span><img src="${A}${(k + ci) % 3 ? 'grape' : 'grape_b'}.webp" alt=""></span>`;
+        }
+      });
+      c.items.forEach(s => { const e = eraOf(s); const sp = eraSpan[e] || (eraSpan[e] = [c.x, c.x]); sp[0] = Math.min(sp[0], c.x); sp[1] = Math.max(sp[1], c.x); });
+    });
+    let tags = ''; const lastRight = [-1e9, -1e9, -1e9], ROWY = [402, 452, 502];
+    E.forEach(e => { const sp = eraSpan[e.key]; if (!sp) return; const cx = Math.max(150, (sp[0] + sp[1]) / 2), w = e.name.length * 13 + 50;
+      let row = lastRight.findIndex(r => cx - w / 2 > r + 10); if (row < 0) row = lastRight.indexOf(Math.min(...lastRight)); lastRight[row] = cx + w / 2;
+      tags += `<span class="vtera${e.key === 'jesus' ? ' jesus' : ''}" style="left:${P(cx, W)};top:${P(ROWY[row], H)}">${esc(e.name)}</span>`; });
+    $('#vVine').innerHTML = `<img class="L" src="${A}background.webp" alt="A great grapevine growing up from a stone planter and along a wooden beam, at sunset" style="left:0;top:0;width:100%;height:100%">
+      <div class="flame" style="position:absolute;left:5.696%;top:45.099%;width:1.264%;height:2.976%"></div><div class="flame" style="position:absolute;left:92.454%;top:45.099%;width:1.264%;height:2.976%"></div>
+      <img class="L vtglow tg" src="${A}trunk_glow.webp" alt="" style="left:41.562%;top:32.833%;width:14.219%;height:44.111%">
+      <img class="L vtglow bl" src="${A}branch_glow_left.webp" alt="" style="left:0%;top:25.944%;width:51.531%;height:20.944%">
+      <img class="L vtglow br" src="${A}branch_glow_right.webp" alt="" style="left:47.188%;top:24.111%;width:52.812%;height:21.611%">
+      ${tags}${html}<div class="plate vp" id="vPlate"></div><div class="banner off" id="banner"></div>`;
+  }
+  const show = id => document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === id));
+  const card = html => { $('#cardIn').innerHTML = html; show('vCard'); };
+
+  function vine(mode) {
+    const v = $('#vVine'), f = fruit(mode), bn = $('#banner');
+    v.dataset.m = f ? 'fruit' : mode; v.classList.toggle('pick', !!f);
+    if (f) v.style.setProperty('--fc', FCOL[f.id]); else v.style.removeProperty('--fc');
+    v.querySelectorAll('.g').forEach(g => g.classList.toggle('on', !!f && g.dataset.f.split(' ').includes(f.id)));
+    if (f) {
+      const list = S.filter(s => (s.themes || []).includes(f.id)), a = Math.min(...list.map(s => s.y)), b = Math.max(...list.map(s => s.y));
+      bn.style.setProperty('--fc', FCOL[f.id]);
+      bn.innerHTML = `<img src="${A}fruit_${f.id}.webp" alt=""><div><small>On the vine</small><h3>${esc(f.name)}</h3><p>${list.length} stories, from ${yr(a)} to ${yr(b)}</p></div>`;
+      bn.classList.remove('off'); $('#vPlate').innerHTML = '';
+    } else {
+      bn.classList.add('off');
+      $('#vPlate').innerHTML = {trunk: '<small>John 15:1–5</small><b>The true vine</b><span>The trunk is Christ</span>', branches: '<small>John 15:4</small><b>Abide in me</b><span>The branches live from the vine</span>',
+        all: '<small>The vine through time</small><b>Every grape a story</b><span>From Creation, through Christ, to Revelation</span>'}[mode] || '';
+    }
+    show('vVine');
+  }
+  function story(x, f) {
+    let src = x.img;
+    if (x.lib) { const [b, j] = x.lib.split('-').map(Number); const s = LIB[b] && LIB[b].stories[j]; src = s ? '../library/' + s.img : ''; }
+    const pic = $('#pic'); pic.classList.remove('go'); pic.style.backgroundImage = `url("${src}")`; $('#sBg').style.backgroundImage = `url("${src}")`; void pic.offsetWidth; pic.classList.add('go');
+    $('#vStory').classList.toggle('wide', !x.lib);
+    $('#sT').textContent = x.t; $('#sR').textContent = x.vr || x.r; $('#sV').textContent = x.v;
+    $('#sChip').innerHTML = `<img src="${A}fruit_${f.id}.webp" alt="">${esc(f.name)}`;
+    $('#sChip').style.boxShadow = `0 0 0 .2cqw ${FCOL[f.id]}`;
+    show('vStory');
+  }
+  function mean(f) {
+    $('#vMean').innerHTML = `<img class="fruitbig" src="${A}fruit_${f.id}.webp" alt=""><div class="fmean"><div class="k">The fruit of the Spirit</div><h2>${esc(f.name)}</h2><p>${esc(f.mean)}</p><q>${esc(f.verse.t)}</q><cite>${esc(f.verse.r)}</cite></div>`;
+    show('vMean');
+  }
+  function nine() {
+    $('#vNine').innerHTML = `<div class="plate"><small>Galatians 5:22–23</small><b>The fruit of the Spirit</b></div><div class="row9">${FR.map(f => `<div><img src="${A}fruit_${f.id}.webp" alt=""><b>${esc(f.name)}</b></div>`).join('')}</div>
+      <div class="verse9">“But the fruit of the Spirit is love, joy, peace, longsuffering, gentleness, goodness, faith, Meekness, temperance: against such there is no law.”<cite>Galatians 5:22–23</cite></div>`;
+    show('vNine');
+  }
+  function flesh(id) {
+    const f = fruit(id);
+    if (!f) $('#vFlesh').innerHTML = `<div class="plate"><small>Galatians 5:16–23</small><b>The Spirit and the flesh</b></div><div class="vs"><div class="h" style="text-align:right">The fruit of the Spirit</div><div></div><div class="h">pushes out a work of the flesh</div>
+        ${FR.map(x => `<div class="f">${esc(x.name)}<img src="${A}fruit_${x.id}.webp" alt=""></div><div class="a">⟶</div><div class="w">${esc(x.flesh[0])}${x.flesh[1] ? `<small>(${esc(x.flesh[1])})</small>` : ''}</div>`).join('')}</div>`;
+    else $('#vFlesh').innerHTML = `<div class="plate"><small>Galatians 5:17–23</small><b>What it pushes out</b></div><div class="one">
+        <div class="side"><div class="lbl">The fruit of the Spirit</div><img src="${A}fruit_${f.id}.webp" alt=""><div class="nm">${esc(f.name)}</div></div>
+        <div class="mid">pushes out<b>⟶</b></div>
+        <div class="side"><div class="lbl">A work of the flesh</div><div class="ww">${esc(f.flesh[0])}</div>${f.flesh[1] ? `<div class="gl">${esc(f.flesh[1])}</div>` : ''}</div></div>
+        <div class="foot">“For the flesh lusteth against the Spirit, and the Spirit against the flesh: and these are contrary the one to the other.”<cite>Galatians 5:17</cite></div>`;
+    show('vFlesh');
+  }
+
+  // ——— lessons: the overview, then each fruit, on the cycle Engage → Instruct → Apply → Assess ———
+  const LESSONS = [V.overview, ...FR];
+  const lesson = id => LESSONS.find(l => l.id === id) || LESSONS[0];
+  const objHtml = l => `<h4>Lesson objectives</h4><p>By the end of this lesson, participants will be able to:</p><ol>${l.obj.map(o => `<li>${esc(o)}</li>`).join('')}</ol><h4>Big idea</h4><p>${esc(l.big)}</p><h4>Key verse</h4><p>“${esc(l.verse.t)}” ${esc(l.verse.r)}</p><h4>Why this matters</h4><p>${esc(l.why)}</p>`;
+  // a fruit lesson's Instruct steps: its meaning, its grapes on the vine, three lives, Jesus, and the work of the flesh it pushes out
+  function bookOf(l) {
+    if (l === V.overview) return l.steps;
+    const x = l.flesh;
+    return [
+      {view: {mean: 1}, t: `What ${l.name.toLowerCase()} means`, vr: l.verse.r, r: l.verse.r, v: l.verse.t, say: l.mean,
+        point: `Point to the fruit, and read its name together: ${l.name}.`, ask: [['Notice', `In your own words, what is ${l.name.toLowerCase()}?`]]},
+      {view: {vine: l.id}, t: `${l.name} on the vine`, vr: 'Galatians 5:22', r: 'Galatians 5:22–23', v: 'But the fruit of the Spirit is love, joy, peace, longsuffering, gentleness, goodness, faith,',
+        say: `Every glowing grape is a story where ${l.name.toLowerCase()} was lived out, from the Old Testament on the left to the church on the right. We will open three of them, and then look at Jesus.`,
+        point: 'Point to the glowing grapes. Are there more on the left, in the Old Testament, or on the right?', ask: [['Wonder', `Which Bible story comes to your mind first when you think of ${l.name.toLowerCase()}?`]]},
+      ...l.stories,
+      Object.assign({jesus: 1}, l.jesus),
+      {view: {flesh: l.id}, t: 'What it pushes out', vr: 'Galatians 5:17', r: 'Galatians 5:16–23', v: 'For the flesh lusteth against the Spirit, and the Spirit against the flesh: and these are contrary the one to the other: so that ye cannot do the things that ye would.',
+        say: `Paul lists the works of the flesh just before the fruit (Galatians 5:19–21). ${l.name} pushes out ${x[0]}${x[1] ? `, ${x[1]}` : ''}. Where the fruit grows, that work of the flesh has less room.`,
+        point: `Point to the word crossed out: ${x[0]}.`, ask: [['Wonder', `Where do you see ${x[0]} in the world around us? Where do you see it in yourself?`]]}
+    ];
+  }
+  function steps(id) {
+    const l = lesson(id), o = objHtml(l), name = l.title.replace(/^\d+\.\s*/, '');
+    return [
+      {id: 'hook', title: `Engage · ${name}`, cap: l.hook, ref: '', read: `${l.hook} Let the class answer, then: ${l.why}`, ask: [['Hook', l.hook]], more: o},
+      ...bookOf(l).map((x, i) => ({id: 's' + (i + 1), title: `Instruct · ${x.jesus ? 'In Jesus: ' : ''}${x.t}`, cap: x.say, ref: x.r, read: `“${x.v}” (${x.vr || x.r}, KJV) ${x.say}`,
+        ask: [['Point', x.point], ...x.ask], more: (x.more || '') + o})),
+      {id: 'apply', title: 'Apply · Live it', cap: l.big, ref: l.verse.r, read: `${l.big} ${l.live}`, ask: [['Live', l.live]],
+        more: `<h4>Take-home</h4><p>${esc(l.home)}</p><h4>Prayer</h4><p>${esc(l.pray)}</p><h4>Go deeper</h4><p><a href="../index.html#vine${l.id === 'vine' ? '' : '-' + l.id}" target="_blank" rel="noopener">The Vine Study</a> · <a href="../index.html#fruit-${l.id === 'vine' ? 'love' : l.id}" target="_blank" rel="noopener">See the stories on the map</a> · <a href="../way-home/index.html" target="_blank" rel="noopener">The Way Home</a></p>`},
+      {id: 'assess', title: 'Assess · Quick check', cap: `“${l.verse.t}”`, ref: l.verse.r, read: 'Ask the quick-check questions. The answers are under More to share.',
+        ask: l.check.map(c => ['Check', c[0]]), more: `<h4>Answers</h4>${l.check.map(c => `<p><b>${esc(c[0])}</b><br>${esc(c[1])}</p>`).join('')}<h4>Memory verse</h4><p>“${esc(l.verse.t)}” ${esc(l.verse.r)}</p>`}
+    ];
+  }
+  function go(id, i) {
+    const l = lesson(id), book = bookOf(l), n = book.length, f = l === V.overview ? null : l;
+    const ico = f ? `<img src="${A}fruit_${f.id}.webp" alt="">` : `<img src="${A}grape.webp" alt="">`;
+    if (i === 0) return card(`<div>${ico}<div class="k">The Vine Study · ${esc(l.title.replace(/^(\d+)\..*/, 'Lesson $1'))}</div><h2>${esc(l.title.replace(/^\d+\.\s*/, ''))}</h2><div class="rule"></div><p>${esc(l.hook)}</p></div>`);
+    if (i === n + 1) return card(`<div>${ico}<div class="k">Apply</div><h2>${esc(l.big)}</h2><div class="rule"></div><p>${esc(l.live)}</p></div>`);
+    if (i >= n + 2) return card(`<div><div class="k">Memory verse</div><p style="font-size:3.2cqw">“${esc(l.verse.t)}”</p><cite>${esc(l.verse.r)}</cite></div>`);
+    const x = book[i - 1], v = x.view || {};
+    if (v.vine) return vine(v.vine);
+    if (v.fruits) return nine();
+    if (v.flesh) return flesh(v.flesh);
+    if (v.mean) return mean(f);
+    return story(x, f);
+  }
+  LTP.register({
+    piece: 'vine', stage: '#stage', aspect: '16/9',
+    lessons: () => LESSONS.map(l => ({id: l.id, title: l.title, sub: l.sub})),
+    steps, go
+  });
+})();
+</script>
+</body>
+</html>
