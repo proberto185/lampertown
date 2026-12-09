@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noah's Ark · Lampertown</title>
+<link href="../fonts.css" rel="stylesheet">
+<style>
+/* Noah's Ark and the Flood for presenter mode (present.html?p=ark): the story's photographs, the cutaway,
+   the to-scale lineup and the flood year, one view per lesson step (present-data.js).
+   Opened on its own, this page sends visitors to the Noah's Ark story. */
+html,body{margin:0;height:100%;background:#000}
+.tst{position:relative;aspect-ratio:16/9;width:100%;overflow:hidden;container-type:inline-size;background:#071215;font-family:"Cormorant Garamond",Georgia,serif}
+.view{position:absolute;inset:0;opacity:0;transition:opacity .8s ease;pointer-events:none;overflow:hidden}
+.view.on{opacity:1}
+
+/* name plates */
+.plate{position:absolute;left:2.6%;bottom:5%;z-index:20;max-width:56%;color:#fff4dc;text-shadow:0 2px 3px rgba(10,6,2,.9),0 1px 14px rgba(10,6,2,.75)}
+.plate small{display:block;font:600 1.3cqw Cinzel,serif;letter-spacing:.18em;text-transform:uppercase;color:#f2c063}
+.plate b{display:block;font-weight:700;font-size:3.5cqw;line-height:1.05;margin:.12em 0}
+.plate span{display:block;font-style:italic;font-weight:600;font-size:1.8cqw}
+.plate.top{bottom:auto;top:4%}
+.plate.lite{color:#2a1a0b;text-shadow:0 0 14px rgba(255,248,230,.95),0 0 3px rgba(255,248,230,.9)}.plate.lite small{color:#7a4a12}
+
+/* a photograph with a slow push-in */
+.ph{position:absolute;inset:0;background:#000 center/cover no-repeat;opacity:0;transition:opacity .9s;transform:scale(1.01)}
+.ph.on{opacity:1}
+.ph.go{animation:push 18s ease-out forwards}
+@keyframes push{to{transform:scale(1.1)}}
+#vPic::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(0,0,0,.55));pointer-events:none;z-index:5}
+
+/* the cutaway */
+#vCut{background:radial-gradient(ellipse at 50% 30%,#1d3b41,#071215 70%)}
+.cw{position:absolute;inset:0;transform-origin:0 0;transition:transform 1.6s cubic-bezier(.45,0,.2,1)}
+.cimg{position:absolute;left:0;top:35.47%;width:100%;height:29.07%}
+.cimg img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cimg .outer{transition:clip-path 2.2s cubic-bezier(.45,0,.2,1)}
+.cimg .inner{transition:opacity .8s}
+.blade{position:absolute;top:-4%;bottom:-4%;width:.28cqw;margin-left:-.14cqw;background:#e8b64c;box-shadow:0 0 1.2cqw rgba(242,192,99,.8);transition:left 2.2s cubic-bezier(.45,0,.2,1),opacity .4s}
+.dims{position:absolute;left:6.4%;right:6.4%;top:67%;display:flex;align-items:center;gap:1.2cqw;color:#f2c063;font:600 1.5cqw Cinzel,serif;letter-spacing:.14em;transition:opacity .6s}
+.dims i{flex:1;height:.18cqw;background:linear-gradient(90deg,transparent,#e8b64c 8%,#e8b64c 92%,transparent)}
+.laytag{position:absolute;right:2.6%;top:4%;z-index:20;background:rgba(253,246,230,.92);color:#5a3a10;border:1px solid #c7a467;border-radius:999px;padding:.4cqw 1.2cqw;font:600 1.2cqw Cinzel,serif;letter-spacing:.12em;text-transform:uppercase;opacity:0;transition:opacity .6s}
+#vCut.lay .laytag{opacity:1}
+
+/* the lineup, all to one scale */
+#vScale{background:linear-gradient(#9ec3cf 0%,#d9e7e6 52%,#8aa35a 52.2%,#6c8a45 100%)}
+.sk{position:absolute;display:block;height:auto;filter:drop-shadow(0 .3cqw .5cqw rgba(0,0,0,.35))}
+.sk.obj{opacity:0;transform:translateY(160%);transition:transform 1.6s cubic-bezier(.3,1.2,.5,1),opacity .5s}
+.sk.obj.on{opacity:1;transform:none}
+.mring{position:absolute;width:2.4cqw;height:2.4cqw;margin:-1.2cqw 0 0 -1.2cqw;border:.25cqw solid #e8b64c;border-radius:50%;opacity:0;transition:opacity .6s;animation:mr 1.6s ease-in-out infinite}
+.mring.on{opacity:1}
+@keyframes mr{50%{transform:scale(1.5);border-color:rgba(232,182,76,.4)}}
+.chips{position:absolute;left:4%;right:4%;bottom:7%;display:flex;justify-content:center;gap:1.4cqw;flex-wrap:wrap}
+.chip{background:rgba(253,247,233,.95);border:1px solid #c7a467;border-radius:1cqw;padding:.7cqw 1.4cqw;color:#3a2610;text-align:center;box-shadow:0 .4cqw 1cqw rgba(30,20,5,.25)}
+.chip b{display:block;font-weight:700;font-size:2.2cqw;line-height:1.05}
+.chip span{display:block;font-size:1.5cqw;font-style:italic}
+.chip em{display:block;font:600 1.15cqw Cinzel,serif;font-style:normal;letter-spacing:.1em;color:#8a5a1c;margin-top:.2em}
+
+/* the flood year */
+.fy{position:absolute;inset:0;background:#000 center/cover no-repeat;opacity:0;transition:opacity 1.2s}
+.fy.on{opacity:1}
+#rain{position:absolute;inset:-10% 0 0 0;background:url(img/e/flood_rain_overlay.png) center/cover;opacity:0;transition:opacity .6s;animation:rn .6s linear infinite;z-index:4}
+@keyframes rn{from{transform:translateY(-4%)}to{transform:translateY(4%)}}
+.day{position:absolute;right:2.6%;top:4%;z-index:20;text-align:right;color:#fff4dc;text-shadow:0 2px 4px rgba(0,0,0,.85),0 0 16px rgba(0,0,0,.6)}
+.day b{display:block;font-weight:700;font-size:5.4cqw;line-height:1}
+.day span{display:block;font:600 1.3cqw Cinzel,serif;letter-spacing:.12em;color:#f2c063;margin-top:.3em}
+.bar{position:absolute;left:2.6%;right:2.6%;top:1.6%;height:.5cqw;border-radius:1cqw;background:rgba(255,255,255,.22);z-index:20;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#c27a22,#f2c063);transition:width 1.2s ease}
+#vFlood::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(0,0,0,.55));pointer-events:none;z-index:5}
+
+/* title and closing cards */
+.card{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 10%;
+  background:radial-gradient(ellipse at 50% 45%,rgba(255,236,190,0),rgba(0,0,0,.55)),#efe2c2 url(../town/shared/parchment_tile.webp) center/30cqw repeat;color:#2e1f0e}
+.card .k{font:600 1.4cqw Cinzel,serif;letter-spacing:.24em;text-transform:uppercase;color:#8a5a1c}
+.card h2{font-weight:700;font-size:4.6cqw;line-height:1.08;margin:.35em 0 .3em;color:#2b1d10}
+.card p{font-size:2.6cqw;line-height:1.3;font-style:italic;margin:.2em 0;color:#3a2614}
+.card cite{display:block;font:600 1.4cqw Cinzel,serif;letter-spacing:.12em;color:#8a5a1c;margin-top:1.2cqw;font-style:normal}
+.card .rule{width:20%;height:1px;background:#8a5a1c;margin:2cqw auto;opacity:.6}
+.card .bg{position:absolute;inset:0;background:center/cover no-repeat;opacity:.16;filter:sepia(.6)}
+.card > div{position:relative}
+@media (prefers-reduced-motion:reduce){.view,.cw,.cimg .outer,.blade,.sk.obj,.fy,.ph{transition:none!important}.ph.go,#rain,.mring{animation:none!important}}
+</style>
+</head>
+<body>
+<script src="../flame.js"></script>
+<script src="../gospel-thread.js"></script>
+<script src="../present-kit.js"></script>
+<script src="present-data.js"></script>
+<div class="tst" id="stage">
+  <div class="view" id="vPic"><div class="ph" id="phA"></div><div class="ph" id="phB"></div><div class="plate" id="picPlate"></div></div>
+  <div class="view" id="vCut">
+    <div class="cw" id="cw"><div class="cimg" id="cimg">
+      <img class="inner" id="inImg" src="img/A2big.jpg" alt="Inside the ark: three decks">
+      <img class="outer" id="outImg" src="img/A1big.jpg" alt="The ark from the side">
+      <div class="blade" id="blade"></div></div>
+      <div class="dims" id="dims"><i></i><span id="dimL"></span><i></i></div>
+    </div>
+    <div class="laytag">One possible layout · not stated in Scripture</div>
+    <div class="plate top" id="cutPlate"></div>
+  </div>
+  <div class="view" id="vScale"><div id="sk"></div><div class="mring" id="mring"></div><div class="chips" id="chips"></div><div class="plate top lite" id="sclPlate"></div></div>
+  <div class="view" id="vFlood"><div id="fys"></div><div id="rain"></div><div class="bar"><i id="fbar"></i></div><div class="day" id="day"></div><div class="plate" id="fPlate"></div></div>
+  <div class="view" id="vCard"><div class="card" id="cardIn"></div></div>
+</div>
+<script>
+(() => {
+  if (!window.LTP.on) { location.replace('index.html'); return; }
+  const $ = s => document.querySelector(s);
+  const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+  const LS = window.ARK_LESSONS, V = '?v=5';
+  let cur = '';
+  function show(id) { document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === id)); const was = cur; cur = id; return was !== id; }
+  function card(html, bg) { $('#cardIn').innerHTML = (bg ? `<div class="bg" style="background-image:url(img/${bg}.jpg${V})"></div>` : '') + html; show('vCard'); }
+
+  // ——— a photograph ———
+  let flip = false;
+  function pic(v, st) {
+    const a = flip ? $('#phA') : $('#phB'), b = flip ? $('#phB') : $('#phA'); flip = !flip;
+    a.style.backgroundImage = `url(img/${v.pic}.jpg${V})`;
+    a.classList.remove('go'); void a.offsetWidth; a.classList.add('on', 'go'); b.classList.remove('on');
+    $('#picPlate').innerHTML = `<small>${esc(st.r)}</small><b>${esc(st.t)}</b>`;
+    show('vPic');
+  }
+
+  // ——— the cutaway: the blade peels the side away ———
+  const IW = 5504, IH = 900, TOP = 35.47, HT = 29.07;
+  function cut(v, st) {
+    const fresh = show('vCut'), outer = $('#outImg'), blade = $('#blade'), cw = $('#cw');
+    $('#inImg').src = v.lay ? 'img/A3big.jpg' : 'img/A2big.jpg';
+    $('#vCut').classList.toggle('lay', !!v.lay);
+    const set = c => { const x = 100 - c; outer.style.clipPath = `inset(0 0 0 ${x}%)`; blade.style.left = x + '%'; blade.style.opacity = c >= 99 || c <= 1 ? 0 : 1; };
+    if (fresh) { outer.style.transition = 'none'; blade.style.transition = 'none'; set(100); void outer.offsetWidth; outer.style.transition = ''; blade.style.transition = ''; }
+    setTimeout(() => set(v.cut), fresh ? 700 : 0);
+    const k = v.k || 1, fx = (v.x || IW / 2) / IW * 100, fy = TOP + (v.y || IH / 2) / IH * HT;
+    const tx = Math.min(0, Math.max(100 - k * 100, 50 - k * fx)), ty = 50 - k * fy;
+    cw.style.transform = k === 1 ? 'none' : `translate(${tx}%,${ty}%) scale(${k})`;
+    $('#dims').style.opacity = k === 1 ? 1 : 0;
+    $('#dimL').textContent = '300 cubits long · 30 cubits tall · about 450 × 45 feet';
+    $('#cutPlate').innerHTML = `<small>${esc(st.r)}</small><b>${esc(st.t)}</b>${v.cut >= 99 ? '<span>50 cubits wide · about 75 feet</span>' : ''}`;
+  }
+
+  // ——— the lineup: things kids know, slid up onto the ark, all to one scale ———
+  // the ark is 450 ft and spans 86% of the stage; ground line at 60% of the stage height
+  const AW = 86, AL = 7, GROUND = 60, PX = AW / 450; // % of stage width per foot
+  const OBJ = {
+    football: {n: 'Football field', d: '360 ft, end line to end line', f: 360, im: 'football', w: 3620, h: 500, a0: 12.458, a1: 3607.542, at: .5},
+    jet: {n: 'Jumbo jet', d: 'about 231 ft, nose to tail', f: 231, im: 'jet', w: 2400, h: 652, at: .5},
+    bus: {n: 'School bus', d: 'about 40 ft long', f: 40, im: 'bus', w: 2161, h: 564, a0: 5, a1: 2154, at: .2},
+    man: {n: 'A grown man', d: '5 ft 8 in tall', f: 68 / 12, im: 'man', w: 565, h: 1762, tall: true, at: .655}
+  };
+  const pctH = wPct => wPct * 16 / 9; // a width in % of stage width, as % of stage height (for a square pixel)
+  $('#sk').innerHTML = `<img class="sk" src="img/size/ark.webp" alt="Noah's ark to scale" style="left:${AL}%;width:${AW}%;bottom:${100 - GROUND}%">` +
+    Object.entries(OBJ).map(([k, o]) => {
+      let wFt, lFt = 0;
+      if (o.tall) wFt = o.f * o.w / o.h; else { const a0 = (o.a0 || 0) / o.w, a1 = (o.a1 || o.w) / o.w, s = o.f / (a1 - a0); wFt = s; lFt = -a0 * s; }
+      const span = 450 - (o.tall ? wFt : o.f), left = AL + (span * o.at + lFt) * PX;
+      o.cx = left + wFt * PX / 2; o.top = GROUND - pctH(wFt * PX * o.h / o.w);
+      return `<img class="sk obj" data-k="${k}" src="img/size/${o.im}.webp" alt="${esc(o.n)} to scale" style="left:${left}%;width:${wFt * PX}%;bottom:${100 - GROUND + .4}%">`;
+    }).join('');
+  function scale(v, st) {
+    show('vScale');
+    const on = new Set(v.scale);
+    document.querySelectorAll('#sk .obj').forEach(i => i.classList.toggle('on', on.has(i.dataset.k)));
+    const m = OBJ.man, r = $('#mring'); r.classList.toggle('on', on.has('man')); r.style.left = m.cx + '%'; r.style.top = (m.top + GROUND) / 2 + '%';
+    $('#chips').innerHTML = [...on].map(k => { const o = OBJ[k], n = Math.round(450 / o.f * 10) / 10;
+      return `<div class="chip"><b>${esc(o.n)}</b><span>${esc(o.d)}</span><em>${n >= 1.05 ? n.toLocaleString() + ' fit along the ark' : 'about as long as the ark'}</em></div>`; }).join('');
+    $('#sclPlate').innerHTML = `<small>Genesis 6:15 · drawn to scale</small><b>${esc(st.t)}</b><span>The ark: 300 cubits, about 450 feet</span>`;
+  }
+
+  // ——— the flood year, by Noah's own calendar ———
+  const KD = [-7, 0, 20, 40, 100, 150, 224, 264, 285, 314, 370];
+  $('#fys').innerHTML = KD.map((d, i) => `<div class="fy" data-i="${i}" style="background-image:url(img/C${i + 1}.jpg${V})"></div>`).join('');
+  const dateOf = d => { const t = 46 + d, y = 600 + Math.floor(t / 360), r = ((t % 360) + 360) % 360; return `Year ${y} of Noah’s life · month ${Math.floor(r / 30) + 1}, day ${r % 30 + 1}`; };
+  function flood(v, st) {
+    show('vFlood');
+    const d = v.flood; let i = 0; KD.forEach((k, j) => { if (d >= k) i = j; });
+    document.querySelectorAll('#fys .fy').forEach(f => f.classList.toggle('on', +f.dataset.i === i));
+    $('#rain').style.opacity = d >= 0 && d < 40 ? .55 : 0;
+    $('#fbar').style.width = Math.max(0, Math.min(100, d / 370 * 100)) + '%';
+    $('#day').innerHTML = `<b>Day ${d}</b><span>${esc(dateOf(d))}</span>`;
+    $('#fPlate').innerHTML = `<small>${esc(st.r)}</small><b>${esc(st.t)}</b>`;
+  }
+
+  // ——— the lessons, on the teaching cycle Engage → Instruct → Apply → Assess ———
+  const lesson = id => LS.find(l => l.id === id) || LS[0];
+  const objHtml = l => `<h4>Lesson objectives</h4><p>By the end of this lesson, participants will be able to:</p><ol>${l.obj.map(o => `<li>${esc(o)}</li>`).join('')}</ol><h4>Big idea</h4><p>${esc(l.big)}</p><h4>Key verse</h4><p>“${esc(l.verse.t)}” ${esc(l.verse.r)}</p><h4>Why this matters</h4><p>${esc(l.why)}</p>`;
+  function steps(id) {
+    const l = lesson(id), o = objHtml(l), name = l.title.replace(/^\d+\.\s*/, '');
+    return [
+      {id: 'hook', title: `Engage · ${name}`, cap: l.hook, ref: '', read: `${l.hook} Let the class answer, then: ${l.why}`, ask: [['Hook', l.hook]], more: o},
+      ...l.steps.map((x, i) => ({id: 's' + (i + 1), title: `Instruct · ${x.t}`, cap: x.say, ref: x.r, read: x.v ? `“${x.v}” (${x.vr || x.r}, KJV) ${x.say}` : x.say,
+        ask: [['Point', x.point], ...x.ask], more: (x.more || '') + o})),
+      {id: 'apply', title: 'Apply · Live it', cap: l.big, ref: l.verse.r, read: `${l.big} ${l.live}`, ask: [['Live', l.live]],
+        more: `<h4>Take-home</h4><p>${esc(l.home)}</p><h4>Prayer</h4><p>${esc(l.pray)}</p><h4>Go deeper</h4><p><a href="index.html" target="_blank" rel="noopener">Noah’s Ark and the Flood</a> · <a href="../way-home/index.html" target="_blank" rel="noopener">The Way Home</a></p>`},
+      {id: 'assess', title: 'Assess · Quick check', cap: `“${l.verse.t}”`, ref: l.verse.r, read: 'Ask the quick-check questions. The answers are under More to share.',
+        ask: l.check.map(c => ['Check', c[0]]), more: `<h4>Answers</h4>${l.check.map(c => `<p><b>${esc(c[0])}</b><br>${esc(c[1])}</p>`).join('')}<h4>Memory verse</h4><p>“${esc(l.verse.t)}” ${esc(l.verse.r)}</p>`}
+    ];
+  }
+  const BG = {grace: 'B3', design: 'B1', shut: 'B7', remember: 'B16'};
+  function go(id, i) {
+    const l = lesson(id), n = l.steps.length;
+    if (i === 0) return card(`<div><div class="k">Noah’s Ark and the Flood · ${esc(l.title.replace(/^(\d+)\..*/, 'Lesson $1'))}</div><h2>${esc(l.title.replace(/^\d+\.\s*/, ''))}</h2><div class="rule"></div><p>${esc(l.hook)}</p></div>`, BG[l.id]);
+    if (i === n + 1) return card(`<div><div class="k">Apply</div><h2>${esc(l.big)}</h2><div class="rule"></div><p>${esc(l.live)}</p></div>`, BG[l.id]);
+    if (i >= n + 2) return card(`<div><div class="k">Memory verse</div><p style="font-size:3.2cqw">“${esc(l.verse.t)}”</p><cite>${esc(l.verse.r)}</cite></div>`, BG[l.id]);
+    const st = l.steps[i - 1], v = st.view;
+    if (v.pic) return pic(v, st);
+    if (v.cut != null) return cut(v, st);
+    if (v.scale) return scale(v, st);
+    if (v.flood != null) return flood(v, st);
+  }
+
+  LTP.register({
+    piece: 'ark', stage: '#stage', aspect: '16/9',
+    lessons: () => LS.map(l => ({id: l.id, title: l.title, sub: l.sub})),
+    steps, go
+  });
+})();
+</script>
+</body>
+</html>

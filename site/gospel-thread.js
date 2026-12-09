@@ -187,6 +187,13 @@
       sword: 'The sword of the Spirit is the word of God, and the heart of that word is the gospel, “the power of God unto salvation to every one that believeth” (Romans 1:16).',
       prayer: 'We can pray boldly because Jesus opened the way: “through him we both have access by one Spirit unto the Father” (Ephesians 2:18).'},
 
+    ark: {
+      '*': 'There was one ark and one door, and everyone inside was saved. Jesus is that door: “by me if any man enter in, he shall be saved” (John 10:9). The judgment that fell on the world fell on Him, so that all who are in Him are kept safe.',
+      grace: 'Noah was saved the way we are: he “found grace,” and grace came first. “By grace are ye saved through faith; and that not of yourselves: it is the gift of God” (Ephesians 2:8).',
+      design: 'The ark had one door in its side. Jesus said, “I am the door: by me if any man enter in, he shall be saved” (John 10:9). There is one way in, and it is open.',
+      shut: 'The LORD shut Noah in, and the waters of judgment could not reach him. In Christ “there is therefore now no condemnation” (Romans 8:1), and no one can pluck His own out of His hand (John 10:28).',
+      remember: 'God kept His covenant with Noah, and He keeps the new covenant made in the blood of Jesus (Luke 22:20): “all the promises of God in him are yea, and in him Amen” (2 Corinthians 1:20).'},
+
     tabernacle: {
       '*': 'The tabernacle showed how a holy God could live among sinful people. Jesus is the Lamb, the Door and the torn veil, and through Him the way into God’s presence is open to everyone who believes (Hebrews 10:19–20).'},
 
