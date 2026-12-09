@@ -315,6 +315,7 @@ details.mirs[open] summary{margin-bottom:6px}
 .tme .dates{color:var(--lamp);font-weight:800;font-size:13px}
 .tsib,.tsp{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
 .tnote{color:var(--muted);font-family:var(--display);font-style:italic;font-size:15px}
+.also{color:var(--muted);font-size:13px;line-height:1.45;margin:3px 0 8px}.also b{color:var(--text);font-weight:700}
 .trow.kids{gap:6px}
 .tmore{border:1px dashed var(--line);background:none;color:var(--muted);border-radius:10px;padding:6px 10px;cursor:pointer;font-weight:700;font-size:12.5px;align-self:flex-start}
 .relroot{margin-top:4px}
@@ -2441,7 +2442,10 @@ $('#dToggle').onclick = () => openDrawer(!drawerOpen);
 // --- THE PEOPLE: the family line and follow a life ---
 const LINE = window.LINE, LN = window.LINE_NOTES || {}, LNAMES = window.LINE_NAMES || {};
 const LINE_IDS = new Set(LINE.flatMap(sec => sec.ids));
-const lineName = id => (lvById[id] && lvById[id].name) || LNAMES[id] || id;
+const SPELL = window.LINE_SPELL || {}; // Matthew 1 / Luke 3 spellings for the line views
+const lineName = id => (SPELL[id] && SPELL[id].name) || (lvById[id] && lvById[id].name) || LNAMES[id] || id;
+const alsoHTML = id => { const s = SPELL[id]; if (!s) return '';
+  return `<div class="also">${s.name ? esc(s.name) + ' in ' : ''}${esc(s.ref)} · also spelled ${s.also.map(([n, r]) => `<b>${esc(n)}</b>${r ? ` (${esc(r)})` : ''}`).join(', ')}</div>`; };
 let peopleBuilt = false;
 function renderPeople() {
   if (peopleBuilt) return; peopleBuilt = true; renderShelf();
@@ -2481,12 +2485,12 @@ function genCard(id) {
   const p = lvById[id], nt = LN[id] || {};
   $('#fam').querySelectorAll('.gen').forEach(g => g.classList.toggle('on', g.dataset.id === id));
   if (!p) {
-    $('#famCard').innerHTML = `<div class="eyebrow">The family line</div><h3>${esc(lineName(id))}</h3>
+    $('#famCard').innerHTML = `<div class="eyebrow">The family line</div><h3>${esc(lineName(id))}</h3>${alsoHTML(id)}
       <p>${nt.note ? esc(nt.note) : 'Named in the genealogy of Jesus, but Scripture tells us little else about this generation.'}</p>
       <p class="ref">${esc((LINE.find(sec => sec.ids.includes(id)) || {}).ref || '')}</p><div class="btnrow"><button class="btn2 ghost" id="famBack">Back</button></div>`;
   } else {
     const ovs = overlapsOf(p), onMap = pById[id] && pById[id].stops.length;
-    $('#famCard').innerHTML = `<div class="eyebrow">${LINE_IDS.has(id) ? 'The family line' : esc(CAT[p.cat][0])}</div><h3>${esc(p.name)}</h3>
+    $('#famCard').innerHTML = `<div class="eyebrow">${LINE_IDS.has(id) ? 'The family line' : esc(CAT[p.cat][0])}</div><h3>${esc(LINE_IDS.has(id) ? lineName(id) : p.name)}</h3>${LINE_IDS.has(id) ? alsoHTML(id) : ''}
       <div class="dates">${lspan(p)}${p.age ? ` · lived ${p.age} years` : ''}</div>
       ${p.line ? `<p>${esc(p.line)}.</p>` : ''}${nt.note ? `<p class="ref">${esc(nt.note)}</p>` : ''}${p.ref ? `<div class="ref">${esc(p.ref)}</div>` : ''}
       <div class="btnrow"><button class="btn2" id="famT">Family tree</button>${onMap ? `<button class="btn2 ghost" id="famJ">Follow ${esc(p.name)}'s journey</button>` : ''}<button class="btn2 ghost" id="famLand">Show in the lifelines</button></div>
@@ -2545,7 +2549,9 @@ function openColl(id) {
 $('#pBack').onclick = () => { if (!$('#lineView').hidden && treesBuilt) { setSeg('trees'); setHash('trees'); return; } setSeg('shelf'); setHash('people'); };
 // --- FAMILY TREES ---
 const FAM = window.FAM || {}, FNAMES = Object.assign({}, window.LINE_NAMES || {}, window.FAM_NAMES || {});
-const fname = id => (lvById[id] && lvById[id].name) || FNAMES[id] || id;
+const fname = id => (SPELL[id] && SPELL[id].name) || (lvById[id] && lvById[id].name) || FNAMES[id] || id;
+const altNames = id => [(lvById[id] || {}).name, FNAMES[id], ...((SPELL[id] || {}).also || []).map(a => a[0])].filter(n => n && n !== fname(id)).filter((n, i, a) => a.indexOf(n) === i);
+const nameKeys = id => [fname(id), ...altNames(id)].map(n => n.toLowerCase());
 const FR = id => FAM[id] || [null, null, [], null, '', ''];
 const childrenOf = id => Object.keys(FAM).filter(k => FAM[k][0] === id || FAM[k][1] === id);
 function siblingsOf(id) {
@@ -2618,11 +2624,13 @@ const linkWord = (child, parent) => { const [f, m, , t] = FR(child); return f ==
 let treesBuilt = false;
 function renderTrees() {
   if (treesBuilt) return; treesBuilt = true;
-  const people = LV.slice().sort((a, b) => a.name.localeCompare(b.name));
-  const opts = people.map(p => `<option value="${p.id}">${esc(p.name)}</option>`).join('');
+  // everyone on the timeline and everyone on the line to Jesus, by the name the tree shows (Matthew and Luke's spelling on the line)
+  const people = [...new Set([...LV.map(p => p.id), ...[...LINE_IDS].filter(i => FAM[i] || lvById[i])])].sort((a, b) => fname(a).localeCompare(fname(b)));
+  const label = id => fname(id) + (SPELL[id] && altNames(id).length ? ` (${altNames(id).join(', ')})` : '');
+  const opts = people.map(id => `<option value="${id}">${esc(label(id))}</option>`).join('');
   $('#treesView').innerHTML = `
     <div class="trbar">
-      <div class="ftfind"><input id="trSearch" type="search" list="ftNames" placeholder="Find a person…" aria-label="Find a person" autocomplete="off"><datalist id="ftNames">${people.map(p => `<option value="${esc(p.name)}">`).join('')}</datalist></div>
+      <div class="ftfind"><input id="trSearch" type="search" list="ftNames" placeholder="Find a person…" aria-label="Find a person" autocomplete="off"><datalist id="ftNames">${people.flatMap(id => [fname(id), ...(SPELL[id] ? altNames(id) : [])]).map(n => `<option value="${esc(n)}">`).join('')}</datalist></div>
       <button class="btn2 ghost" id="trJesus">Jesus' line, Adam to Christ</button>
       <select id="trPlay" class="trplay" aria-label="Things to try"><option value="">✦ Things to try…</option>${PLAYS.map(p => `<option value="${p.id}">${p.icon} ${esc(p.t)}</option>`).join('')}</select>
       <div class="relate"><span class="label">How are they related?</span>
@@ -2640,7 +2648,9 @@ function renderTrees() {
       <div class="trmain" id="trMain"></div>
     </div>`;
   FT.build();
-  const find = () => { const q = $('#trSearch').value.trim().toLowerCase(); if (!q) return; const p = LV.find(x => x.name.toLowerCase() === q) || LV.find(x => x.name.toLowerCase().startsWith(q)) || Object.keys(FT.pos).map(id => ({id, name: fname(id)})).find(x => x.name.toLowerCase().startsWith(q)); if (p) openTree(p.id); };
+  const find = () => { const q = $('#trSearch').value.trim().toLowerCase(); if (!q) return; // any spelling: Esrom or Hezron
+    const pool = [...people, ...Object.keys(FT.pos)], hit = pool.find(id => nameKeys(id).includes(q)) || pool.find(id => nameKeys(id).some(k => k.startsWith(q)));
+    if (hit) openTree(hit); };
   $('#trSearch').addEventListener('change', find); $('#trSearch').addEventListener('keydown', e => { if (e.key === 'Enter') find(); });
   $('#trJesus').onclick = playJesusLine;
   $('#trPlay').onchange = e => { const v = e.target.value; e.target.value = ''; if (v) startPlay(v); };
@@ -3126,7 +3136,7 @@ function openTree(id) {
     const join = (joinIdx >= 0 && c.id === ch[joinIdx].id && !isMe) ? `<span class="tjoin">${esc(poss(fname(id)))} line leaves the line to Jesus here</span>` : '';
     if (isMe) return `<div class="trow me"><span class="tstone${onLine ? ' gold' : ''}"></span><div class="tme">
         <div class="tsib">${sibs.length ? `<span class="label">Brothers & sisters</span>${sibs.map(s => nameBtn(s, 'sm')).join('')}` : ''}</div>
-        <h3>${esc(fname(id))}</h3>${lvById[id] ? `<div class="dates">${lspan(lvById[id])}${lvById[id].age ? ' · ' + lvById[id].age + ' years' : ''}</div>` : ''}
+        <h3>${esc(fname(id))}</h3>${alsoHTML(id)}${lvById[id] ? `<div class="dates">${lspan(lvById[id])}${lvById[id].age ? ' · ' + lvById[id].age + ' years' : ''}</div>` : ''}
         ${onLine ? `<span class="tjoin">On the line to Jesus</span>` : ''}
         ${r[1] && r[0] ? `<div class="tsp"><span class="label">Mother</span>${nameBtn(r[1], 'sm')}</div>` : ''}
         ${sp.length ? `<div class="tsp"><span class="label">Married to</span>${sp.map(s => nameBtn(s, 'sm')).join('')}</div>` : ''}
@@ -4238,6 +4248,10 @@ requestAnimationFrame(() => { openDrawer(drawerOpen); tlD.build(); route(true); 
   const pName = id => (pById[id] || {}).name || '';
   S.forEach(s => { if (pieces.includes(s)) return; add(s.title, 'Story on the map', '#story-' + s.id, [s.ref, s.place, (s.people || []).map(pName).join(' '), s.sum].join(' '), 0, 1); });
   PP.forEach(p => add(p.name, 'Person', '#person-' + p.id, p.line, 0, 2));
+  // the line to Jesus by every spelling: Esrom (Matthew 1:3) or Hezron (Genesis 46:12) both open his family tree
+  const SP = window.LINE_SPELL || {}, LVN = Object.fromEntries((window.LIVES || []).map(r => [r[0], r[1]]));
+  Object.keys(SP).filter(id => (window.FAM || {})[id]).forEach(id => { const main = SP[id].name || LVN[id] || (window.FAM_NAMES || {})[id] || id;
+    [...new Set([main, ...SP[id].also.map(a => a[0])])].forEach(n => add(n, n === main ? 'Family tree' : `Family tree · ${main} in ${SP[id].ref}`, '#tree-' + id, '', 0, 1)); });
   CH.forEach(c => add(c.name, 'Map chapter', '#ch-' + c.id, c.intro, 0, 1));
   const BK = (window.BibleRefs && BibleRefs.BOOKS) || [];
   BK.forEach((b, i) => add(b, 'Book in the Library', (L.library || 'library/index.html') + '#book-' + i, 'book', 1, 2));

@@ -78,6 +78,9 @@ window.LIVES = [
  ["benjamin","Benjamin","o",-1732,-1630,1,0,"Genesis 35:18","Jacob's youngest son",0],
  ["kohath","Kohath","l",-1720,-1587,1,133,"Exodus 6:18","Levi's son; went down into Egypt",0],
  ["pharez","Pharez","p",-1720,-1630,1,0,"Ruth 4:18","Judah's son; ancestor of David",0],
+ ["hezron","Hezron","p",-1708,-1620,1,0,"Genesis 46:12","Pharez's son; went down into Egypt with Jacob",0],
+ ["ram","Ram","p",-1650,-1560,1,0,"Ruth 4:19","Hezron's son; ancestor of David",0],
+ ["amminadab","Amminadab","p",-1590,-1500,1,0,"Exodus 6:23","Father of Nahshon, and of Elisheba, Aaron's wife",0],
  ["amram","Amram","l",-1650,-1513,1,137,"Exodus 6:20","Father of Moses, Aaron and Miriam",0],
  ["job","Job","o",-1620,-1450,1,0,"Job 19:25","I know that my redeemer liveth (date uncertain)",1],
  ["miriam","Miriam","w",-1585,-1452,1,0,"Exodus 15:20","Prophetess; sang at the sea",1],
@@ -288,6 +291,47 @@ window.MEMORY_CHAIN = ["adam","methuselah","shem","isaac","levi","kohath","amram
 // Ids match LIVES where a person is on the timeline; NAMES covers the rest.
 window.LINE_NAMES = {hezron:"Hezron", ram:"Ram", amminadab:"Amminadab", abijah:"Abijah", jehoram:"Jehoram", jotham:"Jotham", amon:"Amon",
   abiud:"Abiud", eliakim:"Eliakim", azor:"Azor", zadok:"Zadok", achim:"Achim", eliud:"Eliud", "eleazar-m":"Eleazar", matthan:"Matthan", "jacob-m":"Jacob"};
+// How Matthew 1 and Luke 3 (KJV) spell the names on the line. The family tree, Jesus' line and "How are they related?"
+// show the Gospel spelling (name); the card on the right lists the other spellings (also). Every spelling is searchable.
+// A person with no name here keeps the Old Testament spelling (Judah), and the Gospel spellings are listed as "also".
+window.LINE_SPELL = {
+  mahalaleel:{name:"Maleleel", ref:"Luke 3:37", also:[["Mahalaleel","Genesis 5:12"]]},
+  methuselah:{name:"Mathusala", ref:"Luke 3:37", also:[["Methuselah","Genesis 5:21"]]},
+  noah:{name:"Noe", ref:"Luke 3:36", also:[["Noah","Genesis 5:29"]]},
+  shem:{name:"Sem", ref:"Luke 3:36", also:[["Shem","Genesis 5:32"]]},
+  salah:{name:"Sala", ref:"Luke 3:35", also:[["Salah","Genesis 11:12"]]},
+  eber:{name:"Heber", ref:"Luke 3:35", also:[["Eber","Genesis 11:14"]]},
+  peleg:{name:"Phalec", ref:"Luke 3:35", also:[["Peleg","Genesis 11:16"]]},
+  reu:{name:"Ragau", ref:"Luke 3:35", also:[["Reu","Genesis 11:18"]]},
+  serug:{name:"Saruch", ref:"Luke 3:35", also:[["Serug","Genesis 11:20"]]},
+  nahor:{name:"Nachor", ref:"Luke 3:34", also:[["Nahor","Genesis 11:22"]]},
+  terah:{name:"Thara", ref:"Luke 3:34", also:[["Terah","Genesis 11:24"]]},
+  judah:{ref:"Matthew 1:2; Luke 3:33", also:[["Judas","Matthew 1:2"],["Juda","Luke 3:33"]]},
+  pharez:{name:"Phares", ref:"Matthew 1:3; Luke 3:33", also:[["Pharez","Genesis 38:29"]]},
+  zarah:{name:"Zara", ref:"Matthew 1:3", also:[["Zarah","Genesis 38:30"]]},
+  tamar:{name:"Thamar", ref:"Matthew 1:3", also:[["Tamar","Genesis 38:6"]]},
+  hezron:{name:"Esrom", ref:"Matthew 1:3; Luke 3:33", also:[["Hezron","Genesis 46:12"]]},
+  ram:{name:"Aram", ref:"Matthew 1:3–4; Luke 3:33", also:[["Ram","Ruth 4:19"]]},
+  amminadab:{name:"Aminadab", ref:"Matthew 1:4; Luke 3:33", also:[["Amminadab","Ruth 4:19"]]},
+  nahshon:{name:"Naasson", ref:"Matthew 1:4; Luke 3:32", also:[["Nahshon","Numbers 1:7"],["Naashon","Exodus 6:23"]]},
+  boaz:{name:"Booz", ref:"Matthew 1:5; Luke 3:32", also:[["Boaz","Ruth 2:1"]]},
+  rahab:{name:"Rachab", ref:"Matthew 1:5", also:[["Rahab","Joshua 2:1"]]},
+  uriah:{name:"Urias", ref:"Matthew 1:6", also:[["Uriah the Hittite","2 Samuel 11:3"]]},
+  rehoboam:{name:"Roboam", ref:"Matthew 1:7", also:[["Rehoboam","1 Kings 11:43"]]},
+  abijah:{name:"Abia", ref:"Matthew 1:7", also:[["Abijah","2 Chronicles 12:16"],["Abijam","1 Kings 15:1"]]},
+  jehoshaphat:{name:"Josaphat", ref:"Matthew 1:8", also:[["Jehoshaphat","1 Kings 22:41"]]},
+  jehoram:{name:"Joram", ref:"Matthew 1:8", also:[["Jehoram","2 Kings 8:16"]]},
+  uzziah:{name:"Ozias", ref:"Matthew 1:8–9", also:[["Uzziah","2 Chronicles 26:1"],["Azariah","2 Kings 15:1"]]},
+  jotham:{name:"Joatham", ref:"Matthew 1:9", also:[["Jotham","2 Kings 15:32"]]},
+  ahaz:{name:"Achaz", ref:"Matthew 1:9", also:[["Ahaz","2 Kings 16:1"]]},
+  hezekiah:{name:"Ezekias", ref:"Matthew 1:9–10", also:[["Hezekiah","2 Kings 18:1"]]},
+  manasseh:{name:"Manasses", ref:"Matthew 1:10", also:[["Manasseh","2 Kings 21:1"]]},
+  josiah:{name:"Josias", ref:"Matthew 1:10–11", also:[["Josiah","2 Kings 22:1"]]},
+  jeconiah:{name:"Jechonias", ref:"Matthew 1:11–12", also:[["Jeconiah","1 Chronicles 3:16"],["Jehoiachin","2 Kings 24:6"]]},
+  shealtiel:{name:"Salathiel", ref:"Matthew 1:12; Luke 3:27", also:[["Shealtiel","Ezra 3:2"]]},
+  zerubbabel:{name:"Zorobabel", ref:"Matthew 1:12–13; Luke 3:27", also:[["Zerubbabel","Ezra 3:2"]]},
+  zadok:{name:"Sadoc", ref:"Matthew 1:14", also:[["Zadok",""]]}
+};
 window.LINE = [
   {title:"Adam to Noah", ref:"Genesis 5", ids:["adam","seth","enos","cainan","mahalaleel","jared","enoch","methuselah","lamech","noah"]},
   {title:"Noah to Abraham", ref:"Genesis 11:10–26", ids:["shem","arphaxad","salah","eber","peleg","reu","serug","nahor","terah"]},
