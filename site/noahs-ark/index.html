@@ -8,11 +8,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: reverent, awe-struck, exact — a shipwright's plan of something God designed
-   IDEA: the ark as a working blueprint you can cut open, measure, and live through
-   PICTURE: the ark itself, true 10:1 proportions, sliced open by a gold blade
-   COLOUR and TYPE: deep flood-sea teal ground, pitch-black wood, lamp gold accent; Marcellus titles, Source Sans body
-   LAYOUT: three full-width bands, each one big working figure with its controls and a reading card */
 :root{color-scheme:light dark;--bg:light-dark(#e9efed,#0b1a1d);--panel:light-dark(#ffffff,#132a2e);--ink:light-dark(#122326,#e6eeec);--soft:light-dark(#4b6266,#9fb4b3);--gold:light-dark(#9a6a10,#e8b64c);--line:light-dark(#c7d4d2,#24434a);--band2:light-dark(#dde7e5,#0f2226)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -84,7 +79,7 @@ header p{color:#b9cbca;max-width:70ch}
 </style>
 <section class="band" id="cutaway"><div class="wrap">
   <h2>1 · The Cutaway: slide the blade, see inside</h2>
-  <p class="lede">The ark from the side at its true 300 × 30 cubit proportions. Scroll sideways along its 300 cubits, then drag the gold blade (or the slider underneath) and the hull peels away to show the three stories inside, the way the Well's then-and-now slider works. Tap any gold number for the measurement and the verse behind it.</p>
+  <p class="lede">The ark from the side at its true 300 × 30 cubit proportions. Scroll sideways along its 300 cubits, then drag the gold blade (or the slider underneath) and the hull peels away to show the three stories inside. Tap any gold number for the measurement and the verse behind it.</p>
   <div class="unitbar">
     <div class="grp" role="group" aria-label="Units"><span class="lbl">Show in</span>
       <button data-u="cubit" aria-pressed="true">Cubits</button><button data-u="ft" aria-pressed="false">Feet</button><button data-u="m" aria-pressed="false">Meters</button></div>
@@ -164,7 +159,7 @@ header p{color:#b9cbca;max-width:70ch}
 </style>
 <section class="band" id="scale"><div class="wrap">
   <h2>2 · How big was it? Line it up against things kids know</h2>
-  <p class="lede">The same numbers, made to feel real. Every picture is drawn to the same scale as the ark. The little picture on the left is just a close-up. The units and cubit you chose above carry down here, so a teacher can switch to the royal cubit and watch the ark grow.</p>
+  <p class="lede">The same numbers, made to feel real. Every picture is drawn to the same scale as the ark; the small picture beside each name is a close-up. Change the units or switch to the royal cubit above, and watch the ark grow.</p>
   <div class="stats" id="stats"></div>
   <div class="scl-tools"><span>&#9757; Drag any picture (or its close-up) up onto the ark, or press <b>Slide onto the ark</b>.</span><button type="button" id="sclClear">Clear the ark</button></div>
   <div class="bars" id="bars"></div>
@@ -219,11 +214,12 @@ header p{color:#b9cbca;max-width:70ch}
 .thumbs button{flex:none;width:118px;padding:0;border-radius:8px;overflow:hidden;min-height:0;border:2px solid transparent;background:none;scroll-snap-align:start}
 .thumbs button img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
 .thumbs button[aria-current=true]{border-color:var(--gold)}
-.steptext{max-width:75ch;margin:4px 0 14px}
+.steptext{max-width:75ch;margin:4px 0 6px}
+.stepnote{max-width:75ch;margin:0 0 14px;color:var(--soft);border-left:3px solid var(--gold);padding-left:12px}
 </style>
 <section class="band" id="steps"><div class="wrap">
   <h2>4 · The story, step by step</h2>
-  <p class="lede">The sixteen stills for the Story Gallery, each with the slow zoom the Miracles and Exodus use. The same eight people keep the same places and clothes from picture to picture.</p>
+  <p class="lede">Walk through Genesis 6–9 in sixteen scenes, from a world filled with violence to the bow in the cloud. Use the arrows, or tap a picture below. Each scene gives the verse it comes from and what it shows us.</p>
   <div class="stage" id="stage"><img id="simg" alt=""><span class="code" id="scode">B1</span></div>
   <div class="stepbar">
     <button id="sPrev" aria-label="Previous step">‹ Back</button>
@@ -231,6 +227,7 @@ header p{color:#b9cbca;max-width:70ch}
     <button id="sNext" aria-label="Next step">Next ›</button>
   </div>
   <p class="steptext" id="stext"></p>
+  <p class="stepnote" id="snote"></p>
   <div class="thumbs" id="thumbs"></div>
 </div></section>
 
@@ -244,11 +241,11 @@ header p{color:#b9cbca;max-width:70ch}
 </style>
 <section class="band" id="fit"><div class="wrap">
   <h2>What Scripture says</h2>
-  <p class="lede">Every picture here keeps to what Genesis states. Where something had to be shown that Scripture doesn't describe, it is marked as one possible reconstruction.</p>
+  <p class="lede">The pictures on this page keep to what Genesis states. Where a picture has to show something Scripture doesn't describe, such as the shape of the hull or the layout of the rooms, it is only one possible way it could have looked.</p>
   <div class="grid2">
     <div class="card">
       <h3>What Genesis says, and what it doesn't</h3>
-      <table class="stack"><thead><tr><th>Scripture states</th><th>Not stated (dotted, kept in the history notes)</th></tr></thead><tbody>
+      <table class="stack"><thead><tr><th>Scripture states</th><th>Not stated</th></tr></thead><tbody>
         <tr><td>Gopher wood (6:14)</td><td>What tree gopher wood is</td></tr>
         <tr><td>300 × 50 × 30 cubits (6:15)</td><td>Which cubit was used</td></tr>
         <tr><td>Rooms, "nests" (6:14)</td><td>How many rooms, or their size</td></tr>
@@ -259,7 +256,7 @@ header p{color:#b9cbca;max-width:70ch}
         <tr><td>Food of all that is eaten (6:21)</td><td>How much, or where it was kept</td></tr>
         <tr><td>Eight souls (7:13; 1 Peter 3:20)</td><td>How the family's quarters were set out</td></tr>
         <tr><td>Pairs of every kind; clean beasts and fowls by sevens (6:19–20; 7:2–3)</td><td>How many animals in total</td></tr>
-        <tr><td>A covering on top (8:13)</td><td>The hull's shape (Lampertown shows a pointed bow; the Hebrew <i>tebah</i> means a chest or box, the same word as Moses' basket, Exodus 2:3)</td></tr>
+        <tr><td>A covering on top (8:13)</td><td>The hull's shape (the pictures show a pointed bow; the Hebrew <i>tebah</i> means a chest or box, the same word as Moses' basket, Exodus 2:3)</td></tr>
       </tbody></table>
     </div>
     
@@ -267,7 +264,7 @@ header p{color:#b9cbca;max-width:70ch}
       <h3>The gospel thread</h3>
       <p style="margin-top:0"><b>One door</b> (6:16) — "I am the door: by me if any man enter in, he shall be saved" (John 10:9).</p>
       <p><b>God shut him in</b> (7:16) — safety was God's doing, not Noah's grip on the door.</p>
-      <p><b>Pitch</b> — the Hebrew for pitch, <i>kopher</i>, comes from the same root as the word for atonement, a covering (word note for the study section).</p>
+      <p><b>Pitch</b> — the Hebrew for pitch, <i>kopher</i>, comes from the same root as the word for atonement, a covering. The same idea runs to the cross: our sin is covered by the blood of Christ (Romans 3:25; 1 John 2:2).</p>
       <p style="margin-bottom:0"><b>Saved through water</b> — 1 Peter 3:20–21; "by faith Noah" (Hebrews 11:7); "a preacher of righteousness" (2 Peter 2:5).</p>
     </div>
   </div>
@@ -286,12 +283,12 @@ const HS=[
  {id:'len',n:1,x:1500,y:858,l:'both',t:'Length',v:()=>fmt(300),s:true,q:'The length of the ark shall be three hundred cubits',r:'Genesis 6:15',x2:'Six times longer than it is wide, and ten times longer than it is tall: a long, low, steady hull, not a tall sailing ship.'},
  {id:'hgt',pic:'A13',n:2,x:5400,y:440,l:'both',t:'Height',v:()=>fmt(30),s:true,q:'and the height of it thirty cubits',r:'Genesis 6:15',x2:'About as tall as a four-story building.'},
  {id:'brd',pic:'A13',n:3,x:4000,y:858,l:'both',t:'Breadth',v:()=>fmt(50),s:true,q:'the breadth of it fifty cubits',r:'Genesis 6:15',x2:'Seen best in the end view below.'},
- {id:'door',pic:'A4',n:4,x:3540,y:530,l:'out',t:'The door',v:()=>'One door, in the side',s:true,q:'the door of the ark shalt thou set in the side thereof',r:'Genesis 6:16',x2:'Scripture names one door and puts it in the side. Where along the side is not stated, so its place here is a placeholder.'},
- {id:'win',pic:'A5',n:5,x:1800,y:212,l:'out',t:'The window',v:()=>'Finished '+fmt(1)+' above',s:true,q:'A window shalt thou make to the ark, and in a cubit shalt thou finish it above',r:'Genesis 6:16',x2:'Drawn as a light gap one cubit below the roof. The window\'s exact form is not stated; this is one reading.'},
- {id:'wood',pic:'A6',n:6,x:897,y:428,l:'out',t:'Gopher wood',v:()=>'Gopher wood',s:true,q:'Make thee an ark of gopher wood',r:'Genesis 6:14',x2:'"Gopher" appears only here in the Bible. Which tree it was is not known; cypress is a common guess, kept in the history notes.'},
+ {id:'door',pic:'A4',n:4,x:3540,y:530,l:'out',t:'The door',v:()=>'One door, in the side',s:true,q:'the door of the ark shalt thou set in the side thereof',r:'Genesis 6:16',x2:'Scripture names one door and puts it in the side. Where along the side is not stated, so where it is shown here is only one guess.'},
+ {id:'win',pic:'A5',n:5,x:1800,y:212,l:'out',t:'The window',v:()=>U==='cubit'?'Finished a cubit above':'Finished '+fmt(1)+' above',s:true,q:'A window shalt thou make to the ark, and in a cubit shalt thou finish it above',r:'Genesis 6:16',x2:'Shown here as a band of light just under the roof. The window\'s exact form is not stated; this is one way to read the verse.'},
+ {id:'wood',pic:'A6',n:6,x:897,y:428,l:'out',t:'Gopher wood',v:()=>'Gopher wood',s:true,q:'Make thee an ark of gopher wood',r:'Genesis 6:14',x2:'"Gopher" appears only here in the Bible. Which tree it was is not known; cypress is a common guess.'},
  {id:'pitchO',pic:'A7',n:7,x:4693,y:428,l:'out',t:'Pitch',v:()=>'Within and without',s:true,q:'and shalt pitch it within and without with pitch',r:'Genesis 6:14',x2:'Sealed inside and out. The Hebrew for pitch, kopher, shares its root with the word for atonement: a covering.'},
- {id:'s3',pic:'A8',n:8,x:658,y:281,l:'in',t:'Third story',v:()=>'Top deck, about '+fmt(10)+' high',s:true,q:'with lower, second, and third stories shalt thou make it',r:'Genesis 6:16',x2:'Three stories are stated. Splitting the 30 cubits evenly into three is our drawing, not the text.'},
- {id:'s2',pic:'A8',n:9,x:658,y:440,l:'in',t:'Second story',v:()=>'Middle deck',s:true,q:'with lower, second, and third stories shalt thou make it',r:'Genesis 6:16',x2:'Floor space on each deck: '+''},
+ {id:'s3',pic:'A8',n:8,x:658,y:281,l:'in',t:'Third story',v:()=>'Top deck, about '+fmt(10)+' high',s:true,q:'with lower, second, and third stories shalt thou make it',r:'Genesis 6:16',x2:'Three stories are stated. How tall each deck was is not stated; equal decks of about 10 cubits are only a guess.'},
+ {id:'s2',pic:'A8',n:9,x:658,y:440,l:'in',t:'Second story',v:()=>'Middle deck',s:true,q:'with lower, second, and third stories shalt thou make it',r:'Genesis 6:16',x2:'Each deck could run the full 300 by 50 cubits: about 15,000 square cubits of floor, or nearly 34,000 square feet with the common cubit.'},
  {id:'s1',pic:'A8',n:10,x:658,y:570,l:'in',t:'Lower story',v:()=>'Lowest deck',s:true,q:'with lower, second, and third stories shalt thou make it',r:'Genesis 6:16',x2:'Partly below the waterline when the ark floats.'},
  {id:'rooms',pic:'A9',n:11,x:1696,y:440,l:'in',t:'Rooms',v:()=>'"Rooms" (nests)',s:true,q:'rooms shalt thou make in the ark',r:'Genesis 6:14',x2:'The Hebrew word, qinnim, means nests. How many rooms and how big are not stated. Turn on "One possible layout" to see one way they could have been set out.'},
  {id:'food',pic:'A10',n:12,x:2995,y:570,l:'in',t:'Food',v:()=>'Of all food that is eaten',s:true,q:'take thou unto thee of all food that is eaten, and thou shalt gather it to thee; and it shall be for food for thee, and for them',r:'Genesis 6:21',x2:'Food for a whole year for people and animals. Where it was stored is not stated.'},
@@ -437,28 +434,28 @@ $('#dayR').addEventListener('input',e=>setDay(+e.target.value));
 
 /* ---------- 4. Story steps ---------- */
 const ST=[
- ['B1','Hook: the finished ark','Genesis 6:22','A vessel 450 feet long and as tall as a five-story building, standing on dry ground with no water anywhere. Noah is the tiny figure by the door. If God told you to build something like this, how would you start?'],
- ['B2','The earth filled with violence','Genesis 6:11–12','"The earth also was corrupt before God, and the earth was filled with violence."'],
- ['B3','Noah found grace','Genesis 6:8–9','"But Noah found grace in the eyes of the LORD… Noah walked with God."'],
- ['B4','"Make thee an ark"','Genesis 6:13–16','God gives the plan: gopher wood, rooms, pitch within and without, 300 × 50 × 30 cubits, a window, a door, three stories.'],
- ['B5','"Thus did Noah"','Genesis 6:22; Hebrews 11:7','"According to all that God commanded him, so did he." By faith Noah prepared an ark.'],
- ['B6','The animals come in','Genesis 7:8–9, 14–15','"There went in two and two unto Noah into the ark, the male and the female, as God had commanded Noah."'],
- ['B7','"The LORD shut him in"','Genesis 7:16','The door is closed, not by Noah but by God. Safety is God\'s doing.'],
- ['B8','Fountains of the deep, windows of heaven','Genesis 7:11–12','"The same day were all the fountains of the great deep broken up, and the windows of heaven were opened."'],
- ['B9','The waters bore up the ark','Genesis 7:17–18','"The waters increased, and bare up the ark, and it was lift up above the earth."'],
- ['B10','The mountains covered','Genesis 7:19–20','"Fifteen cubits upward did the waters prevail; and the mountains were covered."'],
- ['B11','"God remembered Noah"','Genesis 8:1','"God made a wind to pass over the earth, and the waters asswaged."'],
- ['B12','The ark rests','Genesis 8:4–5','"The ark rested in the seventh month, on the seventeenth day of the month, upon the mountains of Ararat."'],
- ['B13','The raven','Genesis 8:6–7','"Noah opened the window of the ark which he had made: and he sent forth a raven."'],
- ['B14','The olive leaf','Genesis 8:10–11','"And the dove came in to him in the evening; and, lo, in her mouth was an olive leaf pluckt off."'],
- ['B15','"Go forth of the ark"; the altar','Genesis 8:15–20','"And Noah builded an altar unto the LORD… and offered burnt offerings on the altar."'],
- ['B16','The bow in the cloud','Genesis 9:12–17','"I do set my bow in the cloud, and it shall be for a token of a covenant between me and the earth."']
+ ['B1','The finished ark','Genesis 6:22','A vessel 450 feet long and as tall as a five-story building, standing on dry ground with no water anywhere. Noah is the tiny figure by the door. If God told you to build something like this, how would you start?'],
+ ['B2','The earth filled with violence','Genesis 6:11–12','"The earth also was corrupt before God, and the earth was filled with violence."','God saw that "every imagination of the thoughts of his heart was only evil continually" (6:5), and "it grieved him at his heart" (6:6). The flood was God\'s judgment on that violence.'],
+ ['B3','Noah found grace','Genesis 6:8–9','"But Noah found grace in the eyes of the LORD… Noah walked with God."','Grace came first: Noah "found grace" before he built anything. Then he lived it out as "a just man and perfect in his generations" (6:9).'],
+ ['B4','"Make thee an ark"','Genesis 6:13–16','God gives the plan: gopher wood, rooms, pitch within and without, 300 × 50 × 30 cubits, a window, a door, three stories.','Every measurement came from God. Noah did not design the ark; he followed the plan. God also gave the reason: "with thee will I establish my covenant" (6:18).'],
+ ['B5','"Thus did Noah"','Genesis 6:22; Hebrews 11:7','"According to all that God commanded him, so did he." By faith Noah prepared an ark.','Hebrews 11:7 says Noah was "warned of God of things not seen as yet" and "prepared an ark to the saving of his house." He built for a flood he had never seen.'],
+ ['B6','The animals come in','Genesis 7:8–9, 14–15','"There went in two and two unto Noah into the ark, the male and the female, as God had commanded Noah."','Noah did not have to chase them: the animals "went in unto Noah into the ark" (7:15). Clean beasts and the fowls of the air came in by sevens (7:2–3).'],
+ ['B7','"The LORD shut him in"','Genesis 7:16','The door is closed, not by Noah but by God. Safety is God\'s doing.','Jesus said, "I am the door: by me if any man enter in, he shall be saved" (John 10:9). There was one door into the ark, and God closed it.'],
+ ['B8','Fountains of the deep, windows of heaven','Genesis 7:11–12','"The same day were all the fountains of the great deep broken up, and the windows of heaven were opened."','Water came from below and from above on the same day: the six hundredth year of Noah\'s life, the second month, the seventeenth day (7:11).'],
+ ['B9','The waters bore up the ark','Genesis 7:17–18','"The waters increased, and bare up the ark, and it was lift up above the earth."','The same water that judged the earth lifted the ark. Peter says "eight souls were saved by water" (1 Peter 3:20).'],
+ ['B10','The mountains covered','Genesis 7:19–20','"Fifteen cubits upward did the waters prevail; and the mountains were covered."','Fifteen cubits is about 22 feet above the highest mountains. "Noah only remained alive, and they that were with him in the ark" (7:23).'],
+ ['B11','"God remembered Noah"','Genesis 8:1','"God made a wind to pass over the earth, and the waters asswaged."','God had not forgotten Noah. When the Bible says God "remembered," it means He acted on His promise (compare Exodus 2:24).'],
+ ['B12','The ark rests','Genesis 8:4–5','"The ark rested in the seventh month, on the seventeenth day of the month, upon the mountains of Ararat."','Five months to the day after the rain began (7:11; 8:4). Genesis names "the mountains of Ararat," a region, not a single peak.'],
+ ['B13','The raven','Genesis 8:6–7','"Noah opened the window of the ark which he had made: and he sent forth a raven."','The raven "went forth to and fro, until the waters were dried up from off the earth" (8:7). It did not come back into the ark.'],
+ ['B14','The olive leaf','Genesis 8:10–11','"And the dove came in to him in the evening; and, lo, in her mouth was an olive leaf pluckt off."','The olive leaf told Noah "that the waters were abated from off the earth" (8:11). Still, he waited for God\'s word before he went out (8:15–16).'],
+ ['B15','"Go forth of the ark"; the altar','Genesis 8:15–20','"And Noah builded an altar unto the LORD… and offered burnt offerings on the altar."','The first thing Noah did on the cleansed earth was worship. "The LORD smelled a sweet savour" and said He would not again curse the ground (8:21).'],
+ ['B16','The bow in the cloud','Genesis 9:12–17','"I do set my bow in the cloud, and it shall be for a token of a covenant between me and the earth."','God made this covenant with Noah, his sons and "every living creature" (9:9–10). The bow is His sign: "I will look upon it, that I may remember the everlasting covenant" (9:16).']
 ];
 let si=0;
 $('#thumbs').innerHTML=ST.map((x,i)=>`<button data-i="${i}" aria-label="Step ${i+1}: ${x[1].replace(/"/g,'')}"><img src="img/${x[0]}.jpg?v=5" alt="" loading="lazy"></button>`).join('');
 function showStep(i){si=Math.max(0,Math.min(ST.length-1,i));const x=ST[si],im=$('#simg');
   im.classList.remove('zoom');im.src='img/'+x[0]+'.jpg?v=5';void im.offsetWidth;im.classList.add('zoom');
-  $('#scode').textContent=x[0];$('#stitle').textContent=(si+1)+'. '+x[1];$('#sref').textContent=x[2]+', KJV';$('#stext').textContent=x[3];
+  $('#scode').textContent=x[0];$('#stitle').textContent=(si+1)+'. '+x[1];$('#sref').textContent=x[2]+', KJV';$('#stext').textContent=x[3];$('#snote').textContent=x[4]||'';$('#snote').hidden=!x[4];
   $('#thumbs').querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-current',k===si));}
 $('#thumbs').onclick=e=>{const b=e.target.closest('button');if(b)showStep(+b.dataset.i)};
 $('#sPrev').onclick=()=>showStep(si-1);$('#sNext').onclick=()=>showStep(si+1);
