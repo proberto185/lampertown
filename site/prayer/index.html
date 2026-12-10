@@ -8,6 +8,7 @@
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Prayers"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:title" content="Prayer Ledger"><meta property="og:image" content="https://lampertown.com/prayer/art/thumb.jpg">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="art/icon-180.png"><link rel="icon" href="art/icon-192.png">
 <meta name="theme-color" content="#14213b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -110,6 +111,7 @@ details .row,details .chk{margin-top:8px}
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="hand" viewBox="0 0 64 64"><path d="M32 6C36 9 40 17 41 25C42 31 45 35 45 41C45 46 43 49 41 51H32Z"/><path d="M32 28C35 30 37 34 35 39M34.5 11C36.5 16 37.5 20 37.5 25M30 51H44L46 58H30" fill="none"/></symbol>
+<symbol id="hicon" viewBox="0 0 48 48"><path d="M24 8v22m0-22c-2-2-4 0-4 3l-2 12-5 7m11-22c2-2 4 0 4 3l2 12 5 7M20 20l-4-4c-2-2-4 0-3 2l3 7-8 9 9 8 7-12 7 12 9-8-8-9 3-7c1-2-1-4-3-2l-4 4"/></symbol>
 <symbol id="hands" viewBox="0 0 64 64"><use href="#hand"/><use href="#hand" transform="translate(64 0) scale(-1 1)"/></symbol>
 <symbol id="bible" viewBox="0 0 120 84">
  <path d="M4 24Q33 13 60 24Q87 13 116 24V74Q87 63 60 74Q33 63 4 74Z" fill="#5a3312"/>
@@ -228,7 +230,7 @@ function render(){
       <div class="acts">
         ${i.answered
           ?`<button class="btn link" data-a="edit">Edit</button><button class="btn" style="margin-left:auto" data-a="reopen">Still praying</button>`
-          :`<button class="btn prayed" data-a="pray" aria-label="Mark prayed"><svg class="ico" aria-hidden="true"><use href="#hands"/></svg>${i.prayed?'× '+i.prayed:'Prayed'}</button><button class="btn link" data-a="edit">Edit</button><button class="btn ans" data-a="answer">Answered</button>`}
+          :`<button class="btn prayed" data-a="pray" aria-label="Mark prayed"><svg class="ico" aria-hidden="true"><use href="#hicon"/></svg>${i.prayed?'× '+i.prayed:'Prayed'}</button><button class="btn link" data-a="edit">Edit</button><button class="btn ans" data-a="answer">Answered</button>`}
       </div></article>`}).join('')
     :`<div class="empty">${q?'<strong>No matches</strong>Try another name or word.':view==='open'?(ART.hands?'<img class="slot-img" src="art/praying-hands.webp" alt="">':'<svg class="art hands" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="30" r="27" fill="var(--gold-bg)" stroke="none"/><use href="#hands"/></svg>')+'<strong>No open requests</strong>Tap New request when someone asks you to pray.':(ART.answered?'<img class="slot-img" src="art/answered.webp" alt="">':'<svg class="art bk" viewBox="0 0 120 84" aria-hidden="true"><use href="#bible"/></svg>')+'<strong>No answered prayers yet</strong>When you mark one answered it will be kept here.'}</div>`;
 }
