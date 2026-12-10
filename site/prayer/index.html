@@ -312,7 +312,13 @@ for(const [k,src] of [['hands','art/praying-hands.webp'],['answered','art/answer
 /* load */
 items=local.load();render();backupUi();
 try{navigator.storage?.persist?.()}catch(e){}
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+/* updates: when a new version of the app is published, it downloads the next time the phone is online
+   and the page reloads itself once to show it */
+if('serviceWorker' in navigator){
+  const had=!!navigator.serviceWorker.controller;let reloaded=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!reloaded){reloaded=true;location.reload()}});
+  navigator.serviceWorker.register('sw.js').then(r=>{document.addEventListener('visibilitychange',()=>{if(!document.hidden&&navigator.onLine)r.update().catch(()=>{})})}).catch(()=>{});
+}
 }
 </script>
 </body>
