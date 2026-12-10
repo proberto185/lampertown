@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Prophets · Lampertown</title>
+<link href="../fonts.css" rel="stylesheet">
+<style>
+/* The Prophets for presenter mode (present.html?p=prophets): the watch, each prophet's lamp, the Sent To map
+   and the key pictures, one view per lesson step (present-data.js). Opened on its own, this page sends visitors to The Prophets. */
+html,body{margin:0;height:100%;background:#000}
+.tst{position:relative;aspect-ratio:16/9;width:100%;overflow:hidden;container-type:inline-size;background:#06080d;font-family:"Cormorant Garamond",Georgia,serif}
+.view{position:absolute;inset:0;opacity:0;transition:opacity .8s ease;pointer-events:none;overflow:hidden}
+.view.on{opacity:1}
+.plate{position:absolute;left:2.6%;bottom:5%;z-index:20;max-width:60%;color:#fff4dc;text-shadow:0 2px 3px rgba(10,6,2,.9),0 1px 14px rgba(10,6,2,.75)}
+.plate small{display:block;font:600 1.3cqw Cinzel,serif;letter-spacing:.18em;text-transform:uppercase;color:#f2c063}
+.plate b{display:block;font-weight:700;font-size:3.5cqw;line-height:1.05;margin:.12em 0}
+.plate span{display:block;font-style:italic;font-weight:600;font-size:1.8cqw}
+.plate.top{bottom:auto;top:4%}
+.bgim{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.push{animation:push 18s ease-out forwards}
+@keyframes push{to{transform:scale(1.08)}}
+.flame{position:absolute}
+/* the watch */
+.wt{position:absolute;inset:0;transform-origin:50% 60%}
+.tk{position:absolute}.tk img{display:block;width:100%;filter:drop-shadow(0 .2cqw .3cqw rgba(0,0,0,.6))}
+.tk.m img{filter:brightness(.62) saturate(.7)}
+/* a prophet's file */
+#vFile .lamp{position:absolute}
+#vFile .lamp img{display:block;width:100%;filter:drop-shadow(0 .6cqw 1cqw rgba(0,0,0,.5))}
+#vFile::after,#vPic::after,#vWatch::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 58%,rgba(0,0,0,.6));pointer-events:none;z-index:5}
+/* the map */
+#vMap .smap{position:absolute;inset:0}
+#vMap .smap svg{position:absolute;inset:0;width:100%;height:100%}
+#vMap .smz{display:none}
+#vMap text{font:700 1.25cqw "Alegreya Sans",sans-serif;fill:#2a1a0b;paint-order:stroke;stroke:#fbf4e4;stroke-width:.35cqw;stroke-linejoin:round}
+#vMap .plate{color:#2a1a0b;text-shadow:0 0 14px rgba(255,248,230,.95),0 0 3px rgba(255,248,230,.9)}#vMap .plate small{color:#7a4a12}
+#vMap .pulse{animation:pl 2.2s ease-in-out infinite}@keyframes pl{50%{opacity:.45}}
+/* cards */
+.card{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 10%;
+  background:radial-gradient(ellipse at 50% 45%,rgba(255,236,190,0),rgba(0,0,0,.55)),#efe2c2 url(../town/shared/parchment_tile.webp) center/30cqw repeat;color:#2e1f0e}
+.card .k{font:600 1.4cqw Cinzel,serif;letter-spacing:.24em;text-transform:uppercase;color:#8a5a1c}
+.card h2{font-weight:700;font-size:4.4cqw;line-height:1.08;margin:.35em 0 .3em;color:#2b1d10}
+.card p{font-size:2.6cqw;line-height:1.3;font-style:italic;margin:.2em 0;color:#3a2614}
+.card cite{display:block;font:600 1.4cqw Cinzel,serif;letter-spacing:.12em;color:#8a5a1c;margin-top:1.2cqw;font-style:normal}
+.card .rule{width:20%;height:1px;background:#8a5a1c;margin:2cqw auto;opacity:.6}
+.card .bg{position:absolute;inset:0;background:center/cover no-repeat;opacity:.16;filter:sepia(.6)}
+.card > div{position:relative}
+@media (prefers-reduced-motion:reduce){.view{transition:none!important}.push,#vMap .pulse{animation:none!important}}
+</style>
+</head>
+<body>
+<script src="../flame.js"></script>
+<script src="../gospel-thread.js"></script>
+<script src="../present-kit.js"></script>
+<script src="prophets-data.js"></script>
+<script src="geom.js"></script>
+<script src="sent-map.js"></script>
+<script src="present-data.js"></script>
+<div class="tst" id="stage">
+  <div class="view" id="vWatch"><div class="wt" id="wt"></div><div class="plate" id="wPlate"></div></div>
+  <div class="view" id="vFile"><img class="bgim" id="fBg" alt=""><div class="lamp" id="fLamp"></div><div class="plate" id="fPlate"></div></div>
+  <div class="view" id="vMap"><div id="mapBox"></div><div class="plate top" id="mPlate"></div></div>
+  <div class="view" id="vPic"><div class="wt" id="pic"></div><div class="plate" id="pPlate"></div></div>
+  <div class="view" id="vCard"><div class="card" id="cardIn"></div></div>
+</div>
+<script>
+(() => {
+  if (!window.LTP.on) { location.replace('index.html'); return; }
+  const $ = s => document.querySelector(s);
+  const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+  const LS = window.PROPHET_LESSONS, W = window.WATCH, ER = window.ERAS, G = window.GEOM, by = {}; W.forEach(p => by[p.id] = p);
+  const tok = p => p.tok || p.id;
+  let cur = '';
+  function show(id) { document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === id)); const was = cur; cur = id; return was !== id; }
+  function card(html, bg) { $('#cardIn').innerHTML = (bg ? `<div class="bg" style="background-image:url(a/${bg}.webp)"></div>` : '') + html; show('vCard'); }
+  const fl = (x, y, bw, bh, h, w) => `<span class="flame" data-flame-h=".72" data-flame-w=".42" style="left:${(x - w / 2) / bw * 100}%;top:${(y - h * .9) / bh * 100}%;width:${w / bw * 100}%;height:${h / bh * 100}%"></span>`;
+  const lampHtml = p => { const g = G[tok(p)]; return `<img src="a/l/l_${tok(p)}.webp" alt="">${p.k === 'f' ? '' : g.wk.map(([x, y]) => fl(x, y, 900, 1400, 230, 120)).join('')}`; };
+
+  /* one stretch of the watch: the panel and its lamps, placed as on the page (percent of the 3200 x 1800 panel) */
+  const LINE = {1: 1200, 2: 900, 3: 900, 4: 900, 5: 925, 6: 905, 7: 885, 8: 1200, 9: 1200}, PW = 3200, PH = 1800, PIL = .2;
+  function watch(v, st) {
+    const e = ER[v.watch - 1], list = W.filter(p => p.w === v.watch).sort((a, b) => a.y - b.y), n = list.length;
+    const a = v.watch === 2 ? 980 : v.watch === 3 ? 90 : 170, b = v.watch === 3 ? PW - 90 : PW - 170, ks = v.watch === 3 ? .82 : 1;
+    $('#wt').innerHTML = `<img class="bgim push" src="a/w${v.watch}.webp" alt="">` + list.map((p, i) => {
+      const g = G[tok(p)], x = n === 1 ? (a + b) / 2 : a + (b - a) * (i + .5) / n; let y = LINE[v.watch]; if (v.watch === 4 && x > 1330 && x < 1830) y = 955;
+      const f = PIL * g.s * ks;
+      return `<div class="tk ${p.k || 't'}" style="left:${(x - g.bx * f) / PW * 100}%;top:${(y - g.by * f) / PH * 100}%;width:${900 * f / PW * 100}%"><div style="position:relative">${lampHtml(p)}</div></div>`;
+    }).join('');
+    $('#wPlate').innerHTML = `<small>${esc(st.r)}</small><b>${esc(st.t)}</b><span>${esc(e.n)} · ${esc(e.sub)}</span>`;
+    show('vWatch');
+  }
+  /* one prophet's lamp on his era's backdrop */
+  function file(v, st) {
+    const p = by[v.file], g = G[tok(p)], e = ER[p.w - 1];
+    $('#fBg').src = `a/bd_${e.bd}.webp`; $('#fBg').classList.remove('push'); void $('#fBg').offsetWidth; $('#fBg').classList.add('push');
+    const LW = .27 * g.s, H = LW * 1400 / 900 * 16 / 9; /* lamp width and height as shares of the stage */
+    const L = $('#fLamp'); L.style.width = LW * 100 + '%'; L.style.left = (62 - LW * 100 * g.bx / 900) + '%'; L.style.top = (94 - g.by / 1400 * H * 100) + '%';
+    L.innerHTML = `<div style="position:relative">${lampHtml(p)}</div>`;
+    $('#fPlate').innerHTML = `<small>${esc(st.r)}</small><b>${esc(st.t)}</b><span>${esc(p.n)} · ${esc(p.obj)}</span>`;
+    show('vFile');
+  }
+  /* the Sent To map */
+  let SM = null;
+  function map(v, st) {
+    show('vMap');
+    if (!SM) SM = window.SentMap($('#mapBox'), {root: '../', lw: 4.5});
+    setTimeout(() => SM.focus(v.map), 60);
+    $('#mPlate').innerHTML = `<small>${esc(st.r)}</small><b>${esc(st.t)}</b><span>Where ${esc(by[v.map].n)} was sent</span>`;
+  }
+  /* key pictures, with the lamp tops and flames placed as on the page */
+  const PICS = {
+    key: {im: 'key_true_false', add: () => fl(1127, 246, 3200, 1800, 210, 110)},
+    silence: {im: 'hero_silence'},
+    spoken: {im: 'hero_spoken_kept', top: ['micah', [900, 388], [504, 974], .42, [464, 297], 475 / 900]},
+    jordan: {im: 'hero_jordan', top: ['john_baptist', [260, 108], [787, 985], .095, [207, 26], .62]}
+  };
+  function pic(v, st) {
+    const P = PICS[v.pic]; let h = `<img class="bgim push" src="a/${P.im}.webp" alt="">`;
+    if (P.add) h += P.add();
+    if (P.top) { const [id, c, s, wf, wk, cx] = P.top, Wd = wf * 100, Hh = Wd * c[1] / c[0] * 16 / 9;
+      h += `<div style="position:absolute;left:${s[0] / 32 - Wd * cx}%;top:${s[1] / 18 - Hh}%;width:${Wd}%"><div style="position:relative"><img src="a/top_${id}.webp" alt="" style="display:block;width:100%">${fl(wk[0], wk[1], c[0], c[1], 230, 120)}</div></div>`; }
+    $('#pic').innerHTML = h;
+    $('#pPlate').innerHTML = `<small>${esc(st.r)}</small><b>${esc(st.t)}</b>`;
+    show('vPic');
+  }
+
+  /* the lessons, on the teaching cycle Engage → Instruct → Apply → Assess */
+  const lesson = id => LS.find(l => l.id === id) || LS[0];
+  const objHtml = l => `<h4>Lesson objectives</h4><p>By the end of this lesson, participants will be able to:</p><ol>${l.obj.map(o => `<li>${esc(o)}</li>`).join('')}</ol><h4>Big idea</h4><p>${esc(l.big)}</p><h4>Key verse</h4><p>“${esc(l.verse.t)}” ${esc(l.verse.r)}</p><h4>Why this matters</h4><p>${esc(l.why)}</p>`;
+  function steps(id) {
+    const l = lesson(id), o = objHtml(l), name = l.title.replace(/^\d+\.\s*/, '');
+    return [
+      {id: 'hook', title: `Engage · ${name}`, cap: l.hook, ref: '', read: `${l.hook} Let the class answer, then: ${l.why}`, ask: [['Hook', l.hook]], more: o},
+      ...l.steps.map((x, i) => ({id: 's' + (i + 1), title: `Instruct · ${x.t}`, cap: x.say, ref: x.r, read: x.v ? `“${x.v}” (${x.vr || x.r}, KJV) ${x.say}` : x.say,
+        ask: [['Point', x.point], ...x.ask], more: (x.more || '') + o})),
+      {id: 'apply', title: 'Apply · Live it', cap: l.big, ref: l.verse.r, read: `${l.big} ${l.live}`, ask: [['Live', l.live]],
+        more: `<h4>Take-home</h4><p>${esc(l.home)}</p><h4>Prayer</h4><p>${esc(l.pray)}</p><h4>Go deeper</h4><p><a href="index.html" target="_blank" rel="noopener">The Prophets</a> · <a href="../way-home/index.html" target="_blank" rel="noopener">The Way Home</a></p>`},
+      {id: 'assess', title: 'Assess · Quick check', cap: `“${l.verse.t}”`, ref: l.verse.r, read: 'Ask the quick-check questions. The answers are under More to share.',
+        ask: l.check.map(c => ['Check', c[0]]), more: `<h4>Answers</h4>${l.check.map(c => `<p><b>${esc(c[0])}</b><br>${esc(c[1])}</p>`).join('')}<h4>Memory verse</h4><p>“${esc(l.verse.t)}” ${esc(l.verse.r)}</p>`}
+    ];
+  }
+  const BG = {watchmen: 'w1', storm: 'w4', kept: 'w6', light: 'hero_jordan'};
+  function go(id, i) {
+    const l = lesson(id), n = l.steps.length;
+    if (i === 0) return card(`<div><div class="k">The Prophets · ${esc(l.title.replace(/^(\d+)\..*/, 'Lesson $1'))}</div><h2>${esc(l.title.replace(/^\d+\.\s*/, ''))}</h2><div class="rule"></div><p>${esc(l.hook)}</p></div>`, BG[l.id]);
+    if (i === n + 1) return card(`<div><div class="k">Apply</div><h2>${esc(l.big)}</h2><div class="rule"></div><p>${esc(l.live)}</p></div>`, BG[l.id]);
+    if (i >= n + 2) return card(`<div><div class="k">Memory verse</div><p style="font-size:3.2cqw">“${esc(l.verse.t)}”</p><cite>${esc(l.verse.r)}</cite></div>`, BG[l.id]);
+    const st = l.steps[i - 1], v = st.view;
+    if (v.watch) return watch(v, st);
+    if (v.file) return file(v, st);
+    if (v.map) return map(v, st);
+    if (v.pic) return pic(v, st);
+  }
+  LTP.register({
+    piece: 'prophets', stage: '#stage', aspect: '16/9',
+    lessons: () => LS.map(l => ({id: l.id, title: l.title, sub: l.sub})),
+    steps, go
+  });
+})();
+</script>
+</body>
+</html>

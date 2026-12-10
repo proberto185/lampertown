@@ -194,6 +194,13 @@
       shut: 'The LORD shut Noah in, and the waters of judgment could not reach him. In Christ “there is therefore now no condemnation” (Romans 8:1), and no one can pluck His own out of His hand (John 10:28).',
       remember: 'God kept His covenant with Noah, and He keeps the new covenant made in the blood of Jesus (Luke 22:20): “all the promises of God in him are yea, and in him Amen” (2 Corinthians 1:20).'},
 
+    prophets: {
+      '*': 'Every prophet was a lamp, and every lamp pointed to the Light. "God, who at sundry times and in divers manners spake in time past unto the fathers by the prophets, hath in these last days spoken unto us by his Son" (Hebrews 1:1–2).',
+      watchmen: 'The prophets carried God\u2019s words; Jesus is the Word made flesh (John 1:14). "This is my beloved Son: hear him" (Mark 9:7).',
+      storm: 'God warned because He loved. "The Lord is… not willing that any should perish, but that all should come to repentance" (2 Peter 3:9). Jesus bore the judgment the prophets warned of, so that all who turn to Him are spared.',
+      kept: 'Micah named the town, Zechariah described the donkey, and Isaiah saw the wounds. "All the promises of God in him are yea, and in him Amen" (2 Corinthians 1:20).',
+      light: 'John was a lamp; Jesus is the Light. "He that followeth me shall not walk in darkness, but shall have the light of life" (John 8:12).'},
+
     tabernacle: {
       '*': 'The tabernacle showed how a holy God could live among sinful people. Jesus is the Lamb, the Door and the torn veil, and through Him the way into God’s presence is open to everyone who believes (Hebrews 10:19–20).'},
 
