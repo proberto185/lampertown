@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Prayer Ledger</title>
+<meta name="claude:search" content="A phone-first prayer journal for logging prayer requests quickly, praying through the ones still open, and marking them answered with an optional note. Each entry holds a name, the request, the date, who it is for, a follow-up date and a private flag that hides the details until tapped. An open Bible fills the top as a faded backdrop over a night-blue sky, with warm parchment cards and lamp-brown buttons. It works offline, keeps everything on the phone, and offers a backup file and restore.">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Prayers"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="art/icon-180.png"><link rel="icon" href="art/icon-192.png">
+<meta name="theme-color" content="#14213b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender and quiet, a pastor's pocket notebook, nothing loud.
+   IDEA: a small hymnal-blue journal; each request is a page you can touch.
+   PICTURE: the list itself, under a deep blue cover band with the count to pray for.
+   COLOUR and TYPE: hymnal blue cover, white pages, one warm gold for answered; Literata titles, Inter text.
+   LAYOUT: one column, big thumb button at the bottom, sheets slide up for adding and answering. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4e7c9,#14213b);--card:light-dark(#fbf4e4,#1c2c4d);--ink:light-dark(#2e1f0e,#f4e7c9);
+--soft:light-dark(#6f5a3a,#d8c299);--line:light-dark(#d8c299,#3a4d73);
+--cover:light-dark(#7a4a1f,#a9661a);--cover-ink:#fff;--gold:light-dark(#a9661a,#e8c37c);--gold-bg:light-dark(#f6dea6,#2b2a35);
+--night:#14213b;--focus:light-dark(#3e5870,#f2c063);--danger:light-dark(#a3301a,#ff9b80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+header{position:relative;overflow:hidden;background:#14213b;color:#fbefd5;padding:calc(env(safe-area-inset-top) + 26px) max(5vw,18px) 0;min-height:clamp(250px,42vh,330px);display:flex;flex-direction:column}
+header>.wrap{position:relative;z-index:2;width:100%;display:flex;flex-direction:column;flex:1}
+header .tabs{margin-top:auto}
+.photo{position:absolute;inset:0;background:url(art/backdrop.jpg) 50% 62%/cover no-repeat;opacity:.55;filter:saturate(.9);pointer-events:none}
+header::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(20,33,59,.92) 0%,rgba(20,33,59,.45) 42%,rgba(28,24,30,.35) 70%,rgba(20,33,59,.9) 100%),radial-gradient(70% 60% at 50% 70%,rgba(242,192,99,.18),transparent 70%)}
+.hd>div{flex:1}.bk{flex:none;padding-inline:12px!important}.flourish{display:block;width:220px;max-width:100%;height:auto;margin:2px 0 4px}
+.slot-img{display:block;margin:0 auto 10px;width:160px;height:160px;object-fit:contain}
+body{background-image:radial-gradient(ellipse at 20% 0%,rgba(255,250,235,.5),transparent 60%),var(--paper,none);background-size:auto,512px}
+.card{box-shadow:inset 0 0 0 4px var(--card),inset 0 0 0 5px light-dark(rgba(201,168,108,.35),rgba(201,168,108,.18)),0 2px 6px light-dark(rgba(90,51,18,.08),rgba(0,0,0,.25))}
+.wrap{max-width:640px;margin:0 auto}
+h1{font:700 clamp(32px,9.5vw,40px)/1.05 "Cormorant Garamond",Georgia,serif;margin:0;text-wrap:balance}
+.count{margin:6px 0 18px;opacity:.9;font-size:16px;color:#f6dea6}
+.tabs{display:flex;gap:4px}
+.tabs button{flex:1;border:0;background:transparent;color:inherit;opacity:.7;padding:12px 8px 14px;font-weight:600;border-bottom:3px solid transparent;min-height:44px}
+.tabs button[aria-selected=true]{opacity:1;border-color:#f2c063}
+main{padding:16px max(5vw,14px) calc(env(safe-area-inset-bottom) + 110px)}
+.search{width:100%;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:11px 14px;font-size:16px;margin-bottom:14px}
+.list{display:grid;gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 16px 12px}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.name{font:650 19px/1.2 "Cormorant Garamond",Georgia,serif;overflow-wrap:anywhere}
+.date{color:var(--soft);font-size:13px;white-space:nowrap}
+.for{color:var(--soft);font-size:14px;margin-top:2px}
+.req{margin:8px 0 4px;white-space:pre-wrap;overflow-wrap:anywhere}
+.hidden .req,.hidden .for,.hidden .note{filter:blur(7px);user-select:none}
+.priv{display:inline-flex;align-items:center;gap:5px;font-size:13px;color:var(--soft);border:0;background:none;padding:6px 0;min-height:32px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tag{font-size:13px;padding:3px 9px;border-radius:99px;background:var(--bg);color:var(--soft);white-space:nowrap}
+.tag.due{background:var(--gold-bg);color:var(--gold);font-weight:600}
+.acts{display:flex;gap:8px;margin-top:10px;align-items:center}
+.btn{border:1px solid var(--line);background:transparent;border-radius:12px;padding:10px 14px;min-height:44px;font-weight:600}
+.btn.prayed{color:var(--soft);font-weight:500}
+.btn.ans{margin-left:auto;background:var(--cover);border-color:var(--cover);color:#fff}
+.btn.link{border:0;color:var(--soft);font-weight:500;padding-inline:6px}
+.note{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--gold-bg);color:var(--ink)}
+.note b{color:var(--gold);font-weight:600;display:block;font-size:13px}
+.empty{text-align:center;color:var(--soft);padding:48px 20px}
+.sub{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}.sub .count{align-self:center}
+.book{width:104px;height:73px;flex:none;margin:-4px 0 8px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))}
+.ico{width:20px;height:20px;vertical-align:-4px;margin-right:5px;stroke:currentColor;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round;fill:none}
+.btn.prayed{display:inline-flex;align-items:center}
+.art{display:block;margin:0 auto 14px}
+.art.hands{width:92px;height:92px;stroke:var(--cover);fill:var(--gold-bg);stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+:root[data-theme=dark] .art.hands{stroke:var(--gold)}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .art.hands{stroke:var(--gold)}}
+.art.bk{width:130px;height:91px}
+.empty strong{display:block;font:650 20px/1.2 "Cormorant Garamond",Georgia,serif;color:var(--ink);margin-bottom:6px}
+.fab{font-family:inherit;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 18px);width:min(92vw,600px);border:0;border-radius:18px;background:var(--cover);color:#fff;font-weight:600;font-size:18px;padding:17px;box-shadow:0 10px 30px rgba(10,25,50,.3);z-index:5}
+.status{font-size:13px;color:var(--soft);text-align:center;margin-top:18px}
+.veil{position:fixed;inset:0;background:rgba(8,14,26,.45);display:none;z-index:10}
+.veil.on{display:block}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-height:92vh;overflow:auto;background:var(--card);border-radius:22px 22px 0 0;padding:18px max(5vw,18px) calc(env(safe-area-inset-bottom) + 18px);transform:translateY(105%);transition:transform .25s ease;z-index:11}
+.sheet.on{transform:none}
+.sheet .wrap{display:grid;gap:12px}
+.sheet h2{font:650 22px/1.1 "Cormorant Garamond",Georgia,serif;margin:4px 0}
+label{font-size:14px;font-weight:600;color:var(--soft);display:grid;gap:5px}
+.sheet input:not([type=checkbox]),.sheet textarea{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:12px 14px;font-size:16px;width:100%}
+textarea{min-height:96px;resize:vertical}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.chk{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:500;min-height:44px}
+.chk input{width:22px;height:22px;accent-color:var(--cover)}
+details summary{cursor:pointer;color:var(--soft);font-weight:600;padding:8px 0;min-height:40px}
+details .row,details .chk{margin-top:8px}
+.foot{display:flex;gap:10px;margin-top:6px}
+.foot .btn{flex:1}
+.foot .primary{background:var(--cover);border-color:var(--cover);color:#fff}
+.del{color:var(--danger)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 92px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:15px;display:none;z-index:20;gap:12px;align-items:center}
+.toast.on{display:flex}.toast button{border:0;background:none;color:var(--gold);font-weight:700;min-height:36px}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.bk{border:1px solid rgba(246,222,166,.45);background:rgba(20,33,59,.35);color:#fff;border-radius:12px;padding:8px 14px;min-height:44px;font-weight:600;display:inline-flex;align-items:center;gap:8px}
+#bk-dot{width:9px;height:9px;border-radius:50%;background:#9aa6ba}#bk-dot.ok{background:#6fd08c}#bk-dot.warn{background:#f2b84b}
+.bkrow{display:grid;gap:6px;padding:12px 0;border-top:1px solid var(--line)}
+.bkrow p{margin:0;font-size:15px;color:var(--soft)}
+.bkrow .btn{width:100%}
+.bkrow a{color:var(--focus);font-weight:600}
+@media(prefers-reduced-motion:reduce){.sheet{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="hand" viewBox="0 0 64 64"><path d="M32 6C36 9 40 17 41 25C42 31 45 35 45 41C45 46 43 49 41 51H32Z"/><path d="M32 28C35 30 37 34 35 39M34.5 11C36.5 16 37.5 20 37.5 25M30 51H44L46 58H30" fill="none"/></symbol>
+<symbol id="hands" viewBox="0 0 64 64"><use href="#hand"/><use href="#hand" transform="translate(64 0) scale(-1 1)"/></symbol>
+<symbol id="bible" viewBox="0 0 120 84">
+ <path d="M4 24Q33 13 60 24Q87 13 116 24V74Q87 63 60 74Q33 63 4 74Z" fill="#5a3312"/>
+ <path d="M9 20Q35 9 60 20V68Q35 57 9 68Z" fill="#fff"/><path d="M60 20Q85 9 111 20V68Q85 57 60 68Z" fill="#f4e7c9"/>
+ <path d="M9 68Q35 57 60 68Q85 57 111 68" fill="none" stroke="#cfd8e4" stroke-width="1.2"/><path d="M60 20V68" stroke="#b9c4d4" stroke-width="1.4"/>
+ <path d="M34 25V45M27.5 31H40.5" stroke="#a8741a" stroke-width="2.6" stroke-linecap="round"/>
+ <g stroke="#c3cdda" stroke-width="1.4" stroke-linecap="round" fill="none"><path d="M68 27Q84 21 102 26M68 34Q84 28 102 33M68 41Q84 35 102 40M68 48Q84 42 96 46M68 55Q80 50 90 52"/><path d="M18 52Q30 47 50 50M18 58Q30 53 46 56"/></g>
+ <path d="M63 21V82L67 77L71 82V20Z" fill="#c0692c"/>
+</symbol></defs></svg>
+<header><div class="photo" aria-hidden="true"></div><div class="wrap">
+  <div class="hd"><div><h1>Prayer Ledger</h1><img class="flourish" id="flourish" alt="" hidden></div><button class="bk" id="bk-open">Backup<span id="bk-dot"></span></button></div>
+  <div class="sub"><p class="count" id="count">Opening your journal…</p></div>
+  <div class="tabs" role="tablist">
+    <button role="tab" id="tab-open" aria-selected="true">Praying</button>
+    <button role="tab" id="tab-ans" aria-selected="false">Answered</button>
+  </div>
+</div></header>
+<main><div class="wrap">
+  <input class="search" id="q" type="search" placeholder="Search names or requests" aria-label="Search">
+  <div class="list" id="list"></div>
+  <p class="status" id="status"></p>
+</div></main>
+<button class="fab" id="add">+ New request</button>
+
+<div class="veil" id="veil"></div>
+<form class="sheet" id="edit" aria-label="Prayer request"><div class="wrap">
+  <h2 id="edit-h">New request</h2>
+  <label>Name<input id="f-name" autocomplete="off" required placeholder="Who asked"></label>
+  <label>Request<textarea id="f-req" required placeholder="What to pray for"></textarea></label>
+  <label class="chk"><input type="checkbox" id="f-priv"> Private (hide details until tapped)</label>
+  <details id="more"><summary>More details</summary>
+    <label>Who it's for, if someone else<input id="f-for" autocomplete="off" placeholder="e.g. her mother"></label>
+    <div class="row">
+      <label>Date<input type="date" id="f-date"></label>
+      <label>Follow up by<input type="date" id="f-fu"></label>
+    </div>
+  </details>
+  <div class="foot">
+    <button type="button" class="btn" id="cancel">Cancel</button>
+    <button type="submit" class="btn primary">Save</button>
+  </div>
+  <button type="button" class="btn link del" id="delete" hidden>Delete this request</button>
+</div></form>
+
+<form class="sheet" id="answer" aria-label="Mark answered"><div class="wrap">
+  <h2>Answered prayer</h2>
+  <p id="a-who" style="margin:0;color:var(--soft)"></p>
+  <label>How was it answered? (optional)<textarea id="a-note" placeholder="A brief note"></textarea></label>
+  <label>Answered on<input type="date" id="a-date"></label>
+  <div class="foot">
+    <button type="button" class="btn" id="a-cancel">Cancel</button>
+    <button type="submit" class="btn primary">Mark answered</button>
+  </div>
+</div></form>
+<div class="sheet" id="backup" aria-label="Backup"><div class="wrap">
+  <h2>Keeping your record safe</h2>
+  <p style="margin:0;color:var(--soft)">Your requests live only on this phone and work with no internet. A backup file in your Google Drive keeps them safe if the phone is lost.</p>
+  <p id="bk-acct" style="margin:0;font-weight:600"></p>
+  <div class="bkrow">
+    <strong>Backup file</strong>
+    <p>Tap Save backup, then choose Google Drive. Do it every week or so; the dot by Backup turns amber when one is due.</p>
+    <button class="btn primary" id="bk-dl" style="background:var(--cover);border-color:var(--cover);color:#fff">Save backup to Google Drive</button>
+  </div>
+  <div class="bkrow">
+    <strong>Restore</strong>
+    <p>On a new phone, choose your latest backup file from Google Drive. Nothing already here is removed.</p>
+    <label class="btn" style="display:flex;align-items:center;justify-content:center;color:var(--ink)">Choose backup file<input type="file" id="bk-file" accept=".json,application/json,text/plain" hidden></label>
+  </div>
+  <p class="status" id="bk-status" style="margin:0"></p>
+  <button class="btn" id="bk-close">Done</button>
+</div></div>
+<div class="toast" id="toast"><span id="toast-t"></span><button id="toast-undo">Undo</button></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const parse=s=>{const [y,m,d]=(s||'').split('-').map(Number);return y?new Date(y,m-1,d):null};
+const nice=s=>{const d=parse(s);if(!d)return'';const t=parse(today());const diff=Math.round((t-d)/864e5);
+  if(diff===0)return'Today';if(diff===1)return'Yesterday';
+  return d.toLocaleDateString(undefined,{month:'short',day:'numeric',...(d.getFullYear()!==t.getFullYear()?{year:'numeric'}:{})})};
+const LS='prayer-ledger-v1';
+let items={},view='open',editing=null,answering=null,shown=new Set(),store=null,undoFn=null,toastT;
+
+/* storage: everything lives on this phone only (works with no internet). Backups go to Google Drive as a file. */
+const lsGet=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){status('This phone is out of storage space. Save a backup now.')}};
+const local={load:()=>lsGet(LS,{}),save:()=>lsSet(LS,items)};
+function change(it){it.updated=Date.now();items[it.id]=it;local.save();localStorage.setItem('prayer-ledger-changed',Date.now());render();backupUi()}
+function put(it){change({...it,deleted:false})}
+function remove(id){if(items[id])change({id,deleted:true})}
+const live=()=>Object.values(items).filter(i=>!i.deleted);
+function status(t){$('status').textContent=t}
+
+function render(){
+  const all=live();
+  const open=all.filter(i=>!i.answered),ans=all.filter(i=>i.answered);
+  $('count').textContent=open.length?`${open.length} ${open.length===1?'request':'requests'} to pray for`+(ans.length?` · ${ans.length} answered`:''):(ans.length?`All caught up · ${ans.length} answered`:'Nothing logged yet');
+  const q=$('q').value.trim().toLowerCase();
+  let rows=(view==='open'?open:ans).filter(i=>!q||[i.name,i.req,i.for,i.note].join(' ').toLowerCase().includes(q));
+  rows.sort(view==='open'?(a,b)=>(b.date||'').localeCompare(a.date||'')||b.created-a.created:(a,b)=>(b.answeredOn||'').localeCompare(a.answeredOn||''));
+  const t=today();
+  $('list').innerHTML=rows.length?rows.map(i=>{
+    const hide=i.private&&!shown.has(i.id);
+    const due=i.followUp&&!i.answered&&i.followUp<=t;
+    return `<article class="card${hide?' hidden':''}" data-id="${esc(i.id)}">
+      <div class="top"><span class="name">${esc(i.name)}</span><span class="date">${esc(nice(i.date))}</span></div>
+      ${i.for?`<div class="for">For ${esc(i.for)}</div>`:''}
+      <div class="req">${esc(i.req)}</div>
+      ${i.private?`<button class="priv" data-a="peek">${hide?'🔒 Private · tap to show':'🔓 Private · tap to hide'}</button>`:''}
+      <div class="tags">
+        ${i.followUp&&!i.answered?`<span class="tag${due?' due':''}">${due?'Follow up now':'Follow up '+esc(nice(i.followUp))}</span>`:''}
+      </div>
+      ${i.answered?`<div class="note"><b>Answered ${esc(nice(i.answeredOn))}</b>${i.note?esc(i.note):'<span style="color:var(--soft)">No note</span>'}</div>`:''}
+      <div class="acts">
+        ${i.answered
+          ?`<button class="btn link" data-a="edit">Edit</button><button class="btn" style="margin-left:auto" data-a="reopen">Still praying</button>`
+          :`<button class="btn prayed" data-a="pray" aria-label="Mark prayed"><svg class="ico" aria-hidden="true"><use href="#hands"/></svg>${i.prayed?'× '+i.prayed:'Prayed'}</button><button class="btn link" data-a="edit">Edit</button><button class="btn ans" data-a="answer">Answered</button>`}
+      </div></article>`}).join('')
+    :`<div class="empty">${q?'<strong>No matches</strong>Try another name or word.':view==='open'?(ART.hands?'<img class="slot-img" src="art/praying-hands.webp" alt="">':'<svg class="art hands" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="30" r="27" fill="var(--gold-bg)" stroke="none"/><use href="#hands"/></svg>')+'<strong>No open requests</strong>Tap New request when someone asks you to pray.':(ART.answered?'<img class="slot-img" src="art/answered.webp" alt="">':'<svg class="art bk" viewBox="0 0 120 84" aria-hidden="true"><use href="#bible"/></svg>')+'<strong>No answered prayers yet</strong>When you mark one answered it will be kept here.'}</div>`;
+}
+
+function openSheet(id){$('veil').classList.add('on');$(id).classList.add('on')}
+function closeSheets(){$('veil').classList.remove('on');for(const x of['edit','answer','backup'])$(x).classList.remove('on');editing=answering=null;document.activeElement?.blur?.()}
+function startEdit(it){
+  editing=it?it.id:null;
+  $('edit-h').textContent=it?'Edit request':'New request';
+  $('f-name').value=it?.name||'';$('f-req').value=it?.req||'';$('f-for').value=it?.for||'';
+  $('f-date').value=it?.date||today();$('f-fu').value=it?.followUp||'';$('f-priv').checked=!!it?.private;
+  $('more').open=!!(it&&(it.for||it.followUp));
+  $('delete').hidden=!it;$('delete').textContent='Delete this request';$('delete').dataset.sure='';
+  openSheet('edit');if(!it)setTimeout(()=>$('f-name').focus(),60);
+}
+function toast(text,undo){$('toast-t').textContent=text;undoFn=undo;$('toast').classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>$('toast').classList.remove('on'),5000)}
+
+$('add').onclick=()=>startEdit(null);
+$('cancel').onclick=closeSheets;$('a-cancel').onclick=closeSheets;$('veil').onclick=closeSheets;
+$('q').oninput=render;
+for(const [b,v] of [['tab-open','open'],['tab-ans','answered']])$(b).onclick=()=>{view=v;$('tab-open').setAttribute('aria-selected',v==='open');$('tab-ans').setAttribute('aria-selected',v!=='open');render()};
+$('edit').addEventListener('submit',e=>{e.preventDefault();
+  const name=$('f-name').value.trim(),req=$('f-req').value.trim();if(!name||!req)return;
+  const old=editing?items[editing]:null;
+  const it={...(old||{id:'r'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),created:Date.now(),prayed:0,answered:false}),
+    name,req,for:$('f-for').value.trim(),date:$('f-date').value||today(),followUp:$('f-fu').value,private:$('f-priv').checked};
+  put(it);closeSheets();if(!old&&view!=='open')$('tab-open').click();toast(old?'Saved':'Request saved',null);
+});
+$('delete').onclick=()=>{const b=$('delete');
+  if(!b.dataset.sure){b.dataset.sure='1';b.textContent='Tap again to delete for good';return}
+  const it=items[editing];remove(editing);closeSheets();toast('Deleted',()=>put(it))};
+$('answer').addEventListener('submit',e=>{e.preventDefault();const it=items[answering];if(!it)return;
+  const before={...it};put({...it,answered:true,note:$('a-note').value.trim(),answeredOn:$('a-date').value||today()});closeSheets();toast('Praise God! Moved to Answered',()=>put(before))});
+$('toast-undo').onclick=()=>{undoFn?.();undoFn=null;$('toast').classList.remove('on')};
+$('list').addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]'),card=e.target.closest('.card');if(!card)return;
+  const it=items[card.dataset.id];if(!it)return;
+  const a=b?b.dataset.a:(it.private&&!shown.has(it.id)?'peek':null);if(!a)return;
+  if(a==='peek'){shown.has(it.id)?shown.delete(it.id):shown.add(it.id);render()}
+  else if(a==='pray')put({...it,prayed:(it.prayed||0)+1,lastPrayed:today()});
+  else if(a==='edit')startEdit(it);
+  else if(a==='answer'){answering=it.id;$('a-who').textContent=it.private?'For '+it.name:it.name+': '+it.req;$('a-note').value='';$('a-date').value=today();openSheet('answer')}
+  else if(a==='reopen'){const before={...it};put({...it,answered:false});toast('Moved back to Praying',()=>put(before))}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheets()});
+
+/* backup reminder: amber when there are changes and no backup for 7 days */
+function backupUi(){
+  const b=+localStorage.getItem('prayer-ledger-backup')||0,c=+localStorage.getItem('prayer-ledger-changed')||0;
+  const due=c>b&&(!b||Date.now()-b>7*864e5);
+  $('bk-dot').className=b&&!due?'ok':(due?'warn':'');
+  $('bk-acct').textContent=b?'Last backup '+new Date(b).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})+(due?'. A new one is due.':'.'):(live().length?'No backup yet. Save one now.':'');
+}
+/* backup file and restore */
+$('bk-open').onclick=()=>{$('bk-status').textContent='';openSheet('backup')};
+$('bk-close').onclick=closeSheets;
+$('bk-dl').onclick=async()=>{
+  const data=JSON.stringify({app:'Prayer Ledger',saved:new Date().toISOString(),requests:Object.values(items)},null,1);
+  const name='prayer-ledger-'+today()+'.json',blob=new Blob([data],{type:'application/json'});
+  try{const f=new File([blob],name,{type:'application/json'});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Prayer Ledger backup'});localStorage.setItem('prayer-ledger-backup',Date.now());backupUi();$('bk-status').textContent='Backup shared. If you chose Google Drive, it uploads as soon as you are online.';return}}
+  catch(e){if(e&&e.name==='AbortError')return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  localStorage.setItem('prayer-ledger-backup',Date.now());backupUi();$('bk-status').textContent='Backup file saved to your downloads. Move it to Google Drive to keep it safe.'
+};
+$('bk-file').onchange=async e=>{const f=e.target.files[0];if(!f)return;
+  try{const j=JSON.parse(await f.text());const arr=Array.isArray(j)?j:j.requests;let n=0;
+    for(const it of arr||[])if(it&&typeof it.id==='string'&&it.name&&!it.deleted&&(!items[it.id]||items[it.id].deleted)){items[it.id]={...it,deleted:false,updated:Date.now()};n++}
+    local.save();localStorage.setItem('prayer-ledger-changed',Date.now());render();backupUi();
+    $('bk-status').textContent=n?`Restored ${n} ${n===1?'request':'requests'}.`:'Everything in that file is already here.'}
+  catch(err){$('bk-status').textContent='That file is not a Prayer Ledger backup.'}
+  e.target.value=''};
+
+/* art from Chip: each file is used when it is published with the page, otherwise the drawn stand-in shows */
+const ART={};
+for(const [k,src] of [['hands','art/praying-hands.webp'],['answered','art/answered.webp'],['flourish','art/flourish.webp'],['paper','art/parchment.jpg']]){
+  const im=new Image();im.onload=()=>{ART[k]=true;
+    if(k==='flourish'){$('flourish').src=src;$('flourish').hidden=false}
+    else if(k==='paper')document.body.style.setProperty('--paper','url('+src+')');else render()};im.src=src}
+
+/* load */
+items=local.load();render();backupUi();
+try{navigator.storage?.persist?.()}catch(e){}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
