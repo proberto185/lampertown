@@ -12,6 +12,7 @@ window.LINKS = {
   creation: "creation/index.html",
   fall: "fall/index.html",
   noahsArk: "noahs-ark/index.html",
+  davidGoliath: "david-goliath/index.html",
   christmas: "christmas/index.html",
   nativity: "nativity/index.html",
   library: "library/index.html"
@@ -118,7 +119,8 @@ window.STORIES = [
    sum:"All Israel mourns the prophet who served God from childhood to old age."},
   {id:"elah",y:-1063,era:"kingdom",title:"David and Goliath",place:"Valley of Elah",lon:34.96,lat:31.69,
    people:["david"],themes:["faith"],ref:"1 Samuel 17:45",verse:"But I come to thee in the name of the LORD of hosts.",
-   sum:"A shepherd boy with a sling faces a giant, trusting God instead of armor."},
+   sum:"1 Samuel 17: walk the story in ten pictures, stand beside a giant six cubits and a span tall, weigh his armor against a sling, and work out how fast the stone had to fly.",
+   built:true,link:"davidGoliath",cta:"Step into David and Goliath"},
   {id:"hebron",art:"walled_town",y:-1055,era:"kingdom",title:"David Anointed King",place:"Hebron",lon:35.1,lat:31.53,
    people:["david"],themes:[],ref:"2 Samuel 2:4",verse:"And the men of Judah came, and there they anointed David king over the house of Judah.",
    sum:"After Saul's death, David is anointed king in Hebron."},

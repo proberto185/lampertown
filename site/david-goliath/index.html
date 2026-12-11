@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>David and Goliath · Lampertown</title>
+<meta name="description" content="1 Samuel 17: walk the story in ten pictures, stand beside a giant six cubits and a span tall, weigh his armor against a sling, work out how fast the stone had to fly, and follow David from Bethlehem to the Valley of Elah.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#efeae0,#16130e);--panel:light-dark(#ffffff,#221d16);--ink:light-dark(#241c12,#eee6d8);--soft:light-dark(#62574a,#b5a993);--gold:light-dark(#9a6a10,#e8b64c);--line:light-dark(#d8ccb6,#3d3326);--band2:light-dark(#e6dfd1,#1c1812);--bronze:light-dark(#8a5a1c,#d29a4c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:21px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--soft);max-width:68ch;margin:0 0 1.2em}
+button{font:600 15px "Source Sans 3",sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#1a1206}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.note{font-size:14px;color:var(--soft)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+blockquote{margin:10px 0;padding-left:12px;border-left:3px solid var(--gold);font-style:italic}
+blockquote small{font-style:normal;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.ltown-bar{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:16px;height:48px;padding:0 16px;background:linear-gradient(#1c2c4d,#14213b);border-bottom:1px solid rgba(232,195,124,.4);font-family:"Cormorant Garamond",Georgia,serif;color:#f4e7c9}
+.ltown-bar a{color:#f4e7c9;text-decoration:none}
+.ltb-brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:22px}.ltb-brand img{width:30px;height:30px}
+.ltb-here{font-style:italic;font-size:18px;opacity:.85;white-space:nowrap}
+.ltb-sp{flex:1}
+.ltb-back{font-size:17px;font-weight:700;white-space:nowrap;padding:5px 14px;border-radius:8px;background:linear-gradient(#8d5726,#5c3313);border:1px solid #b07c43;color:#fbefd5!important}
+@media(max-width:720px){.ltb-here{display:none}.ltb-back{font-size:15px;padding:4px 10px}.ltb-brand{font-size:19px}}
+
+header.band{position:relative;color:#f3ead9;padding-top:clamp(60px,9vw,130px);padding-bottom:26px;background:#1a140c center/cover no-repeat;overflow:hidden}
+header.band::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,10,4,.25),rgba(15,10,4,.82) 70%)}
+header .wrap{position:relative}
+header .kick{color:#e8b64c;font-weight:700;font-size:15px;margin:0 0 6px}
+header .kick a{color:inherit}
+header p{color:#e3d7c1;max-width:70ch}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.jump a{color:#f3ead9;text-decoration:none;border:1px solid rgba(232,182,76,.5);background:rgba(20,14,6,.45);border-radius:22px;padding:10px 16px;font-weight:600;font-size:15px}
+.jump a:hover{border-color:#e8b64c}
+
+/* 1. story */
+#story{background:var(--band2)}
+.stage{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#1a140c;border:1px solid var(--line)}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 50%}
+.stage img.zoom{animation:kz 16s ease-out forwards}
+@keyframes kz{from{transform:scale(1)}to{transform:scale(1.08)}}
+.stepbar{display:flex;gap:10px;align-items:center;margin:12px 0}
+.stepbar .t{flex:1;min-width:0}.stepbar h3{margin:0}.stepbar .ref{color:var(--soft);font-size:15px}
+.thumbs{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.thumbs button{flex:none;width:118px;padding:0;border-radius:8px;overflow:hidden;min-height:0;border:2px solid transparent;background:none;scroll-snap-align:start}
+.thumbs button img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.thumbs button[aria-current=true]{border-color:var(--gold)}
+.steptext{max-width:75ch;margin:4px 0 6px;font-size:18px}
+.stepnote{max-width:75ch;margin:0 0 14px;color:var(--soft);border-left:3px solid var(--gold);padding-left:12px}
+
+/* 2. height */
+#tall{background:var(--bg)}
+.tallgrid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;align-items:start}
+@media(max-width:900px){.tallgrid{grid-template-columns:minmax(0,1fr)}}
+.lineup{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(#cfe0e6 0%,#efe6d2 78%,#b59a6a 78.2%,#8f7647 100%)}
+.lineup svg{display:block;width:100%;height:auto}
+.lineup text{font-family:"Source Sans 3",sans-serif;font-weight:700}
+.big{font-family:Marcellus,serif;font-size:clamp(30px,4vw,44px);color:var(--gold);margin:0 0 4px;line-height:1.05}
+.tog{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.tog button{min-height:38px;font-size:14px}
+
+/* 3. weigh-in */
+#weigh{background:var(--band2)}
+.scale{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+@media(max-width:760px){.scale{grid-template-columns:minmax(0,1fr)}}
+.pan{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin:10px 0}
+.it{border:1px solid var(--line);border-radius:12px;padding:8px;text-align:center;background:light-dark(#faf6ee,#1b1711)}
+.it img{width:100%;aspect-ratio:1;object-fit:contain;display:block}
+.it b{display:block;font-size:14px}.it span{display:block;font-size:13px;color:var(--soft)}
+.it.q{opacity:.75}
+.wbar{height:26px;border-radius:13px;background:light-dark(#ece3d1,#2c251b);overflow:hidden;margin:8px 0 4px}
+.wbar i{display:block;height:100%;background:linear-gradient(90deg,#8a5a1c,#e8b64c);transition:width 1s ease}
+.vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.vs .card b{display:block;font-family:Marcellus,serif;font-weight:400;font-size:26px;color:var(--gold);line-height:1.1}
+
+/* 4. physics */
+#phys{background:linear-gradient(180deg,#17120b,#221a10);color:#efe5d2}
+#phys .lede{color:#cbbd9f}#phys h2,#phys h3{color:#fff6e4}
+#phys .card{background:#2a2116;border-color:#4a3c28;color:#efe5d2}
+#phys .note{color:#b9a988}
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:900px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+.sl{display:grid;grid-template-columns:150px minmax(0,1fr) 110px;gap:10px;align-items:center;margin:6px 0}
+.sl label{font-weight:600;font-size:15px}.sl input{accent-color:#e8b64c;height:40px;width:100%}.sl output{font-weight:700;color:#e8b64c;text-align:right}
+@media(max-width:560px){.sl{grid-template-columns:minmax(0,1fr) 92px}.sl input{grid-column:1/-1;grid-row:2}}
+.meter{position:relative;height:34px;border-radius:17px;background:#3a2e1e;overflow:hidden;margin:10px 0 4px}
+.meter i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#b5641c,#f2c063);transition:width .4s}
+.meter u{position:absolute;top:-4px;bottom:-4px;width:3px;background:#fff;box-shadow:0 0 6px #fff;transition:left .4s}
+.meter span{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-weight:700;font-size:14px;color:#fff;text-shadow:0 1px 3px #000}
+.res{font-family:Marcellus,serif;font-size:clamp(24px,3vw,32px);color:#f2c063;line-height:1.15;margin:6px 0}
+.formula{font:600 16px/1.5 "Source Sans 3";background:#1b150d;border:1px solid #4a3c28;border-radius:10px;padding:10px 14px;margin:10px 0}
+.cmp{width:100%;border-collapse:collapse;font-size:15px;margin-top:6px}
+.cmp th,.cmp td{text-align:left;padding:8px 6px;border-bottom:1px solid #4a3c28;vertical-align:top}
+.cmp th{color:#b9a988;font-weight:600;font-size:13px}
+.cmp tr.me td{color:#f2c063;font-weight:700}
+.mbar{height:10px;border-radius:5px;background:#e8b64c;min-width:2px}
+.skull{display:block;width:100%;max-width:420px;margin:0 auto}
+
+/* 5. map */
+#map{background:var(--bg)}
+.mapgrid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;align-items:start}
+@media(max-width:900px){.mapgrid{grid-template-columns:minmax(0,1fr)}}
+.mapbox{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#e7dcc2}
+.mapbox svg{display:block;width:100%;height:auto}
+.mapbox text{font-family:"Source Sans 3",sans-serif}
+.route{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.route.draw{animation:dr 2.6s ease forwards}
+@keyframes dr{from{stroke-dashoffset:var(--L)}to{stroke-dashoffset:0}}
+
+/* 6. scripture */
+#fit .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+#fit table{width:100%;border-collapse:collapse;font-size:15px}
+#fit td,#fit th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+#fit th{font-size:14px;color:var(--soft);font-weight:600}
+</style>
+</head>
+<body>
+<nav class="ltown-bar" aria-label="Lampertown"><a class="ltb-brand" href="../index.html#home"><img src="data:image/webp;base64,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" alt="">Lampertown</a><span class="ltb-here">David and Goliath</span><span class="ltb-sp"></span><a class="ltb-back" href="../index.html#stories">&lsaquo; Back to the Story Gallery</a></nav>
+
+<header class="band" id="top" style="background-image:url(img/dg8_charge.jpg)"><div class="wrap">
+  <p class="kick"><a href="../index.html#home">Home</a> › <a href="../index.html#stories">Step inside a story</a> › 1 Samuel 17</p>
+  <h1>David and Goliath</h1>
+  <p>For forty days a giant shouted across the Valley of Elah, and no one in Israel's army would go down to meet him. Then a shepherd came from Bethlehem with bread and cheese for his brothers. Walk the story, stand beside the giant, put his armor on the scale, and work out what it took for one smooth stone to bring him down.</p>
+  <nav class="jump"><a href="#story">1 · The story</a><a href="#tall">2 · How tall?</a><a href="#weigh">3 · The weigh-in</a><a href="#phys">4 · The stone</a><a href="#map">5 · The map</a><a href="#fit">What Scripture says</a></nav>
+</div></header>
+
+<section class="band" id="story"><div class="wrap">
+  <h2>1 · The story, in ten pictures</h2>
+  <p class="lede">From two armies on two mountains to a giant face down in the valley. Use the arrows or tap a picture. Each scene gives the verse it comes from.</p>
+  <div class="stage" id="stage" tabindex="0" aria-label="Story pictures; use the arrow keys"><img id="simg" alt=""></div>
+  <div class="stepbar">
+    <button id="sPrev" aria-label="Previous scene">‹ Back</button>
+    <div class="t"><h3 id="stitle"></h3><div class="ref" id="sref"></div></div>
+    <button id="sNext" aria-label="Next scene">Next ›</button>
+  </div>
+  <p class="steptext" id="stext"></p>
+  <p class="stepnote" id="snote"></p>
+  <div class="thumbs" id="thumbs"></div>
+</div></section>
+
+<section class="band" id="tall"><div class="wrap">
+  <h2>2 · How tall was Goliath?</h2>
+  <p class="lede">The King James Bible gives his height exactly: "six cubits and a span" (1 Samuel 17:4). A cubit was the length from the elbow to the tip of the middle finger, and a span was half a cubit, the width of a spread hand. Everyone below is drawn to the same scale.</p>
+  <div class="tallgrid">
+    <div>
+      <div class="tog" role="group" aria-label="Show heights in"><button data-u="ft" aria-pressed="true">Feet</button><button data-u="m" aria-pressed="false">Meters</button><button data-u="cu" aria-pressed="false">Cubits</button></div>
+      <div class="tog" role="group" aria-label="Things to stand beside him" id="kidThings"><button data-k="door" aria-pressed="true">A doorway</button><button data-k="hoop" aria-pressed="false">A basketball hoop</button><button data-k="ceil" aria-pressed="false">A ceiling</button></div>
+      <div class="lineup"><svg id="lineup" viewBox="0 0 1600 900" role="img" aria-label="Goliath, an Israelite soldier and David drawn to the same scale"></svg></div>
+      <p class="note">Scale: a cubit of 18 inches (the common cubit). An ordinary Israelite man of the time stood about 5 ft 3 in to 5 ft 6 in; the soldier here is drawn at 5 ft 9 in, a tall man even today. Scripture does not give David's height.</p>
+    </div>
+    <aside class="card" aria-live="polite">
+      <p class="big" id="gH">9 ft 9 in</p>
+      <p style="margin:0 0 10px"><b>Six cubits and a span</b><br><span class="note">6 × 18 in + 9 in = 117 inches</span></p>
+      <blockquote>"And there went out a champion out of the camp of the Philistines, named Goliath, of Gath, whose height was six cubits and a span."<br><small>1 Samuel 17:4, KJV</small></blockquote>
+      <p id="kidLine" style="margin:0"></p>
+      <p class="note" style="margin-top:12px">Goliath was not the only giant from Gath. 2 Samuel 21:15–22 names four more "born to the giant in Gath", one with six fingers on each hand and six toes on each foot.</p>
+    </aside>
+  </div>
+</div></section>
+
+<section class="band" id="weigh"><div class="wrap">
+  <h2>3 · The weigh-in</h2>
+  <p class="lede">Scripture weighs two pieces of Goliath's gear in shekels. A shekel weight was about 11.4 grams (0.4 oz), so we can put them on the scale. David's side of the scale holds what he actually carried into the valley.</p>
+  <div class="scale">
+    <div class="pan">
+      <h3>Goliath of Gath</h3>
+      <div class="wbar"><i id="wG" style="width:0"></i></div><p class="note" id="wGt" style="margin:0"></p>
+      <div class="items">
+        <div class="it"><img src="img/gear_mail.webp" alt="Bronze scale coat of mail"><b>Coat of mail</b><span>5,000 shekels of brass · about 126 lb</span></div>
+        <div class="it"><img src="img/gear_spear.webp" alt="Spear with an iron head"><b>Spear's head</b><span>600 shekels of iron · about 15 lb</span></div>
+        <div class="it q"><img src="img/gear_helmet.webp" alt="Bronze helmet"><b>Helmet of brass</b><span>weight not given</span></div>
+        <div class="it q"><img src="img/gear_greaves.webp" alt="Bronze greaves"><b>Greaves of brass</b><span>weight not given</span></div>
+        <div class="it q"><img src="img/gear_javelin.webp" alt="Bronze javelin"><b>A "target of brass"</b><span>weight not given</span></div>
+      </div>
+      <p class="note" style="margin:0">Plus a spear shaft "like a weaver's beam", a sword, and a shield carried by the man walking in front of him (17:7, 41, 45).</p>
+    </div>
+    <div class="pan">
+      <h3>David, son of Jesse</h3>
+      <div class="wbar"><i id="wD" style="width:0"></i></div><p class="note" id="wDt" style="margin:0"></p>
+      <div class="items">
+        <div class="it"><img src="img/gear_sling.webp" alt="A leather sling"><b>A sling</b><span>a few ounces</span></div>
+        <div class="it"><img src="img/gear_stone.webp" alt="A smooth brook stone"><b>Five smooth stones</b><span>about 4 oz each</span></div>
+        <div class="it"><img src="img/gear_bag.webp" alt="A leather shepherd's bag"><b>A shepherd's bag</b><span>"even in a scrip"</span></div>
+      </div>
+      <p class="note" style="margin:0">And his staff (17:40). Saul's helmet, coat of mail and sword stayed behind: "I cannot go with these; for I have not proved them" (17:39).</p>
+    </div>
+  </div>
+  <div class="vs">
+    <div class="card"><b>126 lb</b>The coat of mail alone weighed about as much as a grown woman, or two bags of concrete.</div>
+    <div class="card"><b>15 lb</b>The iron spearhead weighed about as much as a heavy bowling ball, on the end of a pole as thick as a loom's beam.</div>
+    <div class="card"><b>About 1 lb</b>Everything David carried, stones and all. He came "in the name of the LORD of hosts" (17:45).</div>
+  </div>
+  <p class="note" style="margin-top:14px">The shekel was a weight before it was a coin, and it varied a little from place to place and century to century (roughly 10 to 13 grams). With any of those values the coat of mail weighs well over 100 pounds.</p>
+</div></section>
+
+<section class="band" id="phys"><div class="wrap">
+  <h2>4 · The physics of one stone</h2>
+  <p class="lede">"And David put his hand in his bag, and took thence a stone, and slang it, and smote the Philistine in his forehead, that the stone sunk into his forehead; and he fell upon his face to the earth" (17:49). How fast did that stone have to be going? Move the sliders and work it out the way an engineer would: with an estimate, a formula and honest uncertainty.</p>
+  <div class="pgrid">
+    <div class="card">
+      <h3>Step 1 · The stone</h3>
+      <div class="sl"><label for="pm">Stone's mass</label><input id="pm" type="range" min="40" max="250" step="5" value="100"><output id="pmO"></output></div>
+      <div class="sl"><label for="pv">Speed</label><input id="pv" type="range" min="10" max="50" step="1" value="34"><output id="pvO"></output></div>
+      <p class="note" style="margin:4px 0 0">A smooth stone the size of a hen's egg weighs about 100 g (3.5 oz). An Israeli Army ballistics expert, Eitan Hirsch, estimated that a stone from a skilled slinger would hit at about 34 m/s at the range David likely stood.</p>
+      <div class="formula">Energy = ½ × mass × speed²<br><span id="eWork"></span></div>
+      <h3 style="margin-top:16px">Step 2 · The skull</h3>
+      <div class="sl"><label for="pt">Forehead bone</label><input id="pt" type="range" min="5" max="16" step="0.5" value="8"><output id="ptO"></output></div>
+      <p class="note" style="margin:4px 0 0">CT studies measure the adult frontal (forehead) bone at about 8 mm on average, with most people between 5 and 10 mm. Nobody knows how thick Goliath's was; very large men can have thicker skulls, so try doubling it.</p>
+      <div class="formula">Energy to crack it ≈ 20 J × (thickness ÷ 8 mm)²<br><span id="fWork"></span></div>
+      <p class="note" style="margin:0">Laboratory impact tests on human skulls put the energy that fractures the forehead at roughly 11 to 24 joules. A bone plate twice as thick is much stronger than twice, so we square the thickness.</p>
+    </div>
+    <div>
+      <div class="card" aria-live="polite">
+        <h3>Step 3 · Would it be enough?</h3>
+        <div class="meter"><i id="mI"></i><u id="mU"></u><span id="mS"></span></div>
+        <p class="note" style="margin:0 0 6px">Gold bar: the stone's energy. White line: the energy needed to crack the bone.</p>
+        <p class="res" id="verdict"></p>
+        <p id="vmin" style="margin:0 0 8px"></p>
+        <p id="flight" style="margin:0" class="note"></p>
+        <svg class="skull" id="skull" viewBox="0 0 420 150" aria-hidden="true"></svg>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h3>Step 4 · Compare it fairly</h3>
+        <p style="margin-top:0">Energy says how much damage a blow can do; momentum (mass × speed) says how hard it shoves. A bullet carries far more energy, but into a point the size of a pencil. A sling stone is a heavy, blunt blow: its momentum is in the same range as a pistol bullet's.</p>
+        <table class="cmp" id="cmp"></table>
+        <p class="note" style="margin:10px 0 0">Typical figures: a 90 mph fastball is a 145 g ball at 40 m/s; a .22 rifle bullet is 2.6 g at about 330 m/s; a 9 mm pistol bullet is 7.5 g at about 360 m/s.</p>
+      </div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3>What the numbers show, and what they don't</h3>
+    <p style="margin:0">With ordinary numbers the stone carries two to three times the energy needed to crack a normal forehead. Make Goliath's bone twice as thick and an egg-sized stone falls short, but a heavier stone of 150 to 200 g, still an ordinary sling stone, carries enough again. The sling was a real weapon of war: Judges 20:16 describes 700 left-handed men of Benjamin who "could sling stones at an hair breadth, and not miss." But the numbers don't explain the whole story. A stone thrown at the one unarmored spot on a giant, by a shepherd who had never been to war, is exactly what David said it would be: "that all this assembly shall know that the LORD saveth not with sword and spear: for the battle is the LORD's" (17:47).</p>
+  </div>
+</div></section>
+
+<section class="band" id="map"><div class="wrap">
+  <h2>5 · From Bethlehem to the Valley of Elah</h2>
+  <p class="lede">The Philistines camped "between Shochoh and Azekah, in Ephesdammim", and Israel "by the valley of Elah" (17:1–2). Pick a part of the story to trace it on the map.</p>
+  <div class="mapgrid">
+    <div class="mapbox"><svg id="elah" viewBox="0 0 1200 760" role="img" aria-label="Map of the Valley of Elah, Bethlehem, Gath and Ekron"></svg></div>
+    <aside class="card" aria-live="polite">
+      <div class="row" style="margin-bottom:12px" role="group" aria-label="Trace on the map">
+        <button data-r="camps" aria-pressed="true">The two camps</button>
+        <button data-r="walk" aria-pressed="false">David's walk</button>
+        <button data-r="chase" aria-pressed="false">The chase</button>
+      </div>
+      <div id="mapInfo"></div>
+    </aside>
+  </div>
+  <p class="note" style="margin-top:12px">Places marked with "?" are identified by archaeologists with some uncertainty. Distances are straight-line; the real walk followed the valleys and ridges.</p>
+</div></section>
+
+<section class="band" id="fit"><div class="wrap">
+  <h2>What Scripture says</h2>
+  <p class="lede">The pictures keep to what 1 Samuel 17 states. Where a picture has to show something the text doesn't describe, such as faces, clothing or the shape of the hills, it is one possible way it looked.</p>
+  <div class="grid2">
+    <div class="card">
+      <h3>Stated, and not stated</h3>
+      <table><thead><tr><th>Scripture states</th><th>Not stated</th></tr></thead><tbody>
+        <tr><td>Six cubits and a span (17:4)</td><td>Which length of cubit</td></tr>
+        <tr><td>Helmet, coat of mail, greaves, a target of brass (17:5–6)</td><td>What the armor looked like</td></tr>
+        <tr><td>Coat 5,000 shekels; spearhead 600 shekels (17:5, 7)</td><td>The exact weight of a shekel then</td></tr>
+        <tr><td>Forty days, morning and evening (17:16)</td><td>How long the armies had camped before</td></tr>
+        <tr><td>David "but a youth, and ruddy, and of a fair countenance" (17:42)</td><td>David's age or height</td></tr>
+        <tr><td>Five smooth stones from the brook (17:40)</td><td>Why five</td></tr>
+        <tr><td>Struck in the forehead; the stone sank in; he fell on his face (17:49)</td><td>How far away David stood</td></tr>
+      </tbody></table>
+      <p class="note" style="margin-bottom:0">The KJV's "target of brass between his shoulders" (17:6) translates the Hebrew <i>kidon</i>, which many scholars read as a javelin or short sword slung across the back; the pictures show a javelin. The Greek Septuagint and one Dead Sea Scroll of Samuel give Goliath's height as "four cubits and a span", about 6 ft 9 in; the Hebrew text behind the King James Version reads six.</p>
+    </div>
+    <div class="card">
+      <h3>The gospel thread</h3>
+      <p style="margin-top:0"><b>One fights for all.</b> Goliath's challenge was "choose you a man for you" (17:8): one champion would decide the battle for his whole army. David went down alone, and Israel shared his victory. Jesus is the Champion who fought the enemy we could not face, and "through death... destroy[ed] him that had the power of death, that is, the devil" (Hebrews 2:14).</p>
+      <p><b>The battle is the LORD's.</b> "The LORD saveth not with sword and spear: for the battle is the LORD's" (17:47). Salvation is God's work, received by trusting Him: "not by works of righteousness which we have done, but according to his mercy he saved us" (Titus 3:5).</p>
+      <p style="margin-bottom:0"><b>The son of Jesse.</b> David was sent by his father to his brothers, and was mocked by them (17:17, 28). Jesus, the Son of David, "came unto his own, and his own received him not" (John 1:11).</p>
+    </div>
+  </div>
+</div></section>
+
+<script src="../gospel-thread.js"></script>
+<script src="cuts.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const V='?v=1';
+
+/* ---------- 1. Story ---------- */
+const ST=[
+ ['dg1_valley','Two armies, one valley','1 Samuel 17:1–3','"And the Philistines stood on a mountain on the one side, and Israel stood on a mountain on the other side: and there was a valley between them."','The Valley of Elah runs west from the hills of Judah toward the Philistine plain. Whoever held it held the road into Judah\'s heartland.'],
+ ['dg2_challenge','"Choose you a man"','1 Samuel 17:4–11, 16','"I defy the armies of Israel this day; give me a man, that we may fight together." When Saul and all Israel heard those words, "they were dismayed, and greatly afraid."','Goliath came out "morning and evening" for forty days (17:16). Saul, the tallest man in Israel (1 Samuel 9:2), stayed in his tent.'],
+ ['dg3_bethlehem','Bread and cheese from Bethlehem','1 Samuel 17:17–22','Jesse sent his youngest son with parched corn, ten loaves for his brothers and ten cheeses for their captain. "And David left his carriage in the hand of the keeper of the carriage, and ran into the army."','David\'s three oldest brothers, Eliab, Abinadab and Shammah, were in Saul\'s army (17:13). David went back and forth to feed his father\'s sheep at Bethlehem (17:15).'],
+ ['dg4_eliab','"Is there not a cause?"','1 Samuel 17:23–30','David heard the giant and asked, "Who is this uncircumcised Philistine, that he should defy the armies of the living God?" His brother Eliab burned with anger: "I know thy pride, and the naughtiness of thine heart."','Everyone else saw a giant. David saw a man defying the living God. "And David said, What have I now done? Is there not a cause?" (17:29).'],
+ ['dg5_saul','The lion and the bear','1 Samuel 17:31–37','Saul said, "Thou art not able to go against this Philistine… for thou art but a youth." David answered, "The LORD that delivered me out of the paw of the lion, and out of the paw of the bear, he will deliver me out of the hand of this Philistine."','David\'s courage had a history. Alone with the sheep, he had already learned that God keeps those who trust Him.'],
+ ['dg6_armor','"I have not proved them"','1 Samuel 17:38–39','Saul dressed David in his own helmet of brass and coat of mail, and David girded on his sword "and he assayed to go." Then: "I cannot go with these; for I have not proved them. And David put them off him."','The king\'s armor was the best in Israel, and it was the wrong armor for David. He went with what God had already trained him to use.'],
+ ['dg7_stones','Five smooth stones','1 Samuel 17:40','"And he took his staff in his hand, and chose him five smooth stones out of the brook, and put them in a shepherd\'s bag which he had, even in a scrip; and his sling was in his hand."','Smooth, rounded stones fly true. Scripture doesn\'t say why he took five; he needed only one.'],
+ ['dg8_charge','"In the name of the LORD of hosts"','1 Samuel 17:41–48','"Thou comest to me with a sword, and with a spear, and with a shield: but I come to thee in the name of the LORD of hosts, the God of the armies of Israel, whom thou hast defied." Then "David hasted, and ran toward the army to meet the Philistine."','Goliath cursed David by his gods (17:43). David spoke of the LORD, so "that all the earth may know that there is a God in Israel" (17:46). And he ran toward the giant.'],
+ ['dg9_fall','The giant falls','1 Samuel 17:49–50','"And smote the Philistine in his forehead, that the stone sunk into his forehead; and he fell upon his face to the earth. So David prevailed over the Philistine with a sling and with a stone."','"But there was no sword in the hand of David" (17:50). He finished the battle with Goliath\'s own sword (17:51).'],
+ ['dg10_flee','The Philistines flee','1 Samuel 17:51–53','"And when the Philistines saw their champion was dead, they fled. And the men of Israel and of Judah arose, and shouted, and pursued the Philistines… even unto Gath, and unto Ekron."','The same army that had trembled for forty days now ran down the mountain. One man\'s victory became the whole army\'s.']
+];
+let si=0;
+$('#thumbs').innerHTML=ST.map((x,i)=>`<button data-i="${i}" aria-label="Scene ${i+1}: ${x[1].replace(/"/g,'')}"><img src="img/t/${x[0]}.jpg${V}" alt="" loading="lazy"></button>`).join('');
+function showStep(i){si=Math.max(0,Math.min(ST.length-1,i));const x=ST[si],im=$('#simg');
+  im.classList.remove('zoom');im.src='img/'+x[0]+'.jpg'+V;void im.offsetWidth;im.classList.add('zoom');
+  $('#stitle').textContent=(si+1)+'. '+x[1];$('#sref').textContent=x[2]+', KJV';$('#stext').textContent=x[3];$('#snote').textContent=x[4]||'';
+  $('#thumbs').querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-current',k===si));}
+$('#thumbs').onclick=e=>{const b=e.target.closest('button');if(b)showStep(+b.dataset.i)};
+$('#sPrev').onclick=()=>showStep(si-1);$('#sNext').onclick=()=>showStep(si+1);
+$('#stage').addEventListener('keydown',e=>{if(e.key==='ArrowRight')showStep(si+1);if(e.key==='ArrowLeft')showStep(si-1)});
+showStep(0);
+
+/* ---------- 2. Height lineup (all in inches) ---------- */
+// cut images are cropped to their figure; hf = how far down the image the top of the head is (0..1), so the spear can rise above
+const CUT=window.DG_CUTS||{goliath:{w:600,h:1300,hf:0},soldier:{w:400,h:1300,hf:0},david:{w:400,h:1300,hf:0}};
+const PPI=6.2, GROUND=702, X0={kid:150,soldier:420,david:640,goliath:900};
+let U='ft', KID='door';
+const KIDS={door:{n:'A doorway',h:80,line:'A standard door is 6 ft 8 in tall. Goliath would have to duck by more than three feet to walk through it.'},
+  hoop:{n:'A basketball hoop',h:120,line:'A basketball rim is 10 feet off the floor. Goliath could almost rest his chin on it, and touch it without stretching.'},
+  ceil:{n:'A ceiling',h:96,line:'Most rooms in a house have an 8 foot ceiling. Goliath could not stand up straight inside one.'}};
+const fmtH=inch=>U==='ft'?`${Math.floor(inch/12)} ft ${Math.round(inch%12)} in`:U==='m'?(inch*0.0254).toFixed(2)+' m':(Math.round(inch/18*10)/10)+' cubits';
+function lineup(){
+  const P=[['goliath',117,'Goliath'],['soldier',69,'Israelite soldier'],['david',66,'David']];
+  let s=`<line x1="0" y1="${GROUND}" x2="1600" y2="${GROUND}" stroke="#6d5634" stroke-width="3"/>`;
+  // ruler every foot
+  for(let f=0;f<=12;f++){const y=GROUND-f*12*PPI;s+=`<line x1="1180" y1="${y}" x2="${f%3?1196:1210}" y2="${y}" stroke="#5a4628" stroke-width="2"/>`;if(f%3===0&&f)s+=`<text x="1218" y="${y+7}" font-size="20" fill="#5a4628">${f} ft</text>`}
+  s+=`<line x1="1180" y1="${GROUND}" x2="1180" y2="${GROUND-144*PPI}" stroke="#5a4628" stroke-width="2"/>`;
+  // kid thing
+  const k=KIDS[KID],kh=k.h*PPI;
+  if(KID==='door')s+=`<rect x="${X0.kid-90}" y="${GROUND-kh}" width="180" height="${kh}" fill="#7a4e2a" stroke="#3a2614" stroke-width="4" rx="3"/><rect x="${X0.kid-72}" y="${GROUND-kh+18}" width="144" height="${kh*.4}" fill="none" stroke="#5c3a1e" stroke-width="3"/><rect x="${X0.kid-72}" y="${GROUND-kh*.52}" width="144" height="${kh*.45}" fill="none" stroke="#5c3a1e" stroke-width="3"/><circle cx="${X0.kid+60}" cy="${GROUND-kh*.47}" r="7" fill="#d9b25a"/>`;
+  if(KID==='hoop')s+=`<rect x="${X0.kid-8}" y="${GROUND-kh-80}" width="16" height="${kh+80}" fill="#444"/><rect x="${X0.kid-8}" y="${GROUND-kh-120}" width="110" height="80" fill="#fff" stroke="#555" stroke-width="4"/><rect x="${X0.kid+30}" y="${GROUND-kh-90}" width="40" height="30" fill="none" stroke="#c33" stroke-width="3"/><ellipse cx="${X0.kid+130}" cy="${GROUND-kh}" rx="34" ry="7" fill="none" stroke="#e5602b" stroke-width="5"/><path d="M${X0.kid+98} ${GROUND-kh} l10 40 h44 l10 -40" fill="none" stroke="#eee" stroke-width="2"/>`;
+  if(KID==='ceil')s+=`<rect x="0" y="${GROUND-kh-26}" width="1160" height="26" fill="#d8cdb6" stroke="#8a7a5c" stroke-width="2" opacity=".92"/><line x1="0" y1="${GROUND-kh}" x2="1160" y2="${GROUND-kh}" stroke="#8a7a5c" stroke-width="3"/>`;
+  s+=`<text x="${X0.kid}" y="${GROUND+40}" text-anchor="middle" font-size="22" fill="#3a2a14">${k.n}</text><text x="${X0.kid}" y="${GROUND+66}" text-anchor="middle" font-size="20" fill="#5a4628">${fmtH(k.h)}</text>`;
+  P.forEach(([id,h,n])=>{const c=CUT[id],dh=h*PPI/(1-c.hf),dw=dh*c.w/c.h,x=X0[id];
+    s+=`<image href="img/cut_${id}.webp${V}" x="${x-dw/2}" y="${GROUND-dh}" width="${dw}" height="${dh}" preserveAspectRatio="none"/>`;
+    s+=`<line x1="${x-dw/2-10}" y1="${GROUND-h*PPI}" x2="${x+dw/2+10}" y2="${GROUND-h*PPI}" stroke="#9a6a10" stroke-width="2" stroke-dasharray="6 5"/>`;
+    s+=`<text x="${x}" y="${GROUND+40}" text-anchor="middle" font-size="22" fill="#3a2a14">${n}</text><text x="${x}" y="${GROUND+66}" text-anchor="middle" font-size="20" fill="#5a4628">${id==='david'?'not stated':fmtH(h)}</text>`});
+  $('#lineup').innerHTML=s;$('#gH').textContent=fmtH(117);$('#kidLine').textContent=k.line;
+  document.querySelectorAll('[data-u]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.u===U));
+  document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===KID));
+}
+document.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{U=b.dataset.u;lineup()});
+document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{KID=b.dataset.k;lineup()});
+lineup();
+
+/* ---------- 3. Weigh-in ---------- */
+{const SH=11.4/453.6, G=5600*SH, D=1.0;
+ const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){$('#wG').style.width='100%';$('#wD').style.width=Math.max(1,D/G*100)+'%';io.disconnect()}},{threshold:.3});
+ io.observe($('#weigh'));
+ $('#wGt').textContent=`Weighed in Scripture: about ${Math.round(G)} lb (5,600 shekels), before the helmet, greaves, shaft, sword and the rest.`;
+ $('#wDt').textContent=`About ${D} lb in all: roughly 1/${Math.round(G/D)} of the two pieces Scripture weighs for Goliath.`;}
+
+/* ---------- 4. Physics ---------- */
+const mph=v=>Math.round(v*2.237);
+const CMP=[['A 90 mph fastball',.145,40],['.22 rifle bullet',.0026,330],['9 mm pistol bullet',.0075,360]];
+function phys(){
+  const m=+$('#pm').value/1000,v=+$('#pv').value,t=+$('#pt').value;
+  $('#pmO').textContent=Math.round(m*1000)+' g · '+(m*35.274).toFixed(1)+' oz';
+  $('#pvO').textContent=v+' m/s · '+mph(v)+' mph';$('#ptO').textContent=t+' mm';
+  const E=.5*m*v*v,F=20*(t/8)**2,vmin=Math.sqrt(2*F/m),r=E/F;
+  $('#eWork').textContent=`½ × ${m.toFixed(3)} kg × (${v} m/s)² = ${E.toFixed(1)} joules`;
+  $('#fWork').textContent=`20 × (${t} ÷ 8)² = ${F.toFixed(1)} joules`;
+  const top=Math.max(E,F)*1.15;$('#mI').style.width=E/top*100+'%';$('#mU').style.left=F/top*100+'%';$('#mS').textContent=E.toFixed(0)+' J vs '+F.toFixed(0)+' J';
+  $('#verdict').textContent=r>=1?`${r>=1.95?Math.round(r*10)/10+' times':r>=1.15?Math.round(r*100-100)+'% more than':'just about'} the energy needed`:`Only ${Math.round(r*100)}% of the energy needed`;
+  $('#vmin').innerHTML=`To crack a ${t} mm forehead, a ${Math.round(m*1000)} g stone has to be going at least <b>${vmin.toFixed(0)} m/s (${mph(vmin)} mph)</b>.`;
+  $('#flight').textContent=`At ${v} m/s the stone crosses 35 m (about a basketball court and a half) in ${(35/v).toFixed(1)} seconds: about the time it takes to blink twice and start to react.`;
+  // skull cross-section
+  const th=t*5;$('#skull').innerHTML=`<rect x="0" y="0" width="420" height="150" fill="none"/><path d="M20 40 Q210 ${40-10} 400 40 L400 ${40+th} Q210 ${30+th} 20 ${40+th} Z" fill="#e8dcc0" stroke="#8a7a5c" stroke-width="2"/><path d="M20 ${40+th*.28} Q210 ${30+th*.28} 400 ${40+th*.28} M20 ${40+th*.72} Q210 ${30+th*.72} 400 ${40+th*.72}" stroke="#b9a988" stroke-width="1.5" fill="none" stroke-dasharray="3 4"/><text x="210" y="${62+th}" text-anchor="middle" font-size="15" fill="#b9a988">forehead bone, ${t} mm, drawn 5 × life size</text><circle cx="210" cy="${14}" r="${Math.cbrt(m*1000/2.6*3/4/Math.PI)*5/2}" fill="#9b9385" stroke="#555"/>`;
+  const rows=[['David\'s stone',m,v,1],...CMP.map(c=>[c[0],c[1],c[2],0])],pm=Math.max(...rows.map(x=>x[1]*x[2]));
+  $('#cmp').innerHTML=`<tr><th></th><th>Energy</th><th>Momentum</th></tr>`+rows.map(x=>{const e=.5*x[1]*x[2]*x[2],p=x[1]*x[2];return `<tr class="${x[3]?'me':''}"><td>${x[0]}</td><td>${Math.round(e)} J</td><td>${p.toFixed(1)} kg·m/s<div class="mbar" style="width:${p/pm*100}%"></div></td></tr>`}).join('');
+}
+['#pm','#pv','#pt'].forEach(s=>$(s).addEventListener('input',phys));phys();
+
+/* ---------- 5. Map ---------- */
+const BB={l:34.78,r:35.30,t:31.83,b:31.60}, MW=1200, MH=760;
+const px=(lon,lat)=>[(lon-BB.l)/(BB.r-BB.l)*MW,(BB.t-lat)/(BB.t-BB.b)*MH];
+const PL={beth:['Bethlehem',35.200,31.705,'David\'s home town (17:12)'],soc:['Shochoh?',34.973,31.680,'The Philistines gathered here (17:1)'],aze:['Azekah?',34.936,31.700,'The Philistine camp lay between Shochoh and Azekah (17:1)'],
+  qei:['Shaaraim?',34.957,31.696,'Perhaps the fortress at Khirbet Qeiyafa, overlooking the valley (17:52)'],gath:['Gath?',34.849,31.700,'Goliath\'s home city, Tell es-Safi (17:4, 52)'],ekron:['Ekron?',34.851,31.779,'Tel Miqne; the chase ended at its gates (17:52)'],jer:['Jerusalem (Jebus)',35.235,31.777,'Still a Jebusite city; David later brought Goliath\'s head there (17:54)']};
+const R={camps:{n:'The two camps',pts:[],txt:'<h3>The two camps</h3><p>The Philistines "pitched between Shochoh and Azekah, in Ephesdammim", on the ridge south of the valley. "Saul and the men of Israel were gathered together, and pitched by the valley of Elah" on the ridge to the north (17:1–2). Between them ran the valley, and down its middle the brook where David found his stones.</p><blockquote>"And there was a valley between them."<br><small>1 Samuel 17:3, KJV</small></blockquote>'},
+ walk:{n:'David\'s walk',pts:[[35.200,31.705],[35.14,31.69],[35.08,31.675],[35.02,31.685],[34.975,31.705]],txt:'<h3>David\'s walk</h3><p>David "rose up early in the morning" and carried the food from Bethlehem down to the camp (17:20): about 23 km (14 miles) in a straight line, down from the hill country of Judah into the lower hills of the Shephelah. He had been going back and forth "to feed his father\'s sheep at Bethlehem" (17:15).</p>'},
+ chase:{n:'The chase',pts:[[34.962,31.690],[34.93,31.698],[34.90,31.700],[34.849,31.700]],pts2:[[34.93,31.698],[34.90,31.73],[34.87,31.76],[34.851,31.779]],txt:'<h3>The chase</h3><p>When the Philistines saw their champion was dead, they fled west down the valley. Israel pursued them "until thou come to the valley, and to the gates of Ekron. And the wounded of the Philistines fell down by the way to Shaaraim, even unto Gath, and unto Ekron" (17:52): about 10 km (6 miles) to Gath and 14 km (9 miles) to Ekron.</p>'}};
+const pathOf=pts=>'M'+pts.map(p=>px(p[0],p[1]).map(n=>n.toFixed(1)).join(' ')).join(' L');
+function drawMap(r){
+  const brook=[[35.06,31.665],[35.02,31.672],[34.99,31.684],[34.962,31.690],[34.93,31.698],[34.90,31.700],[34.86,31.703]];
+  const [hx]=px(35.04,31.7);
+  let s=`<defs><linearGradient id="hl" x1="0" x2="1"><stop offset="0" stop-color="#e9dfc4"/><stop offset=".5" stop-color="#dccfa8"/><stop offset="1" stop-color="#c9b88c"/></linearGradient><radialGradient id="rdg"><stop offset="0" stop-color="#b9a676" stop-opacity=".7"/><stop offset="1" stop-color="#b9a676" stop-opacity="0"/></radialGradient></defs>
+  <rect width="${MW}" height="${MH}" fill="url(#hl)"/>`;
+  // ridges either side of the valley
+  [[34.97,31.716],[35.0,31.712],[34.94,31.72],[34.975,31.67],[34.95,31.676],[35.01,31.66]].forEach(([lo,la])=>{const[x,y]=px(lo,la);s+=`<ellipse cx="${x}" cy="${y}" rx="90" ry="38" fill="url(#rdg)"/>`});
+  s+=`<text x="${hx+20}" y="40" font-size="20" fill="#7a6a48" font-style="italic">hill country of Judah →</text><text x="40" y="40" font-size="20" fill="#7a6a48" font-style="italic">← Philistine plain</text><text x="${px(35.03,31.676)[0]}" y="${px(35.03,31.676)[1]+40}" font-size="22" fill="#56702f" font-style="italic" text-anchor="middle">Valley of Elah</text>`;
+  s+=`<path d="${pathOf(brook)}" fill="none" stroke="#6c93a8" stroke-width="5" stroke-dasharray="2 8" stroke-linecap="round"/>`;
+  if(r==='camps'){const[a,b]=px(34.955,31.682),[c,d]=px(34.97,31.712);
+    s+=`<g><rect x="${a-60}" y="${b+6}" width="120" height="34" rx="17" fill="#7a2f1e"/><text x="${a}" y="${b+29}" text-anchor="middle" font-size="18" fill="#fff" font-weight="700">Philistines</text><rect x="${c-50}" y="${d-48}" width="100" height="34" rx="17" fill="#2c4f7a"/><text x="${c}" y="${d-25}" text-anchor="middle" font-size="18" fill="#fff" font-weight="700">Israel</text></g>`}
+  if(R[r].pts.length){[R[r].pts,R[r].pts2].filter(Boolean).forEach(p=>s+=`<path class="route draw" d="${pathOf(p)}" stroke="${r==='walk'?'#9a6a10':'#2c4f7a'}" stroke-width="7"/>`)}
+  Object.values(PL).forEach(([n,lo,la])=>{const[x,y]=px(lo,la);s+=`<circle cx="${x}" cy="${y}" r="8" fill="#fff" stroke="#3a2a14" stroke-width="3"/><text x="${x+14}" y="${y-10}" font-size="21" font-weight="700" fill="#2a1d0c" paint-order="stroke" stroke="#efe5cc" stroke-width="5">${n}</text>`});
+  // scale bar: 5 km
+  const k5=5/((BB.r-BB.l)*94.6)*MW;s+=`<line x1="40" y1="${MH-40}" x2="${40+k5}" y2="${MH-40}" stroke="#3a2a14" stroke-width="4"/><text x="40" y="${MH-52}" font-size="18" fill="#3a2a14">5 km · 3 miles</text>`;
+  $('#elah').innerHTML=s;
+  $('#elah').querySelectorAll('.route').forEach(p=>{const L=p.getTotalLength();p.style.setProperty('--L',L);p.style.strokeDasharray=L;p.style.strokeDashoffset=L});
+  $('#mapInfo').innerHTML=R[r].txt;
+  document.querySelectorAll('[data-r]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===r));
+}
+document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>drawMap(b.dataset.r));
+drawMap('camps');
+}
+</script>
+<script>
+/* with teacher tools on (lampertown.com/teach), a Present to a class button opens the presenter */
+(()=>{let on=false;try{on=localStorage.getItem('lt-teacher')==='1'}catch(e){} if(!on)return;
+ const b=document.createElement('a');b.href='../present.html?p=david';b.target='_blank';b.rel='noopener';b.textContent='Present to a class';
+ b.title='Teach David and Goliath to a class on a TV or projector, with your own notes';
+ b.style.cssText='position:fixed;right:14px;bottom:14px;z-index:9000;display:inline-flex;align-items:center;gap:6px;background:linear-gradient(#f2c063,#c27a22);color:#24180a;border:1px solid #a9661a;border-radius:999px;padding:9px 16px;font:800 14px "Source Sans 3",system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.35)';
+ document.body.appendChild(b)})();
+</script>
+<script src="/hit.js" defer></script>
+</body>
+</html>

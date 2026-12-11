@@ -3358,8 +3358,8 @@ new MutationObserver(() => { $('#card').scrollTop = 0; }).observe($('#card'), {c
 
 // ---------- Step inside a story: the Story Gallery ----------
 const SOON = [];
-const GVIEW = {creation: 'creation', fall: 'fall', noahsArk: 'noahsark', christmas: 'christmas', nativity: 'christmas', exodus: 'exodus', parableVillage: 'parables', miracles: 'miracles', passionWeek: 'passion', paulsJourneys: 'paul'};
-const GLINE = {creation: 'In the beginning God created the heaven and the earth.', fall: 'The serpent, the fruit and the first promise.', noahsArk: 'Step aboard the ark God designed, and through the flood year.', christmas: 'The birth of the King, told by Mary and by Joseph.', nativity: 'From the angel to the wise men: the birth of the King.', exodus: 'From Egypt into the wilderness.', parableVillage: 'Explore the parables of Jesus.', miracles: 'Discover the signs recorded in the Gospels.', passionWeek: 'Follow the journey to the empty tomb.', paulsJourneys: 'Follow the gospel across the ancient world.'};
+const GVIEW = {creation: 'creation', fall: 'fall', noahsArk: 'noahsark', davidGoliath: 'david', christmas: 'christmas', nativity: 'christmas', exodus: 'exodus', parableVillage: 'parables', miracles: 'miracles', passionWeek: 'passion', paulsJourneys: 'paul'};
+const GLINE = {creation: 'In the beginning God created the heaven and the earth.', fall: 'The serpent, the fruit and the first promise.', noahsArk: 'Step aboard the ark God designed, and through the flood year.', davidGoliath: 'A shepherd, a sling and a giant: the battle is the LORD\'s.', christmas: 'The birth of the King, told by Mary and by Joseph.', nativity: 'From the angel to the wise men: the birth of the King.', exodus: 'From Egypt into the wilderness.', parableVillage: 'Explore the parables of Jesus.', miracles: 'Discover the signs recorded in the Gospels.', passionWeek: 'Follow the journey to the empty tomb.', paulsJourneys: 'Follow the gospel across the ancient world.'};
 let galBuilt = false;
 function renderStories() {
   if (galBuilt) return; galBuilt = true;
@@ -4286,7 +4286,7 @@ requestAnimationFrame(() => { openDrawer(drawerOpen); tlD.build(); route(true); 
 (() => {
   const $ = x => document.querySelector(x), S = window.STORIES, L = window.LINKS, CH = window.CHAPTERS, PP = window.PEOPLE;
   const pById = Object.fromEntries(PP.map(p => [p.id, p]));
-  const GLINE = {creation: 'In the beginning God created the heaven and the earth.', fall: 'The serpent, the fruit and the first promise.', noahsArk: 'Step aboard the ark God designed, and through the flood year.', christmas: 'The birth of the King, told by Mary and by Joseph.', nativity: 'From the angel to the wise men: the birth of the King.', exodus: 'From Egypt into the wilderness.', parableVillage: 'Explore the parables of Jesus.', miracles: 'Discover the signs recorded in the Gospels.', passionWeek: 'Follow the journey to the empty tomb.', paulsJourneys: 'Follow the gospel across the ancient world.'};
+  const GLINE = {creation: 'In the beginning God created the heaven and the earth.', fall: 'The serpent, the fruit and the first promise.', noahsArk: 'Step aboard the ark God designed, and through the flood year.', davidGoliath: 'A shepherd, a sling and a giant: the battle is the LORD\'s.', christmas: 'The birth of the King, told by Mary and by Joseph.', nativity: 'From the angel to the wise men: the birth of the King.', exodus: 'From Egypt into the wilderness.', parableVillage: 'Explore the parables of Jesus.', miracles: 'Discover the signs recorded in the Gospels.', passionWeek: 'Follow the journey to the empty tomb.', paulsJourneys: 'Follow the gospel across the ancient world.'};
   const KEY = 'lt-home-mode', body = document.body, grid = $('#hsGrid'), q = $('#hsQ'), res = $('#hsRes');
   const esc2 = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[c]);
   const NEWTAB = ' target="_blank" rel="noopener"';

@@ -194,6 +194,11 @@
       shut: 'The LORD shut Noah in, and the waters of judgment could not reach him. In Christ “there is therefore now no condemnation” (Romans 8:1), and no one can pluck His own out of His hand (John 10:28).',
       remember: 'God kept His covenant with Noah, and He keeps the new covenant made in the blood of Jesus (Luke 22:20): “all the promises of God in him are yea, and in him Amen” (2 Corinthians 1:20).'},
 
+    david: {
+      '*': 'Goliath said one man would fight for his whole people. David went down alone, and all Israel shared his victory. Jesus is the Champion who faced the enemy we could not face, and "through death... destroy[ed] him that had the power of death, that is, the devil" (Hebrews 2:14).',
+      battle: '"The battle is the LORD\u2019s" (1 Samuel 17:47). Salvation is God\u2019s work, not ours: "not by works of righteousness which we have done, but according to his mercy he saved us" (Titus 3:5).',
+      measure: 'David won "with a sling and with a stone" and "no sword in the hand of David" (17:50). God chose the weak things to confound the mighty, "that no flesh should glory in his presence" (1 Corinthians 1:27–29).'},
+
     prophets: {
       '*': 'Every prophet was a lamp, and every lamp pointed to the Light. "God, who at sundry times and in divers manners spake in time past unto the fathers by the prophets, hath in these last days spoken unto us by his Son" (Hebrews 1:1–2).',
       watchmen: 'The prophets carried God\u2019s words; Jesus is the Word made flesh (John 1:14). "This is my beloved Son: hear him" (Mark 9:7).',
