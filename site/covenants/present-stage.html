@@ -48,6 +48,11 @@ mark.on{background:#f0cf78}
 .card .bg{position:absolute;inset:0;background:center/cover no-repeat;opacity:.16;filter:sepia(.6)}
 .card > div{position:relative}
 @media (prefers-reduced-motion:reduce){.view,.rt,.ph,mark{transition:none!important}.ph.go,#vPieces.walk .glow{animation:none!important}}
+#vWord{background:radial-gradient(ellipse at 50% 30%,#3a2a12,#100b06 75%);color:#efe5d2;text-align:center}
+.wf{position:absolute;left:0;right:0;top:26%;display:grid;justify-items:center;font:400 8cqw/1.1 Marcellus,"Cormorant Garamond",serif;color:#f6e3b4;text-shadow:0 0 4cqw rgba(232,182,76,.35)}
+.wf span{grid-area:1/1;transition:opacity 1.2s,transform 1.2s}.wf .b{opacity:0;transform:translateY(2cqw)}.wf.on .a{opacity:0;transform:translateY(-2cqw)}.wf.on .b{opacity:1;transform:none}
+.wq{position:absolute;left:12%;right:12%;top:54%;font:italic 600 2.4cqw/1.35 "Cormorant Garamond",serif;color:#f1e4c6}.wq cite{display:block;font:600 1.3cqw Cinzel,serif;letter-spacing:.14em;color:#e8b64c;margin-top:1cqw;font-style:normal}
+.plate.top{bottom:auto;top:4%}
 </style>
 </head>
 <body>
@@ -73,6 +78,7 @@ mark.on{background:#f0cf78}
       <p><sup>11</sup>And they shall not teach every man his neighbour, and every man his brother, saying, Know the Lord: for <mark data-h="know">all shall know me, from the least to the greatest</mark>.</p>
       <p><sup>12</sup>For I will be merciful to their unrighteousness, and their sins and their iniquities <mark data-h="forgive">will I remember no more</mark>.</p></div>
   </div></div>
+  <div class="view" id="vWord"><div class="wf" id="wf"><span class="a">Old Testament</span><span class="b">Old Covenant</span></div><div class="wq">“For where a testament is, there must also of necessity be the death of the testator.”<cite>Hebrews 9:16 · KJV</cite></div><div class="plate top" id="wPlate"></div></div>
   <div class="view" id="vCard"><div class="card" id="cardIn"></div></div>
 </div>
 <script>
@@ -116,6 +122,12 @@ mark.on{background:#f0cf78}
     $('#jt').textContent = st.t;
   }
 
+  let wt = 0;
+  function word(v, st) {
+    show('vWord'); const w = $('#wf'); clearInterval(wt); w.classList.remove('on');
+    wt = setInterval(() => w.classList.toggle('on'), 2600);
+    $('#wPlate').innerHTML = `<small>${esc(st.r)}</small><b>${esc(st.t)}</b>`;
+  }
   const lesson = id => LS.find(l => l.id === id) || LS[0];
   const objHtml = l => `<h4>Lesson objectives</h4><p>By the end of this lesson, participants will be able to:</p><ol>${l.obj.map(o => `<li>${esc(o)}</li>`).join('')}</ol><h4>Big idea</h4><p>${esc(l.big)}</p><h4>Key verse</h4><p>“${esc(l.verse.t)}” ${esc(l.verse.r)}</p><h4>Why this matters</h4><p>${esc(l.why)}</p>`;
   function steps(id) {
@@ -141,6 +153,7 @@ mark.on{background:#f0cf78}
     if (v.pic) return pic(v, st);
     if (v.pieces) return pieces(v, st);
     if (v.jer) return jer(v, st);
+    if (v.word) return word(v, st);
   }
   LTP.register({piece: 'covenants', stage: '#stage', aspect: '16/9', lessons: () => LS.map(l => ({id: l.id, title: l.title, sub: l.sub})), steps, go});
 })();

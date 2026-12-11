@@ -116,6 +116,26 @@ mark{background:none;color:inherit;border-radius:4px;padding:0 2px;transition:ba
 .mgrid .card h3{font-size:19px;margin:0 0 4px}
 #views{background:var(--band2)}
 .vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+
+/* did you know: two testaments */
+#word{background:radial-gradient(ellipse at 50% 0%,#3a2a12,#120d07 70%);color:#efe5d2;text-align:center}
+#word .kick{font:700 13px "Source Sans 3";letter-spacing:.18em;text-transform:uppercase;color:#e8b64c;margin:0 0 10px}
+#word h2{color:#fff4de;margin-bottom:18px}
+.flip{display:inline-grid;font:400 clamp(34px,6vw,68px)/1.1 Marcellus,serif;color:#f6e3b4;margin:6px 0 4px;text-shadow:0 0 28px rgba(232,182,76,.35)}
+.flip span{grid-area:1/1;transition:opacity .9s,transform .9s}
+.flip .b{opacity:0;transform:translateY(12px)}
+.flip.on .a{opacity:0;transform:translateY(-12px)}.flip.on .b{opacity:1;transform:none}
+.flipsub{color:#cdbf9f;margin:0 0 26px;font-size:15px}
+.beats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;text-align:left;max-width:1180px;margin:0 auto}
+@media(max-width:900px){.beats{grid-template-columns:minmax(0,1fr)}}
+.beat{background:rgba(255,240,205,.05);border:1px solid #5a4423;border-radius:14px;padding:18px 20px}
+.beat .n{font:400 30px Marcellus,serif;color:#e8b64c;line-height:1}
+.beat h3{color:#fff4de;margin:6px 0 8px}
+.beat p{margin:0 0 8px;color:#ddd0b6;font-size:16px}
+.beat blockquote{color:#f1e4c6;border-left-color:#e8b64c;font-size:15.5px}
+.beat blockquote small{color:#b9aa88}
+.gr{font-style:italic;color:#f6e3b4}
+.heir{max-width:760px;margin:22px auto 0;font:400 clamp(20px,2.4vw,26px)/1.4 Marcellus,serif;color:#fff4de}
 </style>
 </head>
 <body>
@@ -125,7 +145,7 @@ mark{background:none;color:inherit;border-radius:4px;padding:0 2px;transition:ba
   <p class="kick"><a href="../index.html#home">Home</a> › <a href="../index.html#garden">The Study Garden</a> › The Covenants</p>
   <h1>The Covenants Study</h1>
   <p>A covenant is a binding promise, sealed and witnessed, that sets the terms of a relationship. Again and again God bound Himself to people by covenant: to Noah after the flood, to Abraham under the stars, to Israel at Sinai, to David on his throne, and at last in the blood of Jesus. Walk the Road of Promise through all five gates, open each covenant with the same seven questions, and watch every promise arrive at the cross.</p>
-  <nav class="jump"><a href="#road">The Road of Promise</a><a href="#files">The five covenants</a><a href="#pieces">Between the pieces</a><a href="#side">Side by side</a><a href="#newc">Old and new</a><a href="#more">Other covenants</a><a href="#views">How Christians read them</a></nav>
+  <nav class="jump"><a href="#road">The Road of Promise</a><a href="#files">The five covenants</a><a href="#word">Two Testaments</a><a href="#pieces">Between the pieces</a><a href="#side">Side by side</a><a href="#newc">Old and new</a><a href="#more">Other covenants</a><a href="#views">How Christians read them</a></nav>
 </div></header>
 
 <section class="band" id="road"><div class="wrap">
@@ -144,6 +164,30 @@ mark{background:none;color:inherit;border-radius:4px;padding:0 2px;transition:ba
   <p class="lede">The same seven questions for each one: with whom, what God promised, the sign, how it was sealed, its terms in Scripture's own words, the key verses, and how it is fulfilled in Christ.</p>
   <div class="tabs" role="tablist" id="tabs"></div>
   <div id="file" role="tabpanel" aria-live="polite"></div>
+</div></section>
+
+
+<section class="band" id="word"><div class="wrap">
+  <p class="kick">Did you know?</p>
+  <h2>Why your Bible has two Testaments</h2>
+  <div class="flip" id="flip" aria-live="polite"><span class="a">Old Testament</span><span class="b">Old Covenant</span></div>
+  <p class="flipsub">Same words. Same meaning.</p>
+  <div class="beats">
+    <div class="beat"><div class="n">1</div><h3>One word, translated two ways</h3>
+      <p>Where the New Testament speaks of a covenant, the Greek word is <span class="gr">diatheke</span>, the word the Greek Old Testament used for the Hebrew <span class="gr">berith</span>. The King James translators rendered it sometimes "covenant" and sometimes "testament."</p>
+      <blockquote>"This cup is the new testament in my blood."<small>Luke 22:20</small></blockquote>
+      <blockquote>"I will make a new covenant with the house of Israel."<small>Hebrews 8:8</small></blockquote>
+      <p style="margin:0">Same Greek word, same thing.</p></div>
+    <div class="beat"><div class="n">2</div><h3>Where the names come from</h3>
+      <p>Paul himself calls the Scriptures of the old covenant "the old testament":</p>
+      <blockquote>"For until this day remaineth the same vail untaken away in the reading of the old testament; which vail is done away in Christ."<small>2 Corinthians 3:14</small></blockquote>
+      <p style="margin:0">The early church named the two halves of the Bible after the two covenants. Through the Latin word <span class="gr">testamentum</span>, they came to us as the Old and New Testaments. When you open your Bible, you are opening the old covenant and the new.</p></div>
+    <div class="beat"><div class="n">3</div><h3>A promise, and a will</h3>
+      <p>A covenant is a binding promise. A testament is a will, and a will only takes effect when someone dies. Hebrews uses the word both ways on purpose:</p>
+      <blockquote>"For where a testament is, there must also of necessity be the death of the testator. For a testament is of force after men are dead: otherwise it is of no strength at all while the testator liveth."<small>Hebrews 9:16–17</small></blockquote>
+      <p style="margin:0">Jesus made the promise, and Jesus left the will. His death put the new covenant in force.</p></div>
+  </div>
+  <p class="heir">Everyone who trusts Him is named in it as an heir, "that by means of death… they which are called might receive the promise of eternal inheritance" (Hebrews 9:15).</p>
 </div></section>
 
 <section class="band" id="pieces"><div class="wrap">
@@ -175,7 +219,7 @@ mark{background:none;color:inherit;border-radius:4px;padding:0 2px;transition:ba
   <h2>Side by side</h2>
   <p class="lede">All five on one table. Scroll sideways on a small screen.</p>
   <div class="tbl"><table id="tbl"></table></div>
-  <p class="note">The King James Version uses both "covenant" and "testament" for the same Greek word, <i>diatheke</i>. "This cup is the new testament in my blood" (Luke 22:20) and "a new covenant" (Hebrews 8:8) speak of the same thing; that is why the two halves of the Bible are called the Old and New Testaments.</p>
+  <p class="note">"Covenant" and "testament" are the same word in the original: see <a href="#word">Why your Bible has two Testaments</a>.</p>
 </div></section>
 
 <section class="band" id="newc"><div class="wrap">
@@ -299,6 +343,10 @@ $('#hlbar').onclick=e=>{const b=e.target.closest('button');if(!b)return;const on
 /* ---------- more ---------- */
 $('#mgrid').innerHTML=window.MORE_COVENANTS.map(m=>`<div class="card"><h3>${esc(m[0])}</h3><p class="note" style="margin:0 0 6px">${esc(m[1])}</p><blockquote style="margin:6px 0">"${esc(m[2])}"</blockquote><p style="margin:0;font-size:15px">${esc(m[3])}</p></div>`).join('');
 
+
+/* ---------- two testaments: the words trade places while the panel is on screen ---------- */
+{let ft=0;const fl=$('#flip'),go=()=>{fl.classList.toggle('on')};
+ new IntersectionObserver(es=>{es.forEach(e=>{clearInterval(ft);if(e.isIntersecting&&!matchMedia('(prefers-reduced-motion:reduce)').matches)ft=setInterval(go,2600)})},{threshold:.4}).observe($('#word'));}
 /* ---------- gospel ---------- */
 try{$('#gospel').innerHTML=window.GOSPEL.card('covenants')}catch(e){}
 }
