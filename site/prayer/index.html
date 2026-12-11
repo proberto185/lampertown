@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Prayer Ledger</title>
-<meta name="claude:search" content="A phone-first prayer journal for logging prayer requests quickly, praying through the ones still open, and marking them answered with an optional note. Each entry holds a name, the request, the date, who it is for, a follow-up date and a private flag that hides the details until tapped. An open Bible fills the top as a faded backdrop over a night-blue sky, with warm parchment cards and lamp-brown buttons. It works offline, keeps everything on the phone, and offers a backup file and restore.">
+<meta name="claude:search" content="A phone-first prayer journal for logging prayer requests quickly, praying through the ones still open, and marking them answered with an optional note. Each entry holds a name, the request, the date, who it is for, a follow-up date and a private flag that hides the details until tapped. An open Bible fills the top as a faded backdrop over a night-blue sky, with warm parchment cards and lamp-brown buttons. Prayers can be filed under the person's own tabs such as Church or Family. It works offline, keeps everything on the phone, and offers a backup file and restore.">
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Prayers"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -46,6 +46,12 @@ h1{font:700 clamp(32px,9.5vw,40px)/1.05 "Cormorant Garamond",Georgia,serif;margi
 .tabs button{flex:1;border:0;background:transparent;color:inherit;opacity:.7;padding:12px 8px 14px;font-weight:600;border-bottom:3px solid transparent;min-height:44px}
 .tabs button[aria-selected=true]{opacity:1;border-color:#f2c063}
 main{padding:16px max(5vw,14px) calc(env(safe-area-inset-bottom) + 110px)}
+.tabrow{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 12px;margin:0 -2px;scrollbar-width:none}.tabrow::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:8px 16px;min-height:40px;font-weight:600;font-size:15px;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--cover);border-color:var(--cover);color:#fff}
+.chip.add{border-style:dashed;color:var(--soft);font-weight:500}
+.chip .n{opacity:.7;font-weight:500;margin-left:6px}
+.pick{display:flex;flex-wrap:wrap;gap:8px}.pick .chip{min-height:38px;padding:7px 14px}
 .search{width:100%;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:11px 14px;font-size:16px;margin-bottom:14px}
 .list{display:grid;gap:12px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 16px 12px}
@@ -130,6 +136,7 @@ details .row,details .chk{margin-top:8px}
   </div>
 </div></header>
 <main><div class="wrap">
+  <div class="tabrow" id="tabs" role="toolbar" aria-label="Prayer tabs"></div>
   <input class="search" id="q" type="search" placeholder="Search names or requests" aria-label="Search">
   <div class="list" id="list"></div>
   <p class="status" id="status"></p>
@@ -141,6 +148,7 @@ details .row,details .chk{margin-top:8px}
   <h2 id="edit-h">New request</h2>
   <label>Name<input id="f-name" autocomplete="off" required placeholder="Who asked"></label>
   <label>Request<textarea id="f-req" required placeholder="What to pray for"></textarea></label>
+  <div id="f-tabwrap"><label style="margin-bottom:6px">File under</label><div class="pick" id="f-tabs"></div></div>
   <label class="chk"><input type="checkbox" id="f-priv"> Private (hide details until tapped)</label>
   <details id="more"><summary>More details</summary>
     <label>Who it's for, if someone else<input id="f-for" autocomplete="off" placeholder="e.g. her mother"></label>
@@ -183,6 +191,13 @@ details .row,details .chk{margin-top:8px}
   <p class="status" id="bk-status" style="margin:0"></p>
   <button class="btn" id="bk-close">Done</button>
 </div></div>
+<form class="sheet" id="tabsheet" aria-label="Tab"><div class="wrap">
+  <h2 id="t-h">New tab</h2>
+  <label>Tab name<input id="t-name" maxlength="24" autocomplete="off" placeholder="e.g. Church, Family, Personal" required></label>
+  <div class="foot"><button type="button" class="btn" id="t-cancel">Cancel</button><button type="submit" class="btn primary">Save</button></div>
+  <button type="button" class="btn link del" id="t-del" hidden>Delete this tab</button>
+  <p class="status" id="t-note" style="margin:0"></p>
+</div></form>
 <div class="toast" id="toast"><span id="toast-t"></span><button id="toast-undo">Undo</button></div>
 
 <script>
@@ -195,7 +210,7 @@ const nice=s=>{const d=parse(s);if(!d)return'';const t=parse(today());const diff
   if(diff===0)return'Today';if(diff===1)return'Yesterday';
   return d.toLocaleDateString(undefined,{month:'short',day:'numeric',...(d.getFullYear()!==t.getFullYear()?{year:'numeric'}:{})})};
 const LS='prayer-ledger-v1';
-let items={},view='open',editing=null,answering=null,shown=new Set(),store=null,undoFn=null,toastT;
+let tabs=[],tabSel='all',tabEditing=null,pickTab='all',items={},view='open',editing=null,answering=null,shown=new Set(),store=null,undoFn=null,toastT;
 
 /* storage: everything lives on this phone only (works with no internet). Backups go to Google Drive as a file. */
 const lsGet=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
@@ -205,6 +220,21 @@ function change(it){it.updated=Date.now();items[it.id]=it;local.save();localStor
 function put(it){change({...it,deleted:false})}
 function remove(id){if(items[id])change({id,deleted:true})}
 const live=()=>Object.values(items).filter(i=>!i.deleted);
+/* tabs: the person's own groups (Church, Family…). A prayer with no tab, or whose tab was deleted, shows under All only. */
+const TABS='prayer-ledger-tabs';
+const saveTabs=()=>{lsSet(TABS,tabs);localStorage.setItem('prayer-ledger-changed',Date.now());backupUi()};
+const tabOf=i=>i.tab&&tabs.some(t=>t.id===i.tab)?i.tab:'all';
+function renderTabs(){
+  const base=live().filter(i=>view==='open'?!i.answered:i.answered);
+  const cnt=id=>base.filter(i=>id==='all'||tabOf(i)===id).length;
+  if(tabSel!=='all'&&!tabs.some(t=>t.id===tabSel))tabSel='all';
+  $('tabs').innerHTML=[{id:'all',name:'All'},...tabs].map(t=>`<button class="chip" data-tab="${esc(t.id)}" aria-pressed="${t.id===tabSel}">${esc(t.name)}<span class="n">${cnt(t.id)}</span></button>`).join('')+
+    `<button class="chip add" data-tab="+" aria-label="Add a tab">+ Tab</button>`;
+}
+function renderPick(){
+  $('f-tabwrap').hidden=!tabs.length;
+  $('f-tabs').innerHTML=[{id:'all',name:'All only'},...tabs].map(t=>`<button type="button" class="chip" data-pick="${esc(t.id)}" aria-pressed="${t.id===pickTab}">${esc(t.name)}</button>`).join('');
+}
 function status(t){$('status').textContent=t}
 
 function render(){
@@ -212,7 +242,8 @@ function render(){
   const open=all.filter(i=>!i.answered),ans=all.filter(i=>i.answered);
   $('count').textContent=open.length?`${open.length} ${open.length===1?'request':'requests'} to pray for`+(ans.length?` · ${ans.length} answered`:''):(ans.length?`All caught up · ${ans.length} answered`:'Nothing logged yet');
   const q=$('q').value.trim().toLowerCase();
-  let rows=(view==='open'?open:ans).filter(i=>!q||[i.name,i.req,i.for,i.note].join(' ').toLowerCase().includes(q));
+  renderTabs();
+  let rows=(view==='open'?open:ans).filter(i=>(tabSel==='all'||tabOf(i)===tabSel)&&(!q||[i.name,i.req,i.for,i.note].join(' ').toLowerCase().includes(q)));
   rows.sort(view==='open'?(a,b)=>(b.date||'').localeCompare(a.date||'')||b.created-a.created:(a,b)=>(b.answeredOn||'').localeCompare(a.answeredOn||''));
   const t=today();
   $('list').innerHTML=rows.length?rows.map(i=>{
@@ -236,17 +267,18 @@ function render(){
 }
 
 function openSheet(id){$('veil').classList.add('on');$(id).classList.add('on')}
-function closeSheets(){$('veil').classList.remove('on');for(const x of['edit','answer','backup'])$(x).classList.remove('on');editing=answering=null;document.activeElement?.blur?.()}
+function closeSheets(){$('veil').classList.remove('on');for(const x of['edit','answer','backup','tabsheet'])$(x).classList.remove('on');editing=answering=null;document.activeElement?.blur?.()}
 function startEdit(it){
   editing=it?it.id:null;
   $('edit-h').textContent=it?'Edit request':'New request';
   $('f-name').value=it?.name||'';$('f-req').value=it?.req||'';$('f-for').value=it?.for||'';
   $('f-date').value=it?.date||today();$('f-fu').value=it?.followUp||'';$('f-priv').checked=!!it?.private;
   $('more').open=!!(it&&(it.for||it.followUp));
+  pickTab=it?tabOf(it):tabSel;renderPick();
   $('delete').hidden=!it;$('delete').textContent='Delete this request';$('delete').dataset.sure='';
   openSheet('edit');if(!it)setTimeout(()=>$('f-name').focus(),60);
 }
-function toast(text,undo){$('toast-t').textContent=text;undoFn=undo;$('toast').classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>$('toast').classList.remove('on'),5000)}
+function toast(text,undo){$('toast-t').textContent=text;undoFn=undo;$('toast-undo').hidden=!undo;$('toast').classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>$('toast').classList.remove('on'),5000)}
 
 $('add').onclick=()=>startEdit(null);
 $('cancel').onclick=closeSheets;$('a-cancel').onclick=closeSheets;$('veil').onclick=closeSheets;
@@ -256,7 +288,7 @@ $('edit').addEventListener('submit',e=>{e.preventDefault();
   const name=$('f-name').value.trim(),req=$('f-req').value.trim();if(!name||!req)return;
   const old=editing?items[editing]:null;
   const it={...(old||{id:'r'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),created:Date.now(),prayed:0,answered:false}),
-    name,req,for:$('f-for').value.trim(),date:$('f-date').value||today(),followUp:$('f-fu').value,private:$('f-priv').checked};
+    name,req,for:$('f-for').value.trim(),date:$('f-date').value||today(),followUp:$('f-fu').value,private:$('f-priv').checked,tab:pickTab==='all'?'':pickTab};
   put(it);closeSheets();if(!old&&view!=='open')$('tab-open').click();toast(old?'Saved':'Request saved',null);
 });
 $('delete').onclick=()=>{const b=$('delete');
@@ -288,7 +320,7 @@ function backupUi(){
 $('bk-open').onclick=()=>{$('bk-status').textContent='';openSheet('backup')};
 $('bk-close').onclick=closeSheets;
 $('bk-dl').onclick=async()=>{
-  const data=JSON.stringify({app:'Prayer Ledger',saved:new Date().toISOString(),requests:Object.values(items)},null,1);
+  const data=JSON.stringify({app:'Prayer Ledger',saved:new Date().toISOString(),tabs,requests:Object.values(items)},null,1);
   const name='prayer-ledger-'+today()+'.json',blob=new Blob([data],{type:'application/json'});
   try{const f=new File([blob],name,{type:'application/json'});
     if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Prayer Ledger backup'});localStorage.setItem('prayer-ledger-backup',Date.now());backupUi();$('bk-status').textContent='Backup shared. If you chose Google Drive, it uploads as soon as you are online.';return}}
@@ -298,6 +330,7 @@ $('bk-dl').onclick=async()=>{
 };
 $('bk-file').onchange=async e=>{const f=e.target.files[0];if(!f)return;
   try{const j=JSON.parse(await f.text());const arr=Array.isArray(j)?j:j.requests;let n=0;
+    if(Array.isArray(j.tabs)){for(const t of j.tabs)if(t&&typeof t.id==='string'&&typeof t.name==='string'&&!tabs.some(x=>x.id===t.id))tabs.push({id:t.id,name:t.name.slice(0,24)});saveTabs()}
     for(const it of arr||[])if(it&&typeof it.id==='string'&&it.name&&!it.deleted&&(!items[it.id]||items[it.id].deleted)){items[it.id]={...it,deleted:false,updated:Date.now()};n++}
     local.save();localStorage.setItem('prayer-ledger-changed',Date.now());render();backupUi();
     $('bk-status').textContent=n?`Restored ${n} ${n===1?'request':'requests'}.`:'Everything in that file is already here.'}
@@ -311,7 +344,26 @@ for(const [k,src] of [['hands','art/praying-hands.webp'],['answered','art/answer
     if(k==='flourish'){$('flourish').src=src;$('flourish').hidden=false}
     else if(k==='paper')document.body.style.setProperty('--paper','url('+src+')');else render()};im.src=src}
 
+/* tab handlers */
+function openTab(t){tabEditing=t?t.id:null;$('t-h').textContent=t?'Edit tab':'New tab';$('t-name').value=t?t.name:'';
+  $('t-del').hidden=!t;$('t-del').dataset.sure='';$('t-del').textContent='Delete this tab';$('t-note').textContent=t?'Tap the selected tab again any time to rename or delete it.':'';
+  openSheet('tabsheet');setTimeout(()=>$('t-name').focus(),60)}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;const id=b.dataset.tab;
+  if(id==='+')return openTab(null);
+  if(id===tabSel&&id!=='all')return openTab(tabs.find(t=>t.id===id));
+  tabSel=id;render();b.scrollIntoView({inline:'nearest',block:'nearest'})});
+$('f-tabs').addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(!b)return;pickTab=b.dataset.pick;renderPick()});
+$('t-cancel').onclick=closeSheets;
+$('tabsheet').addEventListener('submit',e=>{e.preventDefault();const name=$('t-name').value.trim().slice(0,24);if(!name)return;
+  if(tabEditing){const t=tabs.find(x=>x.id===tabEditing);if(t)t.name=name}
+  else{const id='t'+Date.now().toString(36);tabs.push({id,name});tabSel=id}
+  saveTabs();closeSheets();render()});
+$('t-del').onclick=()=>{const b=$('t-del');
+  if(!b.dataset.sure){b.dataset.sure='1';b.textContent='Tap again to delete the tab';$('t-note').textContent='Its prayers are kept and move back to All.';return}
+  tabs=tabs.filter(t=>t.id!==tabEditing);saveTabs();tabSel='all';closeSheets();render();toast('Tab deleted. Its prayers are under All.',null)};
+
 /* load */
+tabs=lsGet(TABS,[]);if(!Array.isArray(tabs))tabs=[];
 items=local.load();render();backupUi();
 try{navigator.storage?.persist?.()}catch(e){}
 /* updates: when a new version of the app is published, it downloads the next time the phone is online
