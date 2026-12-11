@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Covenants Study · Lampertown</title>
+<link href="../fonts.css" rel="stylesheet">
+<style>
+/* The Covenants Study for presenter mode (present.html?p=covenants): the Road of Promise gate by gate,
+   the scenes, Genesis 15 between the pieces, and Jeremiah 31 beside Hebrews 8 (present-data.js).
+   Opened on its own, this page sends visitors to the study. */
+html,body{margin:0;height:100%;background:#000}
+.tst{position:relative;aspect-ratio:16/9;width:100%;overflow:hidden;container-type:inline-size;background:#0f0c08;font-family:"Cormorant Garamond",Georgia,serif}
+.view{position:absolute;inset:0;opacity:0;transition:opacity .8s ease;pointer-events:none;overflow:hidden}
+.view.on{opacity:1}
+.plate{position:absolute;left:2.6%;bottom:5%;z-index:20;max-width:60%;color:#fff4dc;text-shadow:0 2px 3px rgba(10,6,2,.9),0 1px 14px rgba(10,6,2,.75)}
+.plate small{display:block;font:600 1.3cqw Cinzel,serif;letter-spacing:.18em;text-transform:uppercase;color:#f2c063}
+.plate b{display:block;font-weight:700;font-size:3.5cqw;line-height:1.05;margin:.12em 0}
+.plate span{display:block;font-style:italic;font-weight:600;font-size:1.8cqw}
+.ph{position:absolute;inset:0;background:#000 center/cover no-repeat;opacity:0;transition:opacity .9s;transform:scale(1.01)}
+.ph.on{opacity:1}.ph.go{animation:push 18s ease-out forwards}
+@keyframes push{to{transform:scale(1.1)}}
+#vPic::after,#vRoad::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(0,0,0,.55));pointer-events:none;z-index:5}
+.rt{position:absolute;top:0;left:0;height:100%;transition:transform 2.4s cubic-bezier(.45,0,.2,1)}
+.rt img{position:absolute;top:0;height:100%}
+.rt img.m{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--ov));mask-image:linear-gradient(90deg,transparent 0,#000 var(--ov))}
+.lin{position:absolute;transform:translateX(-50%);font:400 2.2cqw Marcellus,serif;letter-spacing:.2em;text-transform:uppercase;color:#4a3315;text-shadow:0 1px 0 rgba(255,238,200,.55);white-space:nowrap;z-index:6;margin-top:-.6cqw}
+#vPieces .ph{transition:filter 2s}
+#vPieces.dim .ph{filter:brightness(.35)}
+.glow{position:absolute;left:50%;top:62%;width:9cqw;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff6c8,#ffb03b 40%,rgba(255,120,20,0) 70%);transform:translate(-50%,-50%);opacity:0;z-index:4}
+#vPieces.walk .glow{animation:walkp 5s ease-in-out forwards}
+@keyframes walkp{0%{opacity:0;transform:translate(-50%,-50%) translateY(160%) scale(.6)}15%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) translateY(-260%) scale(1.1)}}
+#vJer{background:#efe2c2 url(../town/shared/parchment_tile.webp) center/30cqw repeat;color:#2e1f0e}
+.jcols{position:absolute;left:4%;right:4%;top:15%;bottom:6%;display:grid;grid-template-columns:1fr 1fr;gap:3cqw}
+.jcols h3{font:700 2.4cqw Cinzel,serif;letter-spacing:.08em;color:#8a5a1c;margin:0 0 1cqw}
+.jcols p{font-size:1.75cqw;line-height:1.38;margin:0 0 .7cqw}
+.jcols sup{font:700 1cqw Cinzel,serif;color:#8a5a1c;margin-right:.3cqw}
+mark{background:none;color:inherit;border-radius:.4cqw;padding:0 .2cqw;transition:background .8s}
+mark.on{background:#f0cf78}
+.jt{position:absolute;left:4%;top:4%;font:700 3cqw "Cormorant Garamond",serif;color:#2b1d10}
+.card{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 10%;
+  background:radial-gradient(ellipse at 50% 45%,rgba(255,236,190,0),rgba(0,0,0,.55)),#efe2c2 url(../town/shared/parchment_tile.webp) center/30cqw repeat;color:#2e1f0e}
+.card .k{font:600 1.4cqw Cinzel,serif;letter-spacing:.24em;text-transform:uppercase;color:#8a5a1c}
+.card h2{font-weight:700;font-size:4.4cqw;line-height:1.08;margin:.35em 0 .3em;color:#2b1d10}
+.card p{font-size:2.5cqw;line-height:1.3;font-style:italic;margin:.2em 0;color:#3a2614}
+.card cite{display:block;font:600 1.4cqw Cinzel,serif;letter-spacing:.12em;color:#8a5a1c;margin-top:1.2cqw;font-style:normal}
+.card .rule{width:20%;height:1px;background:#8a5a1c;margin:2cqw auto;opacity:.6}
+.card .bg{position:absolute;inset:0;background:center/cover no-repeat;opacity:.16;filter:sepia(.6)}
+.card > div{position:relative}
+@media (prefers-reduced-motion:reduce){.view,.rt,.ph,mark{transition:none!important}.ph.go,#vPieces.walk .glow{animation:none!important}}
+</style>
+</head>
+<body>
+<script src="../flame.js"></script>
+<script src="../gospel-thread.js"></script>
+<script src="../present-kit.js"></script>
+<script src="covenants-data.js"></script>
+<script src="present-data.js"></script>
+<div class="tst" id="stage">
+  <div class="view" id="vRoad"><div class="rt" id="rt"></div><div class="plate" id="rPlate"></div></div>
+  <div class="view" id="vPic"><div class="ph" id="phA"></div><div class="ph" id="phB"></div><div class="plate" id="picPlate"></div></div>
+  <div class="view" id="vPieces"><div class="ph on" style="background-image:url(img/bd_pieces.jpg?v=1)"></div><div class="glow"></div><div class="plate" id="pPlate"></div></div>
+  <div class="view" id="vJer"><div class="jt" id="jt"></div><div class="jcols">
+    <div><h3>Jeremiah 31:31–34</h3>
+      <p><sup>31</sup>Behold, the days come, saith the LORD, that I will make <mark data-h="new">a new covenant</mark> with the house of Israel, and with the house of Judah:</p>
+      <p><sup>32</sup><mark data-h="not">Not according to the covenant that I made with their fathers</mark> in the day that I took them by the hand to bring them out of the land of Egypt; which my covenant they brake, although I was an husband unto them, saith the LORD:</p>
+      <p><sup>33</sup>But this shall be the covenant that I will make with the house of Israel; After those days, saith the LORD, <mark data-h="heart">I will put my law in their inward parts, and write it in their hearts</mark>; and will be their God, and they shall be my people.</p>
+      <p><sup>34</sup>And they shall teach no more every man his neighbour, and every man his brother, saying, Know the LORD: for <mark data-h="know">they shall all know me, from the least of them unto the greatest of them</mark>, saith the LORD: for I will forgive their iniquity, and <mark data-h="forgive">I will remember their sin no more</mark>.</p></div>
+    <div><h3>Hebrews 8:8–12</h3>
+      <p><sup>8</sup>For finding fault with them, he saith, Behold, the days come, saith the Lord, when I will make <mark data-h="new">a new covenant</mark> with the house of Israel and with the house of Judah:</p>
+      <p><sup>9</sup><mark data-h="not">Not according to the covenant that I made with their fathers</mark> in the day when I took them by the hand to lead them out of the land of Egypt; because they continued not in my covenant, and I regarded them not, saith the Lord.</p>
+      <p><sup>10</sup>For this is the covenant that I will make with the house of Israel after those days, saith the Lord; <mark data-h="heart">I will put my laws into their mind, and write them in their hearts</mark>: and I will be to them a God, and they shall be to me a people:</p>
+      <p><sup>11</sup>And they shall not teach every man his neighbour, and every man his brother, saying, Know the Lord: for <mark data-h="know">all shall know me, from the least to the greatest</mark>.</p>
+      <p><sup>12</sup>For I will be merciful to their unrighteousness, and their sins and their iniquities <mark data-h="forgive">will I remember no more</mark>.</p></div>
+  </div></div>
+  <div class="view" id="vCard"><div class="card" id="cardIn"></div></div>
+</div>
+<script>
+(() => {
+  if (!window.LTP.on) { location.replace('index.html'); return; }
+  const $ = s => document.querySelector(s);
+  const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+  const LS = window.COV_LESSONS, C = window.COVENANTS, V = '?v=1';
+  let cur = '';
+  function show(id) { document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === id)); const was = cur; cur = id; return was !== id; }
+  function card(html, bg) { $('#cardIn').innerHTML = (bg ? `<div class="bg" style="background-image:url(img/${bg}.jpg${V})"></div>` : '') + html; show('vCard'); }
+
+  // the road: panels laid out in stage-height units (1 = stage height), 3200×1800 panels, 240 px overlap
+  const PW = 3200 / 1800, OV = 240 / 1800, STEP = PW - OV;
+  $('#rt').innerHTML = C.map((c, i) => `<img class="${i ? 'm' : ''}" src="img/${c.gate}.webp${V}" alt="" style="left:${i * STEP * 56.25}cqw;width:${PW * 56.25}cqw;--ov:${OV * 56.25}cqw">`).join('')
+    + C.map((c, i) => `<div class="lin" style="left:${(i * STEP + PW / 2) * 56.25}cqw;top:${430 / 1800 * 100}%">${esc(c.n)}</div>`).join('');
+  function road(v, st) {
+    const fresh = show('vRoad'), rt = $('#rt');
+    const x = -((v.road * STEP + PW / 2) * 56.25 - 50);
+    if (fresh) { rt.style.transition = 'none'; rt.style.transform = `translateX(${x}cqw)`; void rt.offsetWidth; rt.style.transition = ''; }
+    else rt.style.transform = `translateX(${x}cqw)`;
+    $('#rPlate').innerHTML = `<small>${esc(st.r)}</small><b>${esc(st.t)}</b><span>${esc(C[v.road].name)}</span>`;
+  }
+  let flip = false;
+  function pic(v, st) {
+    const a = flip ? $('#phA') : $('#phB'), b = flip ? $('#phB') : $('#phA'); flip = !flip;
+    a.style.backgroundImage = `url(img/${v.pic}.jpg${V})`;
+    a.classList.remove('go'); void a.offsetWidth; a.classList.add('on', 'go'); b.classList.remove('on');
+    $('#picPlate').innerHTML = `<small>${esc(st.r)}</small><b>${esc(st.t)}</b>`;
+    show('vPic');
+  }
+  function pieces(v, st) {
+    show('vPieces'); const p = $('#vPieces');
+    p.classList.remove('walk'); p.classList.add('dim'); void p.offsetWidth;
+    setTimeout(() => p.classList.add('walk'), 900);
+    $('#pPlate').innerHTML = `<small>${esc(st.r)}</small><b>${esc(st.t)}</b>`;
+  }
+  function jer(v, st) {
+    show('vJer');
+    document.querySelectorAll('#vJer mark').forEach(m => m.classList.toggle('on', m.dataset.h === v.jer));
+    $('#jt').textContent = st.t;
+  }
+
+  const lesson = id => LS.find(l => l.id === id) || LS[0];
+  const objHtml = l => `<h4>Lesson objectives</h4><p>By the end of this lesson, participants will be able to:</p><ol>${l.obj.map(o => `<li>${esc(o)}</li>`).join('')}</ol><h4>Big idea</h4><p>${esc(l.big)}</p><h4>Key verse</h4><p>“${esc(l.verse.t)}” ${esc(l.verse.r)}</p><h4>Why this matters</h4><p>${esc(l.why)}</p>`;
+  function steps(id) {
+    const l = lesson(id), o = objHtml(l), name = l.title.replace(/^\d+\.\s*/, '');
+    return [
+      {id: 'hook', title: `Engage · ${name}`, cap: l.hook, ref: '', read: `${l.hook} Let the class answer, then: ${l.why}`, ask: [['Hook', l.hook]], more: o},
+      ...l.steps.map((x, i) => ({id: 's' + (i + 1), title: `Instruct · ${x.t}`, cap: x.say, ref: x.r, read: x.v ? `“${x.v}” (${x.vr || x.r}, KJV) ${x.say}` : x.say,
+        ask: [['Point', x.point], ...x.ask], more: (x.more || '') + o})),
+      {id: 'apply', title: 'Apply · Live it', cap: l.big, ref: l.verse.r, read: `${l.big} ${l.live}`, ask: [['Live', l.live]],
+        more: `<h4>Take-home</h4><p>${esc(l.home)}</p><h4>Prayer</h4><p>${esc(l.pray)}</p><h4>Go deeper</h4><p><a href="index.html" target="_blank" rel="noopener">The Covenants Study</a> · <a href="../scarlet-thread/index.html" target="_blank" rel="noopener">The Scarlet Thread</a> · <a href="../way-home/index.html" target="_blank" rel="noopener">The Way Home</a></p>`},
+      {id: 'assess', title: 'Assess · Quick check', cap: `“${l.verse.t}”`, ref: l.verse.r, read: 'Ask the quick-check questions. The answers are under More to share.',
+        ask: l.check.map(c => ['Check', c[0]]), more: `<h4>Answers</h4>${l.check.map(c => `<p><b>${esc(c[0])}</b><br>${esc(c[1])}</p>`).join('')}<h4>Memory verse</h4><p>“${esc(l.verse.t)}” ${esc(l.verse.r)}</p>`}
+    ];
+  }
+  const BG = {road: 'bd_noah', abraham: 'bd_pieces', sinai: 'bd_sinai_blood', david: 'bd_david_house', newc: 'bd_supper'};
+  function go(id, i) {
+    const l = lesson(id), n = l.steps.length;
+    if (i === 0) return card(`<div><div class="k">The Covenants Study · ${esc(l.title.replace(/^(\d+)\..*/, 'Lesson $1'))}</div><h2>${esc(l.title.replace(/^\d+\.\s*/, ''))}</h2><div class="rule"></div><p>${esc(l.hook)}</p></div>`, BG[l.id]);
+    if (i === n + 1) return card(`<div><div class="k">Apply</div><h2>${esc(l.big)}</h2><div class="rule"></div><p>${esc(l.live)}</p></div>`, BG[l.id]);
+    if (i >= n + 2) return card(`<div><div class="k">Memory verse</div><p style="font-size:3.1cqw">“${esc(l.verse.t)}”</p><cite>${esc(l.verse.r)}</cite></div>`, BG[l.id]);
+    const st = l.steps[i - 1], v = st.view;
+    if (v.road != null) return road(v, st);
+    if (v.pic) return pic(v, st);
+    if (v.pieces) return pieces(v, st);
+    if (v.jer) return jer(v, st);
+  }
+  LTP.register({piece: 'covenants', stage: '#stage', aspect: '16/9', lessons: () => LS.map(l => ({id: l.id, title: l.title, sub: l.sub})), steps, go});
+})();
+</script>
+</body>
+</html>

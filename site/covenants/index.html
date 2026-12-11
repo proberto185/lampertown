@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Covenants Study · Lampertown</title>
+<meta name="description" content="Walk the Road of Promise from Ararat to Calvary: the covenants with Noah, Abraham, Israel at Sinai and David, and the new covenant in Christ's blood, each opened with the same questions and the King James text.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#efe9de,#14110d);--panel:light-dark(#ffffff,#211c16);--ink:light-dark(#22190f,#ede4d4);--soft:light-dark(#5f5446,#b3a68f);--gold:light-dark(#94650f,#e8b64c);--line:light-dark(#d6c9b1,#3b3125);--band2:light-dark(#e5ddcd,#1a1611)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.1;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(34px,5vw,54px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:22px}h4{font-size:18px;color:var(--gold)}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--soft);max-width:70ch;margin:0 0 1.2em}
+button{font:600 15px "Source Sans 3",sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button[aria-pressed=true],button[aria-selected=true]{background:var(--gold);border-color:var(--gold);color:#1a1206}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.note{font-size:14px;color:var(--soft)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+blockquote{margin:10px 0;padding-left:14px;border-left:3px solid var(--gold);font-style:italic}
+blockquote small{font-style:normal;color:var(--soft);display:block;margin-top:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.ltown-bar{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:16px;height:48px;padding:0 16px;background:linear-gradient(#1c2c4d,#14213b);border-bottom:1px solid rgba(232,195,124,.4);font-family:"Cormorant Garamond",Georgia,serif;color:#f4e7c9}
+.ltown-bar a{color:#f4e7c9;text-decoration:none}
+.ltb-brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:22px}.ltb-brand img{width:30px;height:30px}
+.ltb-here{font-style:italic;font-size:18px;opacity:.85;white-space:nowrap}.ltb-sp{flex:1}
+.ltb-back{font-size:17px;font-weight:700;white-space:nowrap;padding:5px 14px;border-radius:8px;background:linear-gradient(#8d5726,#5c3313);border:1px solid #b07c43;color:#fbefd5!important}
+@media(max-width:720px){.ltb-here{display:none}.ltb-back{font-size:15px;padding:4px 10px}.ltb-brand{font-size:19px}}
+
+header.band{background:linear-gradient(180deg,#0f0c08,#1d160d);color:#f1e7d3;padding-bottom:22px}
+header .kick{color:#e8b64c;font-weight:700;font-size:15px;margin:0 0 6px}header .kick a{color:inherit}
+header p{color:#d8ccb4;max-width:72ch}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.jump a{color:#f1e7d3;text-decoration:none;border:1px solid #4c3d26;border-radius:22px;padding:10px 16px;font-weight:600;font-size:15px}
+.jump a:hover{border-color:#e8b64c}
+
+/* the road */
+#road{background:#0f0c08;color:#f1e7d3;padding-top:0}
+#road .lede{color:#cdbf9f}
+.roadwrap{position:relative;margin:0 calc(-1 * max(5vw,16px))}
+.strip{position:relative;overflow-x:auto;overflow-y:hidden;scroll-behavior:smooth;scrollbar-width:thin;cursor:grab;height:min(62vh,620px);background:#120e09}
+.strip.drag{cursor:grabbing;scroll-behavior:auto}
+.track{position:relative;height:100%}
+.track .pn{position:absolute;top:0;height:100%;width:auto;display:block;user-select:none;-webkit-user-drag:none}
+.track .pn.m{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--ov));mask-image:linear-gradient(90deg,transparent 0,#000 var(--ov))}
+.gate{position:absolute;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;border:0;background:none;padding:0;min-height:0;cursor:pointer;color:#fff}
+.lintel{font:400 clamp(16px,2.6vh,26px) Marcellus,serif;letter-spacing:.2em;text-transform:uppercase;color:#4a3315;text-shadow:0 1px 0 rgba(255,238,200,.55),0 -1px 0 rgba(0,0,0,.35);white-space:nowrap}
+.gate .open{font:700 13px "Source Sans 3";background:rgba(20,14,6,.78);border:1px solid #e8b64c;color:#f6e3b4;border-radius:999px;padding:6px 14px;white-space:nowrap}
+.gate:hover .open,.gate:focus-visible .open{background:#e8b64c;color:#1a1206}
+.gate:focus-visible{outline:none}
+.roadbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.roadbar button{background:#211a10;color:#f1e7d3;border-color:#4c3d26}
+.roadbar button[aria-pressed=true]{background:#e8b64c;color:#1a1206}
+.prog{flex:1;min-width:160px;height:6px;border-radius:3px;background:#2c2316;overflow:hidden}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8a5a1c,#e8b64c)}
+
+/* the files */
+#files{background:var(--band2)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.file{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:960px){.file{grid-template-columns:minmax(0,1fr)}}
+.file .pic{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/9;background:#1a140c}
+.file .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.file .pic .swap{position:absolute;right:10px;bottom:10px;min-height:36px;font-size:13px;background:rgba(20,14,6,.75);color:#f6e3b4;border-color:#e8b64c}
+.facts{display:grid;gap:0}
+.fact{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.fact b{font-family:Marcellus,serif;font-weight:400;color:var(--gold);font-size:17px}
+@media(max-width:560px){.fact{grid-template-columns:minmax(0,1fr);gap:2px}}
+.christ{margin-top:14px;background:linear-gradient(135deg,light-dark(#fbf3df,#2b2214),light-dark(#f4e6c4,#211a10));border:1px solid var(--gold)}
+
+/* pieces */
+#pieces{background:linear-gradient(180deg,#0d0b10,#17121c);color:#ece3d6}
+#pieces .lede{color:#c6b9a4}#pieces h2,#pieces h3{color:#fff7e8}
+#pieces .card{background:#1f1a26;border-color:#3d3448;color:#ece3d6}
+#pieces .note{color:#ada190}
+.pgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:900px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+.ppic{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:16/9;background:#000;border:1px solid #3d3448}
+.ppic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:filter 1.2s}
+.ppic.dim img{filter:brightness(.35) saturate(.6)}
+.ppic .glow{position:absolute;left:50%;top:62%;width:9%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff6c8,#ffb03b 40%,rgba(255,120,20,0) 70%);transform:translate(-50%,-50%) scale(0);opacity:0}
+.ppic.walk .glow{animation:walkp 4.5s ease-in-out forwards}
+@keyframes walkp{0%{opacity:0;transform:translate(-50%,-50%) translateY(160%) scale(.6)}15%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) translateY(-260%) scale(1.1)}}
+.choices{display:grid;gap:8px;margin:10px 0}
+.choices button{text-align:left;border-radius:12px;padding:10px 14px;background:#2a2333;color:#ece3d6;border-color:#4a405a}
+.choices button.right{background:#e8b64c;color:#1a1206;border-color:#e8b64c}
+.choices button.wrong{opacity:.55}
+#pAns{display:none}#pAns.on{display:block}
+
+/* side by side */
+#side{background:var(--bg)}
+.tbl{overflow-x:auto;border-radius:14px;border:1px solid var(--line);background:var(--panel)}
+.tbl table{border-collapse:collapse;min-width:960px;width:100%;font-size:15px}
+.tbl th,.tbl td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+.tbl thead th{font-family:Marcellus,serif;font-weight:400;font-size:18px;color:var(--gold);background:light-dark(#f7f0e2,#261f16);position:sticky;top:0}
+.tbl tbody th{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);font-weight:700;width:120px;background:light-dark(#fbf7ef,#1e1912);position:sticky;left:0}
+.tbl td img{width:44px;height:44px;object-fit:contain;display:block;margin-bottom:4px}
+
+/* old and new */
+#newc{background:var(--band2)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.verse p{margin:0 0 .55em;line-height:1.7}.verse sup{color:var(--gold);font-weight:700;font-size:12px;margin-right:3px}
+mark{background:none;color:inherit;border-radius:4px;padding:0 2px;transition:background .3s}
+.hl mark.on{background:light-dark(#f5dc9a,#5a4416)}
+.hlbar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.hlbar button{min-height:38px;font-size:14px}
+
+/* more */
+#more{background:var(--bg)}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.mgrid .card h3{font-size:19px;margin:0 0 4px}
+#views{background:var(--band2)}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+</style>
+</head>
+<body>
+<nav class="ltown-bar" aria-label="Lampertown"><a class="ltb-brand" href="../index.html#home"><img src="data:image/webp;base64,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" alt="">Lampertown</a><span class="ltb-here">The Covenants Study</span><span class="ltb-sp"></span><a class="ltb-back" href="../index.html#garden">&lsaquo; Back to the Study Garden</a></nav>
+
+<header class="band"><div class="wrap">
+  <p class="kick"><a href="../index.html#home">Home</a> › <a href="../index.html#garden">The Study Garden</a> › The Covenants</p>
+  <h1>The Covenants Study</h1>
+  <p>A covenant is a binding promise, sealed and witnessed, that sets the terms of a relationship. Again and again God bound Himself to people by covenant: to Noah after the flood, to Abraham under the stars, to Israel at Sinai, to David on his throne, and at last in the blood of Jesus. Walk the Road of Promise through all five gates, open each covenant with the same seven questions, and watch every promise arrive at the cross.</p>
+  <nav class="jump"><a href="#road">The Road of Promise</a><a href="#files">The five covenants</a><a href="#pieces">Between the pieces</a><a href="#side">Side by side</a><a href="#newc">Old and new</a><a href="#more">Other covenants</a><a href="#views">How Christians read them</a></nav>
+</div></header>
+
+<section class="band" id="road"><div class="wrap">
+  <div class="roadwrap"><div class="strip" id="strip" tabindex="0" aria-label="The Road of Promise; scroll sideways"><div class="track" id="track"></div></div></div>
+  <div class="roadbar">
+    <button id="walk" aria-pressed="false">Walk the road ›</button>
+    <div class="prog" aria-hidden="true"><i id="prog"></i></div>
+    <span class="note" style="color:#b7a98b">Drag or scroll sideways. Tap a gate to open that covenant.</span>
+  </div>
+  <h2 style="color:#fff4de;margin-top:22px">The Road of Promise</h2>
+  <p class="lede">One road, five gates, about two thousand years. It starts on the slopes of Ararat with a rainbow, passes under Abraham's stars and the smoke of Sinai, climbs to David's Jerusalem, and comes out at sunrise on a hill outside the city, where three crosses stand beyond the last gate.</p>
+</div></section>
+
+<section class="band" id="files"><div class="wrap">
+  <h2>The five covenants</h2>
+  <p class="lede">The same seven questions for each one: with whom, what God promised, the sign, how it was sealed, its terms in Scripture's own words, the key verses, and how it is fulfilled in Christ.</p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div id="file" role="tabpanel" aria-live="polite"></div>
+</div></section>
+
+<section class="band" id="pieces"><div class="wrap">
+  <h2>Who walked between the pieces?</h2>
+  <p class="lede">Genesis 15 records one of the strangest scenes in the Bible. Abram asked, "Lord GOD, whereby shall I know that I shall inherit it?" (15:8). God told him to bring a heifer, a goat, a ram, a turtledove and a young pigeon. Abram cut the animals in two and laid the halves opposite each other, and drove the birds of prey away until the sun went down.</p>
+  <div class="pgrid">
+    <div>
+      <div class="ppic dim" id="ppic"><img src="img/bd_pieces.jpg" alt="Night: animal halves laid in two rows, a path between them, Abram asleep nearby"><div class="glow"></div></div>
+      <p class="note" style="margin-top:10px">In the ancient world, the parties to a covenant could walk between divided animals, as if to say, "May this be done to me if I break my word." Jeremiah 34:18 describes exactly this: men "cut the calf in twain, and passed between the parts thereof".</p>
+    </div>
+    <div class="card">
+      <h3>Before you read verse 17</h3>
+      <p style="margin-top:0">Abram fell into "a deep sleep" and "an horror of great darkness fell upon him" (15:12). Then something passed between the pieces. Who walked the path?</p>
+      <div class="choices" id="choices">
+        <button data-a="abram">Abram alone</button>
+        <button data-a="both">Abram and God together</button>
+        <button data-a="god">God alone</button>
+      </div>
+      <div id="pAns" aria-live="polite">
+        <blockquote>"And it came to pass, that, when the sun went down, and it was dark, behold a smoking furnace, and a burning lamp that passed between those pieces. In the same day the LORD made a covenant with Abram."<small>Genesis 15:17–18, KJV</small></blockquote>
+        <p><b>Only God passed through.</b> The smoke and fire are signs of His presence, like the pillar of cloud and fire in the wilderness and the smoke and fire on Sinai (Exodus 13:21; 19:18). Abram was asleep. God took the whole weight of the oath on Himself.</p>
+        <p style="margin-bottom:0">Hebrews draws out the point: "For when God made promise to Abraham, because he could swear by no greater, he sware by himself… that by two immutable things, in which it was impossible for God to lie, we might have a strong consolation, who have fled for refuge to lay hold upon the hope set before us" (Hebrews 6:13, 18).</p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="side"><div class="wrap">
+  <h2>Side by side</h2>
+  <p class="lede">All five on one table. Scroll sideways on a small screen.</p>
+  <div class="tbl"><table id="tbl"></table></div>
+  <p class="note">The King James Version uses both "covenant" and "testament" for the same Greek word, <i>diatheke</i>. "This cup is the new testament in my blood" (Luke 22:20) and "a new covenant" (Hebrews 8:8) speak of the same thing; that is why the two halves of the Bible are called the Old and New Testaments.</p>
+</div></section>
+
+<section class="band" id="newc"><div class="wrap">
+  <h2>Old and new: Jeremiah 31 beside Hebrews 8</h2>
+  <p class="lede">Jeremiah promised a new covenant about six hundred years before Christ. Hebrews quotes the whole promise and says it has come. Tap a phrase below to see it in both.</p>
+  <div class="hlbar" id="hlbar">
+    <button data-h="new">"a new covenant"</button><button data-h="not">"not according to"</button><button data-h="heart">written in their hearts</button><button data-h="know">all shall know me</button><button data-h="forgive">remember no more</button>
+  </div>
+  <div class="two hl" id="hl">
+    <div class="card verse"><h3>Jeremiah 31:31–34</h3>
+      <p><sup>31</sup>Behold, the days come, saith the LORD, that I will make <mark data-h="new">a new covenant</mark> with the house of Israel, and with the house of Judah:</p>
+      <p><sup>32</sup><mark data-h="not">Not according to the covenant that I made with their fathers</mark> in the day that I took them by the hand to bring them out of the land of Egypt; which my covenant they brake, although I was an husband unto them, saith the LORD:</p>
+      <p><sup>33</sup>But this shall be the covenant that I will make with the house of Israel; After those days, saith the LORD, <mark data-h="heart">I will put my law in their inward parts, and write it in their hearts</mark>; and will be their God, and they shall be my people.</p>
+      <p><sup>34</sup>And they shall teach no more every man his neighbour, and every man his brother, saying, Know the LORD: for <mark data-h="know">they shall all know me, from the least of them unto the greatest of them</mark>, saith the LORD: for I will forgive their iniquity, and <mark data-h="forgive">I will remember their sin no more</mark>.</p>
+    </div>
+    <div class="card verse"><h3>Hebrews 8:8–12</h3>
+      <p><sup>8</sup>For finding fault with them, he saith, Behold, the days come, saith the Lord, when I will make <mark data-h="new">a new covenant</mark> with the house of Israel and with the house of Judah:</p>
+      <p><sup>9</sup><mark data-h="not">Not according to the covenant that I made with their fathers</mark> in the day when I took them by the hand to lead them out of the land of Egypt; because they continued not in my covenant, and I regarded them not, saith the Lord.</p>
+      <p><sup>10</sup>For this is the covenant that I will make with the house of Israel after those days, saith the Lord; <mark data-h="heart">I will put my laws into their mind, and write them in their hearts</mark>: and I will be to them a God, and they shall be to me a people:</p>
+      <p><sup>11</sup>And they shall not teach every man his neighbour, and every man his brother, saying, Know the Lord: for <mark data-h="know">all shall know me, from the least to the greatest</mark>.</p>
+      <p><sup>12</sup>For I will be merciful to their unrighteousness, and their sins and their iniquities <mark data-h="forgive">will I remember no more</mark>.</p>
+    </div>
+  </div>
+  <div class="two" style="margin-top:18px">
+    <div class="card"><h3>What changed?</h3><p style="margin:0">The fault was not in God's law, which Paul calls "holy, and just, and good" (Romans 7:12), but in the people: "finding fault with them" (Hebrews 8:8). The old covenant was written on tables of stone; the new is written on the heart (2 Corinthians 3:3). Hebrews concludes, "In that he saith, A new covenant, he hath made the first old. Now that which decayeth and waxeth old is ready to vanish away" (8:13).</p></div>
+    <div class="card"><h3>One small difference</h3><p style="margin:0">Where Jeremiah reads "although I was an husband unto them", Hebrews reads "and I regarded them not". Hebrews is quoting the Greek translation of the Old Testament, the Septuagint, which read the Hebrew verb differently. Both describe the same broken covenant from two sides: God's faithfulness, and His response to their unfaithfulness.</p></div>
+  </div>
+  <div class="card" style="margin-top:18px">
+    <div class="file" style="gap:18px"><div class="pic" style="aspect-ratio:16/9;position:relative;border-radius:12px;overflow:hidden"><img src="img/bd_veil.jpg" alt="The great veil of the temple torn from top to bottom, light pouring through" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></div>
+    <div><h3>The way into the holiest</h3><blockquote>"Having therefore, brethren, boldness to enter into the holiest by the blood of Jesus, By a new and living way, which he hath consecrated for us, through the veil, that is to say, his flesh."<small>Hebrews 10:19–20, KJV</small></blockquote><p style="margin:0">At the moment Jesus died, "the veil of the temple was rent in twain from the top to the bottom" (Matthew 27:51). Under the old covenant only the high priest went behind the veil, once a year, with blood (Hebrews 9:7). Under the new, the way is open to everyone who comes through Christ.</p></div></div>
+  </div>
+</div></section>
+
+<section class="band" id="more"><div class="wrap">
+  <h2>Other covenants Scripture names</h2>
+  <p class="lede">The five on the road carry the main story, but the word "covenant" appears nearly three hundred times in the King James Bible. Here are others the text names.</p>
+  <div class="mgrid" id="mgrid"></div>
+</div></section>
+
+<section class="band" id="views"><div class="wrap">
+  <h2>How Christians read the covenants</h2>
+  <p class="lede">Believers who agree on the gospel have read the relationship between the covenants in different ways. This page doesn't settle the question; here is a short, fair summary of the main frameworks so you can study them for yourself.</p>
+  <div class="vgrid">
+    <div class="card"><h3>Covenant theology</h3><p style="margin:0">Sees one "covenant of grace" running through all of Scripture, administered differently in each covenant, with the church as the continuation of God's one people. Often also speaks of a "covenant of works" with Adam (reading Hosea 6:7 that way). Common in Reformed and Presbyterian churches.</p></div>
+    <div class="card"><h3>Dispensationalism</h3><p style="margin:0">Stresses distinct stages ("dispensations") in God's dealings, and keeps a clear distinction between Israel and the church. Many dispensationalists expect the land and throne promises to Abraham and David to be fulfilled to the nation of Israel in a future millennial kingdom. Common in many Baptist, Bible and independent churches.</p></div>
+    <div class="card"><h3>Positions in between</h3><p style="margin:0">Progressive dispensationalism, new covenant theology and progressive covenantalism each take a middle path: for example, seeing more continuity between the covenants than classic dispensationalism, while reading the Sinai covenant as fully fulfilled and replaced in Christ.</p></div>
+  </div>
+  <p class="note" style="margin-top:12px">All of these agree on what Hebrews says plainly: Jesus is "the mediator of a better covenant, which was established upon better promises" (Hebrews 8:6).</p>
+</div></section>
+
+<section class="band" style="background:linear-gradient(180deg,#1d160d,#0f0c08);color:#f1e7d3"><div class="wrap" style="max-width:860px;text-align:center">
+  <h2 style="color:#fff4de">Every promise, kept in Him</h2>
+  <blockquote style="border:0;padding:0;font-size:22px;color:#f6e3b4">"For all the promises of God in him are yea, and in him Amen, unto the glory of God by us."<small style="color:#cdbf9f">2 Corinthians 1:20, KJV</small></blockquote>
+  <div id="gospel" style="max-width:720px;margin:18px auto 0;text-align:left"></div>
+</div></section>
+
+<script src="../gospel-thread.js"></script>
+<script src="covenants-data.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s), C=window.COVENANTS, V='?v=1';
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- the road: five 3200×1800 panels, 240 px overlap, served at 2400×1350 ---------- */
+const PW=3200, OV=240, STEP=PW-OV, N=C.length, TOTAL=STEP*(N-1)+PW, GX=1600, GY=425; // gate centre x, lintel y (panel px)
+const track=$('#track'), strip=$('#strip');
+track.innerHTML=C.map((c,i)=>`<img class="pn${i?' m':''}" src="img/${c.gate}.webp${V}" alt="${esc(c.name)}: the gate on the Road of Promise" draggable="false">`).join('')
+ +C.map((c,i)=>`<button class="gate" data-i="${i}" aria-label="Open ${esc(c.name)}"><span class="lintel">${esc(c.n)}</span><span class="open">${esc(c.ref.split(';')[0])} ›</span></button>`).join('');
+function layout(){const h=strip.clientHeight,k=h/1800;track.style.width=TOTAL*k+'px';
+  track.querySelectorAll('.pn').forEach((im,i)=>{im.style.left=i*STEP*k+'px';im.style.width=PW*k+'px';im.style.setProperty('--ov',OV*k+'px')});
+  track.querySelectorAll('.gate').forEach((g,i)=>{g.style.left=(i*STEP+GX)*k+'px';g.style.top=(GY-28)*k+'px';g.style.gap=880*k+'px'});}
+addEventListener('resize',layout);layout();
+strip.addEventListener('scroll',()=>{$('#prog').style.width=strip.scrollLeft/Math.max(1,strip.scrollWidth-strip.clientWidth)*100+'%'},{passive:true});
+let d=null;
+strip.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.target.closest('.gate'))return;d={x:e.clientX,s:strip.scrollLeft};strip.classList.add('drag')});
+addEventListener('pointermove',e=>{if(d)strip.scrollLeft=d.s-(e.clientX-d.x)});
+addEventListener('pointerup',()=>{d=null;strip.classList.remove('drag')});
+strip.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&strip.scrollWidth>strip.clientWidth){const max=strip.scrollWidth-strip.clientWidth;if((e.deltaY>0&&strip.scrollLeft<max-1)||(e.deltaY<0&&strip.scrollLeft>0)){strip.scrollLeft+=e.deltaY;e.preventDefault()}}},{passive:false});
+strip.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){strip.scrollLeft+=strip.clientWidth*.6;e.preventDefault()}if(e.key==='ArrowLeft'){strip.scrollLeft-=strip.clientWidth*.6;e.preventDefault()}});
+const gateX=i=>{const k=strip.clientHeight/1800;return (i*STEP+GX)*k-strip.clientWidth/2};
+let walking=0,wi=0;
+function stopWalk(){clearTimeout(walking);walking=0;$('#walk').setAttribute('aria-pressed','false');$('#walk').textContent='Walk the road ›'}
+$('#walk').onclick=()=>{if(walking)return stopWalk();$('#walk').setAttribute('aria-pressed','true');$('#walk').textContent='Pause';wi=0;
+  const step=()=>{strip.scrollLeft=gateX(wi);openFile(wi,false);wi++;walking=wi<N?setTimeout(step,5200):(setTimeout(stopWalk,4000),1)};step()};
+track.addEventListener('click',e=>{const g=e.target.closest('.gate');if(!g)return;stopWalk();openFile(+g.dataset.i,true)});
+
+/* ---------- the files ---------- */
+let cur=0,alt=false;
+$('#tabs').innerHTML=C.map((c,i)=>`<button role="tab" data-i="${i}" aria-selected="false">${esc(c.n)}</button>`).join('');
+$('#tabs').onclick=e=>{const b=e.target.closest('button');if(b)openFile(+b.dataset.i,false)};
+function openFile(i,scroll){cur=i;alt=false;const c=C[i];
+  $('#tabs').querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-selected',k===i));
+  const F=[['With whom',c.with],['The promise',c.promise],['The sign',c.sign],['Sealed with',c.sealed],['Its terms',c.terms]];
+  $('#file').innerHTML=`<div class="file"><div><div class="pic"><img id="fimg" src="img/${c.bd}.jpg${V}" alt="">${c.bd2?'<button class="swap" id="swap">Another scene ›</button>':''}</div>
+    <h4 style="margin-top:16px">Key verses</h4>${c.key.map(k=>`<blockquote>"${esc(k[1])}"<small>${esc(k[0])}, KJV</small></blockquote>`).join('')}</div>
+    <div><p class="note" style="margin:0">${esc(c.when)} · ${esc(c.ref)}</p><h3 style="font-size:28px">${esc(c.name)}</h3><div class="facts">${F.map(f=>`<div class="fact"><b>${f[0]}</b><span>${esc(f[1])}</span></div>`).join('')}</div>
+    <div class="card christ"><h4>Fulfilled in Christ</h4><p style="margin:0">${esc(c.christ)}</p></div></div></div>`;
+  if(c.bd2)$('#swap').onclick=()=>{alt=!alt;$('#fimg').src=`img/${alt?c.bd2:c.bd}.jpg${V}`};
+  if(scroll)$('#files').scrollIntoView({behavior:'smooth'});
+  if(location.hash!=='#c-'+c.id)history.replaceState(null,'','#c-'+c.id);
+}
+const h=location.hash.match(/^#c-(\w+)/);openFile(h?Math.max(0,C.findIndex(c=>c.id===h[1])):0,false);
+if(h)setTimeout(()=>$('#files').scrollIntoView(),300);
+
+/* ---------- between the pieces ---------- */
+$('#choices').onclick=e=>{const b=e.target.closest('button');if(!b||$('#pAns').classList.contains('on'))return;
+  $('#choices').querySelectorAll('button').forEach(x=>x.classList.add(x.dataset.a==='god'?'right':'wrong'));
+  const p=$('#ppic');p.classList.remove('walk');void p.offsetWidth;p.classList.add('walk');setTimeout(()=>p.classList.remove('dim'),4200);
+  $('#pAns').classList.add('on')};
+
+/* ---------- side by side ---------- */
+const rows=[['Made with','with'],['Promise','promise'],['Sign','sign'],['Sealed with','sealed'],['Terms','terms']];
+$('#tbl').innerHTML=`<thead><tr><th></th>${C.map(c=>`<th><img src="img/${c.ic}.webp${V}" alt="" style="width:40px;height:40px;object-fit:contain;display:block;margin-bottom:4px">${esc(c.n)}<div class="note" style="font-family:'Source Sans 3';font-size:13px">${esc(c.ref.split(';')[0])}</div></th>`).join('')}</tr></thead><tbody>`+
+  rows.map(r=>`<tr><th>${r[0]}</th>${C.map(c=>`<td>${esc(c[r[1]])}</td>`).join('')}</tr>`).join('')+`<tr><th>In Christ</th>${C.map(c=>`<td>${esc(c.christ)}</td>`).join('')}</tr></tbody>`;
+
+/* ---------- old and new ---------- */
+$('#hlbar').onclick=e=>{const b=e.target.closest('button');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';
+  $('#hlbar').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b&&on));
+  document.querySelectorAll('#hl mark').forEach(m=>m.classList.toggle('on',on&&m.dataset.h===b.dataset.h))};
+
+/* ---------- more ---------- */
+$('#mgrid').innerHTML=window.MORE_COVENANTS.map(m=>`<div class="card"><h3>${esc(m[0])}</h3><p class="note" style="margin:0 0 6px">${esc(m[1])}</p><blockquote style="margin:6px 0">"${esc(m[2])}"</blockquote><p style="margin:0;font-size:15px">${esc(m[3])}</p></div>`).join('');
+
+/* ---------- gospel ---------- */
+try{$('#gospel').innerHTML=window.GOSPEL.card('covenants')}catch(e){}
+}
+</script>
+<script>
+(()=>{let on=false;try{on=localStorage.getItem('lt-teacher')==='1'}catch(e){} if(!on)return;
+ const b=document.createElement('a');b.href='../present.html?p=covenants';b.target='_blank';b.rel='noopener';b.textContent='Present to a class';
+ b.title='Teach the Covenants to a class on a TV or projector, with your own notes';
+ b.style.cssText='position:fixed;right:14px;bottom:14px;z-index:9000;display:inline-flex;align-items:center;gap:6px;background:linear-gradient(#f2c063,#c27a22);color:#24180a;border:1px solid #a9661a;border-radius:999px;padding:9px 16px;font:800 14px "Source Sans 3",system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.35)';
+ document.body.appendChild(b)})();
+</script>
+<script src="/hit.js" defer></script>
+</body>
+</html>

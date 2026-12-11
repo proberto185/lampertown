@@ -12,7 +12,7 @@
     "not_found_handling": "404-page",
     "run_worker_first": ["/api/*", "/town/home/professor/*", "/life-of-jesus/miracles/*/*.mp4",
       "/present", "/present.html", "/armor-present", "/armor-present.html", "/life-of-jesus/present", "/life-of-jesus/present.html",
-      "/library/present-stage", "/library/present-stage.html", "/tabernacle/present-stage", "/tabernacle/present-stage.html", "/vine/present-stage", "/vine/present-stage.html", "/noahs-ark/present-stage", "/noahs-ark/present-stage.html", "/david-goliath/present-stage", "/david-goliath/present-stage.html", "/prophets/present-stage", "/prophets/present-stage.html", "/lesson-builder", "/lesson-builder.html"]
+      "/library/present-stage", "/library/present-stage.html", "/tabernacle/present-stage", "/tabernacle/present-stage.html", "/vine/present-stage", "/vine/present-stage.html", "/noahs-ark/present-stage", "/noahs-ark/present-stage.html", "/david-goliath/present-stage", "/david-goliath/present-stage.html", "/prophets/present-stage", "/prophets/present-stage.html", "/covenants/present-stage", "/covenants/present-stage.html", "/lesson-builder", "/lesson-builder.html"]
   },
   // the notes database (Cloudflare D1). The Worker creates its own table on first use.
   "d1_databases": [

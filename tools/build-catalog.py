@@ -48,6 +48,7 @@ PIECES = [  # presenter key, page, name, where it opens normally
     ('vine', 'vine/present-stage.html', 'The Vine Study', 'index.html#vine'),
     ('ark', 'noahs-ark/present-stage.html', "Noah's Ark and the Flood", 'noahs-ark/index.html'),
     ('david', 'david-goliath/present-stage.html', 'David and Goliath', 'david-goliath/index.html'),
+    ('covenants', 'covenants/present-stage.html', 'The Covenants Study', 'covenants/index.html'),
     ('prophets', 'prophets/present-stage.html', 'The Prophets', 'prophets/index.html'),
 ]
 
