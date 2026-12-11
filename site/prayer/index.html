@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Prayer Ledger</title>
-<meta name="claude:search" content="A phone-first prayer journal for logging prayer requests quickly, praying through the ones still open, and marking them answered with an optional note. Each entry holds a name, the request, the date, who it is for, a follow-up date and a private flag that hides the details until tapped. An open Bible fills the top as a faded backdrop over a night-blue sky, with warm parchment cards and lamp-brown buttons. Prayers can be filed under the person's own tabs such as Church or Family. It works offline, keeps everything on the phone, and offers a backup file and restore.">
+<meta name="claude:search" content="A phone-first prayer journal for logging prayer requests quickly, praying through the ones still open, and marking them answered with an optional note. Each entry holds a name, the request, the date, who it is for, a follow-up date and a private flag that hides the details until tapped. An open Bible fills the top as a faded backdrop over a night-blue sky, with warm parchment cards and lamp-brown buttons. Each prayer can get dated updates over time. Prayers can be filed under the person's own tabs such as Church or Family. It works offline, keeps everything on the phone, and offers a backup file and restore.">
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Prayers"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -60,8 +60,16 @@ main{padding:16px max(5vw,14px) calc(env(safe-area-inset-bottom) + 110px)}
 .date{color:var(--soft);font-size:13px;white-space:nowrap}
 .for{color:var(--soft);font-size:14px;margin-top:2px}
 .req{margin:8px 0 4px;white-space:pre-wrap;overflow-wrap:anywhere}
-.hidden .req,.hidden .for,.hidden .note{filter:blur(7px);user-select:none}
+.hidden .req,.hidden .for,.hidden .note,.hidden .upds{filter:blur(7px);user-select:none}
 .priv{display:inline-flex;align-items:center;gap:5px;font-size:13px;color:var(--soft);border:0;background:none;padding:6px 0;min-height:32px}
+.upds{list-style:none;margin:10px 0 2px;padding:0 0 0 12px;border-left:2px solid light-dark(#d8c299,#3a4d73);display:grid;gap:8px}
+.upds li{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
+.upds time{display:block;font-size:12.5px;font-weight:700;color:var(--gold);white-space:nowrap}
+.more-upd{border:0;background:none;color:var(--soft);font-size:14px;padding:4px 0;min-height:32px;text-decoration:underline}
+.addupd{border:0;background:none;color:var(--gold);font-weight:700;font-size:14px;padding:6px 0;min-height:36px}
+.uhist{max-height:34vh;overflow:auto;margin:0}
+.uhist li{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.uhist .x{border:0;background:none;color:var(--danger);font-size:13px;min-height:32px;flex:none}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .tag{font-size:13px;padding:3px 9px;border-radius:99px;background:var(--bg);color:var(--soft);white-space:nowrap}
 .tag.due{background:var(--gold-bg);color:var(--gold);font-weight:600}
@@ -164,6 +172,14 @@ details .row,details .chk{margin-top:8px}
   <button type="button" class="btn link del" id="delete" hidden>Delete this request</button>
 </div></form>
 
+<form class="sheet" id="upd" aria-label="Add an update"><div class="wrap">
+  <h2>Update</h2>
+  <p id="u-who" style="margin:0;color:var(--soft)"></p>
+  <label>What's new?<textarea id="u-text" placeholder="e.g. Surgery went well, recovering at home" required></textarea></label>
+  <p style="margin:-4px 0 0;font-size:14px;color:var(--soft)">Saved with today's date and time.</p>
+  <div class="foot"><button type="button" class="btn" id="u-cancel">Cancel</button><button type="submit" class="btn primary">Save update</button></div>
+  <ol class="upds uhist" id="u-hist"></ol>
+</div></form>
 <form class="sheet" id="answer" aria-label="Mark answered"><div class="wrap">
   <h2>Answered prayer</h2>
   <p id="a-who" style="margin:0;color:var(--soft)"></p>
@@ -237,13 +253,25 @@ function renderPick(){
 }
 function status(t){$('status').textContent=t}
 
+/* updates: dated notes added to a prayer over time, newest first; the original request is never changed */
+const stamp=ms=>{const d=new Date(ms),t=new Date();return d.toLocaleDateString(undefined,{month:'short',day:'numeric',...(d.getFullYear()!==t.getFullYear()?{year:'numeric'}:{})})+', '+d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})};
+const ups=i=>(Array.isArray(i.updates)?i.updates:[]).filter(u=>u&&u.text).slice().sort((a,b)=>b.at-a.at);
+const openUpd=new Set();
+function updList(i){const u=ups(i);if(!u.length)return'';const all=openUpd.has(i.id),show=all?u:u.slice(0,2);
+  return `<ol class="upds">${show.map(x=>`<li><time>${esc(stamp(x.at))}</time>${esc(x.text)}</li>`).join('')}</ol>`+
+    (u.length>2?`<button class="more-upd" data-a="moreupd">${all?'Show fewer':'Show all '+u.length+' updates'}</button>`:'')}
+let updating=null;
+function startUpd(it){updating=it.id;$('u-who').textContent=it.private&&!shown.has(it.id)?'For '+it.name:it.name+': '+it.req;$('u-text').value='';drawHist();openSheet('upd');setTimeout(()=>$('u-text').focus(),60)}
+function drawHist(){const it=items[updating];const u=it?ups(it):[];
+  $('u-hist').innerHTML=u.map(x=>`<li><span><time>${esc(stamp(x.at))}</time>${esc(x.text)}</span><button type="button" class="x" data-at="${x.at}">Remove</button></li>`).join('');$('u-hist').hidden=!u.length}
+
 function render(){
   const all=live();
   const open=all.filter(i=>!i.answered),ans=all.filter(i=>i.answered);
   $('count').textContent=open.length?`${open.length} ${open.length===1?'request':'requests'} to pray for`+(ans.length?` · ${ans.length} answered`:''):(ans.length?`All caught up · ${ans.length} answered`:'Nothing logged yet');
   const q=$('q').value.trim().toLowerCase();
   renderTabs();
-  let rows=(view==='open'?open:ans).filter(i=>(tabSel==='all'||tabOf(i)===tabSel)&&(!q||[i.name,i.req,i.for,i.note].join(' ').toLowerCase().includes(q)));
+  let rows=(view==='open'?open:ans).filter(i=>(tabSel==='all'||tabOf(i)===tabSel)&&(!q||[i.name,i.req,i.for,i.note,...ups(i).map(u=>u.text)].join(' ').toLowerCase().includes(q)));
   rows.sort(view==='open'?(a,b)=>(b.date||'').localeCompare(a.date||'')||b.created-a.created:(a,b)=>(b.answeredOn||'').localeCompare(a.answeredOn||''));
   const t=today();
   $('list').innerHTML=rows.length?rows.map(i=>{
@@ -254,7 +282,9 @@ function render(){
       ${i.for?`<div class="for">For ${esc(i.for)}</div>`:''}
       <div class="req">${esc(i.req)}</div>
       ${i.private?`<button class="priv" data-a="peek">${hide?'🔒 Private · tap to show':'🔓 Private · tap to hide'}</button>`:''}
+      ${updList(i)}
       <div class="tags">
+        <button class="addupd" data-a="update">+ Add update</button>
         ${i.followUp&&!i.answered?`<span class="tag${due?' due':''}">${due?'Follow up now':'Follow up '+esc(nice(i.followUp))}</span>`:''}
       </div>
       ${i.answered?`<div class="note"><b>Answered ${esc(nice(i.answeredOn))}</b>${i.note?esc(i.note):'<span style="color:var(--soft)">No note</span>'}</div>`:''}
@@ -267,7 +297,7 @@ function render(){
 }
 
 function openSheet(id){$('veil').classList.add('on');$(id).classList.add('on')}
-function closeSheets(){$('veil').classList.remove('on');for(const x of['edit','answer','backup','tabsheet'])$(x).classList.remove('on');editing=answering=null;document.activeElement?.blur?.()}
+function closeSheets(){$('veil').classList.remove('on');for(const x of['edit','answer','backup','tabsheet','upd'])$(x).classList.remove('on');editing=answering=null;document.activeElement?.blur?.()}
 function startEdit(it){
   editing=it?it.id:null;
   $('edit-h').textContent=it?'Edit request':'New request';
@@ -304,6 +334,8 @@ $('list').addEventListener('click',e=>{
   if(a==='peek'){shown.has(it.id)?shown.delete(it.id):shown.add(it.id);render()}
   else if(a==='pray')put({...it,prayed:(it.prayed||0)+1,lastPrayed:today()});
   else if(a==='edit')startEdit(it);
+  else if(a==='update')startUpd(it);
+  else if(a==='moreupd'){openUpd.has(it.id)?openUpd.delete(it.id):openUpd.add(it.id);render()}
   else if(a==='answer'){answering=it.id;$('a-who').textContent=it.private?'For '+it.name:it.name+': '+it.req;$('a-note').value='';$('a-date').value=today();openSheet('answer')}
   else if(a==='reopen'){const before={...it};put({...it,answered:false});toast('Moved back to Praying',()=>put(before))}
 });
@@ -343,6 +375,14 @@ for(const [k,src] of [['hands','art/praying-hands.webp'],['answered','art/answer
   const im=new Image();im.onload=()=>{ART[k]=true;
     if(k==='flourish'){$('flourish').src=src;$('flourish').hidden=false}
     else if(k==='paper')document.body.style.setProperty('--paper','url('+src+')');else render()};im.src=src}
+
+/* update handlers */
+$('u-cancel').onclick=closeSheets;
+$('upd').addEventListener('submit',e=>{e.preventDefault();const it=items[updating],text=$('u-text').value.trim();if(!it||!text)return;
+  put({...it,updates:[...(it.updates||[]),{at:Date.now(),text}]});closeSheets();toast('Update saved',null)});
+$('u-hist').addEventListener('click',e=>{const b=e.target.closest('[data-at]');if(!b)return;const it=items[updating];if(!it)return;
+  if(!b.dataset.sure){b.dataset.sure='1';b.textContent='Tap to remove';return}
+  const at=+b.dataset.at,before={...it};put({...it,updates:(it.updates||[]).filter(u=>u.at!==at)});drawHist();toast('Update removed',()=>{put(before);drawHist()})});
 
 /* tab handlers */
 function openTab(t){tabEditing=t?t.id:null;$('t-h').textContent=t?'Edit tab':'New tab';$('t-name').value=t?t.name:'';

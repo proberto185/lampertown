@@ -1,7 +1,7 @@
 /* Prayer Ledger offline support: keeps the app and its art on the device so it opens with no internet.
    The app's pages and art are served from this cache first and refreshed in the background;
    /api calls always go to the network. Bump VERSION when files here change. */
-const VERSION = 'prayer-v3';
+const VERSION = 'prayer-v4';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 
   'art/backdrop.jpg', 'art/praying-hands.webp', 'art/answered.webp', 'art/flourish.webp', 'art/parchment.jpg',
   'art/icon-180.png', 'art/icon-192.png', 'art/icon-512.png'];
