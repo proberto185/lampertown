@@ -11,6 +11,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#efeae0,#16130e);--panel:light-dark(#ffffff,#221d16);--ink:light-dark(#241c12,#eee6d8);--soft:light-dark(#62574a,#b5a993);--gold:light-dark(#9a6a10,#e8b64c);--line:light-dark(#d8ccb6,#3d3326);--band2:light-dark(#e6dfd1,#1c1812);--bronze:light-dark(#8a5a1c,#d29a4c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0 0 .4em}
 h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:21px}
@@ -111,7 +112,7 @@ header p{color:#e3d7c1;max-width:70ch}
 #map{background:var(--bg)}
 .mapgrid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;align-items:start}
 @media(max-width:900px){.mapgrid{grid-template-columns:minmax(0,1fr)}}
-.mapbox{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#e7dcc2}
+.mapbox{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#5d6b3c}
 .mapbox svg{display:block;width:100%;height:auto}
 .mapbox text{font-family:"Source Sans 3",sans-serif}
 .route{fill:none;stroke-linecap:round;stroke-linejoin:round}
@@ -123,6 +124,23 @@ header p{color:#e3d7c1;max-width:70ch}
 #fit table{width:100%;border-collapse:collapse;font-size:15px}
 #fit td,#fit th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
 #fit th{font-size:14px;color:var(--soft);font-weight:600}
+
+/* tabs */
+.tabs{position:sticky;top:48px;z-index:50;background:light-dark(#f7f2e7,#1d1811);border-bottom:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.tabrow{max-width:1240px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);scrollbar-width:none}
+.tabrow::-webkit-scrollbar{display:none}
+.tabrow button{flex:none;white-space:nowrap}
+.tabrow button[aria-selected=true]{background:var(--gold);border-color:var(--gold);color:#1a1206}
+.panel[hidden]{display:none}
+.panel{min-height:60vh}
+.nextp{margin:26px 0 0;text-align:right}
+.next{background:var(--gold);border-color:var(--gold);color:#1a1206}
+#phys .next{background:#e8b64c;border-color:#e8b64c}
+header.band{transition:background-image .6s}
+#ending{background:linear-gradient(180deg,#1d160d,#0f0c08);color:#efe5d2}
+#ending h2{color:#fff4de}#ending blockquote small{color:#cbbd9f}
+#ending p{color:#d8ccb4;max-width:70ch}
+#gosp{margin-top:18px}
 </style>
 </head>
 <body>
@@ -132,10 +150,17 @@ header p{color:#e3d7c1;max-width:70ch}
   <p class="kick"><a href="../index.html#home">Home</a> › <a href="../index.html#stories">Step inside a story</a> › 1 Samuel 17</p>
   <h1>David and Goliath</h1>
   <p>For forty days a giant shouted across the Valley of Elah, and no one in Israel's army would go down to meet him. Then a shepherd came from Bethlehem with bread and cheese for his brothers. Walk the story, stand beside the giant, put his armor on the scale, and work out what it took for one smooth stone to bring him down.</p>
-  <nav class="jump"><a href="#story">1 · The story</a><a href="#tall">2 · How tall?</a><a href="#weigh">3 · The weigh-in</a><a href="#phys">4 · The stone</a><a href="#map">5 · The map</a><a href="#fit">What Scripture says</a></nav>
 </div></header>
+<nav class="tabs" role="tablist" aria-label="David and Goliath"><div class="tabrow">
+  <button role="tab" id="t-story" aria-controls="story" data-t="story">1 · The story</button>
+  <button role="tab" id="t-tall" aria-controls="tall" data-t="tall">2 · How tall?</button>
+  <button role="tab" id="t-weigh" aria-controls="weigh" data-t="weigh">3 · The weigh-in</button>
+  <button role="tab" id="t-phys" aria-controls="phys" data-t="phys">4 · The stone</button>
+  <button role="tab" id="t-map" aria-controls="map" data-t="map">5 · The map</button>
+  <button role="tab" id="t-fit" aria-controls="fit" data-t="fit">What Scripture says</button>
+</div></nav>
 
-<section class="band" id="story"><div class="wrap">
+<section class="band panel" id="story" role="tabpanel" aria-labelledby="t-story"><div class="wrap">
   <h2>1 · The story, in ten pictures</h2>
   <p class="lede">From two armies on two mountains to a giant face down in the valley. Use the arrows or tap a picture. Each scene gives the verse it comes from.</p>
   <div class="stage" id="stage" tabindex="0" aria-label="Story pictures; use the arrow keys"><img id="simg" alt=""></div>
@@ -147,9 +172,10 @@ header p{color:#e3d7c1;max-width:70ch}
   <p class="steptext" id="stext"></p>
   <p class="stepnote" id="snote"></p>
   <div class="thumbs" id="thumbs"></div>
+  <p class="nextp"><button class="next" data-go="tall">Next: 2 · How tall was Goliath? ›</button></p>
 </div></section>
 
-<section class="band" id="tall"><div class="wrap">
+<section class="band panel" id="tall" role="tabpanel" aria-labelledby="t-tall"><div class="wrap">
   <h2>2 · How tall was Goliath?</h2>
   <p class="lede">The King James Bible gives his height exactly: "six cubits and a span" (1 Samuel 17:4). A cubit was the length from the elbow to the tip of the middle finger, and a span was half a cubit, the width of a spread hand. Everyone below is drawn to the same scale.</p>
   <div class="tallgrid">
@@ -167,9 +193,10 @@ header p{color:#e3d7c1;max-width:70ch}
       <p class="note" style="margin-top:12px">Goliath was not the only giant from Gath. 2 Samuel 21:15–22 names four more "born to the giant in Gath", one with six fingers on each hand and six toes on each foot.</p>
     </aside>
   </div>
+  <p class="nextp"><button class="next" data-go="weigh">Next: 3 · The weigh-in ›</button></p>
 </div></section>
 
-<section class="band" id="weigh"><div class="wrap">
+<section class="band panel" id="weigh" role="tabpanel" aria-labelledby="t-weigh"><div class="wrap">
   <h2>3 · The weigh-in</h2>
   <p class="lede">Scripture weighs two pieces of Goliath's gear in shekels. A shekel weight was about 11.4 grams (0.4 oz), so we can put them on the scale. David's side of the scale holds what he actually carried into the valley.</p>
   <div class="scale">
@@ -202,9 +229,10 @@ header p{color:#e3d7c1;max-width:70ch}
     <div class="card"><b>About 1 lb</b>Everything David carried, stones and all. He came "in the name of the LORD of hosts" (17:45).</div>
   </div>
   <p class="note" style="margin-top:14px">The shekel was a weight before it was a coin, and it varied a little from place to place and century to century (roughly 10 to 13 grams). With any of those values the coat of mail weighs well over 100 pounds.</p>
+  <p class="nextp"><button class="next" data-go="phys">Next: 4 · The physics of one stone ›</button></p>
 </div></section>
 
-<section class="band" id="phys"><div class="wrap">
+<section class="band panel" id="phys" role="tabpanel" aria-labelledby="t-phys"><div class="wrap">
   <h2>4 · The physics of one stone</h2>
   <p class="lede">"And David put his hand in his bag, and took thence a stone, and slang it, and smote the Philistine in his forehead, that the stone sunk into his forehead; and he fell upon his face to the earth" (17:49). How fast did that stone have to be going? Move the sliders and work it out the way an engineer would: with an estimate, a formula and honest uncertainty.</p>
   <div class="pgrid">
@@ -242,9 +270,10 @@ header p{color:#e3d7c1;max-width:70ch}
     <h3>What the numbers show, and what they don't</h3>
     <p style="margin:0">With ordinary numbers the stone carries two to three times the energy needed to crack a normal forehead. Make Goliath's bone twice as thick and an egg-sized stone falls short, but a heavier stone of 150 to 200 g, still an ordinary sling stone, carries enough again. The sling was a real weapon of war: Judges 20:16 describes 700 left-handed men of Benjamin who "could sling stones at an hair breadth, and not miss." But the numbers don't explain the whole story. A stone thrown at the one unarmored spot on a giant, by a shepherd who had never been to war, is exactly what David said it would be: "that all this assembly shall know that the LORD saveth not with sword and spear: for the battle is the LORD's" (17:47).</p>
   </div>
+  <p class="nextp"><button class="next" data-go="map">Next: 5 · The map ›</button></p>
 </div></section>
 
-<section class="band" id="map"><div class="wrap">
+<section class="band panel" id="map" role="tabpanel" aria-labelledby="t-map"><div class="wrap">
   <h2>5 · From Bethlehem to the Valley of Elah</h2>
   <p class="lede">The Philistines camped "between Shochoh and Azekah, in Ephesdammim", and Israel "by the valley of Elah" (17:1–2). Pick a part of the story to trace it on the map.</p>
   <div class="mapgrid">
@@ -259,9 +288,10 @@ header p{color:#e3d7c1;max-width:70ch}
     </aside>
   </div>
   <p class="note" style="margin-top:12px">Places marked with "?" are identified by archaeologists with some uncertainty. Distances are straight-line; the real walk followed the valleys and ridges.</p>
+  <p class="nextp"><button class="next" data-go="fit">Next: What Scripture says ›</button></p>
 </div></section>
 
-<section class="band" id="fit"><div class="wrap">
+<section class="band panel" id="fit" role="tabpanel" aria-labelledby="t-fit"><div class="wrap">
   <h2>What Scripture says</h2>
   <p class="lede">The pictures keep to what 1 Samuel 17 states. Where a picture has to show something the text doesn't describe, such as faces, clothing or the shape of the hills, it is one possible way it looked.</p>
   <div class="grid2">
@@ -285,6 +315,14 @@ header p{color:#e3d7c1;max-width:70ch}
       <p style="margin-bottom:0"><b>The son of Jesse.</b> David was sent by his father to his brothers, and was mocked by them (17:17, 28). Jesus, the Son of David, "came unto his own, and his own received him not" (John 1:11).</p>
     </div>
   </div>
+</div></section>
+
+
+<section class="band" id="ending"><div class="wrap" style="max-width:860px">
+  <h2>The battle is the LORD's</h2>
+  <blockquote>"And all this assembly shall know that the LORD saveth not with sword and spear: for the battle is the LORD's, and he will give you into our hands."<small>1 Samuel 17:47, KJV</small></blockquote>
+  <p>Israel's army stood frozen for forty days because no one could face the giant. God sent a shepherd from Bethlehem to fight for them, and the whole army shared his victory. Centuries later God sent another Shepherd from Bethlehem, the Son of David, to face the enemy none of us could beat. "Forasmuch then as the children are partakers of flesh and blood, he also himself likewise took part of the same; that through death he might destroy him that had the power of death, that is, the devil" (Hebrews 2:14). The victory is His, and He shares it with everyone who trusts Him.</p>
+  <div id="gosp"></div>
 </div></section>
 
 <script src="../gospel-thread.js"></script>
@@ -388,28 +426,41 @@ const R={camps:{n:'The two camps',pts:[],txt:'<h3>The two camps</h3><p>The Phili
  walk:{n:'David\'s walk',pts:[[35.200,31.705],[35.14,31.69],[35.08,31.675],[35.02,31.685],[34.975,31.705]],txt:'<h3>David\'s walk</h3><p>David "rose up early in the morning" and carried the food from Bethlehem down to the camp (17:20): about 23 km (14 miles) in a straight line, down from the hill country of Judah into the lower hills of the Shephelah. He had been going back and forth "to feed his father\'s sheep at Bethlehem" (17:15).</p>'},
  chase:{n:'The chase',pts:[[34.962,31.690],[34.93,31.698],[34.90,31.700],[34.849,31.700]],pts2:[[34.93,31.698],[34.90,31.73],[34.87,31.76],[34.851,31.779]],txt:'<h3>The chase</h3><p>When the Philistines saw their champion was dead, they fled west down the valley. Israel pursued them "until thou come to the valley, and to the gates of Ekron. And the wounded of the Philistines fell down by the way to Shaaraim, even unto Gath, and unto Ekron" (17:52): about 10 km (6 miles) to Gath and 14 km (9 miles) to Ekron.</p>'}};
 const pathOf=pts=>'M'+pts.map(p=>px(p[0],p[1]).map(n=>n.toFixed(1)).join(' ')).join(' L');
-function drawMap(r){
+function drawMap(r){curMap=r;
   const brook=[[35.06,31.665],[35.02,31.672],[34.99,31.684],[34.962,31.690],[34.93,31.698],[34.90,31.700],[34.86,31.703]];
   const [hx]=px(35.04,31.7);
-  let s=`<defs><linearGradient id="hl" x1="0" x2="1"><stop offset="0" stop-color="#e9dfc4"/><stop offset=".5" stop-color="#dccfa8"/><stop offset="1" stop-color="#c9b88c"/></linearGradient><radialGradient id="rdg"><stop offset="0" stop-color="#b9a676" stop-opacity=".7"/><stop offset="1" stop-color="#b9a676" stop-opacity="0"/></radialGradient></defs>
-  <rect width="${MW}" height="${MH}" fill="url(#hl)"/>`;
-  // ridges either side of the valley
-  [[34.97,31.716],[35.0,31.712],[34.94,31.72],[34.975,31.67],[34.95,31.676],[35.01,31.66]].forEach(([lo,la])=>{const[x,y]=px(lo,la);s+=`<ellipse cx="${x}" cy="${y}" rx="90" ry="38" fill="url(#rdg)"/>`});
-  s+=`<text x="${hx+20}" y="40" font-size="20" fill="#7a6a48" font-style="italic">hill country of Judah →</text><text x="40" y="40" font-size="20" fill="#7a6a48" font-style="italic">← Philistine plain</text><text x="${px(35.03,31.676)[0]}" y="${px(35.03,31.676)[1]+64}" font-size="22" fill="#56702f" font-style="italic" text-anchor="middle">Valley of Elah</text>`;
-  s+=`<path d="${pathOf(brook)}" fill="none" stroke="#6c93a8" stroke-width="5" stroke-dasharray="2 8" stroke-linecap="round"/>`;
+  let s=`<image href="img/elah_terrain.jpg" x="0" y="0" width="${MW}" height="${MH}" preserveAspectRatio="none"/><rect width="${MW}" height="${MH}" fill="#000" opacity=".08"/>`;
+  const H='paint-order="stroke" stroke="rgba(15,10,4,.85)" stroke-width="5" fill="#fff8e6"';
+  s+=`<text x="${hx+60}" y="44" font-size="21" font-style="italic" ${H}>hill country of Judah →</text><text x="30" y="44" font-size="21" font-style="italic" ${H}>← Philistine plain</text><text x="${px(35.03,31.676)[0]}" y="${px(35.03,31.676)[1]+66}" font-size="23" font-style="italic" font-weight="700" text-anchor="middle" ${H}>Valley of Elah</text>`;
   if(r==='camps'){const[a,b]=px(34.955,31.682),[c,d]=px(34.97,31.712);
     s+=`<g><rect x="${a-60}" y="${b+6}" width="120" height="34" rx="17" fill="#7a2f1e"/><text x="${a}" y="${b+29}" text-anchor="middle" font-size="18" fill="#fff" font-weight="700">Philistines</text><rect x="${c-50}" y="${d-48}" width="100" height="34" rx="17" fill="#2c4f7a"/><text x="${c}" y="${d-25}" text-anchor="middle" font-size="18" fill="#fff" font-weight="700">Israel</text></g>`}
-  if(R[r].pts.length){[R[r].pts,R[r].pts2].filter(Boolean).forEach(p=>s+=`<path class="route draw" d="${pathOf(p)}" stroke="${r==='walk'?'#9a6a10':'#2c4f7a'}" stroke-width="7"/>`)}
-  const LO={jer:['end',-14,-10],qei:['start',12,-12],soc:['start',14,26],aze:['end',-12,-10]};Object.entries(PL).forEach(([id,[n,lo,la]])=>{const[x,y]=px(lo,la),o=LO[id]||['start',14,-10];s+=`<circle cx="${x}" cy="${y}" r="8" fill="#fff" stroke="#3a2a14" stroke-width="3"/><text text-anchor="${o[0]}" x="${x+o[1]}" y="${y+o[2]}" font-size="21" font-weight="700" fill="#2a1d0c" paint-order="stroke" stroke="#efe5cc" stroke-width="5">${n}</text>`});
+  if(R[r].pts.length){[R[r].pts,R[r].pts2].filter(Boolean).forEach(p=>s+=`<path class="route draw" d="${pathOf(p)}" stroke="${r==='walk'?'#ffc94a':'#7fc4ff'}" stroke-width="7"/>`)}
+  const LO={jer:['end',-14,-10],qei:['start',12,-12],soc:['start',14,26],aze:['end',-12,-10]};Object.entries(PL).forEach(([id,[n,lo,la]])=>{const[x,y]=px(lo,la),o=LO[id]||['start',14,-10];s+=`<circle cx="${x}" cy="${y}" r="8" fill="#fff" stroke="#3a2a14" stroke-width="3"/><text text-anchor="${o[0]}" x="${x+o[1]}" y="${y+o[2]}" font-size="21" font-weight="700" fill="#fff8e6" paint-order="stroke" stroke="rgba(15,10,4,.9)" stroke-width="5">${n}</text>`});
   // scale bar: 5 km
-  const k5=5/((BB.r-BB.l)*94.6)*MW;s+=`<line x1="40" y1="${MH-40}" x2="${40+k5}" y2="${MH-40}" stroke="#3a2a14" stroke-width="4"/><text x="40" y="${MH-52}" font-size="18" fill="#3a2a14">5 km · 3 miles</text>`;
+  const k5=5/((BB.r-BB.l)*94.6)*MW;s+=`<line x1="40" y1="${MH-40}" x2="${40+k5}" y2="${MH-40}" stroke="#fff8e6" stroke-width="4"/><text x="40" y="${MH-52}" font-size="18" font-weight="700" ${H}>5 km · 3 miles</text>`;
   $('#elah').innerHTML=s;
   $('#elah').querySelectorAll('.route').forEach(p=>{const L=p.getTotalLength();p.style.setProperty('--L',L);p.style.strokeDasharray=L;p.style.strokeDashoffset=L});
   $('#mapInfo').innerHTML=R[r].txt;
   document.querySelectorAll('[data-r]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===r));
 }
 document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>drawMap(b.dataset.r));
-drawMap('camps');
+let curMap='camps';drawMap('camps');
+/* ---------- tabs ---------- */
+const TABS=['story','tall','weigh','phys','map','fit'],HERO={story:'dg8_charge',tall:'dg2_challenge',weigh:'dg6_armor',phys:'dg7_stones',map:'dg1_valley',fit:'dg5_saul'};
+function openTab(t,scroll){if(!TABS.includes(t))t='story';
+  TABS.forEach(x=>{$('#'+x).hidden=x!==t;$('#t-'+x).setAttribute('aria-selected',x===t);$('#t-'+x).tabIndex=x===t?0:-1});
+  $('#top').style.backgroundImage=`url(img/${HERO[t]}.jpg)`;
+  if(t==='map')drawMap(curMap);
+  if(location.hash!=='#'+t)history.replaceState(null,'','#'+t);
+  const top=$('#top').offsetTop+$('#top').offsetHeight-48;if(scroll&&scrollY>top)scrollTo({top,behavior:'smooth'});
+  $('#t-'+t).scrollIntoView({block:'nearest',inline:'center'});}
+document.querySelector('.tabrow').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)openTab(b.dataset.t,true)});
+document.querySelector('.tabrow').addEventListener('keydown',e=>{const i=TABS.indexOf(location.hash.slice(1));if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=TABS[(Math.max(0,i)+(e.key==='ArrowRight'?1:TABS.length-1))%TABS.length];openTab(n,false);$('#t-'+n).focus()}});
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>openTab(b.dataset.go,true));
+addEventListener('hashchange',()=>openTab(location.hash.slice(1),false));
+openTab(location.hash.slice(1),false);if(location.hash)requestAnimationFrame(()=>scrollTo(0,0));
+try{$('#gosp').innerHTML=window.GOSPEL.card('david','battle')}catch(e){}
+
 }
 </script>
 <script>
