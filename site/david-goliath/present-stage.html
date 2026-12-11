@@ -91,7 +91,7 @@ html,body{margin:0;height:100%;background:#000}
   if (!window.LTP.on) { location.replace('index.html'); return; }
   const $ = s => document.querySelector(s);
   const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
-  const LS = window.DAVID_LESSONS, V = '?v=1';
+  const LS = window.DAVID_LESSONS, V = '?v=2';
   let cur = '';
   function show(id) { document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === id)); const was = cur; cur = id; return was !== id; }
   function card(html, bg) { $('#cardIn').innerHTML = (bg ? `<div class="bg" style="background-image:url(img/${bg}.jpg${V})"></div>` : '') + html; show('vCard'); }
