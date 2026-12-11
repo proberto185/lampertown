@@ -62,7 +62,7 @@ header p{color:#e3d7c1;max-width:70ch}
 #tall{background:var(--bg)}
 .tallgrid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;align-items:start}
 @media(max-width:900px){.tallgrid{grid-template-columns:minmax(0,1fr)}}
-.lineup{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(#cfe0e6 0%,#efe6d2 78%,#b59a6a 78.2%,#8f7647 100%)}
+.lineup{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(#cfe0e6 0%,#efe6d2 85.5%,#b59a6a 85.6%,#8f7647 100%)}
 .lineup svg{display:block;width:100%;height:auto}
 .lineup text{font-family:"Source Sans 3",sans-serif;font-weight:700}
 .big{font-family:Marcellus,serif;font-size:clamp(30px,4vw,44px);color:var(--gold);margin:0 0 4px;line-height:1.05}
@@ -321,7 +321,7 @@ showStep(0);
 /* ---------- 2. Height lineup (all in inches) ---------- */
 // cut images are cropped to their figure; hf = how far down the image the top of the head is (0..1), so the spear can rise above
 const CUT=window.DG_CUTS||{goliath:{w:600,h:1300,hf:0},soldier:{w:400,h:1300,hf:0},david:{w:400,h:1300,hf:0}};
-const PPI=6.2, GROUND=702, X0={kid:150,soldier:420,david:640,goliath:900};
+const PPI=5.5, GROUND=770, X0={kid:200,soldier:560,david:780,goliath:1060};
 let U='ft', KID='door';
 const KIDS={door:{n:'A doorway',h:80,line:'A standard door is 6 ft 8 in tall. Goliath would have to duck by more than three feet to walk through it.'},
   hoop:{n:'A basketball hoop',h:120,line:'A basketball rim is 10 feet off the floor. Goliath could almost rest his chin on it, and touch it without stretching.'},
@@ -331,13 +331,13 @@ function lineup(){
   const P=[['goliath',117,'Goliath'],['soldier',69,'Israelite soldier'],['david',66,'David']];
   let s=`<line x1="0" y1="${GROUND}" x2="1600" y2="${GROUND}" stroke="#6d5634" stroke-width="3"/>`;
   // ruler every foot
-  for(let f=0;f<=12;f++){const y=GROUND-f*12*PPI;s+=`<line x1="1180" y1="${y}" x2="${f%3?1196:1210}" y2="${y}" stroke="#5a4628" stroke-width="2"/>`;if(f%3===0&&f)s+=`<text x="1218" y="${y+7}" font-size="20" fill="#5a4628">${f} ft</text>`}
-  s+=`<line x1="1180" y1="${GROUND}" x2="1180" y2="${GROUND-144*PPI}" stroke="#5a4628" stroke-width="2"/>`;
+  for(let f=0;f<=11;f++){const y=GROUND-f*12*PPI;s+=`<line x1="1360" y1="${y}" x2="${f%3?1376:1390}" y2="${y}" stroke="#5a4628" stroke-width="2"/>`;if(f%3===0&&f)s+=`<text x="1398" y="${y+7}" font-size="20" fill="#5a4628">${f} ft</text>`}
+  s+=`<line x1="1360" y1="${GROUND}" x2="1360" y2="${GROUND-132*PPI}" stroke="#5a4628" stroke-width="2"/>`;
   // kid thing
   const k=KIDS[KID],kh=k.h*PPI;
   if(KID==='door')s+=`<rect x="${X0.kid-90}" y="${GROUND-kh}" width="180" height="${kh}" fill="#7a4e2a" stroke="#3a2614" stroke-width="4" rx="3"/><rect x="${X0.kid-72}" y="${GROUND-kh+18}" width="144" height="${kh*.4}" fill="none" stroke="#5c3a1e" stroke-width="3"/><rect x="${X0.kid-72}" y="${GROUND-kh*.52}" width="144" height="${kh*.45}" fill="none" stroke="#5c3a1e" stroke-width="3"/><circle cx="${X0.kid+60}" cy="${GROUND-kh*.47}" r="7" fill="#d9b25a"/>`;
-  if(KID==='hoop')s+=`<rect x="${X0.kid-8}" y="${GROUND-kh-80}" width="16" height="${kh+80}" fill="#444"/><rect x="${X0.kid-8}" y="${GROUND-kh-120}" width="110" height="80" fill="#fff" stroke="#555" stroke-width="4"/><rect x="${X0.kid+30}" y="${GROUND-kh-90}" width="40" height="30" fill="none" stroke="#c33" stroke-width="3"/><ellipse cx="${X0.kid+130}" cy="${GROUND-kh}" rx="34" ry="7" fill="none" stroke="#e5602b" stroke-width="5"/><path d="M${X0.kid+98} ${GROUND-kh} l10 40 h44 l10 -40" fill="none" stroke="#eee" stroke-width="2"/>`;
-  if(KID==='ceil')s+=`<rect x="0" y="${GROUND-kh-26}" width="1160" height="26" fill="#d8cdb6" stroke="#8a7a5c" stroke-width="2" opacity=".92"/><line x1="0" y1="${GROUND-kh}" x2="1160" y2="${GROUND-kh}" stroke="#8a7a5c" stroke-width="3"/>`;
+  if(KID==='hoop')s+=`<rect x="${X0.kid-8}" y="${GROUND-kh-60}" width="16" height="${kh+60}" fill="#444"/><rect x="${X0.kid-8}" y="${GROUND-kh-70}" width="110" height="70" fill="#fff" stroke="#555" stroke-width="4"/><rect x="${X0.kid+30}" y="${GROUND-kh-46}" width="40" height="28" fill="none" stroke="#c33" stroke-width="3"/><ellipse cx="${X0.kid+130}" cy="${GROUND-kh}" rx="34" ry="7" fill="none" stroke="#e5602b" stroke-width="5"/><path d="M${X0.kid+98} ${GROUND-kh} l10 40 h44 l10 -40" fill="none" stroke="#eee" stroke-width="2"/>`;
+  if(KID==='ceil')s+=`<rect x="0" y="${GROUND-kh-26}" width="1340" height="26" fill="#d8cdb6" stroke="#8a7a5c" stroke-width="2" opacity=".92"/><line x1="0" y1="${GROUND-kh}" x2="1340" y2="${GROUND-kh}" stroke="#8a7a5c" stroke-width="3"/>`;
   s+=`<text x="${X0.kid}" y="${GROUND+40}" text-anchor="middle" font-size="22" fill="#3a2a14">${k.n}</text><text x="${X0.kid}" y="${GROUND+66}" text-anchor="middle" font-size="20" fill="#5a4628">${fmtH(k.h)}</text>`;
   P.forEach(([id,h,n])=>{const c=CUT[id],dh=h*PPI/(1-c.hf),dw=dh*c.w/c.h,x=X0[id];
     s+=`<image href="img/cut_${id}.webp${V}" x="${x-dw/2}" y="${GROUND-dh}" width="${dw}" height="${dh}" preserveAspectRatio="none"/>`;
@@ -395,12 +395,12 @@ function drawMap(r){
   <rect width="${MW}" height="${MH}" fill="url(#hl)"/>`;
   // ridges either side of the valley
   [[34.97,31.716],[35.0,31.712],[34.94,31.72],[34.975,31.67],[34.95,31.676],[35.01,31.66]].forEach(([lo,la])=>{const[x,y]=px(lo,la);s+=`<ellipse cx="${x}" cy="${y}" rx="90" ry="38" fill="url(#rdg)"/>`});
-  s+=`<text x="${hx+20}" y="40" font-size="20" fill="#7a6a48" font-style="italic">hill country of Judah →</text><text x="40" y="40" font-size="20" fill="#7a6a48" font-style="italic">← Philistine plain</text><text x="${px(35.03,31.676)[0]}" y="${px(35.03,31.676)[1]+40}" font-size="22" fill="#56702f" font-style="italic" text-anchor="middle">Valley of Elah</text>`;
+  s+=`<text x="${hx+20}" y="40" font-size="20" fill="#7a6a48" font-style="italic">hill country of Judah →</text><text x="40" y="40" font-size="20" fill="#7a6a48" font-style="italic">← Philistine plain</text><text x="${px(35.03,31.676)[0]}" y="${px(35.03,31.676)[1]+64}" font-size="22" fill="#56702f" font-style="italic" text-anchor="middle">Valley of Elah</text>`;
   s+=`<path d="${pathOf(brook)}" fill="none" stroke="#6c93a8" stroke-width="5" stroke-dasharray="2 8" stroke-linecap="round"/>`;
   if(r==='camps'){const[a,b]=px(34.955,31.682),[c,d]=px(34.97,31.712);
     s+=`<g><rect x="${a-60}" y="${b+6}" width="120" height="34" rx="17" fill="#7a2f1e"/><text x="${a}" y="${b+29}" text-anchor="middle" font-size="18" fill="#fff" font-weight="700">Philistines</text><rect x="${c-50}" y="${d-48}" width="100" height="34" rx="17" fill="#2c4f7a"/><text x="${c}" y="${d-25}" text-anchor="middle" font-size="18" fill="#fff" font-weight="700">Israel</text></g>`}
   if(R[r].pts.length){[R[r].pts,R[r].pts2].filter(Boolean).forEach(p=>s+=`<path class="route draw" d="${pathOf(p)}" stroke="${r==='walk'?'#9a6a10':'#2c4f7a'}" stroke-width="7"/>`)}
-  Object.values(PL).forEach(([n,lo,la])=>{const[x,y]=px(lo,la);s+=`<circle cx="${x}" cy="${y}" r="8" fill="#fff" stroke="#3a2a14" stroke-width="3"/><text x="${x+14}" y="${y-10}" font-size="21" font-weight="700" fill="#2a1d0c" paint-order="stroke" stroke="#efe5cc" stroke-width="5">${n}</text>`});
+  const LO={jer:['end',-14,-10],qei:['start',12,-12],soc:['start',14,26],aze:['end',-12,-10]};Object.entries(PL).forEach(([id,[n,lo,la]])=>{const[x,y]=px(lo,la),o=LO[id]||['start',14,-10];s+=`<circle cx="${x}" cy="${y}" r="8" fill="#fff" stroke="#3a2a14" stroke-width="3"/><text text-anchor="${o[0]}" x="${x+o[1]}" y="${y+o[2]}" font-size="21" font-weight="700" fill="#2a1d0c" paint-order="stroke" stroke="#efe5cc" stroke-width="5">${n}</text>`});
   // scale bar: 5 km
   const k5=5/((BB.r-BB.l)*94.6)*MW;s+=`<line x1="40" y1="${MH-40}" x2="${40+k5}" y2="${MH-40}" stroke="#3a2a14" stroke-width="4"/><text x="40" y="${MH-52}" font-size="18" fill="#3a2a14">5 km · 3 miles</text>`;
   $('#elah').innerHTML=s;
