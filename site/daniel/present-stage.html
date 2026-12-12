@@ -99,7 +99,7 @@ svg.full{position:absolute;inset:0;width:100%;height:100%}
   const CUT = window.DN_CUTS || {image: {w: 300, h: 2600}, three: {w: 1200, h: 1000}};
   const THINGS = {house: ['A two-story house', 300], pole: ['A telephone pole', 480], tower: ['A nine-story building', 1080]};
   function image(v, st) {
-    const PPI = .74, G = 830, k = THINGS[v.image], kh = k[1] * PPI, kx = 330;
+    const PPI = .64, G = 860, k = THINGS[v.image], kh = k[1] * PPI, kx = 330;
     let s = `<line x1="0" y1="${G}" x2="1600" y2="${G}" stroke="#6d5634" stroke-width="3"/>`;
     if (v.image === 'tower') { const w = 210; s += `<rect x="${kx - w / 2}" y="${G - kh}" width="${w}" height="${kh}" fill="#b8b2a6" stroke="#5f5a50" stroke-width="3"/>`; for (let f = 0; f < 9; f++) for (const fx of [-.3, 0, .3]) s += `<rect x="${kx + fx * w - 16}" y="${G - kh + f * kh / 9 + 14}" width="30" height="${kh / 9 - 30}" fill="#5d7a93"/>`; }
     if (v.image === 'house') { const w = 280; s += `<rect x="${kx - w / 2}" y="${G - kh * .72}" width="${w}" height="${kh * .72}" fill="#c9b18a" stroke="#6d5634" stroke-width="3"/><path d="M${kx - w / 2 - 14} ${G - kh * .72} L${kx} ${G - kh} L${kx + w / 2 + 14} ${G - kh * .72}Z" fill="#8a4b2c"/>`; }
