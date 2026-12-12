@@ -13,6 +13,7 @@ window.LINKS = {
   fall: "fall/index.html",
   noahsArk: "noahs-ark/index.html",
   davidGoliath: "david-goliath/index.html",
+  joseph: "joseph/index.html",
   christmas: "christmas/index.html",
   nativity: "nativity/index.html",
   library: "library/index.html"
@@ -74,7 +75,8 @@ window.STORIES = [
    sum:"Running from his brother, Jacob dreams of a stairway to heaven and wakes up knowing God is with him."},
   {id:"joseph",art:"egyptian_temple",y:-1715,era:"patriarchs",title:"Joseph in Egypt",place:"Egypt",lon:31.25,lat:30.1,
    people:["joseph"],themes:["longsuffering","goodness"],ref:"Genesis 50:20",verse:"But as for you, ye thought evil against me; but God meant it unto good.",
-   sum:"Sold by his brothers, Joseph rises from prison to rule Egypt and saves his whole family."},
+   sum:"Genesis 37–50: sold by his brothers, Joseph goes down to the pit and the prison and up to Pharaoh's right hand, and saves his whole family.",
+   built:true,link:"joseph",cta:"Step into Joseph's story"},
   // Exodus (each moment opens its scene in The Exodus piece; "part" keeps them off the Stories page, where the overview card stands for all 15)
   {"id": "exodus", "art": "egyptian_temple", "y": -1491.6, "era": "exodus", "title": "The Exodus", "place": "Egypt to Sinai", "lon": 32.6, "lat": 29.9, "people": ["moses", "aaron", "miriam"], "themes": ["faith"], "ref": "Exodus 14:13", "verse": "Fear ye not, stand still, and see the salvation of the LORD.", "sum": "Fifteen moments from the basket in the Nile to the glory filling the tabernacle: the burning bush, the ten plagues, the Passover, the Red Sea parting under your hand, manna, and the mountain of fire. Follow the road on its own map.", "built": true, "link": "exodus", "hash": "#s-basket", "cta": "Walk the Exodus"},
   {"id": "ex-basket", "art": "palm_grove", "y": -1570.9, "era": "exodus", "title": "The Baby in the Basket", "place": "The river's brink, Egypt", "lon": 31.83, "lat": 30.8, "people": ["moses"], "themes": ["faith"], "ref": "Exodus 2:10", "verse": "And she called his name Moses: and she said, Because I drew him out of the water.", "sum": "A mother hides her baby in an ark of bulrushes, and Pharaoh's own daughter draws him out of the river.", "built": true, "link": "exodus", "hash": "#s-basket", "cta": "Step inside", "part": true},

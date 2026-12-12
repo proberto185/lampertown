@@ -214,6 +214,11 @@
       kept: 'Micah named the town, Zechariah described the donkey, and Isaiah saw the wounds. "All the promises of God in him are yea, and in him Amen" (2 Corinthians 1:20).',
       light: 'John was a lamp; Jesus is the Light. "He that followeth me shall not walk in darkness, but shall have the light of life" (John 8:12).'},
 
+    joseph: {
+      '*': '"Ye thought evil against me; but God meant it unto good, to bring to pass, as it is this day, to save much people alive" (Genesis 50:20). At the cross God used the worst thing people ever did to save everyone who trusts in Jesus (Acts 2:23\u201324).',
+      down: 'Joseph went down to the pit before he was raised to the throne. Jesus "humbled himself, and became obedient unto death… Wherefore God also hath highly exalted him" (Philippians 2:8\u20139).',
+      forgive: 'Joseph\u2019s brothers deserved punishment and received a welcome. "Be ye kind one to another, tenderhearted, forgiving one another, even as God for Christ\u2019s sake hath forgiven you" (Ephesians 4:32).'},
+
     tabernacle: {
       '*': 'The tabernacle showed how a holy God could live among sinful people. Jesus is the Lamb, the Door and the torn veil, and through Him the way into God’s presence is open to everyone who believes (Hebrews 10:19–20).'},
 

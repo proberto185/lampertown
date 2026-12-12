@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joseph: From the Pit to the Palace · Lampertown</title>
+<meta name="description" content="Genesis 37–50: climb down into the pit and up to Pharaoh's right hand, open the six dreams of Joseph's story, watch seven years of plenty and seven of famine, trace the road to Egypt, and see how God meant it unto good.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#efeae0,#16130e);--panel:light-dark(#ffffff,#221d16);--ink:light-dark(#241c12,#eee6d8);--soft:light-dark(#62574a,#b5a993);--gold:light-dark(#9a6a10,#e8b64c);--line:light-dark(#d8ccb6,#3d3326);--band2:light-dark(#e6dfd1,#1c1812);--lapis:light-dark(#24456e,#7fa6d6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:21px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--soft);max-width:68ch;margin:0 0 1.2em}
+button{font:600 15px "Source Sans 3",sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#1a1206}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.note{font-size:14px;color:var(--soft)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+blockquote{margin:10px 0;padding-left:12px;border-left:3px solid var(--gold);font-style:italic}
+blockquote small{font-style:normal;color:var(--soft);display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.ltown-bar{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:16px;height:48px;padding:0 16px;background:linear-gradient(#1c2c4d,#14213b);border-bottom:1px solid rgba(232,195,124,.4);font-family:"Cormorant Garamond",Georgia,serif;color:#f4e7c9}
+.ltown-bar a{color:#f4e7c9;text-decoration:none}
+.ltb-brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:22px}.ltb-brand img{width:30px;height:30px}
+.ltb-here{font-style:italic;font-size:18px;opacity:.85;white-space:nowrap}
+.ltb-sp{flex:1}
+.ltb-back{font-size:17px;font-weight:700;white-space:nowrap;padding:5px 14px;border-radius:8px;background:linear-gradient(#8d5726,#5c3313);border:1px solid #b07c43;color:#fbefd5!important}
+@media(max-width:720px){.ltb-here{display:none}.ltb-back{font-size:15px;padding:4px 10px}.ltb-brand{font-size:19px}}
+
+header.band{position:relative;color:#f3ead9;padding-top:clamp(60px,9vw,130px);padding-bottom:26px;background:#1a140c center/cover no-repeat;overflow:hidden;transition:background-image .6s}
+header.band::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,10,4,.25),rgba(15,10,4,.84) 70%)}
+header .wrap{position:relative}
+header .kick{color:#e8b64c;font-weight:700;font-size:15px;margin:0 0 6px}
+header .kick a{color:inherit}
+header p{color:#e3d7c1;max-width:70ch}
+
+/* tabs */
+.tabs{position:sticky;top:48px;z-index:50;background:light-dark(#f7f2e7,#1d1811);border-bottom:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.tabrow{max-width:1240px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);scrollbar-width:none}
+.tabrow::-webkit-scrollbar{display:none}
+.tabrow button{flex:none;white-space:nowrap}
+.tabrow button[aria-selected=true]{background:var(--gold);border-color:var(--gold);color:#1a1206}
+.panel[hidden]{display:none}
+.panel{min-height:60vh}
+.panel:nth-of-type(even){background:var(--band2)}
+.nextp{margin:26px 0 0;text-align:right}
+.next{background:var(--gold);border-color:var(--gold);color:#1a1206}
+
+/* story stepper */
+.stage{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#1a140c;border:1px solid var(--line)}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 50%}
+.stage img.zoom{animation:kz 16s ease-out forwards}
+@keyframes kz{from{transform:scale(1)}to{transform:scale(1.08)}}
+.stepbar{display:flex;gap:10px;align-items:center;margin:12px 0}
+.stepbar .t{flex:1;min-width:0}.stepbar h3{margin:0}.stepbar .ref{color:var(--soft);font-size:15px}
+.thumbs{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.thumbs button{flex:none;width:118px;padding:0;border-radius:8px;overflow:hidden;min-height:0;border:2px solid transparent;background:none;scroll-snap-align:start}
+.thumbs button img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.thumbs button[aria-current=true]{border-color:var(--gold)}
+.steptext{max-width:75ch;margin:4px 0 6px;font-size:18px}
+.stepnote{max-width:75ch;margin:0 0 14px;color:var(--soft);border-left:3px solid var(--gold);padding-left:12px}
+.feature{margin-top:26px}
+.feature h3{font-size:26px}
+
+/* staircase */
+.stairs{border-radius:14px;border:1px solid var(--line);background:linear-gradient(180deg,light-dark(#f6efdf,#231d14),light-dark(#e6d6b4,#1a150e));margin-bottom:12px;overflow:hidden}
+.stairs svg{display:block;width:100%;height:auto}
+.stairs text{font-family:"Source Sans 3",sans-serif}
+.stairs .dot{cursor:pointer}
+.stairs .dot:focus-visible circle{stroke:var(--gold);stroke-width:5}
+/* dreams */
+.dreams{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.pair h3{margin:0 0 4px}.pair .note{margin:0 0 10px}
+.pairrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.pairrow{grid-template-columns:1fr}}
+.dcard{perspective:1000px;border:0;padding:0;background:none;border-radius:14px;min-height:0;text-align:left;font-weight:400}
+.dcard .in{position:relative;transition:transform .9s;transform-style:preserve-3d;aspect-ratio:16/10;min-height:320px}
+.dcard.open .in{transform:rotateY(180deg)}
+.dcard .f,.dcard .b{position:absolute;inset:0;border-radius:14px;overflow:hidden;backface-visibility:hidden;border:1px solid var(--line)}
+.dcard .f img{width:100%;height:100%;object-fit:cover;display:block}
+.dcard .f span{position:absolute;left:0;right:0;bottom:0;padding:30px 12px 10px;background:linear-gradient(transparent,rgba(10,6,2,.85));color:#fff4dc;font:400 19px Marcellus,serif}
+.dcard .f span small{display:block;font:600 12px "Source Sans 3",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#f2c063}
+.dcard .b{transform:rotateY(180deg);background:#2a2116;color:#efe5d2;padding:14px;overflow:auto;font-size:14.5px;line-height:1.45}
+.dcard .b b{color:#f2c063;font:400 17px Marcellus,serif;display:block;margin-bottom:4px}
+.dcard .b img{float:right;width:42%;border-radius:8px;margin:0 0 6px 8px}
+/* granary */
+.gran{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:start}
+@media(max-width:900px){.gran{grid-template-columns:minmax(0,1fr)}}
+.granbox{border-radius:14px;border:1px solid var(--line);background:linear-gradient(#cfe0e6,#f0e2bf 80%,#c9a86a 80.2%);overflow:hidden}
+.granbox svg{display:block;width:100%;height:auto}
+.granbox text{font-family:"Source Sans 3",sans-serif;font-weight:700}
+.yrs{display:grid;grid-template-columns:repeat(14,1fr);gap:3px;margin:10px 0}
+.yrs button{min-height:36px;padding:0;border-radius:8px;font-size:13px}
+.yrs button.p{background:light-dark(#efe3bf,#3a3020)}.yrs button.f{background:light-dark(#e7d3c8,#3a2420)}
+.yrs button[aria-pressed=true]{background:var(--gold);color:#1a1206}
+/* map */
+.mapgrid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:18px;align-items:start}
+@media(max-width:900px){.mapgrid{grid-template-columns:minmax(0,1fr)}}
+.mapbox{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#e3d6b4}
+.mapbox svg{display:block;width:100%;height:auto}
+.mapbox text{font-family:"Source Sans 3",sans-serif}
+.route{fill:none;stroke-linecap:round;stroke-linejoin:round;animation:dr 2.6s ease forwards}
+@keyframes dr{from{stroke-dashoffset:var(--L)}to{stroke-dashoffset:0}}
+/* pictures */
+.pics{display:grid;gap:10px}
+.pic{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.pic i{text-align:center;color:var(--gold);font-style:normal;font-size:22px}
+.pic small{display:block;color:var(--soft);font-size:13px}
+@media(max-width:640px){.pic{grid-template-columns:1fr}.pic i{transform:rotate(90deg)}}
+#fit .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+#fit table{width:100%;border-collapse:collapse;font-size:15px}
+#fit td,#fit th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+#fit th{font-size:14px;color:var(--soft);font-weight:600}
+#ending{background:linear-gradient(180deg,#1d160d,#0f0c08);color:#efe5d2}
+#ending h2{color:#fff4de}#ending blockquote small{color:#cbbd9f}
+#ending p{color:#d8ccb4;max-width:70ch}
+#gosp{margin-top:18px}
+.big{font-family:Marcellus,serif;font-size:clamp(30px,4vw,44px);color:var(--gold);margin:0 0 4px;line-height:1.05}
+</style>
+</head>
+<body>
+<nav class="ltown-bar" aria-label="Lampertown"><a class="ltb-brand" href="../index.html#home"><img src="data:image/webp;base64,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" alt="">Lampertown</a><span class="ltb-here">Joseph</span><span class="ltb-sp"></span><a class="ltb-back" href="../index.html#stories">&lsaquo; Back to the Story Gallery</a></nav>
+
+<header class="band" id="top" style="background-image:url(img/jo11_ruler.jpg)"><div class="wrap">
+  <p class="kick"><a href="../index.html#home">Home</a> › <a href="../index.html#stories">Step inside a story</a> › Genesis 37–50</p>
+  <h1>Joseph: From the Pit to the Palace</h1>
+  <p>At seventeen he had a coat of many colours and two dreams nobody wanted to hear. By thirty he had been thrown in a pit, sold for silver, lied about and forgotten in prison. Then in one day he was standing at Pharaoh's right hand. Climb down and back up Joseph's staircase, open the six dreams, and watch God turn what was meant for evil into good.</p>
+</div></header>
+<nav class="tabs" role="tablist" aria-label="Joseph"><div class="tabrow">
+  <button role="tab" id="t-story" aria-controls="story" data-t="story">1 · Down and up</button>
+  <button role="tab" id="t-dreams" aria-controls="dreams" data-t="dreams">2 · Six dreams</button>
+  <button role="tab" id="t-grain" aria-controls="grain" data-t="grain">3 · Seven and seven</button>
+  <button role="tab" id="t-map" aria-controls="map" data-t="map">4 · The map</button>
+  <button role="tab" id="t-christ" aria-controls="christ" data-t="christ">5 · Joseph and Jesus</button>
+  <button role="tab" id="t-fit" aria-controls="fit" data-t="fit">What Scripture says</button>
+</div></nav>
+
+<section class="band panel" id="story" role="tabpanel" aria-labelledby="t-story"><div class="wrap">
+  <h2>1 · Down and up</h2>
+  <p class="lede">Joseph's life goes down, down and down again before it goes up. Tap a step on the staircase, or use the arrows, to walk the story. The height of each step is how low or high Joseph had fallen or risen; the number above it is his age where Scripture lets us work it out.</p>
+  <div class="stairs"><svg id="stairs" viewBox="0 0 1200 300" role="group" aria-label="Joseph's staircase: tap a step"></svg></div>
+  <div class="stage" id="stage" tabindex="0" aria-label="Story pictures; use the arrow keys"><img id="simg" alt=""></div>
+  <div class="stepbar">
+    <button id="sPrev" aria-label="Previous scene">‹ Back</button>
+    <div class="t"><h3 id="stitle"></h3><div class="ref" id="sref"></div></div>
+    <button id="sNext" aria-label="Next scene">Next ›</button>
+  </div>
+  <p class="steptext" id="stext"></p>
+  <p class="stepnote" id="snote"></p>
+  <p class="nextp"><button class="next" data-go="dreams">Next: 2 · Six dreams ›</button></p>
+</div></section>
+
+<section class="band panel" id="dreams" role="tabpanel" aria-labelledby="t-dreams"><div class="wrap">
+  <h2>2 · Six dreams, in three pairs</h2>
+  <p class="lede">Every dream in Joseph's story comes in a pair. Joseph told Pharaoh why: "the dream was doubled unto Pharaoh twice; it is because the thing is established by God, and God will shortly bring it to pass" (Genesis 41:32). Tap a dream to turn it over and see what it meant and how it came true.</p>
+  <div class="dreams" id="dreamGrid"></div>
+  <p class="nextp"><button class="next" data-go="grain">Next: 3 · Seven and seven ›</button></p>
+</div></section>
+
+<section class="band panel" id="grain" role="tabpanel" aria-labelledby="t-grain"><div class="wrap">
+  <h2>3 · Seven years of plenty, seven of famine</h2>
+  <p class="lede">Joseph told Pharaoh to "take up the fifth part of the land of Egypt in the seven plenteous years" (41:34). Step through the fourteen years and watch the storehouses fill and empty.</p>
+  <div class="gran">
+    <div>
+      <div class="granbox"><svg id="granSvg" viewBox="0 0 1000 520" role="img" aria-label="Egypt's grain stores through fourteen years"></svg></div>
+      <div class="yrs" id="yrs" role="group" aria-label="Choose a year"></div>
+      <div class="row"><button id="play">▶ Play the fourteen years</button><span class="note">Gold: years of plenty · Red: years of famine</span></div>
+    </div>
+    <aside class="card" aria-live="polite">
+      <p class="big" id="gYear"></p>
+      <p id="gText" style="margin:0 0 10px"></p>
+      <blockquote id="gVerse"></blockquote>
+      <p class="note" id="gAge" style="margin:8px 0 0"></p>
+    </aside>
+  </div>
+  <p class="note" style="margin-top:12px">The storehouse drawing shows the idea, not a measured amount: Scripture says Joseph "left numbering; for it was without number" (41:49). When the money and the cattle ran out, the people sold their land to Pharaoh for bread (47:13–20).</p>
+  <p class="nextp"><button class="next" data-go="map">Next: 4 · The map ›</button></p>
+</div></section>
+
+<section class="band panel" id="map" role="tabpanel" aria-labelledby="t-map"><div class="wrap">
+  <h2>4 · From Hebron to Egypt</h2>
+  <p class="lede">Joseph made the journey to Egypt twice: once as a slave tied to a camel, and once (in a sense) bringing his whole family after him. Pick a journey to trace it.</p>
+  <div class="mapgrid">
+    <div class="mapbox"><svg id="jmap" viewBox="0 0 1200 800" role="img" aria-label="Map of Canaan and Egypt with Joseph's journeys"></svg></div>
+    <aside class="card" aria-live="polite">
+      <div class="row" style="margin-bottom:12px" role="group" aria-label="Trace on the map">
+        <button data-r="search" aria-pressed="true">Looking for his brothers</button>
+        <button data-r="sold" aria-pressed="false">Sold into Egypt</button>
+        <button data-r="family" aria-pressed="false">The family comes down</button>
+      </div>
+      <div id="mapInfo"></div>
+    </aside>
+  </div>
+  <p class="note" style="margin-top:12px">A schematic map: coastlines are simplified, and the land of Goshen is shown at its commonly suggested place in the eastern Nile delta. Distances are straight-line; real roads were longer.</p>
+  <p class="nextp"><button class="next" data-go="christ">Next: 5 · Joseph and Jesus ›</button></p>
+</div></section>
+
+<section class="band panel" id="christ" role="tabpanel" aria-labelledby="t-christ"><div class="wrap">
+  <h2>5 · Joseph reminds us of Jesus</h2>
+  <p class="lede">The New Testament never calls Joseph a picture of Christ, but Stephen retold his story right before he was killed for preaching Jesus (Acts 7:9–14), and Bible readers have noticed the likeness for centuries. Joseph is not Jesus; he is a man God used, and the likeness points past him.</p>
+  <div class="pics" id="pics"></div>
+  <p class="nextp"><button class="next" data-go="fit">Next: What Scripture says ›</button></p>
+</div></section>
+
+<section class="band panel" id="fit" role="tabpanel" aria-labelledby="t-fit"><div class="wrap">
+  <h2>What Scripture says</h2>
+  <p class="lede">The pictures keep to what Genesis states. Where a picture has to show something the text doesn't describe, such as faces, clothing or buildings, it is one possible way it looked.</p>
+  <div class="grid2">
+    <div class="card">
+      <h3>Stated, and not stated</h3>
+      <table><thead><tr><th>Scripture states</th><th>Not stated</th></tr></thead><tbody>
+        <tr><td>Seventeen when the story begins (37:2)</td><td>His age when sold to Potiphar, or how long he served there</td></tr>
+        <tr><td>A "coat of many colours" (37:3)</td><td>Exactly what it looked like; the Hebrew may mean a long robe with sleeves</td></tr>
+        <tr><td>The pit "was empty, there was no water in it" (37:24)</td><td>How deep it was</td></tr>
+        <tr><td>Twenty pieces of silver (37:28)</td><td>Which Pharaoh; Genesis never gives his name</td></tr>
+        <tr><td>Two full years after the butler went free (41:1)</td><td>The total years in prison</td></tr>
+        <tr><td>Thirty before Pharaoh (41:46); two years into the famine at "I am Joseph" (45:6)</td><td>How long between the brothers' two visits</td></tr>
+        <tr><td>Seventy souls of Jacob's house in Egypt (46:27)</td><td>Exactly where Goshen lay</td></tr>
+      </tbody></table>
+      <p class="note" style="margin-bottom:0">Genesis 37:28 names both Midianites and Ishmeelites: the same traders are called by both names in 37:36 and 39:1, as Judges 8:24 does with Midianites later.</p>
+    </div>
+    <div class="card">
+      <h3>The gospel thread</h3>
+      <p style="margin-top:0"><b>Meant for evil, meant for good.</b> "Ye thought evil against me; but God meant it unto good, to bring to pass, as it is this day, to save much people alive" (50:20). At the cross, people did the worst thing ever done, and God used it to save everyone who believes (Acts 2:23–24).</p>
+      <p><b>Bread for the world.</b> When the famine came, Pharaoh's answer to everyone was "Go unto Joseph" (41:55). Jesus said, "I am the bread of life: he that cometh to me shall never hunger" (John 6:35).</p>
+      <p style="margin-bottom:0"><b>Forgiven brothers.</b> Joseph's brothers deserved punishment and received a welcome. "Be ye kind one to another, tenderhearted, forgiving one another, even as God for Christ's sake hath forgiven you" (Ephesians 4:32).</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="ending"><div class="wrap" style="max-width:860px">
+  <h2>God meant it unto good</h2>
+  <blockquote>"But as for you, ye thought evil against me; but God meant it unto good, to bring to pass, as it is this day, to save much people alive."<small>Genesis 50:20, KJV</small></blockquote>
+  <p>Joseph's brothers sold him to get rid of him, and God used it to put him exactly where he could save their lives. Two thousand years later, Jesus was betrayed for silver, rejected by His own and nailed to a cross, and God used it to save "much people" from something worse than famine. Like Joseph's brothers, we come with nothing to offer, and like them we find the One we wronged waiting with open arms: "God commendeth his love toward us, in that, while we were yet sinners, Christ died for us" (Romans 5:8).</p>
+  <div id="gosp"></div>
+</div></section>
+
+<script src="../gospel-thread.js"></script>
+<script src="joseph-data.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const V='?v=1';
+const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ST=window.JOSEPH_SCENES;
+
+/* ---------- 1. the staircase + story ---------- */
+let si=0;
+const SX=i=>60+i*(1080/(ST.length-1)), SY=l=>150-l*22;
+function stairs(){
+  let s=`<defs><linearGradient id="stn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cdb487"/><stop offset="1" stop-color="#8a6d43"/></linearGradient></defs>`;
+
+  ST.forEach((x,i)=>{const w=1080/(ST.length-1);s+=`<rect x="${SX(i)-w/2}" y="${SY(x[5])}" width="${w}" height="${300-SY(x[5])}" fill="url(#stn)" stroke="#6d5634" stroke-width="1" opacity="${i===si?1:.85}"/>`});
+  s+=`<path d="${ST.map((x,i)=>(i?'L':'M')+SX(i)+' '+(SY(x[5])-16)).join(' ')}" fill="none" stroke="#9a6a10" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>`;
+  ST.forEach((x,i)=>{s+=`<g class="dot" data-i="${i}" tabindex="0" role="button" aria-label="Scene ${i+1}: ${esc(x[1].replace(/"/g,''))}"><circle cx="${SX(i)}" cy="${SY(x[5])-16}" r="${i===si?15:10}" fill="${i===si?'#e8b64c':'#fff8e6'}" stroke="#5a3a12" stroke-width="3"/>${x[6]?`<text x="${SX(i)}" y="${SY(x[5])-40}" text-anchor="middle" font-size="14" font-weight="700" fill="#5a3a12">${esc(x[6])}</text>`:''}</g>`});
+  s+=`<text x="${SX(7.5)}" y="${SY(-5)+28}" text-anchor="middle" font-size="15" font-weight="700" fill="#fff3d6">PRISON</text><text x="${SX(2)}" y="${SY(-3)+40}" text-anchor="middle" font-size="15" font-weight="700" fill="#fff3d6">PIT</text><text x="${SX(12)}" y="${SY(3)+40}" text-anchor="middle" font-size="15" font-weight="700" fill="#fff3d6">PHARAOH'S</text><text x="${SX(12)}" y="${SY(3)+60}" text-anchor="middle" font-size="15" font-weight="700" fill="#fff3d6">RIGHT HAND</text>`;
+  $('#stairs').innerHTML=s;
+}
+function showStep(i){si=Math.max(0,Math.min(ST.length-1,i));const x=ST[si],im=$('#simg');
+  im.classList.remove('zoom');im.src='img/'+x[0]+'.jpg'+V;void im.offsetWidth;im.classList.add('zoom');
+  $('#stitle').textContent=(si+1)+'. '+x[1];$('#sref').textContent=x[2]+', KJV'+(x[6]?' · Joseph '+x[6]:'');$('#stext').textContent=x[3];$('#snote').textContent=x[4]||'';
+  stairs();}
+$('#stairs').addEventListener('click',e=>{const d=e.target.closest('.dot');if(d)showStep(+d.dataset.i)});
+$('#stairs').addEventListener('keydown',e=>{const d=e.target.closest('.dot');if(d&&(e.key==='Enter'||e.key===' ')){e.preventDefault();showStep(+d.dataset.i)}});
+$('#sPrev').onclick=()=>showStep(si-1);$('#sNext').onclick=()=>showStep(si+1);
+$('#stage').addEventListener('keydown',e=>{if(e.key==='ArrowRight')showStep(si+1);if(e.key==='ArrowLeft')showStep(si-1)});
+showStep(0);
+
+/* ---------- 2. dreams ---------- */
+{const D=window.JOSEPH_DREAMS,PAIRS=[['Joseph\'s dreams','Genesis 37 · at seventeen, in Canaan',0],['The prisoners\' dreams','Genesis 40 · in the king\'s prison',2],['Pharaoh\'s dreams','Genesis 41 · two full years later',4]];
+ $('#dreamGrid').innerHTML=PAIRS.map(p=>`<div class="pair card"><h3>${esc(p[0])}</h3><p class="note">${esc(p[1])}</p><div class="pairrow">${[D[p[2]],D[p[2]+1]].map(d=>`<button class="dcard" aria-label="${esc(d[2])}: tap to turn over"><div class="in"><div class="f"><img src="img/${d[0]}.jpg${V}" alt="" loading="lazy"><span><small>${esc(d[1])} · ${esc(d[3])}</small>${esc(d[2])}</span></div><div class="b"><img src="img/t/${d[8]}.jpg${V}" alt="" loading="lazy"><b>${esc(d[2])}</b><i>${esc(d[4])}</i><p style="margin:8px 0 4px"><b style="font-size:14px;display:inline">What it meant:</b> ${esc(d[6])} <small>(${esc(d[5])})</small></p><p style="margin:0"><b style="font-size:14px;display:inline">How it came true:</b> ${esc(d[7])}</p></div></div></button>`).join('')}</div></div>`).join('');
+ $('#dreamGrid').onclick=e=>{const b=e.target.closest('.dcard');if(b)b.classList.toggle('open')};}
+
+/* ---------- 3. seven and seven ---------- */
+{
+  const Y=[
+   ['Year 1 of plenty','The harvests are enormous. Officers across Egypt collect a fifth of the grain.','"And in the seven plenteous years the earth brought forth by handfuls."','41:47'],
+   ['Year 2 of plenty','Grain is stored up in the cities, "the food of the field, which was round about every city" (41:48).','"And he gathered up all the food of the seven years… and laid up the food in the cities."','41:48'],
+   ['Year 3 of plenty','Officers in every city keep storing the harvest of the fields around them.','"And Joseph gathered corn as the sand of the sea, very much."','41:49'],
+   ['Year 4 of plenty','The storehouses keep filling.','"Until he left numbering; for it was without number."','41:49'],
+   ['Year 5 of plenty','Sometime in these years Joseph\'s first son is born, Manasseh: "God… hath made me forget all my toil" (41:51).','"And unto Joseph were born two sons before the years of famine came."','41:50'],
+   ['Year 6 of plenty','Then a second son, Ephraim: "God hath caused me to be fruitful in the land of my affliction" (41:52). Both were born "before the years of famine came" (41:50).','"And the name of the second called he Ephraim."','41:52'],
+   ['Year 7 of plenty','The last good harvest is gathered in.','"And the seven years of plenteousness, that was in the land of Egypt, were ended."','41:53'],
+   ['Year 1 of famine','The rains fail in every land. Egypt alone has bread.','"And the dearth was in all lands; but in all the land of Egypt there was bread."','41:54'],
+   ['Year 2 of famine','Jacob sends ten sons to Egypt to buy grain; when it runs out, all eleven go back. By the end of the second year Joseph has told them who he is.','"For these two years hath the famine been in the land: and yet there are five years."','45:6'],
+   ['Year 3 of famine','Jacob\'s family of seventy settles in Goshen under Joseph\'s care.','"And Joseph nourished his father, and his brethren, and all his father\'s household, with bread."','47:12'],
+   ['Year 4 of famine','As the famine goes on, the people\'s money is all spent on grain (47:13–14).','"And Joseph gathered up all the money that was found in the land of Egypt."','47:14'],
+   ['Year 5 of famine','Then they trade their livestock for bread (47:15–17).','"And he fed them with bread for all their cattle for that year."','47:17'],
+   ['Year 6 of famine','The next year they sell their land and themselves to Pharaoh for food (47:18–20).','"Buy us and our land for bread."','47:19'],
+   ['Year 7 of famine','Joseph gives them seed to sow, a fifth of the harvest to go to Pharaoh (47:23–24). Seven years, exactly as God had said.','"Lo, here is seed for you, and ye shall sow the land."','47:23']];
+  let y=0,timer=0;
+  const lvl=i=>i<7?(i+1)/7:Math.max(.04,1-(i-6)/7.4);
+  $('#yrs').innerHTML=Y.map((x,i)=>`<button class="${i<7?'p':'f'}" data-y="${i}" aria-label="${esc(x[0])}">${i<7?i+1:i-6}</button>`).join('');
+  function draw(){
+    const L=lvl(y),fam=y>=7;let s='';
+    s+=`<rect width="1000" height="416" fill="${fam?'#e9d2a7':'#cfe0e6'}" style="transition:fill 1s"/>`;
+    s+=`<circle cx="860" cy="90" r="${fam?60:44}" fill="${fam?'#ffcf6a':'#fff3bf'}" opacity="${fam?1:.85}"/>`;
+    if(!fam)s+=`<path d="M0 360 Q250 330 500 352 T1000 345 V416 H0Z" fill="#7da34a"/>`;else s+=`<path d="M0 370 Q250 352 500 366 T1000 360 V416 H0Z" fill="#b99a5c"/>`;
+    for(let k=0;k<5;k++){const x=90+k*170,w=130,h=300,top=416-h;s+=`<path d="M${x} 416 V${top+40} Q${x+w/2} ${top-30} ${x+w} ${top+40} V416Z" fill="#d9c09a" stroke="#7a5c34" stroke-width="3"/>`;
+      const gh=(h-20)*L;s+=`<clipPath id="c${k}"><path d="M${x+6} 410 V${top+44} Q${x+w/2} ${top-22} ${x+w-6} ${top+44} V410Z"/></clipPath><rect clip-path="url(#c${k})" x="${x}" y="${416-6-gh}" width="${w}" height="${gh}" fill="#e2b24a" style="transition:all .9s ease"/><path clip-path="url(#c${k})" d="M${x} ${416-6-gh} q${w/4} -10 ${w/2} 0 t${w/2} 0" fill="#f0cb6c"/>`;
+      s+=`<rect x="${x+w/2-16}" y="${top+16}" width="32" height="20" rx="4" fill="#5a3e1e"/>`;}
+    if(fam){for(let k=0;k<Math.min(12,(y-6)*2);k++)s+=`<g transform="translate(${40+k*78} 450)"><circle cx="0" cy="-34" r="10" fill="#5a3e1e"/><path d="M-12 20 L-9 -22 H9 L12 20Z" fill="#7a5c34"/></g>`;
+      s+=`<text x="500" y="508" text-anchor="middle" font-size="18" fill="#6d5634">"And all countries came into Egypt to Joseph for to buy corn" (41:57)</text>`;}
+    $('#granSvg').innerHTML=s;
+    const x=Y[y];$('#gYear').textContent=x[0];$('#gText').textContent=x[1];$('#gVerse').innerHTML=`${esc(x[2])}<small>Genesis ${x[3]}, KJV</small>`;
+    $('#gAge').textContent='Joseph is about '+(30+y+(y>=7?0:0))+' years old.';
+    document.querySelectorAll('#yrs button').forEach((b,i)=>b.setAttribute('aria-pressed',i===y));
+  }
+  $('#yrs').onclick=e=>{const b=e.target.closest('[data-y]');if(b){clearInterval(timer);$('#play').textContent='▶ Play the fourteen years';y=+b.dataset.y;draw()}};
+  $('#play').onclick=()=>{if(timer){clearInterval(timer);timer=0;$('#play').textContent='▶ Play the fourteen years';return}
+    y=0;draw();$('#play').textContent='❚❚ Pause';timer=setInterval(()=>{if(y>=13){clearInterval(timer);timer=0;$('#play').textContent='▶ Play again';return}y++;draw()},1700)};
+  window.JOSEPH_GRAIN_DRAW=i=>{y=i;draw()};
+  draw();
+}
+
+/* ---------- 4. the map ---------- */
+const BB={l:30.3,r:36.3,t:33.3,b:29.6},MW=1200,MH=800;
+const px=(lon,lat)=>[(lon-BB.l)/(BB.r-BB.l)*MW,(BB.t-lat)/(BB.t-BB.b)*MH];
+const pth=(pts,close)=>'M'+pts.map(p=>px(p[0],p[1]).map(n=>n.toFixed(1)).join(' ')).join(' L')+(close?'Z':'');
+const km=(a,b)=>{const R=6371,t=Math.PI/180,dl=(b[1]-a[1])*t,dn=(b[0]-a[0])*t,h=Math.sin(dl/2)**2+Math.cos(a[1]*t)*Math.cos(b[1]*t)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
+const P={hebron:[35.10,31.53],shechem:[35.28,32.21],dothan:[35.24,32.41],beersheba:[34.79,31.25],gaza:[34.45,31.50],on:[31.31,30.13],goshen:[31.85,30.55],memphis:[31.25,29.85]};
+const COAST=[[36.3,33.3],[35.2,33.3],[35.1,33.05],[34.98,32.83],[34.92,32.6],[34.85,32.3],[34.75,32.05],[34.65,31.8],[34.55,31.65],[34.4,31.45],[34.22,31.32],[33.8,31.15],[33.2,31.1],[32.6,31.06],[32.3,31.27],[31.85,31.5],[31.4,31.55],[30.9,31.6],[30.4,31.45],[30.3,31.4],[30.3,33.3]];
+const R={search:{pts:[[P.hebron,P.shechem,P.dothan]],col:'#9a6a10',txt:()=>`<h3>Looking for his brothers</h3><p>Jacob sent Joseph from "the vale of Hebron" to Shechem; a man found him wandering in a field and pointed him on to Dothan (37:14–17).</p><p class="big" style="font-size:30px">${Math.round((km(P.hebron,P.shechem)+km(P.shechem,P.dothan))*0.621)} miles</p><p class="note">Hebron to Shechem to Dothan, straight-line. On foot, about five days.</p>`},
+  sold:{pts:[[P.dothan,[34.95,32.35],[34.7,31.85],P.gaza,[33.8,31.05],[32.6,30.95],P.goshen,P.on]],col:'#8a2b1c',txt:()=>`<h3>Sold into Egypt</h3><p>The caravan "came from Gilead" and was heading down to Egypt with spicery, balm and myrrh (37:25). It likely joined the coast road, later called "the way of the land of the Philistines" (Exodus 13:17).</p><p class="big" style="font-size:30px">About ${Math.round((km(P.dothan,P.gaza)+km(P.gaza,[32.6,30.95])+km([32.6,30.95],P.on))*0.621/10)*10} miles</p><p class="note">Dothan to the heart of Egypt, on foot behind the camels.</p>`},
+  family:{pts:[[P.hebron,P.beersheba,[34.2,31.2],[33.6,31.05],[32.6,30.95],P.goshen]],col:'#2c4f7a',txt:()=>`<h3>The family comes down</h3><p>Jacob set out with all he had, stopped at Beersheba to offer sacrifices, and God spoke to him there: "fear not to go down into Egypt; for I will there make of thee a great nation" (46:1–3). Joseph met him in Goshen (46:29).</p><p class="big" style="font-size:30px">Seventy souls</p><p class="note">"All the souls of the house of Jacob, which came into Egypt, were threescore and ten" (46:27).</p>`}};
+let curMap='search';
+function drawMap(r){curMap=r;
+  let s=`<rect width="${MW}" height="${MH}" fill="#e3d6b4"/><path d="${pth(COAST,1)}" fill="#a9c4d1"/>`;
+  s+=`<path d="${pth([[31.23,29.6],[31.25,30.05],[31.4,30.5],[31.6,30.9],[31.82,31.42]])}" fill="none" stroke="#6c93a8" stroke-width="7"/><path d="${pth([[31.25,30.05],[31.0,30.5],[30.7,31.0],[30.42,31.42]])}" fill="none" stroke="#6c93a8" stroke-width="6"/>`;
+  s+=`<path d="${pth([[32.55,29.6],[32.56,29.95],[32.45,29.6]],1)}" fill="#a9c4d1"/>`;
+  s+=`<path d="${pth([[35.42,31.78],[35.6,31.75],[35.6,31.08],[35.45,31.1]],1)}" fill="#a9c4d1"/><path d="${pth([[35.52,32.88],[35.65,32.88],[35.62,32.72],[35.55,32.72]],1)}" fill="#a9c4d1"/><path d="${pth([[35.58,32.71],[35.56,32.3],[35.54,31.78]])}" fill="none" stroke="#6c93a8" stroke-width="3"/>`;
+  const lab=(n,lo,la,sz,c,it)=>{const [x,y]=px(lo,la);return `<text x="${x}" y="${y}" font-size="${sz}" fill="${c}" text-anchor="middle" ${it?'font-style="italic"':''} font-weight="700" letter-spacing="2">${n}</text>`};
+  s+=lab('THE GREAT SEA',32.9,32.3,24,'#4f7486',1)+lab('EGYPT',31.0,30.0,34,'#8a6d43')+lab('CANAAN',35.35,31.95,26,'#8a6d43')+lab('GILEAD',35.95,32.35,20,'#8a6d43')+lab('Nile',31.15,30.4,18,'#4f7486',1)+lab('Goshen',31.95,30.8,20,'#5a7a2e',1);
+  R[r].pts.forEach(p=>s+=`<path class="route" d="${pth(p)}" stroke="${R[r].col}" stroke-width="8"/>`);
+  [['Hebron',P.hebron],['Shechem',P.shechem],['Dothan',P.dothan],['Beersheba',P.beersheba],['Gaza',P.gaza],['On',P.on]].forEach(([n,p])=>{const [x,y]=px(p[0],p[1]);s+=`<circle cx="${x}" cy="${y}" r="8" fill="#fff" stroke="#3a2a14" stroke-width="3"/><text x="${x+13}" y="${y-10}" font-size="22" fill="#2a1d0c" paint-order="stroke" stroke="#efe5cc" stroke-width="5">${n}</text>`});
+  const k100=100/((BB.r-BB.l)*94.6)*MW;s+=`<line x1="40" y1="${MH-40}" x2="${40+k100}" y2="${MH-40}" stroke="#3a2a14" stroke-width="4"/><text x="40" y="${MH-52}" font-size="18" font-weight="700" fill="#3a2a14">100 km · 62 miles</text>`;
+  $('#jmap').innerHTML=s;
+  $('#jmap').querySelectorAll('.route').forEach(p=>{const L=p.getTotalLength();p.style.setProperty('--L',L);p.style.strokeDasharray=L;p.style.strokeDashoffset=L});
+  $('#mapInfo').innerHTML=R[r].txt();
+  document.querySelectorAll('[data-r]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===r));}
+document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>drawMap(b.dataset.r));
+drawMap('search');
+
+/* ---------- 5. pictures ---------- */
+$('#pics').innerHTML=window.JOSEPH_PICTURES.map(p=>`<div class="pic"><div><b>${esc(p[0])}</b><small>${esc(p[1])}</small></div><i aria-hidden="true">→</i><div>${esc(p[2])}<small>${esc(p[3])}</small></div></div>`).join('');
+
+/* ---------- tabs ---------- */
+const TABS=['story','dreams','grain','map','christ','fit'],HERO={story:'jo11_ruler',dreams:'jo10_pharaoh',grain:'jo12_granary',map:'jo4_sold',christ:'jo15_reveal',fit:'jo16_jacob'};
+function openTab(t,scroll){if(!TABS.includes(t))t='story';
+  TABS.forEach(x=>{$('#'+x).hidden=x!==t;$('#t-'+x).setAttribute('aria-selected',x===t);$('#t-'+x).tabIndex=x===t?0:-1});
+  $('#top').style.backgroundImage=`url(img/${HERO[t]}.jpg)`;
+  if(t==='map')drawMap(curMap);
+  if(location.hash!=='#'+t)history.replaceState(null,'','#'+t);
+  const top=$('#top').offsetTop+$('#top').offsetHeight-48;if(scroll&&scrollY>top)scrollTo({top,behavior:'smooth'});
+  $('#t-'+t).scrollIntoView({block:'nearest',inline:'center'});}
+document.querySelector('.tabrow').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)openTab(b.dataset.t,true)});
+document.querySelector('.tabrow').addEventListener('keydown',e=>{const i=TABS.indexOf(location.hash.slice(1));if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=TABS[(Math.max(0,i)+(e.key==='ArrowRight'?1:TABS.length-1))%TABS.length];openTab(n,false);$('#t-'+n).focus()}});
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>openTab(b.dataset.go,true));
+addEventListener('hashchange',()=>openTab(location.hash.slice(1),false));
+openTab(location.hash.slice(1),false);if(location.hash)requestAnimationFrame(()=>scrollTo(0,0));
+try{$('#gosp').innerHTML=window.GOSPEL.card('joseph')}catch(e){}
+}
+</script>
+<script>
+(()=>{let on=false;try{on=localStorage.getItem('lt-teacher')==='1'}catch(e){} if(!on)return;
+ const b=document.createElement('a');b.href='../present.html?p=joseph';b.target='_blank';b.rel='noopener';b.textContent='Present to a class';
+ b.title='Teach Joseph to a class on a TV or projector, with your own notes';
+ b.style.cssText='position:fixed;right:14px;bottom:14px;z-index:9000;display:inline-flex;align-items:center;gap:6px;background:linear-gradient(#f2c063,#c27a22);color:#24180a;border:1px solid #a9661a;border-radius:999px;padding:9px 16px;font:800 14px "Source Sans 3",system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.35)';
+ document.body.appendChild(b)})();
+</script>
+<script src="/hit.js" defer></script>
+</body>
+</html>
