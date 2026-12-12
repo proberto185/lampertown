@@ -24,10 +24,11 @@
       '*': '“For all the promises of God in him are yea, and in him Amen” (2 Corinthians 1:20). Every promise on the thread is kept in Jesus, and He offers His promise to you today.'},
 
     covenants: {
-      '*': 'Every covenant on the road arrives at the cross. Jesus is the seed promised to Abraham, the King promised to David, and the Mediator of the new covenant, who said, "This cup is the new testament in my blood, which is shed for you" (Luke 22:20).',
+      '*': 'Every covenant on the road points to Jesus. He is the seed promised to Abraham, the King promised to David, and the Mediator of the new covenant, who said, "This cup is the new testament in my blood, which is shed for you" (Luke 22:20).',
       road: 'God bound Himself by covenant again and again, and kept every word. "For all the promises of God in him are yea, and in him Amen" (2 Corinthians 1:20).',
       abraham: 'Only God passed between the pieces. Salvation rests on His oath, not our strength: Abraham "believed in the LORD; and he counted it to him for righteousness" (Genesis 15:6; Romans 4:3).',
       sinai: 'The law showed what God requires; Jesus kept it and bore its curse for us: "Christ hath redeemed us from the curse of the law, being made a curse for us" (Galatians 3:13).',
+      land: 'God promised a scattered people a way home and a new heart (Deuteronomy 30:3–6). That new heart comes only through Jesus: “if any man be in Christ, he is a new creature” (2 Corinthians 5:17).',
       david: 'The throne promised to David belongs to Jesus: "of his kingdom there shall be no end" (Luke 1:33).',
       newc: 'The new covenant promises what only God can give: a new heart and sins remembered no more (Jeremiah 31:33–34), sealed in the blood of Jesus.'},
 

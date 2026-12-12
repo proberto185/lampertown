@@ -57,10 +57,10 @@ mark.on{background:#f0cf78}
 </head>
 <body>
 <script src="../flame.js"></script>
-<script src="../gospel-thread.js"></script>
+<script src="../gospel-thread.js?v=2"></script>
 <script src="../present-kit.js"></script>
-<script src="covenants-data.js"></script>
-<script src="present-data.js"></script>
+<script src="covenants-data.js?v=2"></script>
+<script src="present-data.js?v=2"></script>
 <div class="tst" id="stage">
   <div class="view" id="vRoad"><div class="rt" id="rt"></div><div class="plate" id="rPlate"></div></div>
   <div class="view" id="vPic"><div class="ph" id="phA"></div><div class="ph" id="phB"></div><div class="plate" id="picPlate"></div></div>
@@ -142,7 +142,7 @@ mark.on{background:#f0cf78}
         ask: l.check.map(c => ['Check', c[0]]), more: `<h4>Answers</h4>${l.check.map(c => `<p><b>${esc(c[0])}</b><br>${esc(c[1])}</p>`).join('')}<h4>Memory verse</h4><p>“${esc(l.verse.t)}” ${esc(l.verse.r)}</p>`}
     ];
   }
-  const BG = {road: 'bd_noah', abraham: 'bd_pieces', sinai: 'bd_sinai_blood', david: 'bd_david_house', newc: 'bd_supper'};
+  const BG = {road: 'bd_noah', abraham: 'bd_pieces', sinai: 'bd_sinai_blood', land: 'bd_land', david: 'bd_david_house', newc: 'bd_supper'};
   function go(id, i) {
     const l = lesson(id), n = l.steps.length;
     if (i === 0) return card(`<div><div class="k">The Covenants Study · ${esc(l.title.replace(/^(\d+)\..*/, 'Lesson $1'))}</div><h2>${esc(l.title.replace(/^\d+\.\s*/, ''))}</h2><div class="rule"></div><p>${esc(l.hook)}</p></div>`, BG[l.id]);

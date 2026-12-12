@@ -1,7 +1,7 @@
-// The Covenants Study in presenter mode: five lessons on the Lampertown teaching cycle,
+// The Covenants Study in presenter mode: six lessons on the Lampertown teaching cycle,
 // Engage → Instruct → Apply → Assess, written for an adult class.
 // Each Instruct step names a view for the big screen (see present-stage.html):
-//   {road: 2}            the Road of Promise at gate 0–4 (0 Noah … 4 the new covenant)
+//   {road: 2}            the Road of Promise at gate 0–5 (0 Noah, 1 Abraham, 2 Sinai, 3 the Land, 4 David, 5 the new covenant)
 //   {pic: 'bd_supper'}   a scene, with a slow push-in
 //   {pieces: 1}          Genesis 15 at night: the smoking furnace and burning lamp pass between the pieces
 //   {jer: 'heart'}       Jeremiah 31 beside Hebrews 8 with one phrase lit: new, not, heart, know, forgive
@@ -13,41 +13,43 @@ window.COV_LESSONS = [
     verse: {t: 'And I will establish my covenant with you; neither shall all flesh be cut off any more by the waters of a flood; neither shall there any more be a flood to destroy the earth.', r: 'Genesis 9:11'},
     hook: 'What is the most binding promise you have ever made, or had made to you? What made it binding?',
     why: 'The Bible’s story moves forward by covenants. Understanding what a covenant is, and how God made the first one after the flood, sets the pattern for everything that follows.',
-    obj: ['Define a covenant from Scripture: a binding promise, sealed and witnessed, that sets the terms of a relationship.', 'Name the five covenants on the Road of Promise in order.', 'Describe the covenant with Noah: with whom, the promise, the sign and its terms (Genesis 8:20–9:17).'],
+    obj: ['Define a covenant from Scripture: a binding promise, sealed and witnessed, that sets the terms of a relationship.', 'Name the six covenants on the Road of Promise in order, and tell a conditional covenant ("if ye will") from an unconditional one ("I will").', 'Describe the covenant with Noah: with whom, the promise, the sign and its terms (Genesis 8:20–9:17).'],
     live: 'Every time you see a rainbow, God is keeping a promise made thousands of years ago. What would change if you trusted His other promises as surely as you expect the seasons to turn?',
     home: 'Read Genesis 8:20–9:17. Count how many times God says “I will” or “my covenant.”',
     pray: 'Faithful God, You have kept Your word to the earth every day since Noah. Teach us to rest on Your promises.',
     check: [['What is a covenant?', 'A binding promise, sealed and witnessed, that sets the terms of a relationship.'],
       ['With whom did God make the covenant after the flood?', 'With Noah, his seed after him, “and with every living creature” (Genesis 9:9–10).'],
-      ['What is its sign?', 'The bow in the cloud (Genesis 9:13).']],
+      ['What is its sign?', 'The bow in the cloud (Genesis 9:13).'],
+      ['Is it conditional or unconditional?', 'Unconditional. Every line is God’s “I will” (9:11), and He calls it “the everlasting covenant” (9:16). It is still in force today.']],
     steps: [
-      {view: {road: 0}, t: 'One road, five gates', r: 'Genesis 9 to Luke 22', vr: '2 Corinthians 1:20', v: 'For all the promises of God in him are yea, and in him Amen, unto the glory of God by us.',
-        say: 'Picture the Bible’s promises as one road with five gates: Noah, Abraham, Sinai, David and the new covenant. Each gate is a covenant, a binding promise God made. The road ends at the cross.',
+      {view: {road: 0}, t: 'One road, six gates', r: 'Genesis 9 to Luke 22', vr: '2 Corinthians 1:20', v: 'For all the promises of God in him are yea, and in him Amen, unto the glory of God by us.',
+        say: 'Picture the Bible’s promises as one road with six gates: Noah, Abraham, Sinai, the Land, David and the new covenant. Each gate is a covenant, a binding promise God made. Watch for two kinds: most rest on God’s “I will” alone; one hangs on an “if.” The road ends at the cross.',
         point: 'The first gate, on the slopes of Ararat.',
         ask: [['Wonder', 'Why would the all-powerful God bind Himself by promises at all?']]},
       {view: {pic: 'bd_noah'}, t: 'Out of the ark', r: 'Genesis 8:15–22', vr: 'Genesis 8:22', v: 'While the earth remaineth, seedtime and harvest, and cold and heat, and summer and winter, and day and night shall not cease.',
-        say: 'Noah’s first act on the cleansed earth was worship: an altar and burnt offerings. “The LORD smelled a sweet savour,” and promised the seasons would hold as long as the earth remains.',
+        say: 'Noah’s first act on the cleansed earth was worship: an altar and burnt offerings, given in thanksgiving. That offering was Noah thanking God; it did not seal the covenant. God answered with grace, promising the seasons would hold as long as the earth remains.',
         point: 'The family stepping out under the bow.',
-        ask: [['Notice', 'What came first: Noah’s offering or God’s promise?']]},
+        ask: [['Notice', 'Noah gave thanks before God said a word about a covenant. What does that tell you about Noah?']]},
       {view: {road: 0}, t: '“I do set my bow in the cloud”', r: 'Genesis 9:8–17', vr: 'Genesis 9:13', v: 'I do set my bow in the cloud, and it shall be for a token of a covenant between me and the earth.',
-        say: 'God made this covenant with Noah, his sons, and every living creature. He put no condition on it; every line is “I will.” And He gave a sign: the bow in the cloud. God says He Himself will look on it and remember (9:16).',
+        say: 'God made this covenant with Noah, his sons, and every living creature. It is unconditional: every line is “I will,” and God Himself calls it “the everlasting covenant” (9:16). It rests on His word alone, and the bow in the cloud is its token. It is still in force: every rainbow is God keeping it.',
         point: 'The rainbow behind the gate.',
-        ask: [['Notice', 'Who does God say will look at the bow and remember?'], ['Connect', 'How does 2 Peter 3:6–9 use the flood to explain God’s patience now?']]}
+        ask: [['Notice', 'Who does God say will look at the bow and remember?'], ['Connect', 'Jesus said, “as the days of Noe were, so shall also the coming of the Son of man be” (Matthew 24:37). What warning is He giving?']]}
     ]
   },
   {
     id: 'abraham', title: '2. Under the Stars', sub: 'The covenant with Abraham',
-    big: 'God promised Abraham a seed, a land and a blessing for all nations, and swore it by Himself alone. The promised seed is Christ.',
+    big: 'God promised Abraham a seed, a land and a blessing for all nations, and swore it by Himself alone. It is unconditional and everlasting. The promised seed is Christ, and the land is still Israel’s.',
     verse: {t: 'And he believed in the LORD; and he counted it to him for righteousness.', r: 'Genesis 15:6'},
     hook: 'Have you ever been promised something so big you couldn’t see how it could happen?',
     why: 'The promise to Abraham is the backbone of the whole Bible. Paul builds the gospel on it (Galatians 3; Romans 4).',
-    obj: ['State the three strands of the promise to Abraham: seed, land and blessing (Genesis 12:1–3).', 'Explain the meaning of God alone passing between the pieces (Genesis 15:17; Hebrews 6:13–18).', 'Show from Galatians 3:16, 29 how the promise is fulfilled in Christ.'],
+    obj: ['State the three strands of the promise to Abraham: seed, land and blessing (Genesis 12:1–3).', 'Explain the meaning of God alone passing between the pieces (Genesis 15:17; Hebrews 6:13–18).', 'Show from Galatians 3:14–16 how the blessing reaches the nations through Christ, and from Romans 11:29 why the land and nation promises still belong to Israel.'],
     live: 'Abraham was asleep when God sealed the covenant. Are you trying to hold up your end of something God has already sworn to do?',
     home: 'Read Genesis 15 and Hebrews 6:13–20. Write down every reason Hebrews gives for confidence in God’s promise.',
     pray: 'Lord, You swore by Yourself because there was no one greater. Let us lay hold of the hope You have set before us.',
     check: [['What three things did God promise Abraham?', 'A great nation (seed), the land, and blessing for all families of the earth (Genesis 12:1–3; 15:18).'],
       ['Who passed between the pieces in Genesis 15?', 'Only God, as “a smoking furnace, and a burning lamp” (15:17).'],
-      ['Who is the seed, according to Paul?', '“And to thy seed, which is Christ” (Galatians 3:16).']],
+      ['Who is the seed, according to Paul?', '“And to thy seed, which is Christ” (Galatians 3:16).'],
+      ['Is the covenant with Abraham conditional?', 'No. God alone passed between the pieces and swore by Himself (Genesis 15:17; Hebrews 6:13). He calls it “an everlasting covenant” (17:7).']],
     steps: [
       {view: {road: 1}, t: '“Tell the stars”', r: 'Genesis 15:1–6', vr: 'Genesis 15:5', v: 'Look now toward heaven, and tell the stars, if thou be able to number them: and he said unto him, So shall thy seed be.',
         say: 'Abram was old and childless. God took him outside and told him to count the stars. Abram believed, and God counted it to him for righteousness: the verse Paul quotes to explain justification by faith (Romans 4:3).',
@@ -62,14 +64,14 @@ window.COV_LESSONS = [
         point: 'The whole household.',
         ask: [['Connect', 'Romans 4:10–11 says Abraham was counted righteous before he was circumcised. Why does Paul make that point?']]},
       {view: {road: 1}, t: 'The seed is Christ', r: 'Galatians 3:16, 29', vr: 'Galatians 3:29', v: 'And if ye be Christ’s, then are ye Abraham’s seed, and heirs according to the promise.',
-        say: 'Paul notices that the promise speaks of “seed,” not “seeds”: one Person, Christ. And everyone who belongs to Christ, Jew or Gentile, shares Abraham’s inheritance.',
+        say: 'Paul notices that the promise speaks of “seed,” not “seeds”: one Person, Christ. Through Him the blessing of Abraham comes on the Gentiles (Galatians 3:14), and everyone who belongs to Christ is Abraham’s seed by faith. But the land and the nation were promised to Israel, and God has not taken them back: “the gifts and calling of God are without repentance” (Romans 11:29).',
         point: 'The star carved on the gate.',
-        ask: [['Wonder', 'How is “in thee shall all families of the earth be blessed” being fulfilled today?']]}
+        ask: [['Wonder', 'How is “in thee shall all families of the earth be blessed” being fulfilled today?'], ['Connect', 'Read Romans 11:25–29. What does Paul say is still ahead for Israel?']]}
     ]
   },
   {
     id: 'sinai', title: '3. Fire on the Mountain', sub: 'The covenant at Sinai',
-    big: 'At Sinai God made Israel His own people and gave His law, sealed with blood. The law showed God’s holiness and our need, and led us to Christ.',
+    big: 'At Sinai God made Israel His own people and gave His law, sealed with blood. It is the one conditional covenant on the road: “if ye will obey.” It showed God’s holiness and our need, led us to Christ, and ended in Him.',
     verse: {t: 'Now therefore, if ye will obey my voice indeed, and keep my covenant, then ye shall be a peculiar treasure unto me above all people: for all the earth is mine.', r: 'Exodus 19:5'},
     hook: 'What is the difference between a gift with no strings attached and an agreement with terms?',
     why: 'The Sinai covenant shaped Israel for over a thousand years, and the New Testament explains it at length. Understanding it is key to understanding grace.',
@@ -79,7 +81,8 @@ window.COV_LESSONS = [
     pray: 'Holy God, Your law is holy, just and good, and we have not kept it. Thank You for Jesus, who kept it for us and bore its curse.',
     check: [['How did Moses seal the covenant?', 'He sprinkled half the blood on the altar and half on the people: “Behold the blood of the covenant” (Exodus 24:6–8).'],
       ['What word makes the Sinai covenant conditional?', '“If”: “if ye will obey my voice indeed, and keep my covenant” (Exodus 19:5).'],
-      ['What does Galatians 3:24 call the law?', '“Our schoolmaster to bring us unto Christ.”']],
+      ['What does Galatians 3:24 call the law?', '“Our schoolmaster to bring us unto Christ.”'],
+      ['Exodus 31:16 calls the sabbath “a perpetual covenant.” How do we read that?', 'Perpetual for Israel as long as that covenant stood. Aaron’s priesthood was also “a perpetual statute” (Exodus 29:9), yet “the priesthood being changed, there is made of necessity a change also of the law” (Hebrews 7:12). The law was added “till the seed should come” (Galatians 3:19).']],
     steps: [
       {view: {road: 2}, t: 'The mountain of fire', r: 'Exodus 19:16–20', vr: 'Exodus 19:18', v: 'And mount Sinai was altogether on a smoke, because the LORD descended upon it in fire: and the smoke thereof ascended as the smoke of a furnace, and the whole mount quaked greatly.',
         say: 'Three months after leaving Egypt, Israel camped at Sinai. God came down in fire and smoke, and the people trembled. Through Moses He offered a covenant: if they would obey, they would be His treasured people, a kingdom of priests.',
@@ -93,27 +96,59 @@ window.COV_LESSONS = [
         say: 'God wrote the words of the covenant on stone. Within forty days the people made a golden calf, and Moses broke the first tables. God, in mercy, wrote them again.',
         point: 'Moses’ shining face.',
         ask: [['Wonder', 'What does the golden calf show about the people’s promise, “All… will we do”?']]},
+      {view: {pic: 'bd_tablets'}, t: '“A perpetual covenant”?', r: 'Exodus 31:16–17', vr: 'Exodus 31:16', v: 'Wherefore the children of Israel shall keep the sabbath, to observe the sabbath throughout their generations, for a perpetual covenant.',
+        say: 'Read this verse openly, because someone will ask about it. The sabbath was a perpetual sign for Israel as long as the Sinai covenant stood. The same word is used of Aaron’s priesthood, “a perpetual statute” (Exodus 29:9), yet Hebrews says, “the priesthood being changed, there is made of necessity a change also of the law” (Hebrews 7:12). The whole covenant was added “till the seed should come” (Galatians 3:19).',
+        point: 'The tables of the covenant.',
+        ask: [['Connect', 'Read Colossians 2:16–17. What does Paul call the sabbath days, and who is “the body”?']]},
       {view: {road: 2}, t: 'A schoolmaster to Christ', r: 'Galatians 3:17–24', vr: 'Galatians 3:24', v: 'Wherefore the law was our schoolmaster to bring us unto Christ, that we might be justified by faith.',
-        say: 'Paul says the law, given 430 years after the promise to Abraham, could not cancel that promise. It was added to show sin for what it is, and to lead us to Christ.',
-        point: 'The road keeps going past Sinai.',
+        say: 'Paul says the law, given 430 years after the promise to Abraham, could not cancel that promise. It was added to show sin for what it is, and to lead us to Christ. Christ fulfilled it and ended it as a covenant: “Christ is the end of the law for righteousness to every one that believeth” (Romans 10:4).',
+        point: 'The road keeps going past Sinai, to the plains of Moab.',
         ask: [['Connect', 'How did Jesus describe His relationship to the law (Matthew 5:17)?']]}
     ]
   },
   {
-    id: 'david', title: '4. A House for Ever', sub: 'The covenant with David',
-    big: 'David wanted to build God a house; God promised to build David a house, a throne established for ever, fulfilled in Jesus, the Son of David.',
+    id: 'land', title: '4. The Plains of Moab', sub: 'The Land covenant',
+    big: 'Before Israel crossed the Jordan, God bound Himself to them again: if they were scattered for disobedience, He would gather them back, give them a new heart, and bring them into the land. That promise is unconditional and still to come.',
+    verse: {t: 'And the LORD thy God will bring thee into the land which thy fathers possessed, and thou shalt possess it; and he will do thee good, and multiply thee above thy fathers.', r: 'Deuteronomy 30:5'},
+    hook: 'Has anyone ever promised to welcome you home no matter how far you wandered?',
+    why: 'Deuteronomy 29–30 is a covenant of its own, “beside the covenant which he made with them in Horeb” (29:1). It explains Israel’s scattering among the nations, and why the prophets kept promising a return.',
+    obj: ['Show from Deuteronomy 29:1 that this covenant is distinct from Sinai.', 'State its promise: scattering for disobedience, then gathering, a new heart and the land (30:1–6).', 'Explain why the land promise is unconditional while enjoying the land in any one generation was not (30:5, 15–18).'],
+    live: 'God promised Israel a way home even before they had wandered. Where do you need to “return unto the LORD thy God” (30:2) today?',
+    home: 'Read Deuteronomy 30:1–10 and Ezekiel 36:24–28. List every “I will” in Ezekiel.',
+    pray: 'Faithful God, You scatter and You gather, and You never forget Your word. Circumcise our hearts to love You, and keep Your promises to Israel.',
+    check: [['Where was this covenant made?', '“In the land of Moab, beside the covenant which he made with them in Horeb” (Deuteronomy 29:1).'],
+      ['What did God promise if Israel was scattered?', 'To turn their captivity, gather them from all nations, bring them into the land and circumcise their heart (30:3–6).'],
+      ['Is it conditional or unconditional?', 'The promise of return and possession is unconditional, God’s “I will” (30:3–5). Enjoying the land in any one generation depended on obedience (30:15–18).']],
+    steps: [
+      {view: {road: 3}, t: 'Beside the covenant at Horeb', r: 'Deuteronomy 29:1–15', vr: 'Deuteronomy 29:1', v: 'These are the words of the covenant, which the LORD commanded Moses to make with the children of Israel in the land of Moab, beside the covenant which he made with them in Horeb.',
+        say: 'Forty years after Sinai, a new generation stood on the plains of Moab, looking across the Jordan. Moses gathered them, and God made a covenant with them, “beside” the one at Horeb: a second covenant, about the land. It was made “with him that is not here with us this day” too (29:15): every generation to come.',
+        point: 'The grapes carved on the gate: the fruit of the land.',
+        ask: [['Notice', 'Who does 29:10–15 say is standing before the LORD that day?']]},
+      {view: {pic: 'bd_land'}, t: 'Scattered and gathered', r: 'Deuteronomy 30:1–6', vr: 'Deuteronomy 30:3', v: 'That then the LORD thy God will turn thy captivity, and have compassion upon thee, and will return and gather thee from all the nations, whither the LORD thy God hath scattered thee.',
+        say: 'Moses foresaw it all: blessing, then disobedience, then scattering among the nations, and then God gathering them back. And He promised more than a return: “the LORD thy God will circumcise thine heart” (30:6).',
+        point: 'Moses pointing toward the land.',
+        ask: [['Connect', 'Read Ezekiel 36:24–28. What does God promise to do, in what order?']]},
+      {view: {road: 3}, t: 'Whose promise is it?', r: 'Deuteronomy 30:5, 15–20', vr: 'Deuteronomy 30:19', v: 'I call heaven and earth to record this day against you, that I have set before you life and death, blessing and cursing: therefore choose life, that both thou and thy seed may live.',
+        say: 'Each generation had to choose life to live in the land in blessing. But the land itself rests on God’s word to Abraham, “for an everlasting possession” (Genesis 17:8), and the gathering is God’s “I will.” Paul even quotes this chapter to preach Christ: “The word is nigh thee… that is, the word of faith, which we preach” (Romans 10:8).',
+        point: 'The road goes on toward Jerusalem.',
+        ask: [['Wonder', 'Israel has been scattered and partly gathered. What does Romans 11:26 say is still ahead?']]}
+    ]
+  },
+  {
+    id: 'david', title: '5. A House for Ever', sub: 'The covenant with David',
+    big: 'David wanted to build God a house; God promised to build David a house, a throne established for ever. It is unconditional and everlasting. Jesus is the Son of David, and He will sit on that throne when He comes again.',
     verse: {t: 'And thine house and thy kingdom shall be established for ever before thee: thy throne shall be established for ever.', r: '2 Samuel 7:16'},
     hook: 'If you could leave one thing behind that would last forever, what would it be?',
     why: 'The promise to David explains why the Gospels open with “Jesus Christ, the son of David” and why the crowds cried “Hosanna to the son of David.”',
-    obj: ['Summarize God’s promise to David in 2 Samuel 7:11–16.', 'Explain how the promise held even when David’s sons sinned (2 Samuel 7:14–15; Psalm 89).', 'Trace the promise to Jesus (Luke 1:32–33; Acts 2:30–31).'],
+    obj: ['Summarize God’s promise to David in 2 Samuel 7:11–16.', 'Explain how the promise held even when David’s sons sinned (2 Samuel 7:14–15; Psalm 89).', 'Trace the promise to Jesus, now at the Father’s right hand and coming to reign on David’s throne (Luke 1:32–33; Acts 2:30; Matthew 25:31).'],
     live: 'David answered God’s promise with wonder: “Who am I, O Lord GOD?” (2 Samuel 7:18). When did God’s grace last leave you sitting in wonder?',
     home: 'Read 2 Samuel 7 and Psalm 89:19–37. Underline every “for ever.”',
     pray: 'Lord God, who are we, that You have brought us this far? Thank You for the King whose kingdom has no end.',
     check: [['What did David want to do, and what did God promise instead?', 'David wanted to build a house for God; God promised to build David a house, a lasting dynasty and throne (2 Samuel 7:2, 11–16).'],
       ['What would happen if David’s son sinned?', 'He would be chastened “with the rod of men,” but God’s mercy would not depart from him (7:14–15).'],
-      ['Who sits on David’s throne for ever?', 'Jesus: “the Lord God shall give unto him the throne of his father David” (Luke 1:32).']],
+      ['Who will sit on David’s throne for ever, and when?', 'Jesus: “the Lord God shall give unto him the throne of his father David” (Luke 1:32). He will take it when He comes in His glory (Matthew 25:31).']],
     steps: [
-      {view: {road: 3}, t: 'A king at rest', r: '2 Samuel 7:1–3', vr: '2 Samuel 7:2', v: 'See now, I dwell in an house of cedar, but the ark of God dwelleth within curtains.',
+      {view: {road: 4}, t: 'A king at rest', r: '2 Samuel 7:1–3', vr: '2 Samuel 7:2', v: 'See now, I dwell in an house of cedar, but the ark of God dwelleth within curtains.',
         say: 'David was settled in his cedar palace, and it troubled him that the ark lived in a tent. He wanted to build God a temple.',
         point: 'The empty throne beside the road.',
         ask: [['Wonder', 'Was David wrong to want to build the temple?']]},
@@ -121,19 +156,19 @@ window.COV_LESSONS = [
         say: 'Through Nathan God turned it around: David would not build God a house; God would build David one. His son would build the temple, and David’s throne would be established for ever.',
         point: 'David sitting before the LORD.',
         ask: [['Notice', 'How many times does “for ever” appear in verses 13–16?']]},
-      {view: {road: 3}, t: 'The Son of David', r: 'Luke 1:30–33', vr: 'Luke 1:32', v: 'He shall be great, and shall be called the Son of the Highest: and the Lord God shall give unto him the throne of his father David.',
+      {view: {road: 4}, t: 'The Son of David', r: 'Luke 1:30–33', vr: 'Luke 1:32', v: 'He shall be great, and shall be called the Son of the Highest: and the Lord God shall give unto him the throne of his father David.',
         say: 'After the exile there was no king on David’s throne for centuries. Then an angel told a young woman in Nazareth that her son would sit on it, and reign for ever.',
         point: 'The crown carved on the gate.',
-        ask: [['Connect', 'Read Acts 2:29–36. Where does Peter say the Son of David now sits?']]}
+        ask: [['Connect', 'Read Acts 2:29–36. Where does Peter say the Son of David sits now?'], ['Connect', 'Read Matthew 25:31 and Luke 1:32–33. When will He sit on the throne of His glory and reign over the house of Jacob?']]}
     ]
   },
   {
-    id: 'newc', title: '5. The New Covenant', sub: 'Jeremiah’s promise, sealed in Christ’s blood',
+    id: 'newc', title: '6. The New Covenant', sub: 'Jeremiah’s promise, sealed in Christ’s blood',
     big: 'God promised a new covenant: His law written on the heart, every believer knowing Him, and sins remembered no more. Jesus made it in His own blood.',
     verse: {t: 'This cup is the new testament in my blood, which is shed for you.', r: 'Luke 22:20'},
     hook: 'What is the difference between keeping a rule because you have to and because you want to?',
     why: 'Every Lord’s Supper is a celebration of the new covenant. This lesson reads Jeremiah’s promise beside Hebrews and the upper room.',
-    obj: ['Name the promises of the new covenant in Jeremiah 31:31–34.', 'Explain how Hebrews 8 shows the new covenant has come, and why the old was set aside.', 'Connect the cup of the Lord’s Supper to the new covenant (Luke 22:20).'],
+    obj: ['Name the promises of the new covenant in Jeremiah 31:31–34.', 'Explain how Hebrews 8 shows the new covenant was made in Christ’s blood, why the old was set aside, and why its full promise to Israel is still to come (Romans 11:26–27).', 'Connect the cup of the Lord’s Supper to the new covenant (Luke 22:20).'],
     live: 'The new covenant is all God’s “I will.” Are you living as one whose sins God remembers no more?',
     home: 'Read Jeremiah 31:31–34, Ezekiel 36:25–27 and Hebrews 10:15–22. Write down every “I will.”',
     pray: 'Lord Jesus, thank You for the cup of the new covenant in Your blood. Write Your law on our hearts, and help us draw near with full assurance of faith.',
@@ -146,7 +181,7 @@ window.COV_LESSONS = [
         point: 'The campfires on the hills.',
         ask: [['Notice', 'Whose idea is the new covenant?']]},
       {view: {jer: 'heart'}, t: 'Written in their hearts', r: 'Jeremiah 31:33; Hebrews 8:10', vr: 'Jeremiah 31:33', v: 'I will put my law in their inward parts, and write it in their hearts; and will be their God, and they shall be my people.',
-        say: 'At Sinai the law was written on stone. In the new covenant God writes it on the heart. Hebrews quotes the whole promise and says it has come.',
+        say: 'At Sinai the law was written on stone. In the new covenant God writes it on the heart. Hebrews quotes the whole promise and shows it was made in Christ’s blood. Every believer shares its forgiveness now, and God will keep it to the house of Israel when “all Israel shall be saved” (Romans 11:26).',
         point: 'The same words, six hundred years apart.',
         ask: [['Connect', 'Read Ezekiel 36:26–27. What else does God promise to put within?']]},
       {view: {jer: 'forgive'}, t: 'Remembered no more', r: 'Jeremiah 31:34; Hebrews 8:12', vr: 'Hebrews 8:12', v: 'For I will be merciful to their unrighteousness, and their sins and their iniquities will I remember no more.',
@@ -161,8 +196,8 @@ window.COV_LESSONS = [
         say: 'At Passover, the night before He died, Jesus took the cup and named it: the new covenant, in His blood. Every Lord’s Supper since remembers it.',
         point: 'The cup lifted in His hands.',
         ask: [['Connect', 'Compare “the blood of the covenant” in Exodus 24:8 with Matthew 26:28.']]},
-      {view: {road: 4}, t: 'The end of the road', r: 'Hebrews 10:19–22', vr: 'Hebrews 10:19', v: 'Having therefore, brethren, boldness to enter into the holiest by the blood of Jesus.',
-        say: 'Through the last gate stands the cross. The veil was torn from top to bottom. Every promise on the road, to Noah, Abraham, Israel and David, meets in Jesus.',
+      {view: {road: 5}, t: 'The end of the road', r: 'Hebrews 10:19–22', vr: 'Hebrews 10:19', v: 'Having therefore, brethren, boldness to enter into the holiest by the blood of Jesus.',
+        say: 'Through the last gate stands the cross. The veil was torn from top to bottom. Every promise on the road is safe in Jesus: some already kept, like the rainbow over Noah, and some still to come, the land and David’s throne for Israel. “For all the promises of God in him are yea, and in him Amen” (2 Corinthians 1:20).',
         point: 'The cup and loaf at the foot of the gate, and the crosses beyond.',
         ask: [['Wonder', 'Looking back down the whole road, which promise means the most to you today?']]}
     ]
