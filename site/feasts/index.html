@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Feasts of Israel Study · Lampertown</title>
+<meta name="description" content="Leviticus 23 for adults: turn Israel's calendar wheel through the seven feasts of the LORD, read what God commanded and how Israel kept each one, set Passover week beside Jesus' last week, walk through the Day of Atonement, and see how the New Testament calls them a shadow of Christ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#efeae0,#16130e);--panel:light-dark(#ffffff,#221d16);--ink:light-dark(#241c12,#eee6d8);--soft:light-dark(#62574a,#b5a993);--gold:light-dark(#9a6a10,#e8b64c);--line:light-dark(#d8ccb6,#3d3326);--band2:light-dark(#e6dfd1,#1c1812);--lapis:light-dark(#24456e,#7fa6d6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:21px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--soft);max-width:68ch;margin:0 0 1.2em}
+button{font:600 15px "Source Sans 3",sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#1a1206}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.note{font-size:14px;color:var(--soft)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+blockquote{margin:10px 0;padding-left:12px;border-left:3px solid var(--gold);font-style:italic}
+blockquote small{font-style:normal;color:var(--soft);display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.ltown-bar{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:16px;height:48px;padding:0 16px;background:linear-gradient(#1c2c4d,#14213b);border-bottom:1px solid rgba(232,195,124,.4);font-family:"Cormorant Garamond",Georgia,serif;color:#f4e7c9}
+.ltown-bar a{color:#f4e7c9;text-decoration:none}
+.ltb-brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:22px}.ltb-brand img{width:30px;height:30px}
+.ltb-here{font-style:italic;font-size:18px;opacity:.85;white-space:nowrap}
+.ltb-sp{flex:1}
+.ltb-back{font-size:17px;font-weight:700;white-space:nowrap;padding:5px 14px;border-radius:8px;background:linear-gradient(#8d5726,#5c3313);border:1px solid #b07c43;color:#fbefd5!important}
+@media(max-width:720px){.ltb-here{display:none}.ltb-back{font-size:15px;padding:4px 10px}.ltb-brand{font-size:19px}}
+
+header.band{position:relative;color:#f3ead9;padding-top:clamp(60px,9vw,130px);padding-bottom:26px;background:#1a140c center/cover no-repeat;overflow:hidden;transition:background-image .6s}
+header.band::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,10,4,.25),rgba(15,10,4,.84) 70%)}
+header .wrap{position:relative}
+header .kick{color:#e8b64c;font-weight:700;font-size:15px;margin:0 0 6px}
+header .kick a{color:inherit}
+header p{color:#e3d7c1;max-width:70ch}
+
+/* tabs */
+.tabs{position:sticky;top:48px;z-index:50;background:light-dark(#f7f2e7,#1d1811);border-bottom:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.tabrow{max-width:1240px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);scrollbar-width:none}
+.tabrow::-webkit-scrollbar{display:none}
+.tabrow button{flex:none;white-space:nowrap}
+.tabrow button[aria-selected=true]{background:var(--gold);border-color:var(--gold);color:#1a1206}
+.panel[hidden]{display:none}
+.panel{min-height:60vh}
+.panel:nth-of-type(even){background:var(--band2)}
+.nextp{margin:26px 0 0;text-align:right}
+.next{background:var(--gold);border-color:var(--gold);color:#1a1206}
+
+/* story stepper */
+.stage{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#1a140c;border:1px solid var(--line)}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 50%}
+.stage img.zoom{animation:kz 16s ease-out forwards}
+@keyframes kz{from{transform:scale(1)}to{transform:scale(1.08)}}
+.stepbar{display:flex;gap:10px;align-items:center;margin:12px 0}
+.stepbar .t{flex:1;min-width:0}.stepbar h3{margin:0}.stepbar .ref{color:var(--soft);font-size:15px}
+.thumbs{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.thumbs button{flex:none;width:118px;padding:0;border-radius:8px;overflow:hidden;min-height:0;border:2px solid transparent;background:none;scroll-snap-align:start}
+.thumbs button img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.thumbs button[aria-current=true]{border-color:var(--gold)}
+.steptext{max-width:75ch;margin:4px 0 6px;font-size:18px}
+.stepnote{max-width:75ch;margin:0 0 14px;color:var(--soft);border-left:3px solid var(--gold);padding-left:12px}
+.feature{margin-top:26px}
+.feature h3{font-size:26px}
+
+/* wheel */
+.wgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:980px){.wgrid{grid-template-columns:minmax(0,1fr)}}
+.wheelbox{position:relative;max-width:620px;margin:0 auto;width:100%}
+.wheelbox svg{display:block;width:100%;height:auto}
+.wheelbox text{font-family:Marcellus,serif}
+#rot{transition:transform 1.4s cubic-bezier(.45,.05,.2,1);transform-origin:500px 500px}
+.fic{cursor:pointer}.fic image{transition:transform 1.4s cubic-bezier(.45,.05,.2,1)}
+.fic circle.ring{fill:rgba(255,248,230,.0);stroke:none}
+.fic.on circle.ring{fill:rgba(255,226,150,.55);stroke:#9a6a10;stroke-width:4}
+.fic:focus-visible circle.ring{stroke:#1d5fa8;stroke-width:5}
+.pointer{fill:#9a6a10}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.chips button{min-height:38px;font-size:14px}
+.det .scene{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#1a140c}
+.det .scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kz 16s ease-out forwards}
+@keyframes kz{from{transform:scale(1)}to{transform:scale(1.08)}}
+.det h3{font-size:28px;margin:14px 0 2px}
+.det .when{color:var(--gold);font-weight:700;margin:0 0 8px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:18px}
+.cols .card h4{font:400 20px Marcellus,serif;margin:0 0 8px}
+.cols ul{margin:0;padding-left:18px}.cols li{margin:0 0 7px}
+.tag{display:inline-block;font:700 11px "Source Sans 3",sans-serif;letter-spacing:.08em;text-transform:uppercase;border-radius:10px;padding:2px 8px;margin-right:6px;vertical-align:1px}
+.tag.s{background:#2f5d3a;color:#fff}.tag.r{background:light-dark(#efe3bf,#4a3d22);color:light-dark(#5a3e0b,#f2d58e)}
+.christ p{margin:0 0 10px}
+.kept{display:flex;gap:12px;align-items:flex-start;margin-top:10px}
+.kept img{width:38%;border-radius:10px;flex:none}
+.omer{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;max-width:300px;margin:8px 0}
+.omer i{aspect-ratio:1;border-radius:50%;background:light-dark(#e6d6a8,#4a3d22)}.omer i.w{background:var(--gold)}
+.omer i.fifty{grid-column:1/-1;aspect-ratio:auto;height:22px;border-radius:11px;background:#2f5d3a;color:#fff;font:700 12px "Source Sans 3";display:flex;align-items:center;justify-content:center;font-style:normal}
+.bulls{display:flex;gap:6px;align-items:flex-end;height:150px;margin:10px 0 4px}
+.bulls div{flex:1;background:linear-gradient(#e8b64c,#9a6a10);border-radius:6px 6px 0 0;position:relative;color:#1a1206;font:700 13px "Source Sans 3";text-align:center;padding-top:4px}
+.bulls small{position:absolute;bottom:-20px;left:0;right:0;color:var(--soft);font-weight:600}
+/* overlay */
+.ovl{display:grid;gap:10px}
+.orow{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:stretch}
+.orow>div{border-radius:12px;padding:12px 14px;border:1px solid var(--line);background:var(--panel)}
+.orow .d{font:400 20px Marcellus,serif;color:var(--gold);display:flex;align-items:center;justify-content:center;text-align:center}
+.orow .g{border-left:4px solid #8a2b1c}.orow .x{border-left:4px solid #9a6a10}
+.orow.h>div{background:none;border:0;padding:0 4px;font-weight:700;color:var(--soft);font-size:13px;text-transform:uppercase;letter-spacing:.08em}
+@media(max-width:760px){.orow{grid-template-columns:minmax(0,1fr)}.orow.h{display:none}.orow .d{justify-content:flex-start}}
+.ostep{opacity:.35;transition:opacity .6s}.ostep.on{opacity:1}
+/* atonement */
+.atone{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:900px){.atone{grid-template-columns:minmax(0,1fr)}}
+.astage{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#120d07}
+.astage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kz 16s ease-out forwards}
+.alist{list-style:none;margin:0;padding:0;counter-reset:a}
+.alist li{counter-increment:a}
+.alist button{display:flex;gap:10px;width:100%;text-align:left;border-radius:12px;padding:10px 12px;margin:0 0 6px;min-height:0;font-weight:600}
+.alist button::before{content:counter(a);flex:none;width:26px;height:26px;border-radius:50%;background:var(--line);display:flex;align-items:center;justify-content:center;font-size:13px}
+.alist button[aria-current=true]{border-color:var(--gold);background:light-dark(#fbf3df,#2c2416)}
+.alist button[aria-current=true]::before{background:var(--gold);color:#1a1206}
+/* table */
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.tbl table{border-collapse:collapse;width:100%;min-width:920px;font-size:15px}
+.tbl th,.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tbl th{font-size:13px;color:var(--soft);text-transform:uppercase;letter-spacing:.06em;background:var(--band2)}
+.tbl td:first-child{font:400 18px Marcellus,serif;white-space:nowrap}
+.tbl td img{width:44px;height:44px;object-fit:contain;vertical-align:middle;margin-right:6px}
+.glist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}
+.glist .card b{display:block;font:400 19px Marcellus,serif}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+#ending{background:linear-gradient(180deg,#1d160d,#0f0c08);color:#efe5d2}
+#ending h2{color:#fff4de}#ending blockquote small{color:#cbbd9f}
+#ending p{color:#d8ccb4;max-width:70ch}
+#gosp{margin-top:18px}
+.big{font-family:Marcellus,serif;font-size:clamp(30px,4vw,44px);color:var(--gold);margin:0 0 4px;line-height:1.05}
+</style>
+</head>
+<body>
+<nav class="ltown-bar" aria-label="Lampertown"><a class="ltb-brand" href="../index.html#home"><img src="data:image/webp;base64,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" alt="">Lampertown</a><span class="ltb-here">The Feasts of Israel Study</span><span class="ltb-sp"></span><a class="ltb-back" href="../index.html#garden">&lsaquo; Back to the Study Garden</a></nav>
+
+<header class="band" id="top" style="background-image:url(img/fe_hero.jpg)"><div class="wrap">
+  <p class="kick"><a href="../index.html#home">Home</a> › <a href="../index.html#garden">The Study Garden</a> › Leviticus 23</p>
+  <h1>The Feasts of Israel Study</h1>
+  <p>"These are the feasts of the LORD." Seven appointed times, set in Israel's calendar at the turning points of the harvest year, from the lamb at Passover to the booths of Tabernacles. Turn the calendar wheel, read what God commanded, see how Israel kept each feast, and trace how the New Testament says they were "a shadow of things to come; but the body is of Christ."</p>
+</div></header>
+<nav class="tabs" role="tablist" aria-label="The Feasts of Israel"><div class="tabrow">
+  <button role="tab" id="t-shadow" aria-controls="shadow" data-t="shadow">1 · Shadows</button>
+  <button role="tab" id="t-wheel" aria-controls="wheel" data-t="wheel">2 · The calendar wheel</button>
+  <button role="tab" id="t-week" aria-controls="week" data-t="week">3 · Passover week</button>
+  <button role="tab" id="t-atone" aria-controls="atone" data-t="atone">4 · The Day of Atonement</button>
+  <button role="tab" id="t-side" aria-controls="side" data-t="side">5 · Side by side</button>
+  <button role="tab" id="t-jesus" aria-controls="jesus" data-t="jesus">6 · Jesus at the feasts</button>
+  <button role="tab" id="t-read" aria-controls="read" data-t="read">7 · How Christians read them</button>
+</div></nav>
+
+<section class="band panel" id="shadow" role="tabpanel" aria-labelledby="t-shadow"><div class="wrap">
+  <h2>1 · Shadows of things to come</h2>
+  <p class="lede">Leviticus 23 is the Bible's calendar of "the feasts of the LORD." Before studying them one by one, it helps to see the shape of the whole year and how the New Testament tells us to read it.</p>
+  <div class="grid2">
+    <div class="card">
+      <h3>"These are my feasts"</h3>
+      <blockquote>"Speak unto the children of Israel, and say unto them, Concerning the feasts of the LORD, which ye shall proclaim to be holy convocations, even these are my feasts."<small>Leviticus 23:2, KJV</small></blockquote>
+      <p style="margin-bottom:0">They are not Israel's holidays but the LORD's appointed times. The Hebrew word <i>mo'ed</i> means an appointment, a meeting set at a fixed time. The chapter begins with the weekly Sabbath (23:3), the appointment kept every seventh day, and then sets out seven annual feasts in two seasons.</p>
+    </div>
+    <div class="card">
+      <h3>Shadow and substance</h3>
+      <blockquote>"Let no man therefore judge you in meat, or in drink, or in respect of an holyday, or of the new moon, or of the sabbath days: Which are a shadow of things to come; but the body is of Christ."<small>Colossians 2:16–17, KJV</small></blockquote>
+      <p style="margin-bottom:0">A shadow has the outline of the thing that casts it. "For the law having a shadow of good things to come, and not the very image of the things" (Hebrews 10:1). Studying the shadows is a way of seeing Christ more clearly, not a duty laid on Christians to keep them.</p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3>The shape of the year</h3>
+    <div class="grid2">
+      <div><p style="margin-top:0"><b>Spring: four feasts, close together.</b> Passover, Unleavened Bread and Firstfruits fall in a single week in the first month, at the barley harvest. Weeks (Pentecost) follows fifty days later at the wheat harvest.</p>
+        <p style="margin-bottom:0"><b>Summer: a long gap.</b> No feasts at all from the third month to the seventh, while the grapes, figs and olives ripen.</p></div>
+      <div><p style="margin-top:0"><b>Autumn: three feasts in one month.</b> Trumpets on the first day of the seventh month, the Day of Atonement on the tenth, and Tabernacles from the fifteenth, as the last harvest is gathered in.</p>
+        <p style="margin-bottom:0"><b>Three pilgrim feasts.</b> "Three times in a year shall all thy males appear before the LORD thy God in the place which he shall choose; in the feast of unleavened bread, and in the feast of weeks, and in the feast of tabernacles: and they shall not appear before the LORD empty" (Deuteronomy 16:16).</p></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3>Reading the labels in this study</h3>
+    <p style="margin:0"><span class="tag s">Scripture says</span> marks a connection the New Testament itself makes, quoted from the King James Bible. <span class="tag r">A reading</span> marks a connection many Bible teachers see but Scripture does not state outright. Both are useful; only the first is certain.</p>
+  </div>
+  <p class="nextp"><button class="next" data-go="wheel">Next: 2 · The calendar wheel ›</button></p>
+</div></section>
+
+<section class="band panel" id="wheel" role="tabpanel" aria-labelledby="t-wheel"><div class="wrap">
+  <h2>2 · The calendar wheel</h2>
+  <p class="lede">Israel's year began in spring: "This month shall be unto you the beginning of months: it shall be the first month of the year to you" (Exodus 12:2). Tap a feast on the wheel or below to turn it to the top.</p>
+  <div class="chips" id="chips" role="group" aria-label="Choose a feast"></div>
+  <div class="wgrid">
+    <div class="wheelbox"><svg id="wheelSvg" viewBox="0 0 1000 1000" role="group" aria-label="Israel's calendar wheel with the seven feasts"></svg>
+      <p class="note" style="text-align:center;margin:6px 0 0">Months are lunar and began at the new moon; a thirteenth month was added in some years to keep Abib in spring. Month names are those Scripture uses; the 4th and 5th months are never named in the Bible.</p></div>
+    <div class="det" id="det" aria-live="polite"></div>
+  </div>
+  <div class="cols" id="detCols"></div>
+  <p class="nextp"><button class="next" data-go="week">Next: 3 · Passover week ›</button></p>
+</div></section>
+
+<section class="band panel" id="week" role="tabpanel" aria-labelledby="t-week"><div class="wrap">
+  <h2>3 · Passover week, then and now</h2>
+  <p class="lede">The first Passover in Egypt and the last week of Jesus' life side by side. Step through the days.</p>
+  <div class="row" style="margin-bottom:12px"><button id="wPrev">‹ Back</button><button id="wNext" class="next">Next day ›</button><button id="wAll">Show all</button></div>
+  <div class="ovl" id="ovl"></div>
+  <div class="kept" style="margin-top:18px"><img src="img/fe_k_passover.jpg" alt="" loading="lazy"><div>
+    <p style="margin-top:0"><span class="tag s">Scripture says</span>"For even Christ our passover is sacrificed for us" (1 Corinthians 5:7). "And when I see the blood, I will pass over you" (Exodus 12:13).</p>
+    <p class="note" style="margin:0">The Gospels' timing has been harmonized in different ways. Matthew, Mark and Luke describe the Last Supper as the Passover meal (Luke 22:15), while John calls the day of the crucifixion "the preparation of the passover" (John 19:14). Believers explain this by different calendars or by different meanings of "the passover"; every Gospel agrees that Jesus was crucified at Passover and rose on the first day of the week. This page doesn't depend on settling it.</p>
+  </div></div>
+  <p class="nextp"><button class="next" data-go="atone">Next: 4 · The Day of Atonement ›</button></p>
+</div></section>
+
+<section class="band panel" id="atone" role="tabpanel" aria-labelledby="t-atone"><div class="wrap">
+  <h2>4 · The Day of Atonement</h2>
+  <p class="lede">Leviticus 16 is the most detailed ceremony in the law, and Hebrews 9–10 is its New Testament commentary. Walk through the day step by step.</p>
+  <div class="atone">
+    <div><div class="astage"><img id="aImg" alt=""></div><h3 id="aT" style="margin:14px 0 2px"></h3><p class="note" id="aR" style="margin:0 0 8px"></p><p id="aX" style="margin:0"></p></div>
+    <ol class="alist" id="alist"></ol>
+  </div>
+  <div class="grid2" style="margin-top:18px">
+    <div class="card"><h4 style="font:400 20px Marcellus,serif;margin:0 0 8px">Every year</h4><blockquote>"In those sacrifices there is a remembrance again made of sins every year. For it is not possible that the blood of bulls and of goats should take away sins."<small>Hebrews 10:3–4, KJV</small></blockquote></div>
+    <div class="card"><h4 style="font:400 20px Marcellus,serif;margin:0 0 8px">Once for all</h4><blockquote>"But now once in the end of the world hath he appeared to put away sin by the sacrifice of himself."<small>Hebrews 9:26, KJV</small></blockquote></div>
+  </div>
+  <p class="nextp"><button class="next" data-go="side">Next: 5 · Side by side ›</button></p>
+</div></section>
+
+<section class="band panel" id="side" role="tabpanel" aria-labelledby="t-side"><div class="wrap">
+  <h2>5 · All seven, side by side</h2>
+  <p class="lede">The dates, the harvest, the offerings commanded in Numbers 28–29, and the New Testament connection for each feast. The table scrolls sideways on a phone.</p>
+  <div class="tbl"><table id="sideT"></table></div>
+  <p class="nextp"><button class="next" data-go="jesus">Next: 6 · Jesus at the feasts ›</button></p>
+</div></section>
+
+<section class="band panel" id="jesus" role="tabpanel" aria-labelledby="t-jesus"><div class="wrap">
+  <h2>6 · Jesus at the feasts</h2>
+  <p class="lede">Jesus was "made under the law" (Galatians 4:4) and went up to Jerusalem for the feasts. John's Gospel in particular is built around them, and some of Jesus' greatest words were spoken at them.</p>
+  <div class="glist" id="glist"></div>
+  <p class="note" style="margin-top:12px">See <a href="../passion-week/index.html">Passion Week</a> for the last Passover day by day, and <a href="../tabernacle/index.html">the Tabernacle Study</a> for the mercy seat, the veil and the altar.</p>
+  <p class="nextp"><button class="next" data-go="read">Next: 7 · How Christians read the feasts ›</button></p>
+</div></section>
+
+<section class="band panel" id="read" role="tabpanel" aria-labelledby="t-read"><div class="wrap">
+  <h2>7 · How Christians read the feasts</h2>
+  <p class="lede">Believers who agree on the gospel read the feasts in somewhat different ways. Here is a short, fair summary of the main questions, so you can study them for yourself.</p>
+  <div class="grid2">
+    <div class="card"><h3>Must Christians keep them?</h3><p style="margin:0">The New Testament says no one may judge believers "in respect of an holyday" (Colossians 2:16), warns against observing "days, and months, and times, and years" as though they could add to grace (Galatians 4:10–11), and leaves days to each believer's conscience (Romans 14:5–6). Most churches, Baptists among them, teach that the feasts are fulfilled shadows, not commands for the church. Some believers keep a Passover meal or a Tabernacles celebration as a teaching tool, which these same passages leave them free to do.</p></div>
+    <div class="card"><h3>Spring fulfilled, fall still to come</h3><p style="margin:0">The New Testament ties Passover, Unleavened Bread, Firstfruits and Pentecost to Christ's death, resurrection and the coming of the Spirit, the day the church began. Reading the prophets plainly, many Bible-believing Baptists expect the three fall feasts to find their meaning when Christ returns: the trumpet (1 Thessalonians 4:16), Israel's national repentance when "they shall look upon me whom they have pierced" (Zechariah 12:10; Romans 11:26), and the kingdom in which Christ reigns on David's throne and the nations keep the feast of tabernacles (Zechariah 14:16). Some other Christians hold that Christ fulfilled all seven at His first coming. Scripture states the spring links; the fall pattern is a reading drawn from the prophets.</p></div>
+    <div class="card"><h3>Which dates?</h3><p style="margin:0">Israel's months began with the new moon, and Scripture does not say how the first day of the month was fixed or when a month was added. The date of Firstfruits (and so of Pentecost) depends on which "sabbath" Leviticus 23:11 means; the Pharisees and the Sadducees disagreed about it in Jesus' day. The rabbinic Jewish calendar used today was fixed centuries after the New Testament.</p></div>
+    <div class="card"><h3>Later feasts</h3><p style="margin:0">Two later feasts are not in Leviticus 23: Purim, which remembers Esther (Esther 9:26–28), and the feast of the dedication, now called Hanukkah, which remembers the cleansing of the temple in 164 BC and is mentioned in John 10:22. They are part of Israel's story but not among "the feasts of the LORD" given at Sinai.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="ending"><div class="wrap" style="max-width:860px">
+  <h2>The body is of Christ</h2>
+  <blockquote>"Which are a shadow of things to come; but the body is of Christ."<small>Colossians 2:17, KJV</small></blockquote>
+  <p>Every feast was an appointment, and every appointment pointed beyond itself. The lamb whose blood turned away judgment, the bread without leaven, the first sheaf waved before God, the harvest of Pentecost, the trumpet, the high priest behind the veil and the booths in the wilderness all had their outline filled in by one Person. You don't keep an appointment with a shadow; you keep it with the One who cast it. "Behold the Lamb of God, which taketh away the sin of the world" (John 1:29).</p>
+  <div id="gosp"></div>
+</div></section>
+
+<script src="../gospel-thread.js"></script>
+<script src="feasts-data.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const V='?v=1';
+const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const F=window.FE_FEASTS,M=window.FE_MONTHS;
+const KEPT={passover:'fe_k_passover',firstfruits:'fe_k_firstfruits',weeks:'fe_k_pentecost',atonement:'fe_k_veil'};
+const TAG=k=>k==='scripture'?'<span class="tag s">Scripture says</span>':'<span class="tag r">A reading</span>';
+
+/* ---------- 2. the wheel ---------- */
+const CX=500,CY=500,ang=(m,d)=>((m-1)+(d-1)/30)/12*360;   // degrees clockwise from the top
+const pol=(r,a)=>[CX+r*Math.sin(a*Math.PI/180),CY-r*Math.cos(a*Math.PI/180)];
+const arc=(r0,r1,a0,a1)=>{const [x0,y0]=pol(r1,a0),[x1,y1]=pol(r1,a1),[x2,y2]=pol(r0,a1),[x3,y3]=pol(r0,a0),L=a1-a0>180?1:0;
+  return `M${x0} ${y0} A${r1} ${r1} 0 ${L} 1 ${x1} ${y1} L${x2} ${y2} A${r0} ${r0} 0 ${L} 0 ${x3} ${y3}Z`};
+const RAD={passover:330,unleavened:240,firstfruits:150,weeks:300,trumpets:330,atonement:240,tabernacles:330};
+const SEASON=[[0,2,'#c9a54a','Barley'],[2,3,'#b8862b','Wheat'],[3,6,'#8a7a3a','Summer fruit'],[6,7,'#7a5a8a','Ingathering'],[7,12,'#5f7c8f','Rains, ploughing, sowing']];
+let cur='passover',rotA=0;
+function dyn(){let s='';
+  F.forEach(f=>{const a0=ang(f.m,f.d);s+=`<path d="${arc(352,364,a0-1.2,a0+f.len*1+.2)}" fill="${f.id===cur?'#8a2b1c':'#9a6a10'}" opacity="${f.id===cur?1:.55}"/>`});
+  if(cur==='weeks'){const a0=ang(1,16),a1=ang(3,6);s+=`<path d="${arc(342,348,a0,a1)}" fill="#2f5d3a"/>`;const [x,y]=pol(325,(a0+a1)/2);s+=`<text x="${x}" y="${y}" font-size="22" fill="#2f5d3a" text-anchor="middle" transform="rotate(${(a0+a1)/2} ${x} ${y})">50 days</text>`}
+  $('#dyn').innerHTML=s;
+  document.querySelectorAll('#wheelSvg .fic').forEach(g=>g.classList.toggle('on',g.dataset.f===cur));}
+function wheel(){
+  let s=`<defs>${M.map((m,i)=>{const a0=i*30+2,a1=i*30+28,r=418,[x0,y0]=pol(r,a0),[x1,y1]=pol(r,a1);return `<path id="mp${i}" d="M${x0} ${y0} A${r} ${r} 0 0 1 ${x1} ${y1}"/>`}).join('')}
+    <radialGradient id="dsk"><stop offset=".6" stop-color="#e9dcc0"/><stop offset="1" stop-color="#c9b48b"/></radialGradient></defs>`;
+  s+=`<g id="rot">`;
+  s+=`<circle cx="${CX}" cy="${CY}" r="490" fill="url(#dsk)"/><image href="img/fe_disc.webp${V}" x="10" y="10" width="980" height="980"/>`;
+  M.forEach((m,i)=>{s+=`<path d="${arc(382,456,i*30,(i+1)*30)}" fill="${i%2?'rgba(90,60,20,.10)':'rgba(90,60,20,.03)'}" stroke="rgba(90,60,20,.45)" stroke-width="2"/>`;
+    s+=`<text font-size="${m.n.length>8?24:28}" fill="#4a2f0d"><textPath href="#mp${i}" startOffset="50%" text-anchor="middle">${esc(m.n)}</textPath></text>`;});
+  SEASON.forEach(([a,b,c])=>s+=`<path d="${arc(366,380,a*30+1,b*30-1)}" fill="${c}" opacity=".8"/>`);
+  s+=`<g id="dyn"></g>`;
+  F.forEach(f=>{const a=ang(f.m,f.d),[x,y]=pol(RAD[f.id],a);
+    s+=`<g class="fic${f.id===cur?' on':''}" data-f="${f.id}" tabindex="0" role="button" aria-label="${esc(f.n)}"><line x1="${pol(350,a)[0]}" y1="${pol(350,a)[1]}" x2="${x}" y2="${y}" stroke="rgba(90,60,20,.35)" stroke-width="2"/><circle class="ring" cx="${x}" cy="${y}" r="62"/><image href="img/${f.ic}.webp${V}" x="${x-58}" y="${y-58}" width="116" height="116" style="transform-origin:${x}px ${y}px"/></g>`;});
+  s+=`<circle cx="${CX}" cy="${CY}" r="66" fill="#d6c39b" stroke="rgba(90,60,20,.5)" stroke-width="3"/></g>`;
+  s+=`<path class="pointer" d="M500 4 l-22 -0 l22 34 l22 -34Z" transform="translate(0 2)"/>`;
+  s+=`<text id="ctr" x="500" y="508" text-anchor="middle" font-size="22" fill="#4a2f0d"></text>`;
+  $('#wheelSvg').innerHTML=s;
+}
+function select(id,noScroll){cur=id;const f=F.find(x=>x.id===id);dyn();
+  let a=-(ang(f.m,f.d)+(f.len>1?f.len/2:0));while(a-rotA>180)a-=360;while(a-rotA<-180)a+=360;rotA=a;
+  {const g=$('#rot');g.style.transform=`rotate(${a}deg)`;g.querySelectorAll('.fic image').forEach(im=>im.style.transform=`rotate(${-a}deg)`);}
+  $('#ctr').textContent=M[f.m-1].n;
+  document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===id));
+  const mo=M[f.m-1];
+  $('#det').innerHTML=`<div class="scene"><img src="img/${f.img}.jpg${V}" alt=""></div>
+    <h3>${esc(f.n)}</h3><p class="when">${esc(f.when)} · ${esc(mo.n)}${mo.alt?' ('+esc(mo.alt)+')':''} · ${esc(mo.s)}${f.pilgrim?' · a pilgrim feast':''}</p>
+    <blockquote>"${esc(f.q)}"<small>${esc(f.qr)}, KJV</small></blockquote>`;
+  const extra=f.id==='weeks'?`<p style="margin:10px 0 0"><b>Counting the fifty days</b></p><div class="omer" aria-hidden="true">${'<i class="w"></i>'.repeat(49)}<i class="fifty">Day 50: the feast</i></div><p class="note" style="margin:0">"Seven sabbaths shall be complete" (23:15): seven weeks of seven days, and the next day is the fiftieth.</p>`
+    :f.id==='tabernacles'?`<p style="margin:10px 0 0"><b>Seventy bullocks</b></p><div class="bulls" aria-label="Bullocks offered on days 1 to 7: 13, 12, 11, 10, 9, 8, 7">${[13,12,11,10,9,8,7].map((n,i)=>`<div style="height:${n/13*100}%">${n}<small>Day ${i+1}</small></div>`).join('')}</div><p class="note" style="margin:24px 0 0">13 + 12 + 11 + 10 + 9 + 8 + 7 = 70 (Numbers 29:13–32), then one bullock on the eighth day (29:36).</p>`:'';
+  $('#detCols').innerHTML=`<div class="card"><h4>What God commanded</h4><p style="margin:0 0 8px" class="note">${esc(f.ref)}</p><p style="margin:0"><b>Offerings:</b> ${esc(f.off)}.</p>${extra}</div>
+    <div class="card"><h4>How Israel kept it</h4><ul>${f.kept.map(k=>`<li>${esc(k)}</li>`).join('')}</ul></div>
+    <div class="card christ"><h4>How it points to Christ</h4>${f.christ.map(c=>`<p>${TAG(c.k)}${esc(c.t)}</p>`).join('')}${KEPT[f.id]?`<img src="img/${KEPT[f.id]}.jpg${V}" alt="" loading="lazy" style="width:100%;border-radius:10px;margin-top:4px">`:''}</div>`;
+  if(!noScroll&&innerWidth<980){}
+}
+$('#chips').innerHTML=F.map(f=>`<button data-f="${f.id}" aria-pressed="false">${esc(f.n)}</button>`).join('');
+$('#chips').onclick=e=>{const b=e.target.closest('[data-f]');if(b)select(b.dataset.f)};
+$('#wheelSvg').addEventListener('click',e=>{const g=e.target.closest('.fic');if(g)select(g.dataset.f)});
+$('#wheelSvg').addEventListener('keydown',e=>{const g=e.target.closest('.fic');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();select(g.dataset.f)}});
+wheel();select('passover',1);
+
+/* ---------- 3. passover week ---------- */
+{const O=window.FE_OVERLAY;let k=0,all=false;
+ $('#ovl').innerHTML=`<div class="orow h"><div>The day</div><div>Egypt: Exodus 12</div><div>Jerusalem: the Gospels</div></div>`+O.map((o,i)=>`<div class="orow ostep" data-o="${i}"><div class="d">${esc(o[0])}</div><div class="x">${esc(o[1])}</div><div class="g">${esc(o[2])}<br><small class="note">${esc(o[3])}</small></div></div>`).join('');
+ const draw=()=>document.querySelectorAll('.ostep').forEach((r,i)=>r.classList.toggle('on',all||i<=k));
+ $('#wNext').onclick=()=>{all=false;k=Math.min(O.length-1,k+1);draw()};$('#wPrev').onclick=()=>{all=false;k=Math.max(0,k-1);draw()};$('#wAll').onclick=()=>{all=true;draw()};draw();}
+
+/* ---------- 4. atonement ---------- */
+{const A=window.FE_ATONE,IMG={veil:'fe_k_veil'};let k=0;
+ $('#alist').innerHTML=A.map((a,i)=>`<li><button data-a="${i}">${esc(a[0])}</button></li>`).join('');
+ function show(i){k=i;const a=A[i],im=$('#aImg');im.style.animation='none';im.src='img/'+(IMG[a[3]]||a[3])+'.jpg'+V;void im.offsetWidth;im.style.animation='';
+   $('#aT').textContent=(i+1)+'. '+a[0];$('#aR').textContent='Leviticus '+a[1]+', KJV';$('#aX').textContent=a[2];
+   document.querySelectorAll('#alist button').forEach((b,j)=>b.setAttribute('aria-current',j===i));}
+ $('#alist').onclick=e=>{const b=e.target.closest('[data-a]');if(b)show(+b.dataset.a)};show(0);}
+
+/* ---------- 5. side by side ---------- */
+$('#sideT').innerHTML=`<thead><tr><th>Feast</th><th>When</th><th>Season</th><th>Offerings (Numbers 28–29; Leviticus 23)</th><th>In the New Testament</th></tr></thead><tbody>`+
+  F.map(f=>{const c=f.christ[0];return `<tr><td><img src="img/${f.ic}.webp${V}" alt="">${esc(f.n)}</td><td>${esc(f.when)}<br><span class="note">${esc(f.ref)}</span></td><td>${esc(M[f.m-1].s)}${f.pilgrim?'<br><b>Pilgrim feast</b>':''}</td><td>${esc(f.off)}</td><td>${TAG(c.k)}${esc(c.t)}</td></tr>`}).join('')+'</tbody>';
+
+/* ---------- 6. jesus at the feasts ---------- */
+$('#glist').innerHTML=window.FE_GOSPELS.map(g=>`<div class="card"><b>${esc(g[0])}</b><span class="note">${esc(g[1])}</span><p style="margin:6px 0 0">${esc(g[2])}</p></div>`).join('');
+
+/* ---------- tabs ---------- */
+const TABS=['shadow','wheel','week','atone','side','jesus','read'],HERO={shadow:'fe_hero',wheel:'fe_tabernacles',week:'fe_passover',atone:'fe_atonement',side:'fe_weeks',jesus:'fe_firstfruits',read:'fe_trumpets'};
+function openTab(t,scroll){if(!TABS.includes(t))t='shadow';
+  TABS.forEach(x=>{$('#'+x).hidden=x!==t;$('#t-'+x).setAttribute('aria-selected',x===t);$('#t-'+x).tabIndex=x===t?0:-1});
+  $('#top').style.backgroundImage=`url(img/${HERO[t]}.jpg)`;
+  if(location.hash!=='#'+t)history.replaceState(null,'','#'+t);
+  const top=$('#top').offsetTop+$('#top').offsetHeight-48;if(scroll&&scrollY>top)scrollTo({top,behavior:'smooth'});
+  $('#t-'+t).scrollIntoView({block:'nearest',inline:'center'});}
+document.querySelector('.tabrow').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)openTab(b.dataset.t,true)});
+document.querySelector('.tabrow').addEventListener('keydown',e=>{const i=TABS.indexOf(location.hash.slice(1));if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=TABS[(Math.max(0,i)+(e.key==='ArrowRight'?1:TABS.length-1))%TABS.length];openTab(n,false);$('#t-'+n).focus()}});
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>openTab(b.dataset.go,true));
+addEventListener('hashchange',()=>openTab(location.hash.slice(1),false));
+openTab(location.hash.slice(1),false);if(location.hash)requestAnimationFrame(()=>scrollTo(0,0));
+try{$('#gosp').innerHTML=window.GOSPEL.card('feasts')}catch(e){}
+}
+</script>
+<script>
+(()=>{let on=false;try{on=localStorage.getItem('lt-teacher')==='1'}catch(e){} if(!on)return;
+ const b=document.createElement('a');b.href='../present.html?p=feasts';b.target='_blank';b.rel='noopener';b.textContent='Present to a class';
+ b.title='Teach the Feasts of Israel to a class on a TV or projector, with your own notes';
+ b.style.cssText='position:fixed;right:14px;bottom:14px;z-index:9000;display:inline-flex;align-items:center;gap:6px;background:linear-gradient(#f2c063,#c27a22);color:#24180a;border:1px solid #a9661a;border-radius:999px;padding:9px 16px;font:800 14px "Source Sans 3",system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.35)';
+ document.body.appendChild(b)})();
+</script>
+<script src="/hit.js" defer></script>
+</body>
+</html>

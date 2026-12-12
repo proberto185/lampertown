@@ -214,6 +214,13 @@
       kept: 'Micah named the town, Zechariah described the donkey, and Isaiah saw the wounds. "All the promises of God in him are yea, and in him Amen" (2 Corinthians 1:20).',
       light: 'John was a lamp; Jesus is the Light. "He that followeth me shall not walk in darkness, but shall have the light of life" (John 8:12).'},
 
+    feasts: {
+      '*': 'Every feast was "a shadow of things to come; but the body is of Christ" (Colossians 2:17). He is our Passover Lamb (1 Corinthians 5:7), the firstfruits of the resurrection (1 Corinthians 15:20), and the High Priest who entered once by His own blood (Hebrews 9:12).',
+      shadows: '"Which are a shadow of things to come; but the body is of Christ" (Colossians 2:17). The feasts were appointments, and Jesus is the One they were waiting for.',
+      spring: '"For even Christ our passover is sacrificed for us" (1 Corinthians 5:7), and "now is Christ risen from the dead, and become the firstfruits of them that slept" (1 Corinthians 15:20).',
+      atonement: '"Neither by the blood of goats and calves, but by his own blood he entered in once into the holy place, having obtained eternal redemption for us" (Hebrews 9:12).',
+      fall: '"If any man thirst, let him come unto me, and drink" (John 7:37), Jesus cried on the great day of Tabernacles. "And, behold, I come quickly" (Revelation 22:12).'},
+
     tabernacle: {
       '*': 'The tabernacle showed how a holy God could live among sinful people. Jesus is the Lamb, the Door and the torn veil, and through Him the way into God’s presence is open to everyone who believes (Hebrews 10:19–20).'},
 

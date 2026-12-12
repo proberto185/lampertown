@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Feasts of Israel Study · Lampertown</title>
+<link href="../fonts.css" rel="stylesheet">
+<style>
+/* The Feasts of Israel Study for presenter mode (present.html?p=feasts): pictures, the calendar wheel, Passover week,
+   the Day of Atonement and the seventy bullocks, one view per lesson step (present-data.js). Opened on its own, this page sends visitors to the study. */
+
+
+html,body{margin:0;height:100%;background:#000}
+.tst{position:relative;aspect-ratio:16/9;width:100%;overflow:hidden;container-type:inline-size;background:#140f08;font-family:"Cormorant Garamond",Georgia,serif}
+.view{position:absolute;inset:0;opacity:0;transition:opacity .8s ease;pointer-events:none;overflow:hidden}
+.view.on{opacity:1}
+.plate{position:absolute;left:2.6%;bottom:5%;z-index:20;max-width:60%;color:#fff4dc;text-shadow:0 2px 3px rgba(10,6,2,.9),0 1px 14px rgba(10,6,2,.75)}
+.plate small{display:block;font:600 1.3cqw Cinzel,serif;letter-spacing:.18em;text-transform:uppercase;color:#f2c063}
+.plate b{display:block;font-weight:700;font-size:3.5cqw;line-height:1.05;margin:.12em 0}
+.plate span{display:block;font-style:italic;font-weight:600;font-size:1.8cqw}
+.plate.top{bottom:auto;top:4%}
+.plate.lite{color:#2a1a0b;text-shadow:0 0 14px rgba(255,248,230,.95),0 0 3px rgba(255,248,230,.9)}.plate.lite small{color:#7a4a12}
+.ph{position:absolute;inset:0;background:#000 center/cover no-repeat;opacity:0;transition:opacity .9s;transform:scale(1.01)}
+.ph.on{opacity:1}.ph.go{animation:push 18s ease-out forwards}
+@keyframes push{to{transform:scale(1.1)}}
+#vPic::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(0,0,0,.55));pointer-events:none;z-index:5}
+svg.full{position:absolute;inset:0;width:100%;height:100%}
+
+#vWheel{background:radial-gradient(ellipse at 30% 50%,#3a2c1a,#120d08 75%)}
+#vWheel svg{position:absolute;left:2%;top:4%;height:92%;width:auto}
+#vWheel text{font-family:Marcellus,serif}
+.wside{position:absolute;left:52%;right:4%;top:12%;color:#efe5d2;font:600 1.7cqw "Source Sans 3",sans-serif;line-height:1.45}
+.wside h3{font:700 3.6cqw "Cormorant Garamond",serif;color:#fff4dc;margin:0}
+.wside .w{color:#f2c063;font-size:1.5cqw;margin:.3cqw 0 1.2cqw}
+.wside .tag{display:inline-block;font:700 1cqw "Source Sans 3";letter-spacing:.08em;text-transform:uppercase;border-radius:.6cqw;padding:.1cqw .6cqw;margin-right:.5cqw;background:#2f5d3a;color:#fff}
+.wside .tag.r{background:#6b5520}
+#vWeek{background:#f3ead6;color:#2c2012}
+.ov{position:absolute;left:4%;right:4%;top:20%;display:grid;gap:.8cqw}
+.or{display:grid;grid-template-columns:14% 1fr 1fr;gap:1cqw;font:600 1.45cqw "Source Sans 3",sans-serif;opacity:.15;transition:opacity .8s}
+.or.on{opacity:1}
+.or>div{background:#fffaf0;border-radius:.8cqw;padding:.8cqw 1cqw}
+.or .d{font:700 2cqw Marcellus,serif;color:#9a6a10;display:flex;align-items:center;justify-content:center;text-align:center}
+.or .x{border-left:.4cqw solid #9a6a10}.or .g{border-left:.4cqw solid #8a2b1c}
+.or.h{opacity:1}.or.h>div{background:none;font:700 1.2cqw Cinzel,serif;letter-spacing:.14em;color:#7a5a2a;padding:0 1cqw}
+#vAtone{background:#120d08}
+.aimg{position:absolute;inset:0;background:center/cover no-repeat}
+.alist{position:absolute;right:3%;top:8%;width:30%;display:grid;gap:.6cqw}
+.alist div{background:rgba(20,14,8,.78);color:#d9c9a8;border-radius:.8cqw;padding:.7cqw 1cqw;font:600 1.4cqw "Source Sans 3"}
+.alist div.on{background:#e8b64c;color:#1a1206}
+#vBulls{background:linear-gradient(180deg,#f3ead6,#e3d2ab)}
+.bars{position:absolute;left:8%;right:8%;bottom:16%;height:56%;display:flex;gap:2cqw;align-items:flex-end}
+.bars div{flex:1;background:linear-gradient(#e8b64c,#9a6a10);border-radius:1cqw 1cqw 0 0;color:#1a1206;font:700 3cqw Marcellus,serif;text-align:center;padding-top:1cqw;position:relative;height:0;transition:height 1.2s ease}
+.bars small{position:absolute;bottom:-3cqw;left:0;right:0;font:700 1.4cqw "Source Sans 3";color:#5a4626}
+.btot{position:absolute;right:8%;top:20%;font:700 7cqw Marcellus,serif;color:#9a6a10}
+.card{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 10%;
+  background:radial-gradient(ellipse at 50% 45%,rgba(255,236,190,0),rgba(0,0,0,.55)),#efe2c2 url(../town/shared/parchment_tile.webp) center/30cqw repeat;color:#2e1f0e}
+.card .k{font:600 1.4cqw Cinzel,serif;letter-spacing:.24em;text-transform:uppercase;color:#8a5a1c}
+.card h2{font-weight:700;font-size:4.6cqw;line-height:1.08;margin:.35em 0 .3em;color:#2b1d10}
+.card p{font-size:2.6cqw;line-height:1.3;font-style:italic;margin:.2em 0;color:#3a2614}
+.card cite{display:block;font:600 1.4cqw Cinzel,serif;letter-spacing:.12em;color:#8a5a1c;margin-top:1.2cqw;font-style:normal}
+.card .rule{width:20%;height:1px;background:#8a5a1c;margin:2cqw auto;opacity:.6}
+.card .bg{position:absolute;inset:0;background:center/cover no-repeat;opacity:.16;filter:sepia(.6)}
+.card > div{position:relative}
+@media (prefers-reduced-motion:reduce){.view,.ph{transition:none!important}.ph.go{animation:none!important}}
+</style>
+</head>
+<body>
+<script src="../flame.js"></script>
+<script src="../gospel-thread.js"></script>
+<script src="../present-kit.js"></script>
+<script src="feasts-data.js"></script>
+<script src="present-data.js"></script>
+<div class="tst" id="stage">
+  <div class="view" id="vPic"><div class="ph" id="phA"></div><div class="ph" id="phB"></div><div class="plate" id="picPlate"></div></div>
+  <div class="view" id="vWheel"><svg id="wheelSvg" viewBox="0 0 1000 1000"></svg><div class="wside" id="wSide"></div></div>
+  <div class="view" id="vWeek"><div class="ov" id="ov"></div><div class="plate top lite" id="kPlate"></div></div>
+  <div class="view" id="vAtone"><div class="aimg" id="aImg"></div><div class="alist" id="aList"></div><div class="plate" id="aPlate"></div></div>
+  <div class="view" id="vBulls"><div class="bars" id="bars"></div><div class="btot">70</div><div class="plate top lite" id="bPlate"></div></div>
+  <div class="view" id="vCard"><div class="card" id="cardIn"></div></div>
+</div>
+<script>
+(() => {
+  if (!window.LTP.on) { location.replace('index.html'); return; }
+  const $ = s => document.querySelector(s);
+  const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+  const LS = window.FEASTS_LESSONS, F = window.FE_FEASTS, M = window.FE_MONTHS, V = '?v=1';
+  let cur = '';
+  function show(id) { document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === id)); const was = cur; cur = id; return was !== id; }
+  function card(html, bg) { $('#cardIn').innerHTML = (bg ? `<div class="bg" style="background-image:url(img/${bg}.jpg${V})"></div>` : '') + html; show('vCard'); }
+  const plate = st => `<small>${esc(st.r)}</small><b>${esc(st.t)}</b>`;
+  let flip = false;
+  function pic(v, st) {
+    const a = flip ? $('#phA') : $('#phB'), b = flip ? $('#phB') : $('#phA'); flip = !flip;
+    a.style.backgroundImage = `url(img/${v.pic}.jpg${V})`;
+    a.classList.remove('go'); void a.offsetWidth; a.classList.add('on', 'go'); b.classList.remove('on');
+    $('#picPlate').innerHTML = plate(st); show('vPic');
+  }
+  // ——— the wheel ———
+  const CX = 500, CY = 500, ang = (m, d) => ((m - 1) + (d - 1) / 30) / 12 * 360;
+  const pol = (r, a) => [CX + r * Math.sin(a * Math.PI / 180), CY - r * Math.cos(a * Math.PI / 180)];
+  const arc = (r0, r1, a0, a1) => { const [x0, y0] = pol(r1, a0), [x1, y1] = pol(r1, a1), [x2, y2] = pol(r0, a1), [x3, y3] = pol(r0, a0), L = a1 - a0 > 180 ? 1 : 0; return `M${x0} ${y0} A${r1} ${r1} 0 ${L} 1 ${x1} ${y1} L${x2} ${y2} A${r0} ${r0} 0 ${L} 0 ${x3} ${y3}Z`; };
+  const RAD = {passover: 330, unleavened: 240, firstfruits: 150, weeks: 300, trumpets: 330, atonement: 240, tabernacles: 330};
+  let rotA = 0;
+  {
+    let s = `<defs>${M.map((m, i) => { const r = 418, [x0, y0] = pol(r, i * 30 + 2), [x1, y1] = pol(r, i * 30 + 28); return `<path id="mp${i}" d="M${x0} ${y0} A${r} ${r} 0 0 1 ${x1} ${y1}"/>`; }).join('')}</defs><g id="rot" style="transition:transform 1.4s cubic-bezier(.45,.05,.2,1);transform-origin:500px 500px">`;
+    s += `<circle cx="500" cy="500" r="490" fill="#d9c9a4"/><image href="img/fe_disc.webp${V}" x="10" y="10" width="980" height="980"/>`;
+    M.forEach((m, i) => { s += `<path d="${arc(382, 456, i * 30, (i + 1) * 30)}" fill="rgba(90,60,20,${i % 2 ? .1 : .03})" stroke="rgba(90,60,20,.45)" stroke-width="2"/><text font-size="${m.n.length > 8 ? 24 : 28}" fill="#4a2f0d"><textPath href="#mp${i}" startOffset="50%" text-anchor="middle">${esc(m.n)}</textPath></text>`; });
+    s += `<g id="dyn"></g>`;
+    F.forEach(f => { const a = ang(f.m, f.d), [x, y] = pol(RAD[f.id], a); s += `<g data-f="${f.id}"><circle cx="${x}" cy="${y}" r="62" fill="none"/><image href="img/${f.ic}.webp${V}" x="${x - 58}" y="${y - 58}" width="116" height="116" style="transform-origin:${x}px ${y}px;transition:transform 1.4s cubic-bezier(.45,.05,.2,1)"/></g>`; });
+    s += `</g><path d="M478 4 h44 l-22 36Z" fill="#e8b64c"/>`;
+    $('#wheelSvg').innerHTML = s;
+  }
+  function wheel(v, st) {
+    const f = F.find(x => x.id === v.wheel);
+    let d = '';
+    F.forEach(g => { const a0 = ang(g.m, g.d); d += `<path d="${arc(352, 366, a0 - 1.2, a0 + g.len + .2)}" fill="${g.id === f.id ? '#8a2b1c' : '#9a6a10'}" opacity="${g.id === f.id ? 1 : .5}"/>`; });
+    if (f.id === 'weeks') d += `<path d="${arc(342, 348, ang(1, 16), ang(3, 6))}" fill="#2f5d3a"/>`;
+    $('#dyn').innerHTML = d;
+    document.querySelectorAll('#wheelSvg [data-f] circle').forEach(c => { const on = c.parentNode.dataset.f === f.id; c.setAttribute('fill', on ? 'rgba(255,226,150,.6)' : 'none'); c.setAttribute('stroke', on ? '#9a6a10' : 'none'); c.setAttribute('stroke-width', 4); });
+    let a = -(ang(f.m, f.d) + (f.len > 1 ? f.len / 2 : 0)); while (a - rotA > 180) a -= 360; while (a - rotA < -180) a += 360; rotA = a;
+    $('#rot').style.transform = `rotate(${a}deg)`; document.querySelectorAll('#wheelSvg [data-f] image').forEach(im => im.style.transform = `rotate(${-a}deg)`);
+    const c = f.christ[0];
+    $('#wSide').innerHTML = `<small style="font:600 1.3cqw Cinzel,serif;letter-spacing:.18em;color:#f2c063;text-transform:uppercase">${esc(st.r)}</small><h3>${esc(f.n)}</h3><div class="w">${esc(f.when)} · ${esc(M[f.m - 1].n)} · ${esc(M[f.m - 1].s)}</div><p style="margin:0 0 1cqw;font-style:italic">“${esc(f.q)}”</p><p style="margin:0"><span class="tag${c.k === 'scripture' ? '' : ' r'}">${c.k === 'scripture' ? 'Scripture says' : 'A reading'}</span>${esc(c.t)}</p>`;
+    show('vWheel');
+  }
+  // ——— Passover week ———
+  const O = window.FE_OVERLAY;
+  $('#ov').innerHTML = `<div class="or h"><div>The day</div><div>Egypt · Exodus 12</div><div>Jerusalem · the Gospels</div></div>` + O.map((o, i) => `<div class="or" data-o="${i}"><div class="d">${esc(o[0])}</div><div class="x">${esc(o[1])}</div><div class="g">${esc(o[2])}</div></div>`).join('');
+  function week(v, st) { document.querySelectorAll('#ov [data-o]').forEach((r, i) => r.classList.toggle('on', i <= v.week)); $('#kPlate').innerHTML = plate(st); show('vWeek'); }
+  // ——— atonement ———
+  const A = window.FE_ATONE;
+  $('#aList').innerHTML = A.map((a, i) => `<div data-a="${i}">${i + 1}. ${esc(a[0])}</div>`).join('');
+  function atone(v, st) { const a = A[v.atone]; $('#aImg').style.backgroundImage = `url(img/${a[3] === 'veil' ? 'fe_k_veil' : a[3]}.jpg${V})`;
+    document.querySelectorAll('#aList div').forEach((d, i) => d.classList.toggle('on', i === v.atone)); $('#aPlate').innerHTML = plate(st); show('vAtone'); }
+  // ——— seventy bullocks ———
+  $('#bars').innerHTML = [13, 12, 11, 10, 9, 8, 7].map((n, i) => `<div data-n="${n}">${n}<small>Day ${i + 1}</small></div>`).join('');
+  function bulls(v, st) { const fresh = show('vBulls'); document.querySelectorAll('#bars div').forEach(d => d.style.height = '0');
+    setTimeout(() => document.querySelectorAll('#bars div').forEach(d => d.style.height = (d.dataset.n / 13 * 100) + '%'), fresh ? 400 : 60); $('#bPlate').innerHTML = plate(st); }
+  // ——— the lessons ———
+  const lesson = id => LS.find(l => l.id === id) || LS[0];
+  const objHtml = l => `<h4>Lesson objectives</h4><p>By the end of this lesson, participants will be able to:</p><ol>${l.obj.map(o => `<li>${esc(o)}</li>`).join('')}</ol><h4>Big idea</h4><p>${esc(l.big)}</p><h4>Key verse</h4><p>“${esc(l.verse.t)}” ${esc(l.verse.r)}</p><h4>Why this matters</h4><p>${esc(l.why)}</p>`;
+  function steps(id) {
+    const l = lesson(id), o = objHtml(l), name = l.title.replace(/^\d+\.\s*/, '');
+    return [
+      {id: 'hook', title: `Engage · ${name}`, cap: l.hook, ref: '', read: `${l.hook} Let the class answer, then: ${l.why}`, ask: [['Hook', l.hook]], more: o},
+      ...l.steps.map((x, i) => ({id: 's' + (i + 1), title: `Instruct · ${x.t}`, cap: x.say, ref: x.r, read: x.v ? `“${x.v}” (${x.vr || x.r}, KJV) ${x.say}` : x.say,
+        ask: [['Point', x.point], ...x.ask], more: (x.more || '') + o})),
+      {id: 'apply', title: 'Apply · Live it', cap: l.big, ref: l.verse.r, read: `${l.big} ${l.live}`, ask: [['Live', l.live]],
+        more: `<h4>Take-home</h4><p>${esc(l.home)}</p><h4>Prayer</h4><p>${esc(l.pray)}</p><h4>Go deeper</h4><p><a href="index.html" target="_blank" rel="noopener">The Feasts of Israel Study</a> · <a href="../tabernacle/index.html" target="_blank" rel="noopener">The Tabernacle Study</a> · <a href="../way-home/index.html" target="_blank" rel="noopener">The Way Home</a></p>`},
+      {id: 'assess', title: 'Assess · Quick check', cap: `“${l.verse.t}”`, ref: l.verse.r, read: 'Ask the quick-check questions. The answers are under More to share.',
+        ask: l.check.map(c => ['Check', c[0]]), more: `<h4>Answers</h4>${l.check.map(c => `<p><b>${esc(c[0])}</b><br>${esc(c[1])}</p>`).join('')}<h4>Memory verse</h4><p>“${esc(l.verse.t)}” ${esc(l.verse.r)}</p>`}
+    ];
+  }
+  const BG = {shadows: 'fe_hero', spring: 'fe_passover', atonement: 'fe_atonement', fall: 'fe_tabernacles'};
+  function go(id, i) {
+    const l = lesson(id), n = l.steps.length;
+    if (i === 0) return card(`<div><div class="k">The Feasts of Israel Study · ${esc(l.title.replace(/^(\d+)\..*/, 'Lesson $1'))}</div><h2>${esc(l.title.replace(/^\d+\.\s*/, ''))}</h2><div class="rule"></div><p>${esc(l.hook)}</p></div>`, BG[l.id]);
+    if (i === n + 1) return card(`<div><div class="k">Apply</div><h2>${esc(l.big)}</h2><div class="rule"></div><p>${esc(l.live)}</p></div>`, BG[l.id]);
+    if (i >= n + 2) return card(`<div><div class="k">Memory verse</div><p style="font-size:3cqw">“${esc(l.verse.t)}”</p><cite>${esc(l.verse.r)}</cite></div>`, BG[l.id]);
+    const st = l.steps[i - 1], v = st.view;
+    if (v.pic) return pic(v, st);
+    if (v.wheel) return wheel(v, st);
+    if (v.week != null) return week(v, st);
+    if (v.atone != null) return atone(v, st);
+    if (v.bulls) return bulls(v, st);
+  }
+  LTP.register({piece: 'feasts', stage: '#stage', aspect: '16/9', lessons: () => LS.map(l => ({id: l.id, title: l.title, sub: l.sub})), steps, go});
+})();
+</script>
+</body>
+</html>
