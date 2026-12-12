@@ -214,6 +214,12 @@
       kept: 'Micah named the town, Zechariah described the donkey, and Isaiah saw the wounds. "All the promises of God in him are yea, and in him Amen" (2 Corinthians 1:20).',
       light: 'John was a lamp; Jesus is the Light. "He that followeth me shall not walk in darkness, but shall have the light of life" (John 8:12).'},
 
+    daniel: {
+      '*': 'Every kingdom in Nebuchadnezzar\u2019s dream fell, but "the God of heaven [shall] set up a kingdom, which shall never be destroyed" (Daniel 2:44). Its King is Jesus, and He is able to save "to the uttermost them that come unto God by him" (Hebrews 7:25).',
+      furnace: 'God did not keep the three out of the fire; He was with them in it. Jesus promised the same to everyone who trusts Him: "I will never leave thee, nor forsake thee" (Hebrews 13:5).',
+      wall: 'Belshazzar was weighed and found wanting, and so are we: "all have sinned, and come short of the glory of God" (Romans 3:23). Jesus was found perfect, and He gives His righteousness to all who believe (2 Corinthians 5:21).',
+      den: 'Daniel\u2019s den was sealed with a stone, and early in the morning he came out alive. Jesus\u2019 tomb was sealed too, and very early on the first day of the week it was empty (Matthew 28:1\u20136).'},
+
     tabernacle: {
       '*': 'The tabernacle showed how a holy God could live among sinful people. Jesus is the Lamb, the Door and the torn veil, and through Him the way into God’s presence is open to everyone who believes (Hebrews 10:19–20).'},
 

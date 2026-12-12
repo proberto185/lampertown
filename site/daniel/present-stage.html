@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daniel in Babylon · Lampertown</title>
+<link href="../fonts.css" rel="stylesheet">
+<style>
+/* Daniel in Babylon for presenter mode (present.html?p=daniel): the story pictures, the furnace count, the image to scale,
+   the writing on the wall and Daniel's lifetime, one view per lesson step (present-data.js).
+   Opened on its own, this page sends visitors to the story. */
+html,body{margin:0;height:100%;background:#000}
+.tst{position:relative;aspect-ratio:16/9;width:100%;overflow:hidden;container-type:inline-size;background:#140f08;font-family:"Cormorant Garamond",Georgia,serif}
+.view{position:absolute;inset:0;opacity:0;transition:opacity .8s ease;pointer-events:none;overflow:hidden}
+.view.on{opacity:1}
+.plate{position:absolute;left:2.6%;bottom:5%;z-index:20;max-width:60%;color:#fff4dc;text-shadow:0 2px 3px rgba(10,6,2,.9),0 1px 14px rgba(10,6,2,.75)}
+.plate small{display:block;font:600 1.3cqw Cinzel,serif;letter-spacing:.18em;text-transform:uppercase;color:#f2c063}
+.plate b{display:block;font-weight:700;font-size:3.5cqw;line-height:1.05;margin:.12em 0}
+.plate span{display:block;font-style:italic;font-weight:600;font-size:1.8cqw}
+.plate.top{bottom:auto;top:4%}
+.plate.lite{color:#2a1a0b;text-shadow:0 0 14px rgba(255,248,230,.95),0 0 3px rgba(255,248,230,.9)}.plate.lite small{color:#7a4a12}
+.ph{position:absolute;inset:0;background:#000 center/cover no-repeat;opacity:0;transition:opacity .9s;transform:scale(1.01)}
+.ph.on{opacity:1}.ph.go{animation:push 18s ease-out forwards}
+@keyframes push{to{transform:scale(1.1)}}
+#vPic::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(0,0,0,.55));pointer-events:none;z-index:5}
+svg.full{position:absolute;inset:0;width:100%;height:100%}
+#vCount{background:#000}
+.tally{position:absolute;right:4%;top:6%;font:700 12cqw Marcellus,serif;color:#fff4dc;text-shadow:0 0 3cqw rgba(0,0,0,.6);line-height:1}
+.fig,.rope,.flk,#men{transition:opacity 1.2s ease,transform 1.2s ease}
+.flk{animation:fl 1.6s ease-in-out infinite alternate}@keyframes fl{to{transform:translateY(-6px)}}
+#vImage{background:linear-gradient(#e9d6a6 0%,#f3e5c3 88%,#c9a86a 88.2%,#a98848 100%)}
+#vImage text,#vLife text{font-family:"Source Sans 3",sans-serif;font-weight:700}
+#vWall{background:linear-gradient(180deg,#e9dcc1,#c9b48b);color:#2c2012}
+.words{position:absolute;left:5%;right:5%;top:24%;display:grid;grid-template-columns:repeat(4,1fr);gap:2cqw}
+.wd{border-radius:1cqw;height:20cqw;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1cqw;transition:all .9s}
+.wd.f{background:radial-gradient(ellipse,#fff7d6 0%,#f7d779 40%,#c6922b 100%);box-shadow:0 0 3cqw rgba(255,214,120,.8);color:#4a2c05;font:700 3.6cqw Marcellus,serif}
+.wd.b{background:#2a2116;color:#f3e6cc}
+.wd.b b{font:700 2.6cqw Marcellus,serif;color:#f2c063}.wd.b i{font-size:1.7cqw;margin-top:.6cqw}
+#scale{position:absolute;left:30%;width:40%;bottom:3%}
+.beam{transition:transform 1.4s cubic-bezier(.4,1.6,.5,1);transform-origin:260px 60px}
+#vLife{background:#f3ead6}
+.card{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 10%;
+  background:radial-gradient(ellipse at 50% 45%,rgba(255,236,190,0),rgba(0,0,0,.55)),#efe2c2 url(../town/shared/parchment_tile.webp) center/30cqw repeat;color:#2e1f0e}
+.card .k{font:600 1.4cqw Cinzel,serif;letter-spacing:.24em;text-transform:uppercase;color:#8a5a1c}
+.card h2{font-weight:700;font-size:4.6cqw;line-height:1.08;margin:.35em 0 .3em;color:#2b1d10}
+.card p{font-size:2.6cqw;line-height:1.3;font-style:italic;margin:.2em 0;color:#3a2614}
+.card cite{display:block;font:600 1.4cqw Cinzel,serif;letter-spacing:.12em;color:#8a5a1c;margin-top:1.2cqw;font-style:normal}
+.card .rule{width:20%;height:1px;background:#8a5a1c;margin:2cqw auto;opacity:.6}
+.card .bg{position:absolute;inset:0;background:center/cover no-repeat;opacity:.16;filter:sepia(.6)}
+.card > div{position:relative}
+@media (prefers-reduced-motion:reduce){.view,.ph{transition:none!important}.ph.go,.flk{animation:none!important}}
+</style>
+</head>
+<body>
+<script src="../flame.js"></script>
+<script src="../gospel-thread.js"></script>
+<script src="../present-kit.js"></script>
+<script src="daniel-data.js"></script>
+<script src="present-data.js"></script>
+<script src="cuts.js"></script>
+<div class="tst" id="stage">
+  <div class="view" id="vPic"><div class="ph" id="phA"></div><div class="ph" id="phB"></div><div class="plate" id="picPlate"></div></div>
+  <div class="view" id="vCount"><div class="ph" id="fA"></div><div class="ph" id="fB"></div><div class="tally" id="tally">3</div><div class="plate" id="cPlate"></div></div>
+  <div class="view" id="vImage"><svg class="full" id="imgSvg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet"></svg><div class="plate top lite" id="iPlate"></div></div>
+  <div class="view" id="vWall"><div class="words" id="words"></div><svg id="scale" viewBox="0 0 520 210"></svg><div class="plate top lite" id="wPlate"></div></div>
+  <div class="view" id="vLife"><svg class="full" id="lifeSvg" viewBox="0 0 1600 900"></svg><div class="plate lite" id="lPlate"></div></div>
+  <div class="view" id="vCard"><div class="card" id="cardIn"></div></div>
+</div>
+<script>
+(() => {
+  if (!window.LTP.on) { location.replace('index.html'); return; }
+  const $ = s => document.querySelector(s);
+  const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+  const LS = window.DANIEL_LESSONS, V = '?v=1';
+  let cur = '';
+  function show(id) { document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === id)); const was = cur; cur = id; return was !== id; }
+  function card(html, bg) { $('#cardIn').innerHTML = (bg ? `<div class="bg" style="background-image:url(img/${bg}.jpg${V})"></div>` : '') + html; show('vCard'); }
+  const plate = st => `<small>${esc(st.r)}</small><b>${esc(st.t)}</b>`;
+
+  let flip = false;
+  function pic(v, st) {
+    const a = flip ? $('#phA') : $('#phB'), b = flip ? $('#phB') : $('#phA'); flip = !flip;
+    a.style.backgroundImage = `url(img/${v.pic}.jpg${V})`;
+    a.classList.remove('go'); void a.offsetWidth; a.classList.add('on', 'go'); b.classList.remove('on');
+    $('#picPlate').innerHTML = plate(st); show('vPic');
+  }
+
+  // ——— the furnace ———
+  const FI = {3: 'dn7_furnace', 4: 'dn8_four', 5: 'dn9_out'}; let ff = false;
+  function count(v, st) {
+    const n = v.count;
+    const x = ff ? $('#fA') : $('#fB'), y = ff ? $('#fB') : $('#fA'); ff = !ff;
+    x.style.backgroundImage = `url(img/${FI[n]}.jpg${V})`; x.classList.remove('go'); void x.offsetWidth; x.classList.add('on', 'go'); y.classList.remove('on');
+    $('#tally').textContent = n === 5 ? 3 : n;
+    $('#cPlate').innerHTML = plate(st); show('vCount');
+  }
+
+  // ——— the image to scale ———
+  const CUT = window.DN_CUTS || {image: {w: 300, h: 2600}, three: {w: 1200, h: 1000}};
+  const THINGS = {house: ['A two-story house', 300], pole: ['A telephone pole', 480], tower: ['A nine-story building', 1080]};
+  function image(v, st) {
+    const PPI = .74, G = 830, k = THINGS[v.image], kh = k[1] * PPI, kx = 330;
+    let s = `<line x1="0" y1="${G}" x2="1600" y2="${G}" stroke="#6d5634" stroke-width="3"/>`;
+    if (v.image === 'tower') { const w = 210; s += `<rect x="${kx - w / 2}" y="${G - kh}" width="${w}" height="${kh}" fill="#b8b2a6" stroke="#5f5a50" stroke-width="3"/>`; for (let f = 0; f < 9; f++) for (const fx of [-.3, 0, .3]) s += `<rect x="${kx + fx * w - 16}" y="${G - kh + f * kh / 9 + 14}" width="30" height="${kh / 9 - 30}" fill="#5d7a93"/>`; }
+    if (v.image === 'house') { const w = 280; s += `<rect x="${kx - w / 2}" y="${G - kh * .72}" width="${w}" height="${kh * .72}" fill="#c9b18a" stroke="#6d5634" stroke-width="3"/><path d="M${kx - w / 2 - 14} ${G - kh * .72} L${kx} ${G - kh} L${kx + w / 2 + 14} ${G - kh * .72}Z" fill="#8a4b2c"/>`; }
+    if (v.image === 'pole') s += `<rect x="${kx - 9}" y="${G - kh}" width="18" height="${kh}" fill="#6b4a2a"/><rect x="${kx - 70}" y="${G - kh + 18}" width="140" height="10" fill="#6b4a2a"/>`;
+    s += `<text x="${kx}" y="${G + 44}" text-anchor="middle" font-size="28" fill="#3a2a14">${k[0]} · ${Math.round(k[1] / 12)} ft</text>`;
+    { const c = CUT.image, dh = 1080 * PPI, dw = dh * c.w / c.h; s += `<image href="img/cut_image.webp${V}" x="${860 - dw / 2}" y="${G - dh}" width="${dw}" height="${dh}" preserveAspectRatio="none"/><text x="860" y="${G + 44}" text-anchor="middle" font-size="28" fill="#3a2a14">The image · 90 ft</text>`; }
+    { const c = CUT.three, dh = 72 * PPI, dw = dh * c.w / c.h; s += `<image href="img/cut_three.webp${V}" x="${1160 - dw / 2}" y="${G - dh}" width="${dw}" height="${dh}" preserveAspectRatio="none"/><text x="1160" y="${G + 44}" text-anchor="middle" font-size="28" fill="#3a2a14">The three</text>`; }
+    { const dh = 117 * PPI, dw = dh * 265 / 900; s += `<image href="../david-goliath/img/cut_goliath.webp" x="${1380 - dw / 2}" y="${G - dh}" width="${dw}" height="${dh}" preserveAspectRatio="none"/><text x="1380" y="${G + 44}" text-anchor="middle" font-size="28" fill="#3a2a14">Goliath</text>`; }
+    $('#imgSvg').innerHTML = s;
+    $('#iPlate').innerHTML = `<small>${esc(st.r)} · drawn to scale</small><b>${esc(st.t)}</b><span>Threescore cubits by six: 90 ft × 9 ft</span>`; show('vImage');
+  }
+
+  // ——— the writing ———
+  const W = window.DANIEL_WALL;
+  $('#scale').innerHTML = `<polygon points="250,200 270,200 262,62 258,62" fill="#6b5a3e"/><rect x="200" y="196" width="120" height="10" rx="4" fill="#6b5a3e"/><g class="beam" id="beam"><rect x="80" y="56" width="360" height="8" rx="4" fill="#8a6b3a"/><circle cx="260" cy="60" r="9" fill="#c6922b"/>
+    <g id="panL" style="transform-origin:90px 60px;transition:transform 1.4s"><line x1="90" y1="60" x2="60" y2="140" stroke="#6b5a3e" stroke-width="2"/><line x1="90" y1="60" x2="120" y2="140" stroke="#6b5a3e" stroke-width="2"/><path d="M50 140 h80 q-6 20 -40 20 q-34 0 -40 -20Z" fill="#c6922b"/></g>
+    <g id="panR" style="transform-origin:430px 60px;transition:transform 1.4s"><line x1="430" y1="60" x2="400" y2="140" stroke="#6b5a3e" stroke-width="2"/><line x1="430" y1="60" x2="460" y2="140" stroke="#6b5a3e" stroke-width="2"/><path d="M390 140 h80 q-6 20 -40 20 q-34 0 -40 -20Z" fill="#c6922b"/></g></g>`;
+  function wall(v, st) {
+    const n = v.wall;
+    $('#words').innerHTML = W.map((w, i) => (i <= n) ? `<div class="wd b"><b>${w[0] === 'UPHARSIN' ? 'PERES' : w[0]}</b><i>“${esc(w[2])}”</i></div>` : `<div class="wd f">${w[0]}</div>`).join('');
+    const on = n >= 2; $('#beam').style.transform = on ? 'rotate(-12deg)' : ''; $('#panL').style.transform = $('#panR').style.transform = on ? 'rotate(12deg)' : '';
+    $('#scale').style.opacity = n >= 2 ? 1 : .35;
+    $('#wPlate').innerHTML = plate(st); show('vWall');
+  }
+
+  // ——— Daniel's lifetime ———
+  function life(v, st) {
+    const K = window.DANIEL_KINGS, E = window.DANIEL_EVENTS, X0 = 90, X1 = 1510, xo = y => X0 + (605 - y) / 75 * (X1 - X0);
+    let s = `<rect x="${X0}" y="230" width="${X1 - X0}" height="56" rx="28" fill="#e8b64c"/><text x="${X0 + 24}" y="268" font-size="28" fill="#3a2406">Daniel in Babylon</text>`;
+    K.forEach((k, i) => { const y = 330 + (i >= 3 ? 70 : 0) + (i === 4 ? 70 : 0), w = Math.max(6, xo(k[2]) - xo(k[1])), nm = esc(k[0].replace(/ \(.*/, '')); s += `<rect x="${xo(k[1])}" y="${y}" width="${w}" height="52" rx="8" fill="${k[3]}"/>` + (w > 160 ? `<text x="${xo(k[1]) + 12}" y="${y + 35}" font-size="24" fill="#fff">${nm}</text>` : `<text x="${xo(k[1]) - 12}" y="${y + 35}" font-size="24" fill="${k[3]}" text-anchor="end">${nm}</text>`); });
+    E.forEach((e, i) => { const x = xo(e[0]), r = i >= 5 ? i - 5 : i % 2, end = i >= 5; s += `<circle cx="${x}" cy="580" r="9" fill="#9a6a10"/><text x="${end ? x - 12 : x}" y="${616 + r * 34}" font-size="22" fill="#3a2a14" text-anchor="${i === 0 ? 'start' : end ? 'end' : 'middle'}">${esc(e[2])}</text>`; });
+    for (let y = 600; y >= 530; y -= 10) s += `<text x="${xo(y)}" y="560" font-size="20" fill="#8a7a5c" text-anchor="middle">${y} BC</text>`;
+    const x = xo(v.life);
+    s += `<line x1="${x}" y1="200" x2="${x}" y2="700" stroke="#c0392b" stroke-width="5"/><text x="${x}" y="190" font-size="34" fill="#c0392b" text-anchor="middle">${v.life} BC · Daniel about ${15 + 605 - v.life}</text>`;
+    $('#lifeSvg').innerHTML = s;
+    $('#lPlate').innerHTML = plate(st); show('vLife');
+  }
+
+  // ——— the lessons ———
+  const lesson = id => LS.find(l => l.id === id) || LS[0];
+  const objHtml = l => `<h4>Lesson objectives</h4><p>By the end of this lesson, participants will be able to:</p><ol>${l.obj.map(o => `<li>${esc(o)}</li>`).join('')}</ol><h4>Big idea</h4><p>${esc(l.big)}</p><h4>Key verse</h4><p>“${esc(l.verse.t)}” ${esc(l.verse.r)}</p><h4>Why this matters</h4><p>${esc(l.why)}</p>`;
+  function steps(id) {
+    const l = lesson(id), o = objHtml(l), name = l.title.replace(/^\d+\.\s*/, '');
+    return [
+      {id: 'hook', title: `Engage · ${name}`, cap: l.hook, ref: '', read: `${l.hook} Let the class answer, then: ${l.why}`, ask: [['Hook', l.hook]], more: o},
+      ...l.steps.map((x, i) => ({id: 's' + (i + 1), title: `Instruct · ${x.t}`, cap: x.say, ref: x.r, read: x.v ? `“${x.v}” (${x.vr || x.r}, KJV) ${x.say}` : x.say,
+        ask: [['Point', x.point], ...x.ask], more: (x.more || '') + o})),
+      {id: 'apply', title: 'Apply · Live it', cap: l.big, ref: l.verse.r, read: `${l.big} ${l.live}`, ask: [['Live', l.live]],
+        more: `<h4>Take-home</h4><p>${esc(l.home)}</p><h4>Prayer</h4><p>${esc(l.pray)}</p><h4>Go deeper</h4><p><a href="index.html" target="_blank" rel="noopener">Daniel in Babylon</a> · <a href="../prophets/index.html" target="_blank" rel="noopener">The Prophets</a> · <a href="../way-home/index.html" target="_blank" rel="noopener">The Way Home</a></p>`},
+      {id: 'assess', title: 'Assess · Quick check', cap: `“${l.verse.t}”`, ref: l.verse.r, read: 'Ask the quick-check questions. The answers are under More to share.',
+        ask: l.check.map(c => ['Check', c[0]]), more: `<h4>Answers</h4>${l.check.map(c => `<p><b>${esc(c[0])}</b><br>${esc(c[1])}</p>`).join('')}<h4>Memory verse</h4><p>“${esc(l.verse.t)}” ${esc(l.verse.r)}</p>`}
+    ];
+  }
+  const BG = {furnace: 'dn8_four', wall: 'dn11_hand', den: 'dn15_den'};
+  function go(id, i) {
+    const l = lesson(id), n = l.steps.length;
+    if (i === 0) return card(`<div><div class="k">Daniel in Babylon · ${esc(l.title.replace(/^(\d+)\..*/, 'Lesson $1'))}</div><h2>${esc(l.title.replace(/^\d+\.\s*/, ''))}</h2><div class="rule"></div><p>${esc(l.hook)}</p></div>`, BG[l.id]);
+    if (i === n + 1) return card(`<div><div class="k">Apply</div><h2>${esc(l.big)}</h2><div class="rule"></div><p>${esc(l.live)}</p></div>`, BG[l.id]);
+    if (i >= n + 2) return card(`<div><div class="k">Memory verse</div><p style="font-size:3cqw">“${esc(l.verse.t)}”</p><cite>${esc(l.verse.r)}</cite></div>`, BG[l.id]);
+    const st = l.steps[i - 1], v = st.view;
+    if (v.pic) return pic(v, st);
+    if (v.count) return count(v, st);
+    if (v.image) return image(v, st);
+    if (v.wall != null) return wall(v, st);
+    if (v.life) return life(v, st);
+  }
+  LTP.register({piece: 'daniel', stage: '#stage', aspect: '16/9', lessons: () => LS.map(l => ({id: l.id, title: l.title, sub: l.sub})), steps, go});
+})();
+</script>
+</body>
+</html>

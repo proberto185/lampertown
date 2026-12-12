@@ -13,6 +13,7 @@ window.LINKS = {
   fall: "fall/index.html",
   noahsArk: "noahs-ark/index.html",
   davidGoliath: "david-goliath/index.html",
+  daniel: "daniel/index.html",
   christmas: "christmas/index.html",
   nativity: "nativity/index.html",
   library: "library/index.html"
@@ -138,9 +139,10 @@ window.STORIES = [
    people:["jonah"],themes:["longsuffering"],ref:"Jonah 3:10",verse:"And God saw their works, that they turned from their evil way.",
    sum:"After running the other way, Jonah preaches in Nineveh, and the whole city turns to God."},
   // Exile & Return
-  {id:"babylon",art:"mesopotamian_city",y:-538,era:"exile",title:"Daniel in the Lions' Den",place:"Babylon",lon:44.42,lat:32.54,
+  {id:"babylon",art:"mesopotamian_city",y:-538,era:"exile",title:"Daniel in Babylon",place:"Babylon",lon:44.42,lat:32.54,
    people:["daniel"],themes:["faith","temperance"],ref:"Daniel 6:22",verse:"My God hath sent his angel, and hath shut the lions' mouths.",
-   sum:"Far from home, Daniel keeps praying to God, even when it means the lions' den."},
+   sum:"Daniel 1–6: four young men taken to Babylon, the fiery furnace, the writing on the wall and the lions' den.",
+   built:true,link:"daniel",cta:"Step into Daniel in Babylon"},
   {id:"susa",art:"persian_palace",y:-480,era:"exile",title:"For Such a Time as This",place:"Shushan (Susa)",lon:48.25,lat:32.19,
    people:["esther"],themes:[],ref:"Esther 4:14",verse:"And who knoweth whether thou art come to the kingdom for such a time as this?",
    sum:"Queen Esther risks her life to save her people."},

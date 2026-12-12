@@ -38,7 +38,7 @@ const AI_MONTHLY = 10;         // AI analyses per teacher per calendar month (UT
 const AI_MAX_TEXT = 40_000;    // characters of notes sent to the AI
 const AGES = {pre: 'preschoolers (ages 3–5)', early: 'early elementary children (ages 6–9)', mid: 'children ages 10–13',
   teen: 'teenagers (ages 14–18)', adult: 'adults'};
-const GATED = ['/present', '/armor-present', '/life-of-jesus/present', '/library/present-stage', '/tabernacle/present-stage', '/vine/present-stage', '/noahs-ark/present-stage', '/david-goliath/present-stage', '/prophets/present-stage', '/covenants/present-stage', '/lesson-builder'];
+const GATED = ['/present', '/armor-present', '/life-of-jesus/present', '/library/present-stage', '/tabernacle/present-stage', '/vine/present-stage', '/noahs-ark/present-stage', '/david-goliath/present-stage', '/prophets/present-stage', '/covenants/present-stage', '/daniel/present-stage', '/lesson-builder'];
 
 export default {
   async fetch(request, env) {

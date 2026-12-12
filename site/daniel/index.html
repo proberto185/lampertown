@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daniel in Babylon · Lampertown</title>
+<meta name="description" content="Daniel 1–6: four young men taken to Babylon, a ninety-foot image of gold, four men walking in the fire, a hand writing on the wall, and a night in the lions' den. Walk each story in pictures, count the men in the furnace, decode the writing, and follow Daniel's seventy years in Babylon.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#efeae0,#16130e);--panel:light-dark(#ffffff,#221d16);--ink:light-dark(#241c12,#eee6d8);--soft:light-dark(#62574a,#b5a993);--gold:light-dark(#9a6a10,#e8b64c);--line:light-dark(#d8ccb6,#3d3326);--band2:light-dark(#e6dfd1,#1c1812);--lapis:light-dark(#24456e,#7fa6d6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:21px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--soft);max-width:68ch;margin:0 0 1.2em}
+button{font:600 15px "Source Sans 3",sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#1a1206}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.note{font-size:14px;color:var(--soft)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+blockquote{margin:10px 0;padding-left:12px;border-left:3px solid var(--gold);font-style:italic}
+blockquote small{font-style:normal;color:var(--soft);display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.ltown-bar{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:16px;height:48px;padding:0 16px;background:linear-gradient(#1c2c4d,#14213b);border-bottom:1px solid rgba(232,195,124,.4);font-family:"Cormorant Garamond",Georgia,serif;color:#f4e7c9}
+.ltown-bar a{color:#f4e7c9;text-decoration:none}
+.ltb-brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:22px}.ltb-brand img{width:30px;height:30px}
+.ltb-here{font-style:italic;font-size:18px;opacity:.85;white-space:nowrap}
+.ltb-sp{flex:1}
+.ltb-back{font-size:17px;font-weight:700;white-space:nowrap;padding:5px 14px;border-radius:8px;background:linear-gradient(#8d5726,#5c3313);border:1px solid #b07c43;color:#fbefd5!important}
+@media(max-width:720px){.ltb-here{display:none}.ltb-back{font-size:15px;padding:4px 10px}.ltb-brand{font-size:19px}}
+
+header.band{position:relative;color:#f3ead9;padding-top:clamp(60px,9vw,130px);padding-bottom:26px;background:#1a140c center/cover no-repeat;overflow:hidden;transition:background-image .6s}
+header.band::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,10,4,.25),rgba(15,10,4,.84) 70%)}
+header .wrap{position:relative}
+header .kick{color:#e8b64c;font-weight:700;font-size:15px;margin:0 0 6px}
+header .kick a{color:inherit}
+header p{color:#e3d7c1;max-width:70ch}
+
+/* tabs */
+.tabs{position:sticky;top:48px;z-index:50;background:light-dark(#f7f2e7,#1d1811);border-bottom:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.tabrow{max-width:1240px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);scrollbar-width:none}
+.tabrow::-webkit-scrollbar{display:none}
+.tabrow button{flex:none;white-space:nowrap}
+.tabrow button[aria-selected=true]{background:var(--gold);border-color:var(--gold);color:#1a1206}
+.panel[hidden]{display:none}
+.panel{min-height:60vh}
+.panel:nth-of-type(even){background:var(--band2)}
+.nextp{margin:26px 0 0;text-align:right}
+.next{background:var(--gold);border-color:var(--gold);color:#1a1206}
+
+/* story stepper */
+.stage{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#1a140c;border:1px solid var(--line)}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 50%}
+.stage img.zoom{animation:kz 16s ease-out forwards}
+@keyframes kz{from{transform:scale(1)}to{transform:scale(1.08)}}
+.stepbar{display:flex;gap:10px;align-items:center;margin:12px 0}
+.stepbar .t{flex:1;min-width:0}.stepbar h3{margin:0}.stepbar .ref{color:var(--soft);font-size:15px}
+.thumbs{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.thumbs button{flex:none;width:118px;padding:0;border-radius:8px;overflow:hidden;min-height:0;border:2px solid transparent;background:none;scroll-snap-align:start}
+.thumbs button img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.thumbs button[aria-current=true]{border-color:var(--gold)}
+.steptext{max-width:75ch;margin:4px 0 6px;font-size:18px}
+.stepnote{max-width:75ch;margin:0 0 14px;color:var(--soft);border-left:3px solid var(--gold);padding-left:12px}
+.feature{margin-top:26px}
+.feature h3{font-size:26px}
+
+/* furnace count */
+.count{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:860px){.count{grid-template-columns:minmax(0,1fr)}}
+.fire{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(ellipse at 50% 70%,#fff3c4 0%,#ffbf3f 22%,#e2561c 52%,#5a1606 88%)}
+.fire img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s}.fire img.on{opacity:1}
+.flick{animation:fl 1.6s ease-in-out infinite alternate}
+@keyframes fl{from{opacity:.75;transform:translateY(0)}to{opacity:1;transform:translateY(-6px)}}
+.fig{transition:opacity 1.2s ease,transform 1.2s ease}.rope{transition:opacity 1s}
+.tally{font-family:Marcellus,serif;font-size:clamp(46px,7vw,72px);color:var(--gold);line-height:1;margin:6px 0}
+.burn{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.burn div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:light-dark(#faf6ee,#1b1711)}
+.burn b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--soft)}
+.burn ul{margin:6px 0 0;padding-left:18px}
+
+/* the image to scale */
+.tallgrid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:18px;align-items:start}
+@media(max-width:900px){.tallgrid{grid-template-columns:minmax(0,1fr)}}
+.lineup{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(#e9d6a6 0%,#f3e5c3 88%,#c9a86a 88.2%,#a98848 100%)}
+.lineup svg{display:block;width:100%;height:auto}
+.lineup text{font-family:"Source Sans 3",sans-serif;font-weight:700}
+.big{font-family:Marcellus,serif;font-size:clamp(30px,4vw,44px);color:var(--gold);margin:0 0 4px;line-height:1.05}
+.tog{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.tog button{min-height:38px;font-size:14px}
+
+/* the wall */
+#wall .wallbox{position:relative;border-radius:14px;overflow:hidden;border:1px solid #6b5a3e;background:linear-gradient(180deg,#e9dcc1,#d8c6a2);padding:clamp(18px,3vw,34px);color:#2c2012}
+.words{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:760px){.words{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.word{perspective:900px;min-height:200px;border:0;padding:0;background:none;border-radius:12px}
+.word .in{position:relative;width:100%;height:100%;min-height:200px;transition:transform .9s;transform-style:preserve-3d}
+.word.open .in{transform:rotateY(180deg)}
+.word .f,.word .b{position:absolute;inset:0;border-radius:12px;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;text-align:center}
+.word .f{background:radial-gradient(ellipse,#fff7d6 0%,#f7d779 40%,#c6922b 100%);box-shadow:0 0 28px rgba(255,214,120,.8),inset 0 0 18px rgba(255,255,255,.6);color:#4a2c05;font:700 clamp(24px,3vw,34px) Marcellus,serif;letter-spacing:.06em}
+.word .f small{font:600 13px "Source Sans 3",sans-serif;letter-spacing:.1em;text-transform:uppercase;opacity:.8;margin-top:8px}
+.word .b{transform:rotateY(180deg);background:#2a2116;color:#f3e6cc;border:1px solid #6b5a3e}
+.word .b b{font:400 24px Marcellus,serif;color:#f2c063;display:block}
+.word .b i{display:block;margin:6px 0;font-size:15px}
+.word .b span{font-size:13px;color:#cdbd9c}
+.scale{display:block;width:100%;max-width:520px;margin:16px auto 0}
+.scale .beam{transition:transform 1.4s cubic-bezier(.4,1.6,.5,1);transform-origin:260px 60px}
+
+/* lifetime */
+.life{border-radius:14px;border:1px solid var(--line);background:var(--panel);padding:14px 14px 6px;overflow:hidden}
+.life svg{display:block;width:100%;height:auto}
+.life text{font-family:"Source Sans 3",sans-serif}
+.lslider{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;margin:12px 0}
+.lslider input{width:100%;accent-color:#c6922b;height:40px}
+.lout{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:6px}
+.lout .card b{display:block;font-family:Marcellus,serif;font-weight:400;font-size:30px;color:var(--gold);line-height:1.1}
+
+/* scripture */
+#fit .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+#fit table{width:100%;border-collapse:collapse;font-size:15px}
+#fit td,#fit th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+#fit th{font-size:14px;color:var(--soft);font-weight:600}
+#ending{background:linear-gradient(180deg,#1d160d,#0f0c08);color:#efe5d2}
+#ending h2{color:#fff4de}#ending blockquote small{color:#cbbd9f}
+#ending p{color:#d8ccb4;max-width:70ch}
+#gosp{margin-top:18px}
+</style>
+</head>
+<body>
+<nav class="ltown-bar" aria-label="Lampertown"><a class="ltb-brand" href="../index.html#home"><img src="data:image/webp;base64,UklGRm4KAABXRUJQVlA4WAoAAAAQAAAARwAARwAAQUxQSEkEAAAB8HVru2nbtm0P6E0p5W7btm3btm3btu3er2zbtu0+0GyXklP63vxeFLaUI2ICMJk9gHmWW3oGIKDWHv6QNweMH/PHA6vC18lj4ffVPp6JUB/v5v5DGvfiDbd/o0rnIdQHz0tvLAMgHDkhaQOEmgRsLr09BUIoPPagXoOvzYPVhKUxBQA3BZ7ThEXga+Ewxc96HR6thdtP2g6hJnMO1G2+gA8BARtIe9Vmpv/qEQQPAIXbUdqmJnB4v/r/DA4L7roBHO6txi4EX48CJ0u34bAx0hvTrDdJr8Cjns7N/B/p+Ykqoz78X6X1EWqCgE1KqTIySjoXHrUN2GaAEkmreA4Cahww/7NVpHHAhgio+drJLOox1Nth8dsGGUnG786c1rnaOD/HIImtlXRXKOriC/hPLbaxZuN4uOBqEYB5d3mmSrSWavxFW04P+BoELHzfcIkdrZL+Onsq+OwCdh8uxdSJjEn6bGH4di4Xj52lprHH1NSfczrfJtdQLDiKkT3RmnoCU7qMPHC7SvY1ag14n43DrPuPpfXByMiPtp4CLhOP7f+viq3Wm5n02WLOZ+Ew92g1rU3vRqaGnkTIZYwSSesTk27MBB7b/ZOMTKm3RNLK+6Z3Lg8UOEhlZVIX1qaSMek/gEOmrpjrtyrqt9eq1IWR1fgnKkad4wOyDbhG5cT1X1WkkUYjjVZylzuUxi8Kn0/hDpIeW1nJyBYaSYt6eVXpzyngMsKZ0m2XqWRHM5KmUTtN0Ii587pJuvU9JZLWBZMuGqDGkvD5BDwkPThY1mJGkkYy6vE/pLUQALg8PF6XvdeoSKMZSRpJJn37j7R9m1zdNyr/T5JmHazN8GGVDkGRjcM0fyrFFpqxkxnLZtQZWc0yREYz66K9GUtdk5HHQhNl7N7akVEPIGS0CtnJ2rQ3Y9QzPp+ANWTsb8s78Nl43K3YxnoizcZsCJ9JgeMUSZpZH4ymkfM7n8tZKllV7ItoVWMhuDycm+p1WWxU7GNjVJXiwQjItMCJ0v/eULReTL8/rGrkDHDZuCukXy5UabTukl68SGniIvDZ4Ebp542NJM2si6bOPU4xLZPTfdIf036pyO4tadmjVXK1fIJ7UvoNJ6rsIeprnKim1kfIxeM56WusX5l1V+q+cHBWLsz4g/jfmRcke7ocN6ihk3wuBY5WGfX0weolVk/uLyYNnxYuC+/W+suMSWLvEslkD03rXBb4QJFkSj0ZLRlpUXsg5PGsNTk5rcm18wjYQkqTwZJedR5ZOpw6UKlvlibcMzcygcf8g1T2wUhaqUOQ8RTYtFTTSFpXJEvTdZjC54OArf+vqoypK4ulyc5GcMg5YN57JkqqrAtJ9tI68Mg8AEuf/ebAWHUwG/juJasDAdm7AGCGDSaZtZQ6cyYA3qOOvvDAXWoks4b+mg6+8KitD9O/qtYBqyKg1g7Fqd8P/fP2eeFRcwdMscD0gMdkBwBWUDgg/gUAAPAYAJ0BKkgASAA+USCORKOiIRcNFNw4BQS1AGq362g1nC+F3hUqFfb1AbYDzAeUr+1XuA8m71bvUg/ar2APLd9ir+zf8j0orspxHcjPsqO1R3/rP6r5u94MoI5f3Vmoj3k1mGgB/KP7z6E+c/6a9gj9YOs/+2/sO/qqzDmUiZqS3mOIVR+45XbyBaup73+C8uy0MyYeEV29CToUTGBNq/3RB7lHKXlvdcgCjJUHMCSgR2Y6bUGipPO+Y5svFX2+3Y4ledcSmBaLXgcjoXv5GAAA/v7utRVg9X7vweewCfZvBRVt7trmHn/8PlWR04W98huqFPf0ftEYHbNz0T/qBDwrV6zPF0o+1QnYl0HJgUj8znp/hVcpBMKwsH/+Yzj/qd7s26e6RD2frG0EdpLJ/9rlb/xZytJn5Z7O9Sj/GtHhjW8aehL/8/RZSIYWk82D/rnzgu3dKjTRoMb0KqtmCgy5s8XCNb2aEI9baFGqBSoHRg7O2dFfwycz4+K/w32J7ImTuwHGAV3PzerT5l63zJpfFufpAvu2J/jDqzjqQCeptds/DUwrTFiX6Ea7w78ypZRhULpPp6Jtjd7ljHdL6z/NjXJyZb9zIUlqaWTjjn5E7zNN6R+W1v/xFswkQD///4deWENFMmTEezz7AWXM8vCDLHVw6qnKcJyz5kGpAnSz0xKZZ9Q2T8DEO0cxYWGsveFo/vShvCLvI238kl14dmSoQBbSkRI3XZyBCk9ZekqIcrFGIEIagYe6KpBq+i0vxBXMZ+dv53+VXCHWzYOArMBcKz8dT9DWPe1dX/ovHver6lm1tLnnMwv3j1zQjeHJVHHryG5GXkFsH/KwBxVkzfueWnmeOE46qQyVvbvPf7JF/6ZPHaFgGrJMX/IFFaCd85GjEGe/d+BHpuEYmEspLrC6DREHSK+3Z7GTnty4/KSZ7v2jg0GwMS8li7ELeaneVjWzjA+SiH0oQTDTLzBjPsGJu8r4ex/MZDVoATeLQyE/oYbYcys1l75KBoW2QwWyJP8WPyzYu4dCV49D8HvM+jB4RLWFvZxQakdnew04nwfFiukmQbm9P3zeJJBD7/5Ibb50kD4X59u0i3JSM6AaD4qXnpmpPjX4b3FlTwAhGHfk1H4jJRusD/dzVhWPXm8qFq8I5THmcHaDYJH3GcJ3iiaZeLwrq/g6eEeRY/m5CUofc1cPpcLv7+Z6xjylMQbFVvOxCng96o0kLZxXt2E2VqjabOV+ZuBUbTtDvn/DPIHHSJWPocsQ+r6E7epb6wts4pchhbZQXOcaid4bZQ0tznZuhd3UjJ/Mh0zA/kZ4ifaKf/wOXj8Fu022xwCX/1vlLjTzPtGWKIHkLGUr7lgQK/YECm/PPXvU1+gRvor/u7CfhIqLvifhuD8K/UfzLNUJGDFESYrrTasWNgRETuKSEzlaIgo+uVTFgW9vhFjdZaxN8hSaasN4xEkGTzax+/VkGtIHMY55Yhkg99SMz+bi7zBFffkZOQdVDn2Z84+gMtfADGiB39eOG6nfiV6Oi+/gpEU18EH/vppHlzN8onN3QKoeJmuQ0ofBZjdkXLJzpCyxLGQXLcpp9+qt/Z/Ixen8+ee81sS6fuNKkQ+9Lg2/eArdWU6o5cqCbolTzR52etcWU4S/9m4CURUcr3zvKdvlC88Xu6NTl98d/H7mrl9fJXgEF2tgr/97qLYKlG9HR1fg7cF3L/irjNX5ZOmOi0f6MvERYO6vK9j6ZKdPPKT8l/AI9DWwUpIQn7cZgXe1HHLQAO+UbCk3jCmglI9lc1X6F3H0svCi7P0eyNflRVDO+K3HBojIR9I2FuK9l28BlrjalXZJCg3gO9CAWUJ7I5lJB1A2R3ya333TaSv3CJE5wjTuK+3JAUZIaWmncsY/EPeGYvB1LkTkgWa7mmnUSFGsZi+ReI2Ehqh2osuyeQeUaM5pWE/MD/m4/zrlJjw/l/jFYFBJHzHcVXepn6tog2jVHhyyoT/Gcwvi9aMxL/rG8TtDf/gDx//4u55z789/ao6ENx6w26M4Ra7qsT6gAAA=" alt="">Lampertown</a><span class="ltb-here">Daniel in Babylon</span><span class="ltb-sp"></span><a class="ltb-back" href="../index.html#stories">&lsaquo; Back to the Story Gallery</a></nav>
+
+<header class="band" id="top" style="background-image:url(img/dn15_den.jpg)"><div class="wrap">
+  <p class="kick"><a href="../index.html#home">Home</a> › <a href="../index.html#stories">Step inside a story</a> › Daniel 1–6</p>
+  <h1>Daniel in Babylon</h1>
+  <p>Four teenagers were carried seven hundred miles from home to serve the king who had conquered them. Seventy years later one of them was still there, an old man still praying with his windows open toward Jerusalem. Walk the furnace, the writing on the wall and the lions' den in pictures, and see what three young men and one old one learned about the God who is able.</p>
+</div></header>
+<nav class="tabs" role="tablist" aria-label="Daniel in Babylon"><div class="tabrow">
+  <button role="tab" id="t-taken" aria-controls="taken" data-t="taken">1 · Taken to Babylon</button>
+  <button role="tab" id="t-furnace" aria-controls="furnace" data-t="furnace">2 · The fiery furnace</button>
+  <button role="tab" id="t-image" aria-controls="image" data-t="image">3 · How tall was the image?</button>
+  <button role="tab" id="t-wall" aria-controls="wall" data-t="wall">4 · The writing on the wall</button>
+  <button role="tab" id="t-den" aria-controls="den" data-t="den">5 · The lions' den</button>
+  <button role="tab" id="t-life" aria-controls="life" data-t="life">6 · Seventy years</button>
+  <button role="tab" id="t-fit" aria-controls="fit" data-t="fit">What Scripture says</button>
+</div></nav>
+
+<section class="band panel" id="taken" role="tabpanel" aria-labelledby="t-taken"><div class="wrap">
+  <h2>1 · Taken to Babylon</h2>
+  <p class="lede">About 605 BC Babylon's army came to Jerusalem and carried away the temple's treasures and the best of Judah's young men. Use the arrows or tap a picture. Each scene gives the verse it comes from.</p>
+  <div data-steps="taken"></div>
+  <p class="nextp"><button class="next" data-go="furnace">Next: 2 · The fiery furnace ›</button></p>
+</div></section>
+
+<section class="band panel" id="furnace" role="tabpanel" aria-labelledby="t-furnace"><div class="wrap">
+  <h2>2 · The fiery furnace</h2>
+  <p class="lede">Daniel 3. The music plays, the whole empire falls on its face, and three young men stay standing.</p>
+  <div data-steps="furnace"></div>
+  <div class="feature">
+    <h3>Count the men in the fire</h3>
+    <div class="count">
+      <div class="fire" aria-hidden="true"><img id="fA" alt=""><img id="fB" alt=""></div>
+      <div class="card" aria-live="polite">
+        <div class="row" role="group" aria-label="Count the men">
+          <button data-c="3" aria-pressed="true">Cast in</button>
+          <button data-c="4" aria-pressed="false">Walking in the fire</button>
+          <button data-c="5" aria-pressed="false">Coming out</button>
+        </div>
+        <p class="tally" id="tally">3</p>
+        <p id="countLine" style="margin:0"></p>
+        <blockquote id="countV"></blockquote>
+        <div class="burn" id="burn" hidden>
+          <div><b>What the fire burned</b><ul><li>The ropes ("four men loose", 3:25)</li></ul></div>
+          <div><b>What it didn't touch</b><ul><li>Their bodies</li><li>A single hair</li><li>Their coats</li><li>Even the smell of smoke (3:27)</li></ul></div>
+        </div>
+      </div>
+    </div>
+    <p class="note">Who was the fourth? The king said His form was "like the Son of God" (3:25) and afterward called Him God's "angel" (3:28). Many Bible teachers believe this was the Lord Himself appearing before He came as a baby in Bethlehem; others read it as an angel God sent. Scripture's point is the same either way: God was in the fire with His servants.</p>
+  </div>
+  <p class="nextp"><button class="next" data-go="image">Next: 3 · How tall was the image? ›</button></p>
+</div></section>
+
+<section class="band panel" id="image" role="tabpanel" aria-labelledby="t-image"><div class="wrap">
+  <h2>3 · How tall was the image of gold?</h2>
+  <p class="lede">Daniel 3:1 measures it exactly: "threescore cubits" high and "six cubits" broad. With the common cubit of 18 inches, that is 90 feet tall and only 9 feet wide. Everything below is drawn to the same scale.</p>
+  <div class="tallgrid">
+    <div>
+      <div class="tog" role="group" aria-label="Stand it beside"><button data-k="house" aria-pressed="true">A two-story house</button><button data-k="pole" aria-pressed="false">A telephone pole</button><button data-k="tower" aria-pressed="false">A nine-story building</button></div>
+      <div class="lineup"><svg id="lineup" viewBox="0 0 1600 1000" role="img" aria-label="The golden image, three young men and Goliath drawn to the same scale"></svg></div>
+      <p class="note">Scale: a cubit of 18 inches. The three young men are drawn at 5 ft 6 in; Goliath (1 Samuel 17:4) at 9 ft 9 in. Scripture doesn't say whether the image stood on a base or was solid gold or gold over wood (as Isaiah 40:19 describes some idols).</p>
+    </div>
+    <aside class="card" aria-live="polite">
+      <p class="big">90 ft × 9 ft</p>
+      <p style="margin:0 0 10px"><b>Threescore cubits by six cubits</b><br><span class="note">60 × 18 in = 1,080 in · 6 × 18 in = 108 in</span></p>
+      <blockquote>"Nebuchadnezzar the king made an image of gold, whose height was threescore cubits, and the breadth thereof six cubits."<small>Daniel 3:1, KJV</small></blockquote>
+      <p id="kidLine" style="margin:0"></p>
+      <p class="note" style="margin-top:12px">Ten times taller than it was wide: about as wide as one parking space, and as tall as a nine-story building. On a flat plain it could be seen for miles.</p>
+    </aside>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3>Gold from head to foot</h3>
+    <p style="margin:0">In chapter 2 God showed Nebuchadnezzar an image whose head of gold was Babylon: "Thou art this head of gold" (2:38), and every kingdom after it would be lower, until a stone cut out without hands set up the kingdom of God that "shall stand for ever" (2:44). In chapter 3 the king built an image of gold all the way down, as if his kingdom would never end. Three young men refused to bow to it.</p>
+  </div>
+  <p class="nextp"><button class="next" data-go="wall">Next: 4 · The writing on the wall ›</button></p>
+</div></section>
+
+<section class="band panel" id="wall" role="tabpanel" aria-labelledby="t-wall"><div class="wrap">
+  <h2>4 · The writing on the wall</h2>
+  <p class="lede">Daniel 5. Decades later a new king throws a party, drinks from the cups of God's temple, and sees a hand.</p>
+  <div data-steps="wall"></div>
+  <div class="feature">
+    <h3>Read the writing</h3>
+    <p class="lede">"And this is the writing that was written, MENE, MENE, TEKEL, UPHARSIN" (5:25). Tap each word to hear what Daniel said it meant.</p>
+    <div class="wallbox">
+      <div class="words" id="words"></div>
+      <svg class="scale" id="scale" viewBox="0 0 520 210" aria-hidden="true"></svg>
+      <p class="note" style="color:#5a4426;text-align:center;margin:6px 0 0" id="scaleNote">Tap TEKEL to put the king on the scale.</p>
+    </div>
+  </div>
+  <p class="nextp"><button class="next" data-go="den">Next: 5 · The lions' den ›</button></p>
+</div></section>
+
+<section class="band panel" id="den" role="tabpanel" aria-labelledby="t-den"><div class="wrap">
+  <h2>5 · The lions' den</h2>
+  <p class="lede">Daniel 6. Babylon has fallen, and Daniel, now past eighty, serves a new king. His rivals can find no fault in him except his faithfulness to his God.</p>
+  <div data-steps="den"></div>
+  <div class="feature card">
+    <h3>One night, hour by hour</h3>
+    <ol id="night" style="margin:0;padding-left:22px"></ol>
+  </div>
+  <p class="nextp"><button class="next" data-go="life">Next: 6 · Seventy years in Babylon ›</button></p>
+</div></section>
+
+<section class="band panel" id="life" role="tabpanel" aria-labelledby="t-life"><div class="wrap">
+  <h2>6 · Seventy years in Babylon</h2>
+  <p class="lede">Daniel was a teenager when he arrived and an old man in the lions' den. He served under at least four kings and two empires, and "continued even unto the first year of king Cyrus" (1:21). Drag the slider through his life.</p>
+  <div class="life"><svg id="lifeSvg" viewBox="0 0 1200 350" role="img" aria-label="Timeline of Daniel's life under the kings of Babylon and Persia"></svg></div>
+  <div class="lslider"><span class="note">605 BC</span><input type="range" id="yr" min="530" max="605" step="1" value="605" aria-label="Year BC"><span class="note">530 BC</span></div>
+  <div class="lout" aria-live="polite">
+    <div class="card"><span class="note">The year</span><b id="lY"></b></div>
+    <div class="card"><span class="note">Daniel's age (if about 15 when taken)</span><b id="lA"></b></div>
+    <div class="card"><span class="note">On the throne</span><b id="lK" style="font-size:22px"></b></div>
+    <div class="card"><span class="note">In the book</span><b id="lE" style="font-size:20px"></b></div>
+  </div>
+  <p class="note" style="margin-top:12px">Scripture doesn't give Daniel's age; he and his friends were "children" (1:4), young enough to be trained for three years. Dates are the ones historians commonly give, rounded; Archbishop Ussher's chronology, used on Lampertown's timeline, is within a year or two. The book is not in time order: chapters 7 and 8 come in Belshazzar's reign, before chapter 5.</p>
+  <p class="nextp"><button class="next" data-go="fit">Next: What Scripture says ›</button></p>
+</div></section>
+
+<section class="band panel" id="fit" role="tabpanel" aria-labelledby="t-fit"><div class="wrap">
+  <h2>What Scripture says</h2>
+  <p class="lede">The pictures keep to what Daniel states. Where a picture has to show something the text doesn't describe, such as faces, clothing or rooms, it is one possible way it looked.</p>
+  <div class="grid2">
+    <div class="card">
+      <h3>Stated, and not stated</h3>
+      <table><thead><tr><th>Scripture states</th><th>Not stated</th></tr></thead><tbody>
+        <tr><td>Taken in the third year of Jehoiakim (1:1)</td><td>Daniel's age</td></tr>
+        <tr><td>Pulse and water for ten days (1:12)</td><td>Exactly why the king's meat would defile them</td></tr>
+        <tr><td>The image 60 by 6 cubits, on the plain of Dura (3:1)</td><td>What it portrayed, or what year it was built</td></tr>
+        <tr><td>Bound in coats, hosen and hats (3:21); four men loose (3:25)</td><td>Where Daniel was that day</td></tr>
+        <tr><td>Fingers of a man's hand, over against the candlestick (5:5)</td><td>What script the words were written in</td></tr>
+        <tr><td>Darius the Median, about 62 (5:31)</td><td>How many lions; how deep the den</td></tr>
+        <tr><td>Windows open toward Jerusalem, three times a day (6:10)</td><td>The words of his prayers</td></tr>
+      </tbody></table>
+      <p class="note" style="margin-bottom:0">Daniel 2:4 to 7:28 is written in Aramaic, the international language of Babylon, and the rest of the book in Hebrew: the part about the nations is in the nations' language.</p>
+    </div>
+    <div class="card">
+      <h3>The gospel thread</h3>
+      <p style="margin-top:0"><b>The stone cut out without hands.</b> Every kingdom in the king's dream fell. God's kingdom "shall never be destroyed" (2:44), and its King is Jesus, of whose kingdom "there shall be no end" (Luke 1:33).</p>
+      <p><b>Weighed and found wanting.</b> Belshazzar came up light on God's scale, and so do we: "all have sinned, and come short of the glory of God" (Romans 3:23). Jesus was weighed for us and found perfect, and He gives His righteousness to everyone who believes (2 Corinthians 5:21).</p>
+      <p style="margin-bottom:0"><b>A sealed stone, and an empty pit.</b> Daniel went into the den, a stone was laid on the mouth and sealed, and early in the morning he came out alive. Jesus' tomb was sealed with a stone too (Matthew 27:66), and very early on the first day of the week it was empty.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="ending"><div class="wrap" style="max-width:860px">
+  <h2>Our God whom we serve is able</h2>
+  <blockquote>"Now unto him that is able to keep you from falling, and to present you faultless before the presence of his glory with exceeding joy."<small>Jude 24, KJV</small></blockquote>
+  <p>The three young men didn't know whether God would rescue them from the fire. They knew He was able, and they trusted Him either way. Daniel didn't know whether he would come out of the den. He prayed as he always had. The same God is able to save you, not from a furnace but from sin and its judgment, because Jesus went into death for us and came out alive. "Wherefore he is able also to save them to the uttermost that come unto God by him" (Hebrews 7:25).</p>
+  <div id="gosp"></div>
+</div></section>
+
+<script src="../gospel-thread.js"></script>
+<script src="daniel-data.js"></script>
+<script src="cuts.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const V='?v=1';
+const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const P=window.DANIEL_PARTS;
+
+/* ---------- story steppers ---------- */
+const STEP={};
+document.querySelectorAll('[data-steps]').forEach(root=>{
+  const key=root.dataset.steps, ST=P[key];let si=0;
+  root.innerHTML=`<div class="stage" tabindex="0" aria-label="Story pictures; use the arrow keys"><img alt=""></div>
+  <div class="stepbar"><button class="pv" aria-label="Previous scene">‹ Back</button><div class="t"><h3></h3><div class="ref"></div></div><button class="nx" aria-label="Next scene">Next ›</button></div>
+  <p class="steptext"></p><p class="stepnote"></p>
+  <div class="thumbs">${ST.map((x,i)=>`<button data-i="${i}" aria-label="Scene ${i+1}: ${esc(x[1].replace(/"/g,''))}"><img src="img/t/${x[0]}.jpg${V}" alt="" loading="lazy"></button>`).join('')}</div>`;
+  const im=root.querySelector('.stage img');
+  function show(i){si=Math.max(0,Math.min(ST.length-1,i));const x=ST[si];
+    im.classList.remove('zoom');im.src='img/'+x[0]+'.jpg'+V;void im.offsetWidth;im.classList.add('zoom');
+    root.querySelector('h3').textContent=(si+1)+'. '+x[1];root.querySelector('.ref').textContent=x[2]+', KJV';
+    root.querySelector('.steptext').textContent=x[3];root.querySelector('.stepnote').textContent=x[4]||'';
+    root.querySelectorAll('.thumbs button').forEach((b,k)=>b.setAttribute('aria-current',k===si));
+    if(key==='furnace'&&STEP.onFurnace)STEP.onFurnace(x[0]);}
+  root.querySelector('.thumbs').onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)};
+  root.querySelector('.pv').onclick=()=>show(si-1);root.querySelector('.nx').onclick=()=>show(si+1);
+  root.querySelector('.stage').addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(si+1);if(e.key==='ArrowLeft')show(si-1)});
+  STEP[key]=show;show(0);
+});
+
+/* ---------- count the men ---------- */
+{
+  const FI={3:'dn7_furnace',4:'dn8_four',5:'dn9_out'};let ff=false;
+  const C={3:['Three men, bound, cast into the fire.','"Did not we cast three men bound into the midst of the fire? They answered and said unto the king, True, O king."','Daniel 3:24'],
+    4:['Four men, loose, walking in the fire. Nobody is hurt.','"Lo, I see four men loose, walking in the midst of the fire, and they have no hurt; and the form of the fourth is like the Son of God."','Daniel 3:25'],
+    5:['Three men walk out. Not a hair singed.','"Then Shadrach, Meshach, and Abed-nego, came forth of the midst of the fire."','Daniel 3:26']};
+  function count(n){
+    const x=ff?$('#fA'):$('#fB'),y=ff?$('#fB'):$('#fA');ff=!ff;x.src='img/'+FI[n]+'.jpg'+V;x.classList.add('on');y.classList.remove('on');
+    $('#tally').textContent=n===5?3:n;$('#countLine').textContent=C[n][0];
+    $('#countV').innerHTML=`${esc(C[n][1])}<small>${C[n][2]}, KJV</small>`;
+    $('#burn').hidden=n===3;
+    document.querySelectorAll('[data-c]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.c===n));
+  }
+  document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>count(+b.dataset.c));
+  count(3);
+  STEP.onFurnace=img=>{if(img==='dn8_four')count(4);else if(img==='dn9_out')count(5);else if(img==='dn7_furnace')count(3)};
+}
+
+/* ---------- the image to scale ---------- */
+const CUT=window.DN_CUTS||{image:{w:300,h:2600},three:{w:1200,h:1000,hh:66}};
+const GOL=window.DG_CUTS_G||{w:265,h:900};
+const PPI=.82,GROUND=930,X={thing:330,image:860,three:1150,gol:1380};
+let K='house';
+const THINGS={house:{n:'A two-story house',h:300,line:'A two-story house is about 25 feet tall. The image would stand more than three houses high.'},
+  pole:{n:'A telephone pole',h:480,line:'A telephone pole stands about 40 feet above the ground. The image was more than twice as tall.'},
+  tower:{n:'A nine-story building',h:1080,line:'A nine-story building is about 90 feet tall: the same height as the image, on a footprint the size of one parking space.'}};
+function lineup(){
+  const k=THINGS[K],kh=k.h*PPI;
+  let s=`<line x1="0" y1="${GROUND}" x2="1600" y2="${GROUND}" stroke="#6d5634" stroke-width="3"/>`;
+  for(let f=0;f<=100;f+=10){const y=GROUND-f*12*PPI;s+=`<line x1="1530" y1="${y}" x2="${f%30?1546:1560}" y2="${y}" stroke="#5a4628" stroke-width="2"/>`;if(f%30===0&&f)s+=`<text x="1500" y="${y+7}" font-size="20" fill="#5a4628" text-anchor="end">${f} ft</text>`}
+  s+=`<line x1="1530" y1="${GROUND}" x2="1530" y2="${GROUND-100*12*PPI}" stroke="#5a4628" stroke-width="2"/>`;
+  const x=X.thing;
+  if(K==='house'){const w=300;s+=`<rect x="${x-w/2}" y="${GROUND-kh*.72}" width="${w}" height="${kh*.72}" fill="#c9b18a" stroke="#6d5634" stroke-width="3"/><path d="M${x-w/2-14} ${GROUND-kh*.72} L${x} ${GROUND-kh} L${x+w/2+14} ${GROUND-kh*.72}Z" fill="#8a4b2c" stroke="#5a2e18" stroke-width="3"/>`;
+    for(const fy of [.22,.52])for(const fx of [-.3,0,.3])s+=`<rect x="${x+fx*w-18}" y="${GROUND-kh*(fy+.16)}" width="36" height="${kh*.13}" fill="#6f8fa8" stroke="#5a4628"/>`;}
+  if(K==='pole')s+=`<rect x="${x-9}" y="${GROUND-kh}" width="18" height="${kh}" fill="#6b4a2a"/><rect x="${x-70}" y="${GROUND-kh+18}" width="140" height="10" fill="#6b4a2a"/><path d="M${x-70} ${GROUND-kh+30} Q${x-300} ${GROUND-kh+70} ${x-600} ${GROUND-kh+40}" stroke="#333" stroke-width="2" fill="none"/>`;
+  if(K==='tower'){const w=230;s+=`<rect x="${x-w/2}" y="${GROUND-kh}" width="${w}" height="${kh}" fill="#b8b2a6" stroke="#5f5a50" stroke-width="3"/>`;for(let f=0;f<9;f++)for(const fx of [-.32,-.1,.12,.34])s+=`<rect x="${x+fx*w-18}" y="${GROUND-kh+f*kh/9+16}" width="30" height="${kh/9-34}" fill="#5d7a93"/>`;}
+  s+=`<text x="${x}" y="${GROUND+40}" text-anchor="middle" font-size="24" fill="#3a2a14">${k.n}</text><text x="${x}" y="${GROUND+66}" text-anchor="middle" font-size="20" fill="#5a4628">${Math.round(k.h/12)} ft</text>`;
+  // the image: 1080 in tall
+  {const c=CUT.image,dh=1080*PPI,dw=dh*c.w/c.h;s+=`<image href="img/cut_image.webp${V}" x="${X.image-dw/2}" y="${GROUND-dh}" width="${dw}" height="${dh}" preserveAspectRatio="none"/>`;
+    s+=`<text x="${X.image}" y="${GROUND+40}" text-anchor="middle" font-size="24" fill="#3a2a14">The image of gold</text><text x="${X.image}" y="${GROUND+66}" text-anchor="middle" font-size="20" fill="#5a4628">90 ft · 60 cubits</text>`;}
+  {const c=CUT.three,dh=72*PPI,dw=dh*c.w/c.h;s+=`<image href="img/cut_three.webp${V}" x="${X.three-dw/2}" y="${GROUND-dh}" width="${dw}" height="${dh}" preserveAspectRatio="none"/>`;
+    s+=`<text x="${X.three}" y="${GROUND+40}" text-anchor="middle" font-size="24" fill="#3a2a14">Shadrach, Meshach</text><text x="${X.three}" y="${GROUND+66}" text-anchor="middle" font-size="20" fill="#5a4628">and Abednego</text>`;}
+  {const dh=117*PPI,dw=dh*GOL.w/GOL.h;s+=`<image href="../david-goliath/img/cut_goliath.webp" x="${X.gol-dw/2}" y="${GROUND-dh}" width="${dw}" height="${dh}" preserveAspectRatio="none"/>`;
+    s+=`<text x="${X.gol}" y="${GROUND+40}" text-anchor="middle" font-size="24" fill="#3a2a14">Goliath</text><text x="${X.gol}" y="${GROUND+66}" text-anchor="middle" font-size="20" fill="#5a4628">9 ft 9 in</text>`;}
+  $('#lineup').innerHTML=s;$('#kidLine').textContent=k.line;
+  document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===K));
+}
+document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{K=b.dataset.k;lineup()});
+lineup();
+
+/* ---------- the writing ---------- */
+{
+  const W=window.DANIEL_WALL;
+  $('#words').innerHTML=W.map((w,i)=>`<button class="word" data-w="${i}" aria-label="${w[0]}: tap to read its meaning"><div class="in"><div class="f">${w[0]}<small>tap to read</small></div><div class="b"><b>${w[0]==='UPHARSIN'?'PERES':w[0]}: ${w[1]}</b><i>"${esc(w[2])}"</i><span>Daniel ${w[3]} · ${esc(w[4])}</span></div></div></button>`).join('');
+  const sc=$('#scale');
+  sc.innerHTML=`<polygon points="250,200 270,200 262,62 258,62" fill="#6b5a3e"/><rect x="200" y="196" width="120" height="10" rx="4" fill="#6b5a3e"/>
+   <g class="beam" id="beam"><rect x="80" y="56" width="360" height="8" rx="4" fill="#8a6b3a"/><circle cx="260" cy="60" r="9" fill="#c6922b"/>
+   <g id="panL"><line x1="90" y1="60" x2="60" y2="140" stroke="#6b5a3e" stroke-width="2"/><line x1="90" y1="60" x2="120" y2="140" stroke="#6b5a3e" stroke-width="2"/><path d="M50 140 h80 q-6 20 -40 20 q-34 0 -40 -20Z" fill="#c6922b"/><text x="90" y="186" text-anchor="middle" font-size="15" font-weight="700" fill="#4a2c05" font-family="Source Sans 3">God's standard</text></g>
+   <g id="panR"><line x1="430" y1="60" x2="400" y2="140" stroke="#6b5a3e" stroke-width="2"/><line x1="430" y1="60" x2="460" y2="140" stroke="#6b5a3e" stroke-width="2"/><path d="M390 140 h80 q-6 20 -40 20 q-34 0 -40 -20Z" fill="#c6922b"/><text x="430" y="186" text-anchor="middle" font-size="15" font-weight="700" fill="#4a2c05" font-family="Source Sans 3">Belshazzar</text></g></g>`;
+  $('#words').onclick=e=>{const b=e.target.closest('.word');if(!b)return;b.classList.toggle('open');
+    if(+b.dataset.w===2){const on=b.classList.contains('open');$('#beam').style.transform=on?'rotate(-12deg)':'';
+      $('#panL').style.transform=on?'rotate(12deg)':'';$('#panL').style.transformOrigin='90px 60px';$('#panR').style.transform=on?'rotate(12deg)':'';$('#panR').style.transformOrigin='430px 60px';
+      $('#scaleNote').textContent=on?'"Thou art weighed in the balances, and art found wanting" (5:27).':'Tap TEKEL to put the king on the scale.';}};
+}
+
+/* ---------- the night ---------- */
+$('#night').innerHTML=[
+ ['The decree is signed','For thirty days, no petition "of any God or man… save of thee, O king" (6:7). It cannot be changed (6:8).'],
+ ['Three times that day','Daniel kneels at his open window "as he did aforetime" (6:10).'],
+ ['Until sunset','The king "laboured till the going down of the sun to deliver him" (6:14).'],
+ ['Into the den','"Thy God whom thou servest continually, he will deliver thee" (6:16). A stone, sealed with the king\'s signet (6:17).'],
+ ['All night','The king fasts; no music; "his sleep went from him" (6:18).'],
+ ['Very early in the morning','"O Daniel, servant of the living God, is thy God… able to deliver thee from the lions?" (6:20).'],
+ ['The answer','"My God hath sent his angel, and hath shut the lions\' mouths" (6:22).']
+].map(x=>`<li style="margin:0 0 8px"><b>${esc(x[0])}.</b> ${esc(x[1])}</li>`).join('');
+
+/* ---------- seventy years ---------- */
+{
+  const K=window.DANIEL_KINGS,E=window.DANIEL_EVENTS,X0=60,X1=1160,Y0=605,Y1=530;
+  const xo=y=>X0+(Y0-y)/(Y0-Y1)*(X1-X0);
+  let s=`<rect x="${X0}" y="40" width="${X1-X0}" height="34" rx="17" fill="#e8dcc2"/>`;
+  s+=`<rect x="${xo(605)}" y="40" width="${xo(530)-xo(605)}" height="34" rx="17" fill="url(#dg)"/><defs><linearGradient id="dg"><stop offset="0" stop-color="#e8b64c"/><stop offset="1" stop-color="#b8862b"/></linearGradient></defs>`;
+  s+=`<text x="${X0+14}" y="63" font-size="17" font-weight="700" fill="#3a2406">Daniel in Babylon</text>`;
+  K.forEach((k,i)=>{const row=i>=3?1:0,y=104+row*44+(i===4?44:0),w=Math.max(4,xo(k[2])-xo(k[1])),nm=esc(k[0].replace(/ \(.*/,''));s+=`<rect x="${xo(k[1])}" y="${y}" width="${w}" height="30" rx="6" fill="${k[3]}"/>`+(w>100?`<text x="${xo(k[1])+8}" y="${y+21}" font-size="15" font-weight="700" fill="#fff">${nm}</text>`:`<text x="${xo(k[1])-8}" y="${y+21}" font-size="15" font-weight="700" fill="${k[3]}" text-anchor="end">${nm}</text>`)});
+  s+=`<text x="${X0}" y="98" font-size="13" fill="#7a6a50">BABYLON</text><text x="${xo(539)}" y="${98+44}" font-size="13" fill="#4f6d8a" dx="4">MEDES AND PERSIANS</text>`;
+  E.forEach((e,i)=>{const x=xo(e[0]),r=i>=5?i-5:i%2,end=i>=5;s+=`<line x1="${x}" y1="236" x2="${x}" y2="${260+r*26}" stroke="#9a6a10"/><circle cx="${x}" cy="236" r="6" fill="#9a6a10"/><text x="${end?x-8:x}" y="${278+r*26}" font-size="14" fill="currentColor" text-anchor="${i===0?'start':end?'end':'middle'}">${esc(e[2])}</text>`});
+  for(let y=600;y>=530;y-=10)s+=`<text x="${xo(y)}" y="228" font-size="12" fill="#8a7a5c" text-anchor="middle">${y}</text>`;
+  s+=`<line id="cur" x1="0" y1="30" x2="0" y2="340" stroke="#c0392b" stroke-width="3"/>`;
+  $('#lifeSvg').innerHTML=s;
+  function yr(){const y=+$('#yr').value;$('#cur').setAttribute('x1',xo(y));$('#cur').setAttribute('x2',xo(y));
+    $('#lY').textContent=y+' BC';$('#lA').textContent=y>536?'about '+(15+605-y):'past 85';
+    const on=K.filter(k=>y<=k[1]&&y>=k[2]&&!(k[0].startsWith('Darius')&&y<537)).map(k=>k[0].replace(/ \(.*/,''));$('#lK').textContent=on.join(' · ')||'—';
+    const ev=E.filter(e=>Math.abs(e[0]-y)<=1);$('#lE').textContent=ev.length?ev.map(e=>e[2]+': '+e[1]).join('; '):'Daniel serving in Babylon';}
+  $('#yr').oninput=yr;
+  // the slider runs left = 605, right = 530
+  $('#yr').min=530;$('#yr').max=605;$('#yr').style.direction='rtl';yr();
+}
+
+/* ---------- tabs ---------- */
+const TABS=['taken','furnace','image','wall','den','life','fit'],HERO={taken:'dn2_captives',furnace:'dn8_four',image:'dn5_image',wall:'dn11_hand',den:'dn15_den',life:'dn13_window',fit:'dn16_morning'};
+function openTab(t,scroll){if(!TABS.includes(t))t='taken';
+  TABS.forEach(x=>{$('#'+x).hidden=x!==t;$('#t-'+x).setAttribute('aria-selected',x===t);$('#t-'+x).tabIndex=x===t?0:-1});
+  $('#top').style.backgroundImage=`url(img/${HERO[t]}.jpg)`;
+  if(location.hash!=='#'+t)history.replaceState(null,'','#'+t);
+  const top=$('#top').offsetTop+$('#top').offsetHeight-48;if(scroll&&scrollY>top)scrollTo({top,behavior:'smooth'});
+  $('#t-'+t).scrollIntoView({block:'nearest',inline:'center'});}
+document.querySelector('.tabrow').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)openTab(b.dataset.t,true)});
+document.querySelector('.tabrow').addEventListener('keydown',e=>{const i=TABS.indexOf(location.hash.slice(1));if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=TABS[(Math.max(0,i)+(e.key==='ArrowRight'?1:TABS.length-1))%TABS.length];openTab(n,false);$('#t-'+n).focus()}});
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>openTab(b.dataset.go,true));
+addEventListener('hashchange',()=>openTab(location.hash.slice(1),false));
+openTab(location.hash.slice(1),false);if(location.hash)requestAnimationFrame(()=>scrollTo(0,0));
+try{$('#gosp').innerHTML=window.GOSPEL.card('daniel')}catch(e){}
+}
+</script>
+<script>
+/* with teacher tools on (lampertown.com/teach), a Present to a class button opens the presenter */
+(()=>{let on=false;try{on=localStorage.getItem('lt-teacher')==='1'}catch(e){} if(!on)return;
+ const b=document.createElement('a');b.href='../present.html?p=daniel';b.target='_blank';b.rel='noopener';b.textContent='Present to a class';
+ b.title='Teach Daniel in Babylon to a class on a TV or projector, with your own notes';
+ b.style.cssText='position:fixed;right:14px;bottom:14px;z-index:9000;display:inline-flex;align-items:center;gap:6px;background:linear-gradient(#f2c063,#c27a22);color:#24180a;border:1px solid #a9661a;border-radius:999px;padding:9px 16px;font:800 14px "Source Sans 3",system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.35)';
+ document.body.appendChild(b)})();
+</script>
+<script src="/hit.js" defer></script>
+</body>
+</html>
